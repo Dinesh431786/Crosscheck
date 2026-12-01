@@ -2,9 +2,9 @@ import json
 
 import pytest
 
-from triadforge.llm.client import BudgetExceeded, LLMClient, LLMOutputError, ReplayMiss
-from triadforge.llm.pricing import cost_usd
-from triadforge.llm.providers import ProviderResult
+from crosscheck.llm.client import BudgetExceeded, LLMClient, LLMOutputError, ReplayMiss
+from crosscheck.llm.pricing import cost_usd
+from crosscheck.llm.providers import ProviderResult
 
 
 class FakeProvider:
@@ -99,7 +99,7 @@ def test_refusal_raises_output_error(tmp_path):
 @pytest.mark.llm
 @pytest.mark.parametrize("provider", ["anthropic", "azure"])
 def test_live_smoke(tmp_path, provider):
-    from triadforge.llm.client import make_client, default_model
+    from crosscheck.llm.client import make_client, default_model
 
     client = make_client(cache_dir=tmp_path / "cache", ledger_path=tmp_path / "ledger.jsonl")
     schema = {

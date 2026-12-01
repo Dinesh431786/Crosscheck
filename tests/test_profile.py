@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from triadforge.models import Requirement, SpecDoc
-from triadforge.profile import ProfileError, load_profile
+from crosscheck.models import Requirement, SpecDoc
+from crosscheck.profile import ProfileError, load_profile
 
 ROOT = Path(__file__).resolve().parents[1]
 CLICK_COMMIT = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"

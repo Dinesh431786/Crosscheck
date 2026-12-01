@@ -1,7 +1,7 @@
 import pytest
 
 from tests.conftest import GOLDEN, GOLDEN_F2P
-from triadforge.adapters import get_adapter
+from crosscheck.adapters import get_adapter
 
 GOLDEN_TESTS = {"tests/test_tf_intrange_step.py": (GOLDEN / "test_tf_intrange_step.py").read_text(encoding="utf-8")}
 
@@ -16,8 +16,8 @@ def test_pytest_adapter_command():
 @pytest.fixture(scope="module")
 def sandbox(tmp_path_factory):
     from tests.conftest import ROOT
-    from triadforge.profile import load_profile
-    from triadforge.sandbox import Sandbox
+    from crosscheck.profile import load_profile
+    from crosscheck.sandbox import Sandbox
 
     return Sandbox(load_profile(ROOT / "profiles" / "click.yaml"), tmp_path_factory.mktemp("sb"))
 

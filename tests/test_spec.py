@@ -3,10 +3,10 @@ import json
 import pytest
 
 from tests.test_seeds import FakeLLM
-from triadforge.llm.client import LLMOutputError, LLMResponse
-from triadforge.models import FeatureCard, Seed
-from triadforge.stages.spec import revise_spec, write_spec
-from triadforge.stages.surface import SurfaceMap
+from crosscheck.llm.client import LLMOutputError, LLMResponse
+from crosscheck.models import FeatureCard, Seed
+from crosscheck.stages.spec import revise_spec, write_spec
+from crosscheck.stages.surface import SurfaceMap
 
 CARD = FeatureCard("card-x", "issue-2679", "Hide range bounds in help", "Allow hiding range text.",
                    "help_output", frozenset({"click.core"}), frozenset({"IntRange"}), "S")

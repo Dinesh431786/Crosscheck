@@ -1,10 +1,10 @@
 import json
 
 from tests.conftest import make_golden_bundle
-from triadforge.factory import LiveFactory, ledger_identity
-from triadforge.models import GateResult
-from triadforge.stages.authoring import RoleOutput
-from triadforge.stages.consensus import ConsensusResult
+from crosscheck.factory import LiveFactory, ledger_identity
+from crosscheck.models import GateResult
+from crosscheck.stages.authoring import RoleOutput
+from crosscheck.stages.consensus import ConsensusResult
 
 
 def test_ledger_identity_for_agent_models():
@@ -58,6 +58,46 @@ def test_repair_gives_up_and_notes_why(tmp_path):
     assert factory.repair_tests(bundle, SEMANTIC_FAILURE) is None
     note = json.loads((tmp_path / "notes.jsonl").read_text().splitlines()[-1])
     assert note["stage"] == "repair" and "no agreement" in note["reason"]
+
+
+def test_ship_renders_from_validated_bundle(tmp_path, click_profile):
+    import tomllib
+
+    old = tmp_path / "run" / "click-intrange-step"
+    old.mkdir(parents=True)
+    (old / "task.toml").write_text('[task]\nname = "triadforge/click-intrange-step"\n')
+    bundle = make_golden_bundle(p2p=["tests/test_basic.py::p"])
+    bundle.metadata.update({"difficulty": "easy", "harbor_check": {"passed": False}})
+    factory = object.__new__(LiveFactory)
+    factory.ship_dir, factory.profile = tmp_path / "tasks", click_profile
+    dest = factory.ship(old, bundle.slug, bundle)
+    shipped = tomllib.loads((dest / "task.toml").read_text())
+    assert dest.name == "click-intrange-step"
+    assert shipped["task"]["name"] == "crosscheck/click-intrange-step"  # current packager, not the old copy
+    assert "harbor_check" not in shipped["metadata"]  # retired gate
+    assert shipped["metadata"]["difficulty"] == "easy"
+    assert (dest / "solution" / "solution.patch").read_text() == bundle.solution_patch
+    assert "harbor_check" in bundle.metadata  # the caller's bundle is not mutated
+
+
+def test_quality_does_not_run_harbor_check(tmp_path, monkeypatch):
+    import crosscheck.factory as fmod
+
+    factory = object.__new__(LiveFactory)
+    factory.models = {"solver_a": "anthropic/a", "solver_b": "openai/b"}
+    factory.workdir, factory.run_dir, factory.profile, factory.llm = tmp_path, tmp_path, None, None
+    factory._track = lambda *a, **k: None
+    monkeypatch.setattr(fmod, "solver_gate", lambda *a, **k: GateResult("solver_panel", True, None,
+                                                                         {"difficulty": "easy", "rewards": {}}))
+    monkeypatch.setattr(fmod, "make_llm_judge", lambda *a, **k: None)
+    monkeypatch.setattr(fmod, "lint_gate", lambda *a, **k: GateResult("harbor_lint", True, None, {}))
+    monkeypatch.setattr(fmod, "write_task", lambda *a, **k: None)
+    monkeypatch.setattr(fmod, "check_gate", lambda *a, **k: (_ for _ in ()).throw(AssertionError("check ran")),
+                        raising=False)
+    bundle = make_golden_bundle(p2p=[])
+    gates = factory.quality(tmp_path / "click-x", bundle)
+    assert [g.gate for g in gates] == ["harbor_lint", "solver_panel"]
+    assert "harbor_check" not in bundle.metadata
 
 
 def test_repair_refuses_leakage(tmp_path):

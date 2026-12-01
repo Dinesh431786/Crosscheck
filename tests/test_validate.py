@@ -1,9 +1,9 @@
 import pytest
 
 from tests.conftest import GOLDEN_F2P, make_golden_bundle
-from triadforge.models import GateResult
-from triadforge.package import write_task
-from triadforge.validate import ValidationReport, bundle_from_task_dir, parse_instruction
+from crosscheck.models import GateResult
+from crosscheck.package import write_task
+from crosscheck.validate import ValidationReport, bundle_from_task_dir, parse_instruction
 
 
 def _report(nop, oracle, gates_ok=True):
@@ -43,8 +43,8 @@ def test_bundle_from_task_dir_round_trip(tmp_path, click_profile):
 
 @pytest.mark.harbor
 def test_validate_golden(tmp_path, click_profile):
-    from triadforge.sandbox import Sandbox
-    from triadforge.validate import validate_task
+    from crosscheck.sandbox import Sandbox
+    from crosscheck.validate import validate_task
 
     sandbox = Sandbox(click_profile, tmp_path / "sb")
     p2p = sorted(k for k, v in sandbox.run_tests(patch=None, test_files={})[0].items() if v == "passed")

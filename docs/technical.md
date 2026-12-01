@@ -1,8 +1,8 @@
-# TriadForge — technical explanation
+# CrossCheck — technical explanation
 
 This document covers the design decisions, assumptions, reused components, model choices and the task
 variation strategy, as the organisers' guide asks. The full design is in
-[`docs/specs/2026-12-01-triadforge-design.md`](specs/2026-12-01-triadforge-design.md).
+[`docs/specs/2026-12-01-crosscheck-design.md`](specs/2026-12-01-crosscheck-design.md).
 
 ## 1. Problem framing
 
@@ -11,7 +11,7 @@ A coding-task factory has to produce tasks that are *clear* (the instruction alo
 right code), and they must be *genuinely different* from each other. Known failure modes in public
 benchmarks are under-specified instructions and tests that reject valid solutions (OpenAI discarded 68% of
 SWE-bench for these reasons), weak tests that accept wrong patches, contamination, and shallow variation.
-TriadForge treats each of these as something to **measure and gate**, not assume.
+CrossCheck treats each of these as something to **measure and gate**, not assume.
 
 ## 2. Design decisions
 
@@ -52,7 +52,7 @@ project.
 | Role | Model | Access |
 |---|---|---|
 | Spec author, arbiter, novelty and card judges, equivalence judge, solver judge | Claude Opus 5.5 | Anthropic API (direct SDK; adaptive thinking; prompt caching of the full source) |
-| Reference implementer, solver A, `harbor check` | Claude Opus 5.5 | Harbor `terminus-2` → LiteLLM → Anthropic API |
+| Reference implementer, solver A | Claude Opus 5.5 | Harbor `terminus-2` → LiteLLM → Anthropic API |
 | Blind test author, solver B | GPT `gpt-6.2-sol` | Harbor `terminus-2` → LiteLLM → Azure OpenAI v1 |
 | Semantic mutants, example-only cheater | GPT `gpt-6.2-sol` | Azure OpenAI Responses API |
 
@@ -75,7 +75,7 @@ two copies of one model would let ambiguous instructions slip through.
 ## 7. Validation matrix per task
 
 See the README table. All numbers per task are in `tasks/<task>/dossier/` and in
-`reports/factory-report.html`; the deterministic subset is re-runnable with `triadforge validate`.
+`reports/factory-report.html`; the deterministic subset is re-runnable with `crosscheck validate`.
 
 ## 8. Failure cases and manual fixes
 
@@ -96,9 +96,18 @@ factory fixed with tests, and the run resumed from its manifest):
 - **Fixed batch.** With three of eight candidates dropped, the run could no longer reach five tasks. The
   pipeline now tops up from unused feature cards.
 
-## 9. Limitations
+## 9. Name
+
+The project was renamed from TriadForge to CrossCheck on 2026-12-01, during the main run. Logs in
+`evidence/` that predate the rename keep the old name; they are records and are not rewritten.
+
+## 10. Limitations
 
 - Agent runs are not replayable call-by-call; `--replay` re-uses recorded stage outputs and LLM responses.
 - The solver panel uses one attempt per model, so difficulty labels are coarse.
-- `harbor check` verdicts come from an LLM and are recorded as advisory rather than blocking.
+- `harbor check` is not part of the pipeline. In Harbor 0.25 its evaluator trial (terminus-2 agent) finishes
+  but then fails with `DownloadVerifierDirError` on every task, also with a pre-created `/logs`; its default
+  agent is Claude Code, which this pipeline does not use. The solver panel and its unfair-test judge cover
+  the "is this task fair" question instead. Early packages of the main run had the errored result in their
+  metadata; shipping drops that key.
 - Only the pytest adapter is implemented; zod (vitest) and jsoncpp (ctest) need their own adapters.

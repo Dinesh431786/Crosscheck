@@ -3,12 +3,12 @@ from pathlib import Path
 
 import pytest
 
-from triadforge.llm.client import LLMResponse
-from triadforge.models import Seed
-from triadforge.repo import ensure_checkout
-from triadforge.stages.novelty import check_novelty
-from triadforge.stages.seeds import load_seeds
-from triadforge.stages.surface import build_surface_map
+from crosscheck.llm.client import LLMResponse
+from crosscheck.models import Seed
+from crosscheck.repo import ensure_checkout
+from crosscheck.stages.novelty import check_novelty
+from crosscheck.stages.seeds import load_seeds
+from crosscheck.stages.surface import build_surface_map
 
 ROOT = Path(__file__).resolve().parents[1]
 CLICK = ROOT / "research" / "repos" / "click"

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-TEMPLATES = Path(__file__).resolve().parents[1] / "src" / "triadforge" / "templates" / "tests"
+TEMPLATES = Path(__file__).resolve().parents[1] / "src" / "crosscheck" / "templates" / "tests"
 
 
 def _load(name: str):

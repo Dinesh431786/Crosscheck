@@ -1,4 +1,4 @@
-"""Feature tests for IntRange(step=...) — TriadForge golden fixture (hand-written)."""
+"""Feature tests for IntRange(step=...) — CrossCheck golden fixture (hand-written)."""
 
 import click
 import pytest

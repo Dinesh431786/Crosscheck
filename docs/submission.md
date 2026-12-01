@@ -5,7 +5,7 @@ Coding Task Factory
 
 ## Prototype brief (≤ 1024 characters)
 
-TriadForge is a factory that turns pallets/click 8.5.1 into validated Harbor feature-development tasks.
+CrossCheck is a factory that turns pallets/click 8.5.1 into validated Harbor feature-development tasks.
 It harvests real open feature requests (no linked PR), checks they don't exist at 8.5.1 or on main, and
 picks a maximally diverse set. For each, Claude writes the spec; then Claude writes the reference code
 and GPT writes the hidden tests BLIND, in separate sandboxes, from the spec alone. A task ships only when
@@ -23,7 +23,7 @@ mutants, cheater); LiteLLM (inside Harbor); AWS EC2 (Ubuntu 22.04) for Docker ru
 development assistant (not part of the pipeline).
 
 ## GitHub repository
-https://github.com/<account>/triadforge   ← fill in after publishing
+https://github.com/Dinesh431786/Crosscheck
 
 ## Demo video script (≈ 4–5 minutes)
 
@@ -31,10 +31,10 @@ https://github.com/<account>/triadforge   ← fill in after publishing
    slow; generated ones are vague, weakly tested, or all the same. Show the organisers' rubric.
 2. **The idea (40 s).** One slide: the triad — instruction, hidden tests, reference code — written by
    independent authors from two model families; ship only on agreement, then attack the tests.
-3. **Live factory (90 s).** Terminal on the VM: `triadforge generate --run-id demo --n 1` (or show the
+3. **Live factory (90 s).** Terminal on the VM: `crosscheck generate --run-id demo --n 1` (or show the
    recorded run): seed → spec → blind roles in Harbor → consensus → gates → Harbor nop/oracle.
    Point at a real arbiter ruling and a surviving-mutant repair if the run had one.
-4. **Proof (60 s).** `triadforge validate tasks/` (no API keys): nop 0.0 ×3, oracle 1.0 ×3, mutation
+4. **Proof (60 s).** `crosscheck validate tasks/` (no API keys): nop 0.0 ×3, oracle 1.0 ×3, mutation
    score, leakage, lint. Then run the organisers' exact `harbor run ... -a oracle` command on one task.
 5. **Evidence (45 s).** Open `reports/factory-report.html`: funnel with drop reasons, gate table,
    diversity matrix, solver-panel difficulty, cost.

@@ -1,6 +1,6 @@
 from typer.testing import CliRunner
 
-from triadforge.cli import app
+from crosscheck.cli import app
 
 
 def test_version():

@@ -4,9 +4,9 @@ from pathlib import Path
 import pytest
 
 from tests.conftest import GOLDEN, make_golden_bundle
-from triadforge.diversity import changed_functions, measure
-from triadforge.models import FeatureCard
-from triadforge.stages.planner import select_diverse
+from crosscheck.diversity import changed_functions, measure
+from crosscheck.models import FeatureCard
+from crosscheck.stages.planner import select_diverse
 
 CLICK = Path(__file__).resolve().parents[1] / "research" / "repos" / "click"
 needs_click = pytest.mark.skipif(not (CLICK / "src" / "click" / "types.py").exists(), reason="local click clone missing")

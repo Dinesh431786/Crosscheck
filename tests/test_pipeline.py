@@ -3,13 +3,13 @@ import json
 import pytest
 
 from tests.conftest import make_golden_bundle
-from triadforge.diversity import DiversityMatrix
-from triadforge.llm.client import BudgetExceeded, LLMOutputError
-from triadforge.models import FeatureCard, GateResult, Seed
-from triadforge.pipeline import Manifest, generate
-from triadforge.stages.authoring import RoleOutput
-from triadforge.stages.consensus import ConsensusResult
-from triadforge.stages.novelty import NoveltyVerdict
+from crosscheck.diversity import DiversityMatrix
+from crosscheck.llm.client import BudgetExceeded, LLMOutputError
+from crosscheck.models import FeatureCard, GateResult, Seed
+from crosscheck.pipeline import Manifest, generate
+from crosscheck.stages.authoring import RoleOutput
+from crosscheck.stages.consensus import ConsensusResult
+from crosscheck.stages.novelty import NoveltyVerdict
 
 CATS = ["param_type", "param_attribute", "parsing_rule", "help_output", "env_config", "error_reporting",
         "introspection", "interaction"]
@@ -93,8 +93,9 @@ class FakeFactory:
         self._hit("diversity")
         return DiversityMatrix(too_similar=list(self.similar))
 
-    def ship(self, task_dir, slug):
+    def ship(self, task_dir, slug, bundle):
         self._hit("ship")
+        assert bundle.slug == slug  # shipping re-renders from the validated bundle
         return task_dir
 
     def cost(self):

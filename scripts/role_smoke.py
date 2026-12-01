@@ -16,9 +16,9 @@ from dotenv import load_dotenv  # noqa: E402
 load_dotenv(ROOT / ".env")
 
 from tests.conftest import GOLDEN, make_golden_bundle  # noqa: E402
-from triadforge.profile import load_profile  # noqa: E402
-from triadforge.sandbox import Sandbox  # noqa: E402
-from triadforge.stages.authoring import run_role  # noqa: E402
+from crosscheck.profile import load_profile  # noqa: E402
+from crosscheck.sandbox import Sandbox  # noqa: E402
+from crosscheck.stages.authoring import run_role  # noqa: E402
 
 role, model = sys.argv[1], sys.argv[2]
 profile = load_profile(ROOT / "profiles" / "click.yaml")

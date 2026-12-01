@@ -3,7 +3,7 @@ import json
 import pytest
 from typer.testing import CliRunner
 
-from triadforge.stages.baseline import BaselineReport, classify_runs
+from crosscheck.stages.baseline import BaselineReport, classify_runs
 
 
 def test_classify_stable():
@@ -47,8 +47,8 @@ def test_report_round_trips_json(tmp_path):
 
 @pytest.mark.docker
 def test_click_baseline_all_pass(tmp_path, click_profile):
-    from triadforge.sandbox import Sandbox
-    from triadforge.stages.baseline import run_baseline
+    from crosscheck.sandbox import Sandbox
+    from crosscheck.stages.baseline import run_baseline
 
     report = run_baseline(Sandbox(click_profile, tmp_path), runs=3)
     assert report.all_passed is True

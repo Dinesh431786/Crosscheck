@@ -1,0 +1,8 @@
+CrossCheck
+Copyright 2026 Dinesh K
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The task packages in tasks/ contain material derived from pallets/click
+(https://github.com/pallets/click, Copyright 2014 Pallets), licensed under the BSD-3-Clause license.
+Those portions remain under BSD-3-Clause; each task records its licence in task.toml.

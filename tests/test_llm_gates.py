@@ -3,14 +3,14 @@ import json
 import pytest
 
 from tests.conftest import GOLDEN, GOLDEN_F2P, make_golden_bundle
-from triadforge.gates.harbor_checks import lint_gate, parse_check_report
-from triadforge.gates.mutation import rescore_with_equivalents
-from triadforge.gates.overfit import overfit_gate
-from triadforge.gates.semantic import apply_edit, semantic_gate
-from triadforge.gates.solvers import difficulty, solver_gate
-from triadforge.harbor_runner import HarborRun
-from triadforge.llm.client import LLMResponse
-from triadforge.models import GateResult
+from crosscheck.gates.harbor_checks import lint_gate, parse_check_report
+from crosscheck.gates.mutation import rescore_with_equivalents
+from crosscheck.gates.overfit import overfit_gate
+from crosscheck.gates.semantic import apply_edit, semantic_gate
+from crosscheck.gates.solvers import difficulty, solver_gate
+from crosscheck.harbor_runner import HarborRun
+from crosscheck.llm.client import LLMResponse
+from crosscheck.models import GateResult
 
 TYPES = "src/click/types.py"
 
@@ -155,7 +155,7 @@ def test_parse_harbor_check_output(tmp_path):
 
 
 def test_lint_gate_golden(tmp_path, bundle, click_profile):
-    from triadforge.package import write_task
+    from crosscheck.package import write_task
 
     task = write_task(bundle, click_profile, tmp_path)
     assert lint_gate(task).passed

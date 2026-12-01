@@ -3,9 +3,9 @@ import json
 import pytest
 
 from tests.conftest import make_golden_bundle
-from triadforge import serial
-from triadforge.package import write_task
-from triadforge.report import collect, render_report, write_dossier
+from crosscheck import serial
+from crosscheck.package import write_task
+from crosscheck.report import collect, render_report, write_dossier
 
 RUBRIC = ["Working implementation", "Accuracy &amp; validation", "Meaningful variation",
           "Originality &amp; engineering", "Practical impact"]

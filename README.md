@@ -1,14 +1,14 @@
-# TriadForge — a consensus coding-task factory
+# CrossCheck — a consensus coding-task factory
 
 **Innodata AI Hackathon 2026 · Track 1: Coding Task Factory**
 
-TriadForge turns a real repository at a real release into **validated feature-development tasks for
+CrossCheck turns a real repository at a real release into **validated feature-development tasks for
 evaluating AI coding agents**, packaged for [Harbor](https://www.harborframework.com/) 0.25. It is a
 factory, not a set of hand-made tasks: point it at a repository profile and it harvests real feature
 requests, plans a deliberately diverse set, writes each task three ways **blind**, and ships a task only
 when the three agree and survive attacks on its tests.
 
-> **Core idea.** A task is a triad — the instruction, the hidden tests, and the reference code. TriadForge
+> **Core idea.** A task is a triad — the instruction, the hidden tests, and the reference code. CrossCheck
 > has Claude write the reference implementation and GPT write the tests, in separate sandboxes, from the
 > instruction alone. If two different model families independently agree, the instruction is
 > unambiguous and the tests are fair. Then it tries to break the tests.
@@ -41,7 +41,7 @@ LLM proposals ─────┘   (+ symbol checks on       (category ×       
    attacks: mechanical mutants (+ full-suite pass) · GPT plausible-but-wrong variants ·
             example-only cheater · leakage check          (weak tests → test author repairs)
                                     ▼
-   Harbor package ─► nop ×3 = 0.0, oracle ×3 = 1.0 ─► harbor lint · solver panel · harbor check
+   Harbor package ─► nop ×3 = 0.0, oracle ×3 = 1.0 ─► harbor lint · solver panel (unfair-test judge)
                                     ▼
                 measured diversity on real patches ─► ship + evidence dossier
 ```
@@ -53,19 +53,19 @@ dependency of the package.
 
 ```bash
 uv sync
-uv run triadforge validate tasks/       # re-check every shipped task — no API keys needed
-uv run triadforge report                # rebuild dossiers + reports/factory-report.html — no API keys
+uv run crosscheck validate tasks/       # re-check every shipped task — no API keys needed
+uv run crosscheck report                # rebuild dossiers + reports/factory-report.html — no API keys
 cp .env.example .env                    # ANTHROPIC_API_KEY, AZURE_OPENAI_* for live generation
-uv run triadforge generate --n 8 --ship 5 --run-id main   # resumable; re-run to continue
-uv run triadforge baseline              # S0 only: click's suite must pass 100%, 3 runs
+uv run crosscheck generate --n 8 --ship 5 --run-id main   # resumable; re-run to continue
+uv run crosscheck baseline              # S0 only: click's suite must pass 100%, 3 runs
 ```
 
 Or in a container (the project is mounted at the same path inside and outside, because Harbor starts
 task containers through the host Docker daemon):
 
 ```bash
-docker build -t triadforge .
-docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:$PWD" -w "$PWD" triadforge validate tasks/
+docker build -t crosscheck .
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:$PWD" -w "$PWD" crosscheck validate tasks/
 ```
 
 Every stage result is persisted in `runs/<id>/state.json`, so an interrupted run resumes where it stopped.
@@ -87,10 +87,10 @@ Each shipped task in `tasks/` passed all of these, and its evidence is in `tasks
 | Overfit probe | an implementation that hard-codes only the instruction's examples fails |
 | Leakage | the instruction does not contain the solution's code |
 | Harbor nop/oracle ×3 | the organisers' exact commands give 0.0 and 1.0 on every attempt |
-| `harbor lint`, `harbor check` | Harbor's own static checks and 11-criterion quality rubric |
+| `harbor lint` | Harbor's own static checks on the package (default rules, including the separate verifier) |
 | Solver panel | two agents attempt the task from the instruction alone; failures are judged for unfair tests |
 
-`triadforge validate tasks/` re-runs the deterministic part (nop/oracle ×3, mutation, leakage, lint)
+`crosscheck validate tasks/` re-runs the deterministic part (nop/oracle ×3, mutation, leakage, lint)
 with no LLM calls. Golden-fixture evidence: `evidence/golden/` (nop 0.0 · oracle 1.0 · broken patch 0.0).
 
 ## Meaningful variation
@@ -116,7 +116,7 @@ functions.
   no-network verifier image with pinned pytest, pristine regression tests, content-hashed images.
 - **Repeatable**: resumable stage manifest, recorded LLM calls, key-free validation, a factory container.
 - **Reusable**: everything repository-specific lives in `profiles/click.yaml` and a small test-runner
-  adapter (`src/triadforge/adapters/`).
+  adapter (`src/crosscheck/adapters/`).
 
 ## Practical impact
 
@@ -128,7 +128,7 @@ and show the tasks separate stronger from weaker runs.
 ## Repository layout
 
 ```
-src/triadforge/      factory package (stages/, gates/, llm/, adapters/, prompts/, templates/)
+src/crosscheck/      factory package (stages/, gates/, llm/, adapters/, prompts/, templates/)
 profiles/            repository profile (click) and model settings
 seeds/               snapshot of click's open issues (offline replay)
 tasks/               shipped Harbor task packages (+ dossier/ evidence per task)
@@ -142,11 +142,16 @@ tests/               135+ unit and integration tests (docker/harbor/llm markers)
 ## Models and tools
 
 - **Claude Opus 5.5** via the Anthropic API — spec author, arbiter, novelty/card judges, reference
-  implementer and solver A (through Harbor's `terminus-2` agent), equivalence and solver judges,
-  `harbor check`.
+  implementer and solver A (through Harbor's `terminus-2` agent), equivalence and solver judges.
 - **GPT (`gpt-6.2-sol`)** via Azure OpenAI — blind test author and solver B (`terminus-2`), semantic
   mutants, example-only cheater.
 - Harbor 0.25, Docker, pytest 9.0.2, LiteLLM (inside Harbor).
 - Development assistant: **Claude Code** (used to build the factory; not called by the pipeline).
 
 See [`docs/technical.md`](docs/technical.md) for design decisions, assumptions and limitations.
+
+## License
+
+CrossCheck is licensed under the [Apache License 2.0](LICENSE). The generated task packages in `tasks/`
+contain material derived from pallets/click, which stays under click's BSD-3-Clause licence (see [NOTICE](NOTICE)
+and each task's `task.toml`).

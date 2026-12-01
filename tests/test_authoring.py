@@ -1,7 +1,7 @@
 import pytest
 
 from tests.conftest import make_golden_bundle
-from triadforge.stages.authoring import split_patch, write_draft_task
+from crosscheck.stages.authoring import split_patch, write_draft_task
 
 SRC_CHANGE = """diff --git a/src/click/types.py b/src/click/types.py
 index 1111111..2222222 100644

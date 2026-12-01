@@ -2,7 +2,7 @@
 
     uv run --with python-pptx python deck/build_deck.py --leader "<name>"
 
-Reads runs/main (state + summary), tasks/, validation/ and the cost ledger through triadforge.report.collect,
+Reads runs/main (state + summary), tasks/, validation/ and the cost ledger through crosscheck.report.collect,
 so every number on the slides comes from the run. The template's slides, headings, header and footer bars are
 kept; only its sample text is replaced.
 """
@@ -27,7 +27,7 @@ from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from triadforge.report import collect  # noqa: E402
+from crosscheck.report import collect  # noqa: E402
 
 # Template palette (header/footer gradient endpoints) plus neutrals.
 BLUE, ORANGE = RGBColor(0x17, 0x6E, 0xB8), RGBColor(0xDC, 0x83, 0x35)
@@ -214,7 +214,7 @@ def fmt_rewards(values):
 # ---------------------------------------------------------------------------------------------- slides
 def slide_title(slide, leader):
     shapes = {s.text_frame.text.strip().split(":")[0].strip(): s for s in text_shapes(slide)}
-    append_value(shapes["Team Name"], "TriadForge (solo)")
+    append_value(shapes["Team Name"], "CrossCheck (solo)")
     append_value(shapes["Team Leader Name"], leader)
     append_value(shapes["Problem Statement"], "Track 1 — Coding Task Factory (pallets/click 8.5.1)")
 
@@ -224,7 +224,7 @@ def slide_brief(slide, n):
     keep_heading(heading)
     remove(body)
     text(slide, 0.4, 1.25, 4.9, 2.9, [
-        [("TriadForge is a factory that turns a real repository at a real release into validated "
+        [("CrossCheck is a factory that turns a real repository at a real release into validated "
           "feature-development tasks for evaluating AI coding agents, packaged for Harbor 0.25.", {})],
         [("Each task is a triad: the instruction, the hidden tests and the reference code. Claude writes the "
           "code and GPT writes the tests ", {}), ("blind", {"bold": True}),
@@ -301,7 +301,7 @@ def slide_features(slide, n):
         ("Blind authoring", "Claude writes the code, GPT the tests, in separate Harbor sandboxes", ORANGE),
         ("Consensus arbiter", "Disagreement → spec ambiguous / test wrong / implementation wrong", BLUE),
         ("Attacks on tests", "Mechanical + semantic mutants, example-only cheater, leakage check", ORANGE),
-        ("Harbor validation", "nop 0.0 / oracle 1.0 ×3, harbor lint, solver panel, harbor check", INK),
+        ("Harbor validation", "nop 0.0 / oracle 1.0 ×3, harbor lint, solver panel with unfair-test judge", INK),
         ("Repeatable, reusable", "Resumable manifest, recorded LLM calls, key-free validate, repo profiles", INK),
     ]
     for i, (title, desc, colr) in enumerate(feats):
@@ -381,19 +381,19 @@ def slide_mock(slide, n, shot: Path | None):
     keep_heading(text_shapes(slide)[0])
     f, tasks = n["funnel"], n["tasks"]
     lines = [
-        ("$ triadforge generate --n 8 --ship 5", WHITE),
+        ("$ crosscheck generate --n 8 --ship 5", WHITE),
         (f"  seeds {f.get('seeds', 0)} · novel {f.get('novel', 0)} · selected {f.get('selected', 0)}",
          LINE),
         (f"  agreed {f.get('consensus_agreed', 0)} · gates {f.get('gates_passed', 0)} · "
          f"harbor {f.get('harbor_validated', 0)}", LINE),
         (f"  shipped {n['shipped']} -> tasks/", RGBColor(0x8F, 0xD1, 0x9E)),
         ("", LINE),
-        ("$ triadforge validate tasks/   # no keys", WHITE),
+        ("$ crosscheck validate tasks/   # no keys", WHITE),
     ]
     for t in tasks[:5]:
         name = t["slug"][:30]
         lines.append((f"  {name:<30} 0.0x3 1.0x3 ok", RGBColor(0x8F, 0xD1, 0x9E)))
-    lines += [("", LINE), ("$ triadforge report", WHITE), ("  -> reports/factory-report.html", LINE)]
+    lines += [("", LINE), ("$ crosscheck report", WHITE), ("  -> reports/factory-report.html", LINE)]
     term = box(slide, 0.4, 1.3, 4.5, 3.75, fill=INK, name="Terminal mock", radius=0.08)
     term.text_frame.text = ""
     text(slide, 0.6, 1.48, 4.2, 3.5, [[(t, {"color": c})] for t, c in lines], size=9, font=MONO,
@@ -431,7 +431,7 @@ def slide_architecture(slide, n):
             paras=[[(t, {"bold": True, "size": 10})], [(s, {"size": 8.5, "color": MUTED})]])
     # orchestrator (centre)
     box(slide, 2.65, 1.95, 4.35, 2.4, fill=None, line=INK, name="Orchestrator", line_w=1.25)
-    text(slide, 2.8, 2.02, 4.1, 0.28, "TriadForge orchestrator (Python 3.12, Typer)", size=10.5, bold=True,
+    text(slide, 2.8, 2.02, 4.1, 0.28, "CrossCheck orchestrator (Python 3.12, Typer)", size=10.5, bold=True,
          font=HEAD, name="Orchestrator title")
     mods = [("stages/", "seeds · novelty · planner · spec · authoring · consensus"),
             ("gates/", "mutation · semantic · overfit · leakage · solvers · harbor"),
@@ -629,7 +629,7 @@ def main() -> None:
     ap.add_argument("--ledger", default=None)
     ap.add_argument("--shot", default=str(ROOT / "deck/assets/report.png"))
     ap.add_argument("--leader", required=True)
-    ap.add_argument("--out", default=str(ROOT / "deck/TriadForge-deck.pptx"))
+    ap.add_argument("--out", default=str(ROOT / "deck/CrossCheck-deck.pptx"))
     args = ap.parse_args()
 
     if not Path(args.template).exists():
@@ -637,7 +637,7 @@ def main() -> None:
     data = collect(Path(args.run), Path(args.tasks), Path(args.validation),
                    Path(args.ledger) if args.ledger else None)
     if not data["tasks"]:
-        sys.exit("no shipped tasks found; run `triadforge generate` first")
+        sys.exit("no shipped tasks found; run `crosscheck generate` first")
     n = numbers(data)
     prs = Presentation(args.template)
     s = list(prs.slides)

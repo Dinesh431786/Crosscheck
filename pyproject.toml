@@ -1,5 +1,5 @@
 [project]
-name = "triadforge"
+name = "crosscheck"
 version = "0.1.0"
 description = "Consensus coding-task factory: generates validated Harbor feature-development tasks from a real repository."
 readme = "README.md"
@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-triadforge = "triadforge.cli:app"
+crosscheck = "crosscheck.cli:app"
 
 [dependency-groups]
 dev = [
@@ -29,7 +29,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/triadforge"]
+packages = ["src/crosscheck"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

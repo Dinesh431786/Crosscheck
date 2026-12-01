@@ -1,9 +1,9 @@
 import json
 
 from tests.conftest import make_golden_bundle
-from triadforge.llm.client import LLMResponse
-from triadforge.stages.authoring import RoleOutput
-from triadforge.stages.consensus import Ctx, run_consensus
+from crosscheck.llm.client import LLMResponse
+from crosscheck.stages.authoring import RoleOutput
+from crosscheck.stages.consensus import Ctx, run_consensus
 
 SPEC = make_golden_bundle(p2p=[]).spec
 TF = "tests/test_tf_x.py"

@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 
 from tests.conftest import GOLDEN, make_golden_bundle
-from triadforge.gates.leakage import leakage_gate, max_shared_run
-from triadforge.gates.mutation import added_lines, mechanical_mutants, mutation_gate
+from crosscheck.gates.leakage import leakage_gate, max_shared_run
+from crosscheck.gates.mutation import added_lines, mechanical_mutants, mutation_gate
 
 BASE = "def f(x):\n    return x\n"
 NEW = (
@@ -95,8 +95,8 @@ def test_leakage_gate_golden_passes():
 
 @pytest.mark.docker
 def test_mutation_gate_golden(tmp_path, click_profile):
-    from triadforge.repo import ensure_checkout
-    from triadforge.sandbox import Sandbox
+    from crosscheck.repo import ensure_checkout
+    from crosscheck.sandbox import Sandbox
 
     repo = ensure_checkout(click_profile, tmp_path / "repos")
     sandbox = Sandbox(click_profile, tmp_path / "sb")

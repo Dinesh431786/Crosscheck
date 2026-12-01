@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from triadforge.models import FeatureCard, Requirement, SpecDoc, TaskBundle
-from triadforge.profile import load_profile
+from crosscheck.models import FeatureCard, Requirement, SpecDoc, TaskBundle
+from crosscheck.profile import load_profile
 
 ROOT = Path(__file__).resolve().parents[1]
 GOLDEN = ROOT / "tests" / "fixtures" / "golden"

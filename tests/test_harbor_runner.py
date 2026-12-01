@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 
 from tests.conftest import make_golden_bundle
-from triadforge.harbor_runner import parse_trial_results, run_harbor
-from triadforge.package import write_task
+from crosscheck.harbor_runner import parse_trial_results, run_harbor
+from crosscheck.package import write_task
 
 
 def _trial(root: Path, name: str, reward):
@@ -27,8 +27,8 @@ def test_parse_trial_results(tmp_path):
 @pytest.fixture(scope="module")
 def golden_task(tmp_path_factory, request):
     from tests.conftest import ROOT
-    from triadforge.profile import load_profile
-    from triadforge.sandbox import Sandbox
+    from crosscheck.profile import load_profile
+    from crosscheck.sandbox import Sandbox
 
     profile = load_profile(ROOT / "profiles" / "click.yaml")
     work = tmp_path_factory.mktemp("sandbox")
@@ -62,7 +62,7 @@ def test_harbor_oracle_fails_on_bad_patch(golden_task):
 
 
 def test_parse_agent_usage(tmp_path):
-    from triadforge.harbor_runner import parse_agent_usage
+    from crosscheck.harbor_runner import parse_agent_usage
 
     trial = tmp_path / "t1"
     trial.mkdir()
