@@ -33,6 +33,7 @@ class RepoProfile:
     env: dict[str, str]
     adapter: str = "pytest"
     test_deps: list[str] = field(default_factory=list)  # pinned, baked into the verifier image only
+    system_packages: list[str] = field(default_factory=list)  # apt packages the repo's own test suite needs
 
 
 @dataclass(frozen=True)

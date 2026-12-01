@@ -107,6 +107,11 @@ def test_repo_pinned_without_history(task_dir, profile):
     assert dockerfile.startswith(f"FROM {profile.base_image}")
 
 
+def test_system_packages_installed_in_both_images(task_dir):
+    for dockerfile in (task_dir / "environment" / "Dockerfile", task_dir / "tests" / "Dockerfile"):
+        assert " less" in dockerfile.read_text(encoding="utf-8")
+
+
 def test_verifier_image_has_pinned_pytest_and_pristine_tests(task_dir):
     dockerfile = (task_dir / "tests" / "Dockerfile").read_text(encoding="utf-8")
     assert "pytest==9.0.2" in dockerfile

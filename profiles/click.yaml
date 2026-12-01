@@ -18,3 +18,5 @@ env:
   PYTHONHASHSEED: "0"
 test_deps:
   - pytest==9.0.2
+system_packages:
+  - less

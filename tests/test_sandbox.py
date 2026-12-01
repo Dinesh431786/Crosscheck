@@ -51,5 +51,5 @@ def test_tampered_tests_still_checked(sandbox):
 def test_overlay_replaces_file(sandbox):
     patch = (GOLDEN / "solution.patch").read_text(encoding="utf-8")
     broken = "raise RuntimeError('mutant')\n"
-    outcomes = sandbox.run_tests(patch=patch, test_files=GOLDEN_TESTS, overlay={"src/click/_textwrap.py": broken})[0]
+    outcomes = sandbox.run_tests(patch=patch, test_files=GOLDEN_TESTS, overlay={"src/click/types.py": broken})[0]
     assert outcomes.get(GOLDEN_F2P[0]) != "passed"

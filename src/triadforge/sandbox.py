@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import shutil
 import subprocess
 import uuid
@@ -51,19 +52,30 @@ class Sandbox:
             raise SandboxError(f"docker build {tag} failed:\n{proc.stderr[-4000:]}")
 
     def ensure_images(self) -> tuple[str, str]:
+        """Build (or reuse) the env and verifier images; tags include a hash of the build inputs."""
         ctx = image_context(self.profile, task_name="sandbox", score=False)
-        if not self._image_exists(self.env_tag):
-            context = self.workdir / "images" / "env"
-            write_text_lf(context / "Dockerfile", render_template("environment/Dockerfile.j2", ctx))
-            self._build(self.env_tag, context)
-        if not self._image_exists(self.verifier_tag):
-            context = self.workdir / "images" / "verifier"
-            write_text_lf(context / "Dockerfile", render_template("tests/Dockerfile.j2", ctx))
-            write_text_lf(context / "runner.sh", render_template("tests/test.sh.j2", ctx))
-            for name, content in self.adapter.support_files().items():
-                write_text_lf(context / name, content)
-            self._build(self.verifier_tag, context)
+        env_files = {"Dockerfile": render_template("environment/Dockerfile.j2", ctx)}
+        verifier_files = {
+            "Dockerfile": render_template("tests/Dockerfile.j2", ctx),
+            "runner.sh": render_template("tests/test.sh.j2", ctx),
+            **self.adapter.support_files(),
+        }
+        self.env_tag = self._tagged(f"triadforge/{self.profile.name}-env", env_files)
+        self.verifier_tag = self._tagged(f"triadforge/{self.profile.name}-verifier", verifier_files)
+        for tag, name, build_files in ((self.env_tag, "env", env_files), (self.verifier_tag, "verifier", verifier_files)):
+            if self._image_exists(tag):
+                continue
+            context = self.workdir / "images" / name
+            for file_name, content in build_files.items():
+                write_text_lf(context / file_name, content)
+            self._build(tag, context)
         return self.env_tag, self.verifier_tag
+
+    def _tagged(self, repo: str, build_files: dict[str, str]) -> str:
+        digest = hashlib.sha256()
+        for name in sorted(build_files):
+            digest.update(name.encode() + b"\0" + build_files[name].encode() + b"\0")
+        return f"{repo}:{self.profile.commit[:12]}-{digest.hexdigest()[:10]}"
 
     def run_tests(
         self,

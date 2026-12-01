@@ -1,7 +1,7 @@
 ENV DEBIAN_FRONTEND=noninteractive PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1{% for key, value in env.items() %} {{ key }}={{ value }}{% endfor %}
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends git ca-certificates \
+ && apt-get install -y --no-install-recommends git ca-certificates{% for pkg in system_packages %} {{ pkg }}{% endfor %} \
  && rm -rf /var/lib/apt/lists/* \
  && git config --system --add safe.directory '*' \
  && git config --system user.name triadforge \
