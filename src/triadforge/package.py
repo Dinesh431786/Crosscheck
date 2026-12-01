@@ -60,6 +60,15 @@ def _write(path: Path, text: str) -> None:
         fh.write(text)
 
 
+def _drop_none(value):
+    """TOML has no null: remove None values at every depth."""
+    if isinstance(value, dict):
+        return {k: _drop_none(v) for k, v in value.items() if v is not None}
+    if isinstance(value, list):
+        return [_drop_none(v) for v in value if v is not None]
+    return value
+
+
 def task_config(bundle: TaskBundle, profile: RepoProfile) -> dict:
     metadata = {
         "repo": profile.url,
@@ -70,7 +79,7 @@ def task_config(bundle: TaskBundle, profile: RepoProfile) -> dict:
         "category": bundle.card.category,
         "modules": sorted(bundle.card.modules),
         "factory": f"triadforge {__version__}",
-        **{k: v for k, v in bundle.metadata.items() if v is not None},
+        **_drop_none(bundle.metadata),
     }
     return {
         "schema_version": "1.4",

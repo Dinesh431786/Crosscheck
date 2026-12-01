@@ -129,3 +129,11 @@ def test_rewrite_replaces_old_task(tmp_path, bundle, profile):
     (first / "stale.txt").write_text("x")
     second = write_task(bundle, profile, tmp_path)
     assert not (second / "stale.txt").exists()
+
+
+def test_metadata_with_nested_none_values_serializes(tmp_path, bundle, profile):
+    bundle.metadata["gates"] = {"mutation": {"passed": True, "score": None}, "leakage": {"passed": True, "score": 2.0}}
+    task_dir = write_task(bundle, profile, tmp_path)
+    cfg = tomllib.loads((task_dir / "task.toml").read_text(encoding="utf-8"))
+    assert cfg["metadata"]["gates"]["mutation"] == {"passed": True}
+    assert cfg["metadata"]["gates"]["leakage"]["score"] == 2.0

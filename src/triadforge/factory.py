@@ -178,7 +178,15 @@ class LiveFactory:
             self._track("agent:solver", model, [Path(d) for d in trial_dirs])
         check = check_gate(task_dir, self.workdir / "check" / task_dir.name, model=self.models["checker"])
         self._track("agent:harbor_check", self.models["checker"], [Path(d) for d in check.details.get("trial_dirs", [])])
-        return [lint_gate(task_dir), solver, check]
+        lint = lint_gate(task_dir)
+        # record what we learned in the package itself (metadata only; graded files are unchanged)
+        bundle.metadata.update({
+            "difficulty": solver.details.get("difficulty"),
+            "solver_rewards": {m.split("/")[-1]: r for m, r in solver.details.get("rewards", {}).items()},
+            "harbor_check": {"passed": check.passed, "score": check.score, "failed": check.details.get("failed", [])},
+        })
+        write_task(bundle, self.profile, self.run_dir / "tasks")
+        return [lint, solver, check]
 
     def diversity(self, bundles):
         return measure(bundles, self.base)
