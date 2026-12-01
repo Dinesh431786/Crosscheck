@@ -13,6 +13,7 @@ dependencies = [
     "openai>=2.0",
     "python-dotenv>=1.1",
     "tomli-w>=1.2",
+    "harbor==0.25.*",
 ]
 
 [project.scripts]
@@ -20,7 +21,6 @@ triadforge = "triadforge.cli:app"
 
 [dependency-groups]
 dev = [
-    "harbor==0.25.*",
     "pytest>=9.0",
 ]
 

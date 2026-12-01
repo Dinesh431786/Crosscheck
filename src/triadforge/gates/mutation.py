@@ -135,7 +135,44 @@ def mutation_gate(bundle: TaskBundle, sandbox, repo_dir: Path, threshold: float 
         {
             "total": len(mutants), "killed": len(killed), "threshold": threshold,
             "by_operator": {op: sum(1 for m in mutants if m.operator == op) for op in _ORDER},
-            "survivors": [{"file": m.file, "line": m.line, "operator": m.operator, "description": m.description}
+            "survivors": [{"file": m.file, "line": m.line, "operator": m.operator, "description": m.description,
+                           "mutated": m.new_text.splitlines()[m.line - 1].strip()}
                           for m in survivors],
         },
     )
+
+
+EQUIVALENCE_SCHEMA = {
+    "type": "object",
+    "properties": {"equivalent": {"type": "array", "items": {"type": "integer"}}},
+    "required": ["equivalent"],
+    "additionalProperties": False,
+}
+
+
+def equivalence_filter(result: GateResult, bundle: TaskBundle, llm, model: str = "claude-opus-5-5") -> int:
+    """Ask Claude which surviving mutants cannot change specified behaviour; returns how many."""
+    survivors = result.details.get("survivors") or []
+    if not survivors:
+        return 0
+    from triadforge.prompts import load_prompt
+
+    listing = "\n".join(f"[{i}] {s['file']}:{s['line']} ({s['operator']}) {s['description']} -> `{s['mutated']}`"
+                        for i, s in enumerate(survivors))
+    response = llm.complete(
+        role="equivalence_judge", provider="anthropic", model=model, system=load_prompt("equivalence"),
+        user=f"Specification:\n{bundle.spec.render()}\n\nReference patch:\n{bundle.solution_patch}\n\n"
+             f"Surviving mutants:\n{listing}\n\nReturn the indices of the equivalent mutants.",
+        schema=EQUIVALENCE_SCHEMA, effort="high",
+    )
+    return len({i for i in response.data["equivalent"] if 0 <= i < len(survivors)})
+
+
+def rescore_with_equivalents(result: GateResult, equivalent: int) -> GateResult:
+    """Kill rate excluding equivalent mutants (they cannot be killed by any correct test)."""
+    total = result.details["total"] - equivalent
+    killed = result.details["killed"]
+    score = killed / total if total > 0 else 1.0
+    threshold = result.details.get("threshold", 0.8)
+    return GateResult("mutation", score >= threshold, round(score, 3), {**result.details, "equivalent": equivalent,
+                                                                        "raw_score": result.score})

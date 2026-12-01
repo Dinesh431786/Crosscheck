@@ -2448,6 +2448,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "anthropic" },
+    { name = "harbor" },
     { name = "jinja2" },
     { name = "openai" },
     { name = "python-dotenv" },
@@ -2458,13 +2459,13 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "harbor" },
     { name = "pytest" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "anthropic", specifier = ">=0.70" },
+    { name = "harbor", specifier = "==0.25.*" },
     { name = "jinja2", specifier = ">=3.1" },
     { name = "openai", specifier = ">=2.0" },
     { name = "python-dotenv", specifier = ">=1.1" },
@@ -2474,10 +2475,7 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [
-    { name = "harbor", specifier = "==0.25.*" },
-    { name = "pytest", specifier = ">=9.0" },
-]
+dev = [{ name = "pytest", specifier = ">=9.0" }]
 
 [[package]]
 name = "truststore"
