@@ -42,6 +42,7 @@ class Sandbox:
         tag = profile.commit[:12]
         self.env_tag = f"triadforge/{profile.name}-env:{tag}"
         self.verifier_tag = f"triadforge/{profile.name}-verifier:{tag}"
+        self.last_logs: list[Path] = []  # pytest.log of each run in the most recent run_tests call
 
     def _image_exists(self, tag: str) -> bool:
         return subprocess.run([self.docker, "image", "inspect", tag], capture_output=True).returncode == 0
@@ -89,6 +90,7 @@ class Sandbox:
         """Apply patch + overlay, add feature tests, run the suite `runs` times; return outcomes per run."""
         self.ensure_images()
         results = []
+        self.last_logs = []
         for _ in range(runs):
             run_dir = self.workdir / "runs" / uuid.uuid4().hex[:12]
             in_dir, out_dir = run_dir / "in", run_dir / "out"
@@ -118,5 +120,6 @@ class Sandbox:
             if proc.returncode != 0:
                 raise SandboxError(f"sandbox run failed ({proc.returncode}):\n{proc.stderr[-4000:]}")
             results.append(load_outcomes(out_dir / "outcomes.jsonl"))
+            self.last_logs.append(out_dir / "pytest.log")
             shutil.rmtree(in_dir, ignore_errors=True)
         return results

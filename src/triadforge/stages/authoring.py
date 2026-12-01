@@ -81,13 +81,19 @@ def split_patch(diff: str, test_dir: str) -> tuple[str, dict[str, str]]:
 
 
 def write_draft_task(role: Role, spec: SpecDoc, profile: RepoProfile, out_root: Path,
-                     repo: str = "pallets/click") -> Path:
+                     repo: str = "pallets/click", feedback: str = "") -> Path:
     draft = Path(out_root) / f"draft-{role}-{spec.slug}"
+    if draft.exists():
+        import shutil
+
+        shutil.rmtree(draft)
     ctx = image_context(profile, task_name=draft.name)
     prompt = load_prompt(role).format(
         repo=repo, tag=profile.tag, spec=spec.render(), test_dir=profile.test_dir,
         test_path=feature_test_path(spec, profile.test_dir),
     )
+    if feedback:
+        prompt += f"\n\n## Feedback on your previous attempt\n\n{feedback.strip()}\n"
     dockerfile = render_template("environment/Dockerfile.j2", ctx)
     if profile.test_deps:  # drafts may run the suite; final task images never contain test deps
         dockerfile += f"\nRUN pip install {' '.join(profile.test_deps)}\n"
@@ -115,8 +121,8 @@ def model_settings(model: str) -> tuple[dict[str, str], dict[str, str]]:
 
 
 def run_role(role: Role, spec: SpecDoc, profile: RepoProfile, model: str, work: Path,
-             max_turns: int = 80) -> RoleOutput:
-    draft = write_draft_task(role, spec, profile, Path(work) / "drafts")
+             max_turns: int = 80, feedback: str = "") -> RoleOutput:
+    draft = write_draft_task(role, spec, profile, Path(work) / "drafts", feedback=feedback)
     env, kwargs = model_settings(model)
     kwargs = {"max_turns": str(max_turns), **kwargs}
     run = run_harbor(draft, "terminus-2", Path(work) / "jobs", model=model, env=env, agent_kwargs=kwargs)

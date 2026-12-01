@@ -81,3 +81,10 @@ def test_draft_scripts_have_no_crlf(tmp_path, spec, click_profile):
     for path in draft.rglob("*"):
         if path.is_file():
             assert b"\r" not in path.read_bytes(), path
+
+
+def test_feedback_is_appended_to_instruction(tmp_path, spec, click_profile):
+    draft = write_draft_task("test_author", spec, click_profile, tmp_path, feedback="R2 message must be exact")
+    instruction = (draft / "instruction.md").read_text(encoding="utf-8")
+    assert "Feedback on your previous attempt" in instruction
+    assert "R2 message must be exact" in instruction

@@ -36,6 +36,7 @@ def test_golden_oracle_outcomes(sandbox):
 def test_golden_nop_outcomes(sandbox):
     outcomes = sandbox.run_tests(patch=None, test_files=GOLDEN_TESTS)[0]
     assert all(outcomes.get(t) != "passed" for t in GOLDEN_F2P)
+    assert sandbox.last_logs and sandbox.last_logs[-1].name == "pytest.log" and sandbox.last_logs[-1].exists()
 
 
 @pytest.mark.docker
