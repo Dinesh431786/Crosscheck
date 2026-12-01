@@ -1,0 +1,71 @@
+diff --git a/tests/test_tf_intrange_step.py b/tests/test_tf_intrange_step.py
+new file mode 100644
+index 0000000..3acf2ac
+--- /dev/null
++++ b/tests/test_tf_intrange_step.py
+@@ -0,0 +1,65 @@
++import click
++import pytest
++from click.testing import CliRunner
++
++
++def invoke_range(value, **range_kwargs):
++    @click.command()
++    @click.option("--n", type=click.IntRange(**range_kwargs))
++    def cli(n):
++        click.echo(n)
++
++    return CliRunner().invoke(cli, ["--n", str(value)])
++
++
++@pytest.mark.parametrize(
++    ("value", "range_kwargs"),
++    [
++        (7, {"min": 1, "max": 20, "step": 3}),
++        (1, {"min": 1, "max": 20, "step": 3}),
++        (15, {"step": 5}),
++        (-15, {"step": 5}),
++        (-1, {"min": -4, "min_open": True, "step": 3}),
++        (8, {"min": 1, "max": 20, "step": 1}),
++    ],
++)
++def test_r1_accepts_grid_values(value, range_kwargs):
++    """With step set, a value that is a whole number of steps away from the base is accepted."""
++    result = invoke_range(value, **range_kwargs)
++    assert result.exit_code == 0, result.output
++    assert result.output == f"{value}\n"
++
++
++def test_r1_accepts_explicit_none():
++    """click.IntRange accepts a new keyword argument step: int | None = None."""
++    result = invoke_range(8, min=1, max=20, step=None)
++    assert result.exit_code == 0, result.output
++    assert result.output == "8\n"
++
++
++@pytest.mark.parametrize(
++    ("value", "range_kwargs", "message"),
++    [
++        (8, {"min": 1, "max": 20, "step": 3}, "8 is not a multiple of 3 from 1."),
++        (7, {"step": 5}, "7 is not a multiple of 5 from 0."),
++        (7, {"max": 17, "step": 5}, "7 is not a multiple of 5 from 0."),
++        (-7, {"step": 5}, "-7 is not a multiple of 5 from 0."),
++        (
++            0,
++            {"min": -4, "min_open": True, "step": 3},
++            "0 is not a multiple of 3 from -4.",
++        ),
++    ],
++)
++def test_r2_rejects_off_step_from_required_base(value, range_kwargs, message):
++    """An off-step value fails conversion (a usage error, exit code 2 on the command line) with the message {value} is not a multiple of {step} from {base}."""
++    result = invoke_range(value, **range_kwargs)
++    assert result.exit_code == 2, result.output
++    assert message in result.output
++
++
++@pytest.mark.parametrize("step", [0, -1])
++def test_r3_rejects_nonpositive_step_at_construction(step):
++    """Constructing IntRange with step less than or equal to 0 raises ValueError."""
++    with pytest.raises(ValueError):
++        click.IntRange(step=step)

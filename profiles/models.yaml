@@ -1,0 +1,9 @@
+# Model strings for Harbor's terminus-2 agent (LiteLLM), verified by scripts/role_smoke.py on 2026-12-01.
+# Claude runs through the Anthropic API directly (no Claude Code); GPT through Azure OpenAI v1.
+implementer: anthropic/claude-opus-5-5      # Claude, ANTHROPIC_API_KEY
+test_author: openai/gpt-6.2-sol             # Azure: OPENAI_API_KEY=AZURE_OPENAI_API_KEY, --ak api_base=AZURE_OPENAI_ENDPOINT
+solver_a: anthropic/claude-opus-5-5
+solver_b: openai/gpt-6.2-sol
+direct:
+  anthropic: claude-opus-5-5
+  azure: gpt-6.2-sol
