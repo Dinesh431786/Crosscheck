@@ -67,17 +67,17 @@ def test_limit_respected(repo):
     assert len(mechanical_mutants(repo, _patch(BASE, NEW), limit=2)) == 2
 
 
-IMPL = _patch(BASE, "def f(x):\n    total = compute_weighted_score(x, alpha, beta) * scale_factor + offset\n    return total\n")
+IMPL = _patch(BASE, "def f(x):\n    total = compute_weighted_score(x, alpha, beta) * scale_factor + offset - bias\n    return total\n")
+COPIED = "Implement it as total = compute_weighted_score(x, alpha, beta) * scale_factor + offset - bias please"
 
 
 def test_leakage_detects_copied_code():
-    instruction = "Implement it as total = compute_weighted_score(x, alpha, beta) * scale_factor + offset please"
-    assert max_shared_run(instruction, IMPL, allowed=set()) >= 8
+    assert max_shared_run(COPIED, IMPL, allowed=set()) >= 8
 
 
 def test_leakage_allows_interface_names():
-    instruction = "Implement it as total = compute_weighted_score(x, alpha, beta) * scale_factor + offset please"
-    allowed = {"total", "compute_weighted_score", "x", "alpha", "beta", "scale_factor", "offset"}
+    instruction = COPIED
+    allowed = {"total", "compute_weighted_score", "x", "alpha", "beta", "scale_factor", "offset", "bias"}
     assert max_shared_run(instruction, IMPL, allowed=allowed) < 8
 
 

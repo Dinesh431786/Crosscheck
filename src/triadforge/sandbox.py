@@ -21,7 +21,7 @@ cd /app
 {feature}
 set +e
 {extra}
-bash /tests/runner.sh > /out/runner.log 2>&1
+{run}
 cp {outcomes} /out/outcomes.jsonl 2>/dev/null
 cp /logs/verifier/pytest.log /out/pytest.log 2>/dev/null
 exit 0
@@ -86,8 +86,20 @@ class Sandbox:
         overlay: dict[str, str] | None = None,
         runs: int = 1,
         extra_shell: str = "",
+        select: list[str] | None = None,
     ) -> list[dict[str, str]]:
-        """Apply patch + overlay, add feature tests, run the suite `runs` times; return outcomes per run."""
+        """Apply patch + overlay, add feature tests, run the suite `runs` times; return outcomes per run.
+        With `select`, only those repo-relative test files run (fast path for mutation testing)."""
+        if select:
+            exports = " ".join(f"{k}={v}" for k, v in self.profile.env.items())
+            run_cmd = (
+                "mkdir -p /logs/verifier && "
+                f'cp /tests/test_tf_*.py "/app/{self.profile.test_dir}/" 2>/dev/null; '
+                f"export PYTHONPATH=/tests TF_REPORT={self.adapter.outcomes_path()} {exports}; "
+                f"{self.adapter.select_command(select)} > /logs/verifier/pytest.log 2>&1"
+            )
+        else:
+            run_cmd = "bash /tests/runner.sh > /out/runner.log 2>&1"
         self.ensure_images()
         results = []
         self.last_logs = []
@@ -109,6 +121,7 @@ class Sandbox:
                     overlay="cp -a /in/overlay/. /app/" if overlay else "",
                     feature="cp /in/feature/*.py /tests/" if test_files else "",
                     extra=extra_shell,
+                    run=run_cmd,
                     outcomes=self.adapter.outcomes_path(),
                 ),
             )

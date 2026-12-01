@@ -14,6 +14,10 @@ class PytestAdapter:
     def test_command(self, test_dir: str) -> str:
         return f'python -m pytest -p tf_reportlog -p no:cacheprovider -q "/app/{test_dir}"'
 
+    def select_command(self, paths: list[str]) -> str:
+        quoted = " ".join(f'"/app/{p}"' for p in paths)
+        return f"python -m pytest -p tf_reportlog -p no:cacheprovider -q {quoted}"
+
     def support_files(self) -> dict[str, str]:
         return {
             name: (_TEMPLATES / name).read_text(encoding="utf-8")

@@ -5,13 +5,11 @@ from __future__ import annotations
 import ast
 import itertools
 import re
-import shutil
-import subprocess
-import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from triadforge.models import TaskBundle
+from triadforge.patching import patched_files
 
 _HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 
@@ -64,25 +62,16 @@ def _enclosing(tree: ast.Module, line: int) -> str | None:
 def changed_functions(repo_dir: Path, patch: str) -> set[str]:
     """Qualified names (module.Class.function) of code a patch touches, measured on the patched files."""
     touched = _touched_lines(patch)
+    files = patched_files(repo_dir, patch)
     names: set[str] = set()
-    with tempfile.TemporaryDirectory() as tmp:
-        for rel in touched:
-            source = Path(repo_dir) / rel
-            if source.exists():
-                (Path(tmp) / rel).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy(source, Path(tmp) / rel)
-        patch_file = Path(tmp) / ".tf.patch"
-        patch_file.write_text(patch, encoding="utf-8", newline="\n")
-        subprocess.run(["git", "apply", "--unsafe-paths", str(patch_file)], cwd=tmp, capture_output=True, check=True)
-        for rel, lines in touched.items():
-            path = Path(tmp) / rel
-            if not rel.endswith(".py") or not path.exists():
-                continue
-            tree = ast.parse(path.read_text(encoding="utf-8"))
-            module = _module(rel)
-            for line in lines:
-                inner = _enclosing(tree, line)
-                names.add(f"{module}.{inner}" if inner else module)
+    for rel, lines in touched.items():
+        if not rel.endswith(".py") or rel not in files:
+            continue
+        tree = ast.parse(files[rel])
+        module = _module(rel)
+        for line in lines:
+            inner = _enclosing(tree, line)
+            names.add(f"{module}.{inner}" if inner else module)
     return names
 
 

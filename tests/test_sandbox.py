@@ -54,3 +54,16 @@ def test_overlay_replaces_file(sandbox):
     broken = "raise RuntimeError('mutant')\n"
     outcomes = sandbox.run_tests(patch=patch, test_files=GOLDEN_TESTS, overlay={"src/click/types.py": broken})[0]
     assert outcomes.get(GOLDEN_F2P[0]) != "passed"
+
+
+def test_pytest_adapter_select_command():
+    cmd = get_adapter("pytest").select_command(["tests/test_a.py", "tests/test_b.py"])
+    assert '"/app/tests/test_a.py" "/app/tests/test_b.py"' in cmd and "-p tf_reportlog" in cmd
+
+
+@pytest.mark.docker
+def test_select_runs_only_feature_tests(sandbox):
+    patch = (GOLDEN / "solution.patch").read_text(encoding="utf-8")
+    outcomes = sandbox.run_tests(patch=patch, test_files=GOLDEN_TESTS, select=list(GOLDEN_TESTS))[0]
+    assert sorted(outcomes) == sorted(GOLDEN_F2P)
+    assert set(outcomes.values()) == {"passed"}
