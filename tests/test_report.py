@@ -5,7 +5,7 @@ import pytest
 from tests.conftest import make_golden_bundle
 from crosscheck import serial
 from crosscheck.package import write_task
-from crosscheck.report import collect, render_report, write_dossier
+from crosscheck.report import collect, render_report, update_readme_results, write_dossier
 
 RUBRIC = ["Working implementation", "Accuracy &amp; validation", "Meaningful variation",
           "Originality &amp; engineering", "Practical impact"]
@@ -64,3 +64,29 @@ def test_dossier_written_and_lint_still_clean(run):
     assert (run["task_dir"] / "dossier" / "README.md").exists()
     assert json.loads((run["task_dir"] / "dossier" / "dossier.json").read_text())["slug"] == "intrange-step"
     assert list(lint_task(run["task_dir"])) == []
+
+
+README = "# X\n\n<!-- RESULTS:START -->\nold text\n<!-- RESULTS:END -->\n\nrest\n"
+
+
+def test_readme_results_block_is_regenerated(run, tmp_path):
+    data = collect(run["run_dir"], run["tasks"])
+    readme = tmp_path / "README.md"
+    readme.write_text(README, encoding="utf-8")
+    assert update_readme_results(readme, data) is True
+    text = readme.read_text(encoding="utf-8")
+    assert "old text" not in text and text.endswith("rest\n")
+    block = text.split("<!-- RESULTS:START -->")[1].split("<!-- RESULTS:END -->")[0]
+    assert "[`click-intrange-step`](tasks/click-intrange-step)" in block
+    assert "| 90% |" in block  # mutation kill rate
+    assert "0.0 0.0 0.0" in block and "1.0 1.0 1.0" in block
+    assert "Claude 1.0 · GPT 0.5" in block and "medium" in block
+    assert "$4.30" in block  # 3.2 + 1.1
+    assert "consensus: no agreement after 3 rounds" in block
+
+
+def test_readme_without_markers_is_left_alone(run, tmp_path):
+    readme = tmp_path / "README.md"
+    readme.write_text("# no markers\n", encoding="utf-8")
+    assert update_readme_results(readme, collect(run["run_dir"], run["tasks"])) is False
+    assert readme.read_text(encoding="utf-8") == "# no markers\n"

@@ -112,9 +112,10 @@ def report(
     models: Annotated[Path, typer.Option(help="Model settings YAML.")] = Path("profiles/models.yaml"),
     out: Annotated[Path, typer.Option(help="HTML report path.")] = Path("reports/factory-report.html"),
     workdir: Annotated[Path, typer.Option(help="Scratch directory (cost ledger).")] = Path(".work"),
+    readme: Annotated[Path | None, typer.Option(help="Also regenerate this README's RESULTS block.")] = None,
 ) -> None:
     """Write per-task evidence dossiers and the factory report (no LLM calls)."""
-    from crosscheck.report import collect, render_report, write_dossier
+    from crosscheck.report import collect, render_report, update_readme_results, write_dossier
 
     data = collect(Path("runs") / run_id, tasks_dir, validation_dir=validation,
                    ledger_path=workdir / "llm-ledger.jsonl", models_path=models)
@@ -123,6 +124,9 @@ def report(
             write_dossier(tasks_dir / task["task_name"], task)
     render_report(data, out)
     typer.echo(f"report: {out} ({len(data['tasks'])} tasks, status {data['status']})")
+    if readme is not None:
+        updated = update_readme_results(readme, data)
+        typer.echo(f"readme: {readme} {'updated' if updated else 'has no RESULTS markers; unchanged'}")
 
 
 @app.callback()

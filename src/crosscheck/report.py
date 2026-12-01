@@ -137,3 +137,70 @@ def write_dossier(task_dir: Path, task: dict) -> Path:
     ]
     (dossier / "README.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     return dossier
+
+
+RESULTS_START, RESULTS_END = "<!-- RESULTS:START -->", "<!-- RESULTS:END -->"
+FUNNEL_ORDER = [("seeds", "seeds"), ("novel", "novel"), ("selected", "selected"), ("consensus_agreed", "agreed"),
+                ("gates_passed", "passed the attacks"), ("harbor_validated", "Harbor-validated"),
+                ("quality_passed", "passed the solver panel"), ("shipped", "shipped")]
+
+
+def _gate(task: dict, name: str) -> dict:
+    return next((g for g in task["gates"] if g["gate"] == name), {})
+
+
+def _solvers(rewards: dict) -> str:
+    if not rewards:
+        return "n/a"
+    return " \u00b7 ".join(f"{'Claude' if 'claude' in m.lower() else 'GPT'} {r:.1f}" for m, r in rewards.items())
+
+
+def results_markdown(data: dict) -> str:
+    """The README results block, generated from the same data as the HTML report."""
+    funnel, cost = data.get("funnel", {}), data.get("cost", {})
+    total = sum(cost.values())
+    tasks = data["tasks"]
+    steps = " \u2192 ".join(f"{funnel[k]} {label}" for k, label in FUNNEL_ORDER if k in funnel)
+    lines = [
+        f"**Main run** (`runs/main`, status `{data.get('status')}`): {steps}.",
+        f"API cost ${total:.2f} (Anthropic ${cost.get('anthropic', 0):.2f}, Azure ${cost.get('azure', 0):.2f})"
+        + (f", ${total / len(tasks):.2f} per shipped task including dropped candidates." if tasks else "."),
+        "",
+        "| Task | Category | Feature tests | Mutant kill | Wrong variants caught | nop \u00d73 | oracle \u00d73 "
+        "| Solvers | Difficulty |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for t in tasks:
+        sem = _gate(t, "semantic_mutants").get("details", {})
+        harbor = t.get("harbor", {})
+        lines.append(
+            f"| [`{t['task_name']}`](tasks/{t['task_name']}) | {t['category'].replace('_', ' ')} | {t['f2p']} "
+            f"| {(_gate(t, 'mutation').get('score') or 0) * 100:.0f}% "
+            f"| {sem.get('killed', 0)}/{sem.get('valid', 0)} "
+            f"| {' '.join(f'{r:.1f}' for r in harbor.get('nop', [])) or 'n/a'} "
+            f"| {' '.join(f'{r:.1f}' for r in harbor.get('oracle', [])) or 'n/a'} "
+            f"| {_solvers(t.get('solver_rewards', {}))} | {t.get('difficulty', 'unknown')} |")
+    dropped = data.get("dropped", [])
+    screened = [cid for cid, reason in dropped if reason.startswith("novelty")]
+    later = [(cid, reason) for cid, reason in dropped if not reason.startswith("novelty")]
+    if dropped:
+        lines += ["", "Dropped (every reason is recorded in `runs/main/summary.json`):", ""]
+        if screened:
+            lines.append(f"- {len(screened)} seeds rejected by the novelty and scope judge (already in click 8.5.1 or "
+                         "on main, bug fixes, or out of scope)")
+        lines += [f"- `{cid}`: {reason}" for cid, reason in later]
+    lines += ["", "Full evidence: `reports/factory-report.html` and `tasks/<task>/dossier/`."]
+    return "\n".join(lines)
+
+
+def update_readme_results(readme: Path, data: dict) -> bool:
+    """Replace the text between the RESULTS markers; returns False (and changes nothing) without markers."""
+    readme = Path(readme)
+    text = readme.read_text(encoding="utf-8")
+    if RESULTS_START not in text or RESULTS_END not in text:
+        return False
+    head, rest = text.split(RESULTS_START, 1)
+    _, tail = rest.split(RESULTS_END, 1)
+    new = f"{head}{RESULTS_START}\n{results_markdown(data)}\n{RESULTS_END}{tail}"
+    readme.write_bytes(new.encode("utf-8"))
+    return True
