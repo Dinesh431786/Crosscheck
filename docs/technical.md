@@ -20,6 +20,8 @@ TriadForge treats each of these as something to **measure and gate**, not assume
 | Blind, role-separated authoring: Claude writes the reference, GPT writes the tests, each from the instruction alone, in separate Harbor sandboxes | one agent writes everything; scripted single API calls | One author writes tests that mirror its own implementation. Independent authors from different model families agreeing is evidence the instruction is sufficient and the tests are fair. Isolation is enforced by what exists in each container, not by prompt wording. |
 | Consensus loop with an arbiter (`spec_ambiguous` / `test_wrong` / `impl_wrong`) | drop on first disagreement | Disagreements are information: ambiguous instructions get clarified and re-authored; the rulings are logged as evidence. |
 | Attacks on the tests (mechanical mutants with a full-suite second pass, GPT semantic mutants, example-only cheater) | trust nop/oracle only | nop/oracle proves tests fail without the feature and pass with it; it does not prove they reject *wrong* implementations. |
+| Weak tests are repaired, and the repair goes back through consensus | drop on a failed gate; or accept any stronger test that passes on the reference | A stronger test can expose a bug in the reference. In the main run a repaired test caught exactly that (a value that is both callable and iterable must stay static); routing repairs through the arbiter fixes the reference instead of discarding the test. |
+| Top-up from spare candidates | a fixed batch | A factory should deliver its target. When candidates drop, the max-min diversity selection continues from the already-chosen cards over the unused ones until `n_ship` validate or the ideas run out. |
 | Seeds from real open issues with no linked PR, plus LLM proposals | LLM-only ideas; removing existing features | Realism and no contamination: features must not exist at 8.5.1 or on upstream `main`, and public PR code is likely training data. |
 | Planned and measured variation | prompt for "different" tasks | Variation is the hardest property to get and the easiest to fake; changed-function overlap on real patches is hard to fake. |
 | Harbor as both output format and sandbox | custom Docker agent loop | Reuses Harbor's isolation, agent integrations and trial records; the same tool the judges use. |
@@ -77,9 +79,22 @@ See the README table. All numbers per task are in `tasks/<task>/dossier/` and in
 
 ## 8. Failure cases and manual fixes
 
-Every dropped candidate and its reason is in `runs/main/summary.json` and in the report's funnel. Manual
-edits to generated tasks are forbidden by design; any that became necessary are listed in
-`manual_fixes.jsonl` (none at the time of writing).
+Every dropped candidate and its reason is in `runs/main/summary.json` and in the report's funnel; when a
+repair gives up, the reason is in `runs/main/notes.jsonl`. Manual edits to generated tasks are forbidden by
+design; any that became necessary are listed in `manual_fixes.jsonl` (none at the time of writing).
+
+Failures found during the main run, and what changed in the factory as a result (the run was stopped, the
+factory fixed with tests, and the run resumed from its manifest):
+
+- **Spec check too strict.** Two candidates were dropped because their examples contained a user-side
+  `async def` command longer than three lines, which the leaked-code check counted as implementation.
+  Decorated functions are now treated as usage, and an invalid spec gets one retry with the error as
+  feedback before the candidate is dropped.
+- **Repair discarded a correct test.** For the dynamic-`Choice` task, GPT's strengthened tests included
+  one that the Claude reference failed; the test was right and the reference was wrong. Repairs now go
+  through the same consensus and arbiter as the first round.
+- **Fixed batch.** With three of eight candidates dropped, the run could no longer reach five tasks. The
+  pipeline now tops up from unused feature cards.
 
 ## 9. Limitations
 

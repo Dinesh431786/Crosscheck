@@ -106,7 +106,10 @@ functions.
 - **Blind cross-family triad** with an arbiter whose rulings (`spec_ambiguous`, `test_wrong`, `impl_wrong`)
   are logged — ambiguity becomes evidence that the instruction was sharpened.
 - **Attacks on the tests themselves** (mechanical + semantic mutants, example-only cheater), with automatic
-  test repair before a candidate is dropped.
+  test repair before a candidate is dropped. Repaired tests go back through consensus, so a stronger test
+  that exposes a bug in the reference gets the reference fixed rather than the test thrown away.
+- **Delivers its target**: when candidates drop, the factory tops up from unused feature ideas, continuing
+  the diversity selection.
 - **Grounded realism**: seeds are real open click issues with no linked pull request (74 open, 40 dropped
   for an existing PR), plus model proposals, all checked against 8.5.1 *and* upstream `main`.
 - **Hardened packages**: single-commit repository with no upstream history, non-root agent, separate
