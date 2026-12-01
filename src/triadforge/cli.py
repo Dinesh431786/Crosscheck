@@ -73,6 +73,37 @@ def generate(
         typer.echo(f"  dropped {candidate}: {reason[:140]}")
 
 
+@app.command()
+def validate(
+    tasks_dir: Annotated[Path, typer.Argument(help="Directory of task packages.")] = Path("tasks"),
+    profile: Annotated[Path, typer.Option(help="Repository profile YAML.")] = Path("profiles/click.yaml"),
+    repeats: Annotated[int, typer.Option(help="Harbor nop/oracle attempts per task.")] = 3,
+    out: Annotated[Path, typer.Option(help="Where validation reports go.")] = Path("validation"),
+    workdir: Annotated[Path, typer.Option(help="Scratch directory.")] = Path(".work"),
+) -> None:
+    """Re-check every task package with no LLM calls: nop=0.0 and oracle=1.0 on every attempt,
+    mechanical mutation, leakage and harbor lint."""
+    from triadforge.profile import load_profile
+    from triadforge.sandbox import Sandbox
+    from triadforge.validate import validate_task
+
+    repo_profile = load_profile(profile)
+    sandbox = Sandbox(repo_profile, workdir / "sandbox")
+    tasks = sorted(p.parent for p in Path(tasks_dir).glob("*/task.toml"))
+    if not tasks:
+        typer.echo(f"no task packages under {tasks_dir}")
+        raise typer.Exit(code=1)
+    failures = 0
+    for task_dir in tasks:
+        report = validate_task(task_dir, out, repo_profile, sandbox, workdir / "repos", repeats=repeats)
+        gates = " ".join(f"{g.gate}={'ok' if g.passed else 'FAIL'}({g.score})" for g in report.gates)
+        typer.echo(f"{'OK  ' if report.ok else 'FAIL'} {task_dir.name}: nop={report.nop} oracle={report.oracle} {gates}")
+        failures += not report.ok
+    typer.echo(f"{len(tasks) - failures}/{len(tasks)} tasks valid; reports in {out}/")
+    if failures:
+        raise typer.Exit(code=1)
+
+
 @app.callback()
 def main(
     version: Annotated[

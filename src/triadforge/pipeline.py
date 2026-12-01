@@ -123,6 +123,8 @@ def _process(factory, m: Manifest, seed, card, p2p: list[str], dropped: dict, fu
         return _drop(m, dropped, cid, f"gates: {', '.join(failed)} failed")
     bump("gates_passed")
     bundle.metadata["gates"] = {g.gate: {"passed": g.passed, "score": g.score} for g in gates}
+    bundle.metadata["mutation_equivalent"] = next(
+        (int(g.details.get("equivalent", 0)) for g in gates if g.gate == "mutation"), 0)
 
     task_dir = _step(m, cid, "package", lambda: str(factory.package(bundle)))
     matrix = _step(m, cid, "harbor", lambda: factory.harbor_matrix(task_dir))
