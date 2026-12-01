@@ -68,6 +68,8 @@ def collect(run_dir: Path, tasks_dir: Path, validation_dir: Path | None = None, 
 
     ledger = defaultdict(float)
     ledger_file = Path(ledger_path) if ledger_path else run_dir.parent.parent / ".work" / "llm-ledger.jsonl"
+    if not ledger_file.exists():
+        ledger_file = run_dir / "llm-ledger.jsonl"  # the copy committed with the run
     if ledger_file.exists():
         for line in ledger_file.read_text(encoding="utf-8").splitlines():
             if line.strip():

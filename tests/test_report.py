@@ -66,6 +66,13 @@ def test_dossier_written_and_lint_still_clean(run):
     assert list(lint_task(run["task_dir"])) == []
 
 
+def test_ledger_committed_with_the_run_is_used(run, tmp_path):
+    entry = {"provider": "anthropic", "role": "spec_author", "cost_usd": 1.25}
+    (run["run_dir"] / "llm-ledger.jsonl").write_text(json.dumps(entry) + "\n")
+    data = collect(run["run_dir"], run["tasks"], ledger_path=tmp_path / "missing" / "llm-ledger.jsonl")
+    assert data["ledger"] == [("anthropic · spec_author", 1.25)]
+
+
 README = "# X\n\n<!-- RESULTS:START -->\nold text\n<!-- RESULTS:END -->\n\nrest\n"
 
 
