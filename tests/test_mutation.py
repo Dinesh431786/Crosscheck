@@ -99,7 +99,32 @@ def test_mutation_gate_golden(tmp_path, click_profile):
     from triadforge.sandbox import Sandbox
 
     repo = ensure_checkout(click_profile, tmp_path / "repos")
-    bundle = make_golden_bundle(p2p=[])
-    result = mutation_gate(bundle, Sandbox(click_profile, tmp_path / "sb"), repo)
+    sandbox = Sandbox(click_profile, tmp_path / "sb")
+    p2p = sorted(k for k, v in sandbox.run_tests(patch=None, test_files={})[0].items() if v == "passed")
+    bundle = make_golden_bundle(p2p=p2p)
+    result = mutation_gate(bundle, sandbox, repo)
     assert result.details["total"] >= 5
     assert result.score >= 0.8, result.details
+
+
+class TwoPassSandbox:
+    """Feature tests never notice anything; the full suite (select=None) reports a regression failure."""
+
+    def __init__(self):
+        self.full_runs = 0
+
+    def run_tests(self, *, patch, test_files, overlay=None, runs=1, extra_shell="", select=None):
+        if select:
+            return [{"tests/test_tf_x.py::test_r1": "passed"}]
+        self.full_runs += 1
+        return [{"tests/test_tf_x.py::test_r1": "passed", "tests/test_basic.py::p": "failed"}]
+
+
+def test_survivors_get_full_suite_second_pass(repo):
+    bundle = make_golden_bundle(p2p=["tests/test_basic.py::p"], patch=_patch(BASE, NEW))
+    bundle.f2p = ["tests/test_tf_x.py::test_r1"]
+    sandbox = TwoPassSandbox()
+    result = mutation_gate(bundle, sandbox, repo)
+    assert sandbox.full_runs == result.details["total"]
+    assert result.score == 1.0
+    assert result.details["killed_by_regressions"] == result.details["total"]

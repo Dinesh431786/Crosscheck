@@ -122,18 +122,31 @@ def mutation_gate(bundle: TaskBundle, sandbox, repo_dir: Path, threshold: float 
     mutants = mechanical_mutants(repo_dir, bundle.solution_patch, limit)
     if not mutants:
         return GateResult("mutation", False, None, {"total": 0, "reason": "no mutants could be generated"})
-    killed, survivors = [], []
+    killed, survivors, by_regressions = [], [], 0
     for mutant in mutants:
+        # pass 1 (fast): feature tests only
         outcomes = sandbox.run_tests(
             patch=bundle.solution_patch, test_files=bundle.test_files,
             overlay={mutant.file: mutant.new_text}, select=sorted(bundle.test_files),
         )[0]
-        (killed if any(outcomes.get(t) != "passed" for t in bundle.f2p) else survivors).append(mutant)
+        if any(outcomes.get(t) != "passed" for t in bundle.f2p):
+            killed.append(mutant)
+            continue
+        # pass 2 (faithful to the real grader): full suite — a broken regression test also detects it
+        outcomes = sandbox.run_tests(
+            patch=bundle.solution_patch, test_files=bundle.test_files, overlay={mutant.file: mutant.new_text},
+        )[0]
+        if any(outcomes.get(t) != "passed" for t in bundle.f2p) or any(outcomes.get(t) != "passed" for t in bundle.p2p):
+            killed.append(mutant)
+            by_regressions += 1
+        else:
+            survivors.append(mutant)
     score = len(killed) / len(mutants)
     return GateResult(
         "mutation", score >= threshold, round(score, 3),
         {
             "total": len(mutants), "killed": len(killed), "threshold": threshold,
+            "killed_by_regressions": by_regressions,
             "by_operator": {op: sum(1 for m in mutants if m.operator == op) for op in _ORDER},
             "survivors": [{"file": m.file, "line": m.line, "operator": m.operator, "description": m.description,
                            "mutated": m.new_text.splitlines()[m.line - 1].strip()}
