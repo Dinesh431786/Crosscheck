@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+.venv
+.work
+.playwright-mcp
+.remember
+.superpowers
+research
+runs
+cache
+tasks
+validation
+reports
+evidence
+**/__pycache__
