@@ -1,0 +1,29 @@
+$ /home/ubuntu/triadforge/.venv/bin/harbor run -p /tmp/pytest-of-ubuntu/pytest-2/tasks0/good/click-intrange-step -a oracle -k 1 -o /tmp/pytest-of-ubuntu/pytest-2/jobs0/click-intrange-step-oracle-20261201-152624-7001 --no-delete -y
+
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:37 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 37s
+Results written to 
+/tmp/pytest-of-ubuntu/pytest-2/jobs0/click-intrange-step-oracle-20261201-152624-
+7001/2026-12-01__15-26-25/result.json
+Inspect results by running `harbor view 
+/tmp/pytest-of-ubuntu/pytest-2/jobs0/click-intrange-step-oracle-20261201-152624-
+7001`
+Share results by running `harbor upload 
+/tmp/pytest-of-ubuntu/pytest-2/jobs0/click-intrange-step-oracle-20261201-152624-
+7001/2026-12-01__15-26-25`
+
+

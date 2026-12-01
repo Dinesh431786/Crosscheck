@@ -1,0 +1,13 @@
+{
+  "reward": 0.0,
+  "f2p_passed": 0,
+  "f2p_total": 4,
+  "f2p_failed": [
+    "tests/test_tf_intrange_step.py::test_r1_accepts_values_on_step_from_min",
+    "tests/test_tf_intrange_step.py::test_r2_rejects_off_step_value_with_message",
+    "tests/test_tf_intrange_step.py::test_r2_base_is_zero_without_min",
+    "tests/test_tf_intrange_step.py::test_r3_non_positive_step_rejected"
+  ],
+  "p2p_total": 2434,
+  "p2p_failed": []
+}
