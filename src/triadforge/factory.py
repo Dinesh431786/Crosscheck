@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 from pathlib import Path
 
@@ -19,7 +20,7 @@ from triadforge.models import GateResult, RepoProfile, TaskBundle
 from triadforge.package import write_task
 from triadforge.repo import ensure_checkout, ensure_main_checkout
 from triadforge.sandbox import Sandbox
-from triadforge.stages.authoring import model_settings, run_role
+from triadforge.stages.authoring import RoleOutput, model_settings, run_role
 from triadforge.stages.baseline import run_baseline
 from triadforge.stages.consensus import Ctx, run_consensus
 from triadforge.stages.novelty import check_novelty
@@ -148,16 +149,24 @@ class LiveFactory:
         tests = self.author("test_author", bundle.spec, "Strengthen your tests. " + " ".join(notes) +
                             " Keep every test faithful to the specification.")
         if not tests.test_files:
+            self._note(bundle, "repair", "the test author produced no test file")
             return None
-        base = self.sandbox.run_tests(patch=None, test_files=tests.test_files)[0]
-        ref = self.sandbox.run_tests(patch=bundle.solution_patch, test_files=tests.test_files)[0]
-        prefixes = tuple(f"{p}::" for p in tests.test_files)
-        feature = sorted(k for k in ref if k.startswith(prefixes))
-        f2p = [k for k in feature if base.get(k) != "passed"]
-        if not f2p or any(ref.get(k) != "passed" for k in f2p) or any(ref.get(k) != "passed" for k in self.p2p):
+        # Stronger tests can expose a reference bug, so they go through the same consensus as the first
+        # round (base fails, reference passes, regressions green; disagreements go to the arbiter).
+        cons = self.consensus(bundle.spec, RoleOutput(patch=bundle.solution_patch), tests)
+        if cons.status != "agreed":
+            self._note(bundle, "repair", cons.reason or "no agreement", rulings=cons.rulings)
             return None
-        return TaskBundle(bundle.slug, bundle.card, bundle.spec, bundle.solution_patch, tests.test_files, f2p,
-                          bundle.p2p, {**bundle.metadata, "test_repairs": bundle.metadata.get("test_repairs", 0) + 1})
+        meta = {**bundle.metadata, "test_repairs": bundle.metadata.get("test_repairs", 0) + 1,
+                "repair_rulings": bundle.metadata.get("repair_rulings", 0) + len(cons.rulings)}
+        return TaskBundle(bundle.slug, bundle.card, cons.spec, cons.solution_patch, cons.test_files, cons.f2p,
+                          bundle.p2p, meta)
+
+    def _note(self, bundle: TaskBundle, stage: str, reason: str, **extra) -> None:
+        """Append a diagnostic line to runs/<id>/notes.jsonl (why a step gave up)."""
+        line = {"candidate": bundle.card.seed_id, "slug": bundle.slug, "stage": stage, "reason": reason, **extra}
+        with open(self.run_dir / "notes.jsonl", "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(line) + "\n")
 
     def package(self, bundle: TaskBundle) -> Path:
         return write_task(bundle, self.profile, self.run_dir / "tasks")

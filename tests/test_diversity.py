@@ -28,6 +28,16 @@ def test_select_returns_all_when_n_large():
     assert len(select_diverse(cards, 5)) == 2
 
 
+def test_select_extends_existing_selection_away_from_chosen():
+    a = _card("A", "help_output", {"click.formatting"})
+    b = _card("B", "help_output", {"click.formatting"})
+    c = _card("C", "param_type", {"click.types"})
+    d = _card("D", "param_type", {"click.types"})
+    # with A and C already chosen, B and D are equally far; the extension returns only new cards
+    assert [x.card_id for x in select_diverse([a, b, c, d], 1, already=[a, c])] == ["B"]
+    assert [x.card_id for x in select_diverse([b, d], 2, already=[a])] == ["D", "B"]
+
+
 @needs_click
 def test_changed_functions_golden():
     patch = (GOLDEN / "solution.patch").read_text(encoding="utf-8")

@@ -53,14 +53,20 @@ def _distance(a: FeatureCard, b: FeatureCard) -> float:
     return 1.0 - len(fa & fb) / len(fa | fb) if fa | fb else 0.0
 
 
-def select_diverse(cards: list[FeatureCard], n: int) -> list[FeatureCard]:
-    """Greedy max-min distance (Jaccard over category, modules, interactions); ties -> lower card_id."""
-    pool = sorted(cards, key=lambda c: c.card_id)
-    if not pool:
-        return []
-    chosen = [pool.pop(0)]
-    while pool and len(chosen) < n:
+def select_diverse(cards: list[FeatureCard], n: int, already: list[FeatureCard] = ()) -> list[FeatureCard]:
+    """Greedy max-min distance (Jaccard over category, modules, interactions); ties -> lower card_id.
+
+    With `already`, the greedy selection continues from those cards and only the n new picks are returned
+    (used to top up a run whose first candidates were dropped)."""
+    taken = {c.card_id for c in already}
+    pool = sorted((c for c in cards if c.card_id not in taken), key=lambda c: c.card_id)
+    chosen, picked = list(already), []
+    if not chosen and pool and n > 0:
+        chosen.append(pool.pop(0))
+        picked.append(chosen[0])
+    while pool and len(picked) < n:
         best = max(pool, key=lambda c: (min(_distance(c, s) for s in chosen), [-ord(ch) for ch in c.card_id]))
         chosen.append(best)
+        picked.append(best)
         pool.remove(best)
-    return chosen
+    return picked

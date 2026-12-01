@@ -171,10 +171,11 @@ def generate(factory, run_dir: Path, n_candidates: int = 8, n_ship: int = 5, wor
             except StageError as exc:
                 _drop(m, dropped, seed.seed_id, str(exc))
         funnel["novel"] = len(cards)
-        chosen = _step(m, RUN, "selection",
-                       lambda: [c.card_id for c in select_diverse([c for _, c in cards], n_candidates)])
-        selected = [(s, c) for s, c in cards if c.card_id in chosen]
-        funnel["selected"] = len(selected)
+        all_cards = [c for _, c in cards]
+        chosen = list(_step(m, RUN, "selection",
+                            lambda: [c.card_id for c in select_diverse(all_cards, n_candidates)]))
+        batch = [(s, c) for s, c in cards if c.card_id in chosen]
+        funnel["selected"] = len(chosen)
 
         def work(pair):
             seed, card = pair
@@ -189,13 +190,32 @@ def generate(factory, run_dir: Path, n_candidates: int = 8, n_ship: int = 5, wor
             except StageError as exc:
                 _drop(m, dropped, seed.seed_id, str(exc))
 
-        if workers <= 1:
-            for pair in selected:
-                work(pair)
-        else:
-            with ThreadPoolExecutor(max_workers=workers) as pool:
-                for future in [pool.submit(work, pair) for pair in selected]:
-                    future.result()
+        def run_batch(pairs):
+            if workers <= 1:
+                for pair in pairs:
+                    work(pair)
+            else:
+                with ThreadPoolExecutor(max_workers=workers) as pool:
+                    for future in [pool.submit(work, pair) for pair in pairs]:
+                        future.result()
+
+        # Top-up: while fewer than n_ship candidates are validated, select replacements from the unused
+        # cards (continuing the max-min diversity selection) until the target is met or the cards run out.
+        round_no = 1
+        while batch:
+            run_batch(batch)
+            validated_now = sum(1 for s, _ in cards if m.done(s.seed_id, "validated") and s.seed_id not in dropped)
+            spare = [c for c in all_cards if c.card_id not in chosen]
+            need = n_ship - validated_now
+            if need <= 0 or not spare:
+                break
+            round_no += 1
+            already = [c for c in all_cards if c.card_id in chosen]
+            extra = _step(m, RUN, f"selection:{round_no}",
+                          lambda: [c.card_id for c in select_diverse(spare, need, already=already)])
+            chosen += extra
+            funnel["selected"] = len(chosen)
+            batch = [(s, c) for s, c in cards if c.card_id in extra]
     except BudgetExceeded:
         status = "budget_stop"
 

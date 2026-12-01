@@ -1,6 +1,67 @@
-from triadforge.factory import ledger_identity
+import json
+
+from tests.conftest import make_golden_bundle
+from triadforge.factory import LiveFactory, ledger_identity
+from triadforge.models import GateResult
+from triadforge.stages.authoring import RoleOutput
+from triadforge.stages.consensus import ConsensusResult
 
 
 def test_ledger_identity_for_agent_models():
     assert ledger_identity("anthropic/claude-opus-5-5") == ("anthropic", "claude-opus-5-5")
     assert ledger_identity("openai/gpt-6.2-sol") == ("azure", "gpt-6.2-sol")
+
+
+def _bare_factory(tmp_path, consensus_status="agreed"):
+    """A LiveFactory without docker/LLM wiring: author and consensus are stubbed."""
+    factory = object.__new__(LiveFactory)
+    factory.run_dir = tmp_path
+    factory.calls = {"author": [], "consensus": []}
+    new_tests = RoleOutput(patch="", test_files={"tests/test_tf_x.py": "def test_a(): pass\n"})
+
+    def author(role, spec, feedback=""):
+        factory.calls["author"].append((role, feedback))
+        return new_tests
+
+    def consensus(spec, impl, tests):
+        factory.calls["consensus"].append((impl.patch, tests.test_files))
+        if consensus_status != "agreed":
+            return ConsensusResult("dropped", 3, [{"verdict": "test_wrong"}], spec, impl.patch, tests.test_files,
+                                   [], [], reason="no agreement after 3 rounds")
+        return ConsensusResult("agreed", 2, [{"verdict": "impl_wrong", "explanation": "callable+iterable"}], spec,
+                               "fixed patch\n", tests.test_files, ["tests/test_tf_x.py::test_a"], [])
+
+    factory.author, factory.consensus = author, consensus
+    return factory
+
+
+SEMANTIC_FAILURE = [GateResult("semantic_mutants", False, 0.67,
+                               {"survivors": [{"description": "keeps ctx.params edits when the provider raises"}]})]
+
+
+def test_repair_runs_strengthened_tests_through_consensus(tmp_path):
+    factory = _bare_factory(tmp_path)
+    bundle = make_golden_bundle(p2p=["tests/test_basic.py::p"])
+    repaired = factory.repair_tests(bundle, SEMANTIC_FAILURE)
+    role, feedback = factory.calls["author"][0]
+    assert role == "test_author" and "keeps ctx.params edits" in feedback
+    assert factory.calls["consensus"][0][0] == bundle.solution_patch  # the shipped reference is re-checked
+    assert repaired.solution_patch == "fixed patch\n"  # an impl_wrong ruling fixed the reference
+    assert repaired.f2p == ["tests/test_tf_x.py::test_a"]
+    assert repaired.metadata["test_repairs"] == 1
+    assert repaired.metadata["repair_rulings"] == 1
+
+
+def test_repair_gives_up_and_notes_why(tmp_path):
+    factory = _bare_factory(tmp_path, consensus_status="dropped")
+    bundle = make_golden_bundle(p2p=[])
+    assert factory.repair_tests(bundle, SEMANTIC_FAILURE) is None
+    note = json.loads((tmp_path / "notes.jsonl").read_text().splitlines()[-1])
+    assert note["stage"] == "repair" and "no agreement" in note["reason"]
+
+
+def test_repair_refuses_leakage(tmp_path):
+    factory = _bare_factory(tmp_path)
+    leak = [GateResult("leakage", False, 12.0, {})]
+    assert factory.repair_tests(make_golden_bundle(p2p=[]), leak) is None
+    assert factory.calls["author"] == []

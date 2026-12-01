@@ -52,11 +52,13 @@ def _slugify(text: str) -> str:
 
 
 def _has_implementation(text: str) -> bool:
-    """A fenced block that defines a function with a body longer than 3 lines counts as leaked code."""
+    """A fenced block that defines an undecorated function with a body longer than 3 lines counts as
+    leaked code. Decorated functions are the user's own commands/callbacks, i.e. usage examples."""
     for block in _FENCE.findall(text):
         lines = block.splitlines()
         for i, line in enumerate(lines):
-            if re.match(r"\s*(async\s+)?def\s+\w+\(.*\):\s*$", line):
+            decorated = i > 0 and lines[i - 1].lstrip().startswith("@")
+            if not decorated and re.match(r"\s*(async\s+)?def\s+\w+\(.*\):\s*$", line):
                 indent = len(line) - len(line.lstrip())
                 body = [l for l in lines[i + 1:] if l.strip() and len(l) - len(l.lstrip()) > indent]
                 if len(body) > 3:
@@ -98,10 +100,21 @@ def write_spec(
         f"Original request ({seed.url or seed.source}):\n{seed.title}\n\n{seed.body}\n\n"
         "Write the instruction."
     )
-    response = llm.complete(role="spec_author", provider="anthropic", model=model,
-                            system=_system(src_text, repo, tag), user=user, schema=SPEC_SCHEMA,
-                            effort="high", max_tokens=32000)
-    return _to_spec(response.data)
+    return _complete_spec(llm, "spec_author", model, _system(src_text, repo, tag), user)
+
+
+def _complete_spec(llm, role: str, model: str, system: str, user: str, slug: str | None = None) -> SpecDoc:
+    """One retry with the validation error as feedback; a second invalid spec raises LLMOutputError."""
+    response = llm.complete(role=role, provider="anthropic", model=model, system=system, user=user,
+                            schema=SPEC_SCHEMA, effort="high", max_tokens=32000)
+    try:
+        return _to_spec(response.data, slug=slug)
+    except LLMOutputError as exc:
+        retry = (f"{user}\n\nYour previous answer was rejected: {exc}. Fix that and answer again. Examples and "
+                 "the interface must show how a user calls the feature, never how it is implemented.")
+        response = llm.complete(role=role, provider="anthropic", model=model, system=system, user=retry,
+                                schema=SPEC_SCHEMA, effort="high", max_tokens=32000)
+        return _to_spec(response.data, slug=slug)
 
 
 def revise_spec(
@@ -116,7 +129,4 @@ def revise_spec(
         "explicitly.\n\n"
         f"Arbiter finding:\n{ruling}\n\nCurrent instruction (JSON):\n{current}"
     )
-    response = llm.complete(role="spec_reviser", provider="anthropic", model=model,
-                            system=_system(src_text, repo, tag), user=user, schema=SPEC_SCHEMA,
-                            effort="high", max_tokens=32000)
-    return _to_spec(response.data, slug=spec.slug)
+    return _complete_spec(llm, "spec_reviser", model, _system(src_text, repo, tag), user, slug=spec.slug)

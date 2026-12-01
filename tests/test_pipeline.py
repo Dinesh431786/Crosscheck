@@ -138,6 +138,28 @@ def test_llm_error_drops_candidate_not_run(tmp_path):
     assert len(summary.shipped) == 7
 
 
+def test_top_up_replaces_dropped_candidates(tmp_path):
+    factory = FakeFactory(n=10, fail_consensus={"s0", "s1"})
+    summary = generate(factory, tmp_path, n_candidates=5, n_ship=5)
+    assert len(summary.shipped) == 5
+    assert summary.funnel["selected"] == 7
+    assert Manifest(tmp_path).done("_run", "selection:2")
+
+
+def test_top_up_stops_when_cards_run_out(tmp_path):
+    factory = FakeFactory(n=6, fail_consensus={"s0", "s1", "s2"})
+    summary = generate(factory, tmp_path, n_candidates=5, n_ship=5)
+    assert len(summary.shipped) == 3
+    assert summary.funnel["selected"] == 6
+
+
+def test_top_up_resumes_without_reselecting(tmp_path):
+    generate(FakeFactory(n=10, fail_consensus={"s0", "s1"}), tmp_path, n_candidates=5, n_ship=5)
+    again = FakeFactory(n=10, fail_consensus={"s0", "s1"})
+    summary = generate(again, tmp_path, n_candidates=5, n_ship=5)
+    assert len(summary.shipped) == 5 and again.calls.get("spec", 0) == 0
+
+
 def test_too_similar_pair_drops_one(tmp_path):
     factory = FakeFactory(similar=[("feat-0", "feat-1")])
     summary = generate(factory, tmp_path, n_candidates=8, n_ship=8)

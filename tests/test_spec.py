@@ -1,7 +1,9 @@
+import json
+
 import pytest
 
 from tests.test_seeds import FakeLLM
-from triadforge.llm.client import LLMOutputError
+from triadforge.llm.client import LLMOutputError, LLMResponse
 from triadforge.models import FeatureCard, Seed
 from triadforge.stages.spec import revise_spec, write_spec
 from triadforge.stages.surface import SurfaceMap
@@ -47,6 +49,42 @@ def test_rejects_implementation_code():
     leaked = "```python\ndef show(self):\n    a = 1\n    b = 2\n    c = 3\n    return a + b + c\n```"
     with pytest.raises(LLMOutputError, match="implementation"):
         write_spec(CARD, SEED, SurfaceMap([]), "src", FakeLLM(_spec_data(examples=leaked)))
+
+
+class SeqLLM:
+    """Returns each payload in turn (the last one repeats)."""
+
+    def __init__(self, *payloads):
+        self.payloads, self.calls = list(payloads), []
+
+    def complete(self, **kwargs):
+        self.calls.append(kwargs)
+        data = self.payloads[min(len(self.calls), len(self.payloads)) - 1]
+        return LLMResponse(json.dumps(data), data, 1, 1, 0.0, False)
+
+
+def test_rejection_after_one_retry():
+    leaked = "```python\ndef show(self):\n    a = 1\n    b = 2\n    c = 3\n    return a + b + c\n```"
+    llm = SeqLLM(_spec_data(examples=leaked))
+    with pytest.raises(LLMOutputError, match="implementation"):
+        write_spec(CARD, SEED, SurfaceMap([]), "src", llm)
+    assert len(llm.calls) == 2
+
+
+def test_spec_retries_once_with_feedback():
+    leaked = "```python\ndef show(self):\n    a = 1\n    b = 2\n    c = 3\n    return a + b + c\n```"
+    llm = SeqLLM(_spec_data(examples=leaked), _spec_data())
+    spec = write_spec(CARD, SEED, SurfaceMap([]), "src", llm)
+    assert spec.slug == "hide-range-bounds"
+    assert len(llm.calls) == 2
+    assert "implementation code" in llm.calls[1]["user"]
+
+
+def test_decorated_command_example_allowed():
+    usage = ("```python\n@click.command()\nasync def cli():\n    await setup()\n    await run()\n"
+             "    await teardown()\n    click.echo('done')\n```")
+    spec = write_spec(CARD, SEED, SurfaceMap([]), "src", FakeLLM(_spec_data(examples=usage)))
+    assert "async def cli" in spec.examples
 
 
 def test_short_usage_snippet_allowed():
