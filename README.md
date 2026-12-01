@@ -84,7 +84,7 @@ Each shipped task in `tasks/` passed all of these, and its evidence is in `tasks
 | Regression protection | all existing tests stay green; they are restored from a read-only pristine copy before grading, so an agent cannot delete or skip them |
 | Mechanical mutation | deliberately broken versions of the reference's new lines are caught (≥ 80%, equivalent mutants excluded) |
 | Semantic mutants | GPT-written plausible-but-wrong implementations are all caught |
-| Overfit probe | an implementation that hard-codes only the instruction's examples fails |
+| Overfit probe | an implementation that hard-codes only the instruction's examples fails at least half of the feature tests, so it can earn at most half the reward |
 | Leakage | the instruction does not contain the solution's code |
 | Harbor nop/oracle ×3 | the organisers' exact commands give 0.0 and 1.0 on every attempt |
 | `harbor lint` | Harbor's own static checks on the package (default rules, including the separate verifier) |

@@ -93,6 +93,11 @@ factory fixed with tests, and the run resumed from its manifest):
 - **Repair discarded a correct test.** For the dynamic-`Choice` task, GPT's strengthened tests included
   one that the Claude reference failed; the test was right and the reference was wrong. Repairs now go
   through the same consensus and arbiter as the first round.
+- **Example-heavy tests.** The first overfit rule only failed a cheat that passed every test. In the run, the
+  example-only cheat (a lookup table of the instruction's examples) passed 57 of 65 tests on one task, and
+  27-32 of ~40 on two others, which under the fractional reward would score about 0.7-0.9. The gate now
+  fails above 50%; recorded results are re-judged under the current rule when a run resumes, and the
+  affected tasks went back through test repair and re-validation under revision-named stages.
 - **Fixed batch.** With three of eight candidates dropped, the run could no longer reach five tasks. The
   pipeline now tops up from unused feature cards.
 
