@@ -1,0 +1,89 @@
+# TriadForge — technical explanation
+
+This document covers the design decisions, assumptions, reused components, model choices and the task
+variation strategy, as the organisers' guide asks. The full design is in
+[`docs/specs/2026-12-01-triadforge-design.md`](specs/2026-12-01-triadforge-design.md).
+
+## 1. Problem framing
+
+A coding-task factory has to produce tasks that are *clear* (the instruction alone is enough), *solvable*
+(a reference implementation exists and passes), and *reliably tested* (tests reject wrong code and accept
+right code), and they must be *genuinely different* from each other. Known failure modes in public
+benchmarks are under-specified instructions and tests that reject valid solutions (OpenAI discarded 68% of
+SWE-bench for these reasons), weak tests that accept wrong patches, contamination, and shallow variation.
+TriadForge treats each of these as something to **measure and gate**, not assume.
+
+## 2. Design decisions
+
+| Decision | Alternatives considered | Why |
+|---|---|---|
+| Blind, role-separated authoring: Claude writes the reference, GPT writes the tests, each from the instruction alone, in separate Harbor sandboxes | one agent writes everything; scripted single API calls | One author writes tests that mirror its own implementation. Independent authors from different model families agreeing is evidence the instruction is sufficient and the tests are fair. Isolation is enforced by what exists in each container, not by prompt wording. |
+| Consensus loop with an arbiter (`spec_ambiguous` / `test_wrong` / `impl_wrong`) | drop on first disagreement | Disagreements are information: ambiguous instructions get clarified and re-authored; the rulings are logged as evidence. |
+| Attacks on the tests (mechanical mutants with a full-suite second pass, GPT semantic mutants, example-only cheater) | trust nop/oracle only | nop/oracle proves tests fail without the feature and pass with it; it does not prove they reject *wrong* implementations. |
+| Seeds from real open issues with no linked PR, plus LLM proposals | LLM-only ideas; removing existing features | Realism and no contamination: features must not exist at 8.5.1 or on upstream `main`, and public PR code is likely training data. |
+| Planned and measured variation | prompt for "different" tasks | Variation is the hardest property to get and the easiest to fake; changed-function overlap on real patches is hard to fake. |
+| Harbor as both output format and sandbox | custom Docker agent loop | Reuses Harbor's isolation, agent integrations and trial records; the same tool the judges use. |
+| Separate verifier image, pristine regression tests, single-commit repo, non-root agent, no network for grading | Harbor's shared-verifier default | Anti-cheating: the agent cannot see upstream history, tests or solution, cannot edit the regression suite, and grading is hermetic. Passes `harbor lint` default rules. |
+| Persisted stage manifest + recorded LLM calls + key-free validation | one-shot script | Repeatability: interrupted runs resume, shipped tasks re-validate without API keys, and generation can be replayed from the record. |
+
+## 3. Assumptions
+
+- The organisers' reward rule is implemented exactly: any pass-to-pass failure → 0.0; otherwise the share of
+  passing fail-to-pass tests; a feature test that errors, is skipped or never runs counts as failing.
+- Pass-to-pass is click's default test selection (its `addopts` deselects the `stress` marker), i.e. the
+  suite its maintainers run: 2,434 tests, all passing in all three baseline runs inside the task image.
+- click's pager tests need the `less` binary; it is installed in the task images (environment fixed, no
+  tests excluded).
+- `base_commit` is recorded under `[metadata]` in `task.toml` (Harbor's schema has no top-level field for
+  it).
+- Agent tasks run with network access (agents need their model APIs); grading runs with no network.
+
+## 4. Reused components
+
+Harbor 0.25 (task format, `nop`/`oracle`/`terminus-2` agents, `lint`, `check`), Docker, pytest 9.0.2,
+LiteLLM (inside Harbor), the Anthropic and OpenAI Python SDKs, Typer, Jinja2. Everything else (planner,
+consensus, gates, packager, reward script, pytest outcome plugin, validator, report) is written for this
+project.
+
+## 5. Model choices
+
+| Role | Model | Access |
+|---|---|---|
+| Spec author, arbiter, novelty and card judges, equivalence judge, solver judge | Claude Opus 5.5 | Anthropic API (direct SDK; adaptive thinking; prompt caching of the full source) |
+| Reference implementer, solver A, `harbor check` | Claude Opus 5.5 | Harbor `terminus-2` → LiteLLM → Anthropic API |
+| Blind test author, solver B | GPT `gpt-6.2-sol` | Harbor `terminus-2` → LiteLLM → Azure OpenAI v1 |
+| Semantic mutants, example-only cheater | GPT `gpt-6.2-sol` | Azure OpenAI Responses API |
+
+Claude Code was used as the development assistant that built the factory; it is not called by the pipeline.
+Using two model families for the implementer and the test author is deliberate: shared blind spots between
+two copies of one model would let ambiguous instructions slip through.
+
+## 6. Task variation strategy
+
+1. Each candidate is classified into a **feature card**: one of eight behaviour categories (new parameter
+   type, new parameter attribute, parsing rule, help/usage output, environment/configuration, error
+   reporting, introspection API, cross-feature interaction), the modules an implementation would touch,
+   and the existing features it must interact with.
+2. **Selection** greedily maximises the minimum Jaccard distance between cards over
+   category ∪ modules ∪ interactions.
+3. After implementation, **measured diversity** compares every pair of shipped tasks by the set of
+   functions their reference patches actually change and by specification text; a same-category pair
+   changing mostly the same functions (overlap > 0.5) loses its weaker member.
+
+## 7. Validation matrix per task
+
+See the README table. All numbers per task are in `tasks/<task>/dossier/` and in
+`reports/factory-report.html`; the deterministic subset is re-runnable with `triadforge validate`.
+
+## 8. Failure cases and manual fixes
+
+Every dropped candidate and its reason is in `runs/main/summary.json` and in the report's funnel. Manual
+edits to generated tasks are forbidden by design; any that became necessary are listed in
+`manual_fixes.jsonl` (none at the time of writing).
+
+## 9. Limitations
+
+- Agent runs are not replayable call-by-call; `--replay` re-uses recorded stage outputs and LLM responses.
+- The solver panel uses one attempt per model, so difficulty labels are coarse.
+- `harbor check` verdicts come from an LLM and are recorded as advisory rather than blocking.
+- Only the pytest adapter is implemented; zod (vitest) and jsoncpp (ctest) need their own adapters.
