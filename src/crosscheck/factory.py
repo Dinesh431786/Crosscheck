@@ -142,8 +142,12 @@ class LiveFactory:
                 notes.append("These plausible-but-wrong implementations still passed your tests: " +
                              "; ".join(s["description"] for s in gate.details["survivors"]))
             elif gate.gate == "overfit_probe":
-                notes.append("An implementation that only hard-codes the instruction's examples passed all your tests; "
-                             "add tests with inputs beyond the examples.")
+                d = gate.details
+                notes.append(
+                    f"An implementation that only hard-codes the instruction's examples passed "
+                    f"{d.get('cheat_passed', '?')} of your {d.get('f2p', '?')} tests. Most of your tests must use "
+                    "inputs and expected results beyond the instruction's examples (derive them from the "
+                    "requirements), so that such a hack fails most of them; keep a few example-based tests.")
             elif gate.gate == "leakage":
                 return None  # a spec problem, not a test problem
         tests = self.author("test_author", bundle.spec, "Strengthen your tests. " + " ".join(notes) +

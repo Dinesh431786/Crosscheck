@@ -1,4 +1,7 @@
-"""Overfit probe: a cheater that hard-codes only the instruction's examples must NOT pass the hidden tests."""
+"""Overfit probe: a cheater that hard-codes only the instruction's examples must fail most hidden tests.
+
+The organisers' reward is the share of feature tests passed, so a cheat that wins, say, 9 of 10 tests would
+earn 0.9. The gate therefore fails when the cheat passes more than MAX_CHEAT_SHARE of the feature tests."""
 
 from __future__ import annotations
 
@@ -8,6 +11,8 @@ from crosscheck.gates.semantic import EDIT_ITEM, apply_edit, render_files, sourc
 from crosscheck.models import GateResult, TaskBundle
 from crosscheck.patching import touched_files
 from crosscheck.prompts import load_prompt
+
+MAX_CHEAT_SHARE = 0.5  # an example-only cheat may earn at most half the reward
 
 CHEAT_SCHEMA = {
     "type": "object",
@@ -41,6 +46,6 @@ def overfit_gate(bundle: TaskBundle, sandbox, llm, repo_dir: Path, model: str) -
     outcomes = sandbox.run_tests(patch=None, test_files=bundle.test_files, overlay=overlay,
                                  select=sorted(bundle.test_files))[0]
     passed_tests = [t for t in bundle.f2p if outcomes.get(t) == "passed"]
-    cheat_wins = len(passed_tests) == len(bundle.f2p)
-    return GateResult("overfit_probe", not cheat_wins, len(passed_tests) / len(bundle.f2p),
+    share = len(passed_tests) / len(bundle.f2p)
+    return GateResult("overfit_probe", share <= MAX_CHEAT_SHARE, share,
                       {"applied_edits": applied, "cheat_passed": len(passed_tests), "f2p": len(bundle.f2p)})

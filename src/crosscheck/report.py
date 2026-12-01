@@ -10,6 +10,7 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from crosscheck.package import TEMPLATES
+from crosscheck.pipeline import latest_stage
 
 
 def _final_gates(stages: dict) -> list[dict]:
@@ -35,11 +36,11 @@ def collect(run_dir: Path, tasks_dir: Path, validation_dir: Path | None = None, 
 
     tasks = []
     for candidate, stages in state.items():
-        record = stages.get("validated")
+        record = latest_stage(stages, "validated")
         if candidate == "_run" or not record or record["slug"] not in shipped:
             continue
         bundle = record["bundle"]
-        quality = {g["gate"]: g for g in stages.get("quality", [])}
+        quality = {g["gate"]: g for g in latest_stage(stages, "quality") or []}
         solver = quality.get("solver_panel", {}).get("details", {})
         validation = _load_json(validation_dir / f"{Path(record['task_dir']).name}.json", None)
         consensus = stages.get("consensus", {})
@@ -57,7 +58,7 @@ def collect(run_dir: Path, tasks_dir: Path, validation_dir: Path | None = None, 
             "consensus_rounds": consensus.get("rounds"),
             "rulings": [r.get("verdict") for r in consensus.get("rulings", [])],
             "gates": _final_gates(stages),
-            "harbor": stages.get("harbor", {}),
+            "harbor": latest_stage(stages, "harbor") or {},
             "solver_rewards": solver.get("rewards", {}),
             "difficulty": solver.get("difficulty", "unknown"),
             "harbor_check": quality.get("harbor_check", {}),

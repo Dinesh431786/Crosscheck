@@ -35,8 +35,9 @@ class OverlaySandbox:
     def run_tests(self, *, patch, test_files, overlay=None, runs=1, extra_shell="", select=None):
         self.calls.append({"patch": patch, "overlay": overlay, "select": select})
         broken = any("BREAK" in text for text in (overlay or {}).values())
-        if patch is None:  # cheater path: base + overlay
-            return [{t: "passed" if self.cheat_passes else "failed" for t in GOLDEN_F2P}]
+        if patch is None:  # cheater path: base + overlay; cheat_passes is True/False or a number of tests
+            n = len(GOLDEN_F2P) if self.cheat_passes is True else int(self.cheat_passes)
+            return [{t: "passed" if i < n else "failed" for i, t in enumerate(GOLDEN_F2P)}]
         return [{t: "failed" if broken else "passed" for t in GOLDEN_F2P}]
 
 
@@ -101,6 +102,16 @@ def test_overfit_rejected_passes(bundle, repo):
     result = overfit_gate(bundle, sandbox, FakeLLM(_cheat()), repo, model="gpt")
     assert result.passed
     assert sandbox.calls[0]["patch"] is None and sandbox.calls[0]["select"]
+
+
+def test_partial_cheat_above_half_fails_gate(bundle, repo):
+    result = overfit_gate(bundle, OverlaySandbox(cheat_passes=3), FakeLLM(_cheat()), repo, model="gpt")
+    assert result.score == 0.75 and not result.passed  # 3 of 4 feature tests won by hard-coding examples
+
+
+def test_partial_cheat_at_half_passes_gate(bundle, repo):
+    result = overfit_gate(bundle, OverlaySandbox(cheat_passes=2), FakeLLM(_cheat()), repo, model="gpt")
+    assert result.score == 0.5 and result.passed
 
 
 def test_difficulty_labels():

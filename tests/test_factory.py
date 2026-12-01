@@ -52,6 +52,14 @@ def test_repair_runs_strengthened_tests_through_consensus(tmp_path):
     assert repaired.metadata["repair_rulings"] == 1
 
 
+def test_overfit_repair_feedback_names_the_share(tmp_path):
+    factory = _bare_factory(tmp_path)
+    cheat = [GateResult("overfit_probe", False, 0.9, {"cheat_passed": 9, "f2p": 10})]
+    factory.repair_tests(make_golden_bundle(p2p=[]), cheat)
+    feedback = factory.calls["author"][0][1]
+    assert "9 of your 10 tests" in feedback and "beyond the instruction's examples" in feedback
+
+
 def test_repair_gives_up_and_notes_why(tmp_path):
     factory = _bare_factory(tmp_path, consensus_status="dropped")
     bundle = make_golden_bundle(p2p=[])

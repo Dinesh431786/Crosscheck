@@ -13,8 +13,9 @@ from pathlib import Path
 from typing import Callable
 
 from crosscheck import serial
+from crosscheck.gates.overfit import MAX_CHEAT_SHARE
 from crosscheck.llm.client import BudgetExceeded, LLMOutputError
-from crosscheck.models import TaskBundle
+from crosscheck.models import GateResult, TaskBundle
 from crosscheck.stages.planner import select_diverse
 
 BLOCKING_GATES = {"mutation", "semantic_mutants", "overfit_probe", "leakage"}
@@ -47,6 +48,39 @@ class Manifest:
             tmp.replace(self.state_path)
             with self.log_path.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps({"ts": time.time(), "candidate": candidate, "stage": stage}) + "\n")
+
+
+def rev_key(stage: str, rev: int) -> str:
+    """Stage name for a bundle revision: rev 0 is the first bundle, rev k the bundle after the k-th repair."""
+    return stage if rev == 0 else f"{stage}:{rev}"
+
+
+def _rev_of(key: str) -> int:
+    return int(key.split(":")[1]) if ":" in key else 0
+
+
+def latest_stage(stages: dict, stage: str):
+    """The payload of the highest revision of `stage` ("validated", "validated:1", ...), or None."""
+    keys = [k for k in stages if k == stage or (k.startswith(stage + ":") and k.split(":")[1].isdigit())]
+    return stages[max(keys, key=_rev_of)] if keys else None
+
+
+def rejudge(gate: GateResult) -> GateResult:
+    """Apply today's pass rule to a recorded gate result; rules may tighten between resumes of a run."""
+    if gate.gate == "overfit_probe" and gate.score is not None:
+        return GateResult(gate.gate, gate.score <= MAX_CHEAT_SHARE, gate.score, gate.details)
+    return gate
+
+
+def still_valid(m: "Manifest", cid: str) -> bool:
+    """Validated, and its final gates still pass under the current rules."""
+    stages = m.state.get(cid, {})
+    keys = [k for k in stages if k == "validated" or (k.startswith("validated:") and k.split(":")[1].isdigit())]
+    if not keys:
+        return False
+    rev = max(_rev_of(k) for k in keys)
+    gates = [rejudge(serial.gate_from(d)) for d in stages.get(rev_key("gates", rev), [])]
+    return all(g.passed for g in gates if g.gate in BLOCKING_GATES)
 
 
 class StageError(RuntimeError):
@@ -107,6 +141,8 @@ def _process(factory, m: Manifest, seed, card, p2p: list[str], dropped: dict, fu
     )
     gates = _step(m, cid, "gates", lambda: factory.gates(bundle), lambda gs: [serial.gate_to(g) for g in gs],
                   lambda ds: [serial.gate_from(d) for d in ds])
+    gates = [rejudge(g) for g in gates]
+    rev = 0
     for attempt in range(gate_repairs):
         failures = [g for g in gates if g.gate in BLOCKING_GATES and not g.passed]
         if not failures:
@@ -115,9 +151,10 @@ def _process(factory, m: Manifest, seed, card, p2p: list[str], dropped: dict, fu
                          lambda b: serial.bundle_to(b) if b else None, lambda d: serial.bundle_from(d) if d else None)
         if repaired is None:
             break
-        bundle = repaired
+        bundle, rev = repaired, attempt + 1
         gates = _step(m, cid, f"gates:{attempt + 1}", lambda: factory.gates(bundle),
                       lambda gs: [serial.gate_to(g) for g in gs], lambda ds: [serial.gate_from(d) for d in ds])
+        gates = [rejudge(g) for g in gates]
     failed = [g.gate for g in gates if g.gate in BLOCKING_GATES and not g.passed]
     if failed:
         return _drop(m, dropped, cid, f"gates: {', '.join(failed)} failed")
@@ -126,19 +163,21 @@ def _process(factory, m: Manifest, seed, card, p2p: list[str], dropped: dict, fu
     bundle.metadata["mutation_equivalent"] = next(
         (int(g.details.get("equivalent", 0)) for g in gates if g.gate == "mutation"), 0)
 
-    task_dir = _step(m, cid, "package", lambda: str(factory.package(bundle)))
-    matrix = _step(m, cid, "harbor", lambda: factory.harbor_matrix(task_dir))
+    # stages after the gates are named per bundle revision, so a repaired bundle is packaged and validated
+    # afresh while the earlier revision's records stay in the run history
+    task_dir = _step(m, cid, rev_key("package", rev), lambda: str(factory.package(bundle)))
+    matrix = _step(m, cid, rev_key("harbor", rev), lambda: factory.harbor_matrix(task_dir))
     if not (matrix["nop"] and all(r == 0.0 for r in matrix["nop"]) and matrix["oracle"]
             and all(r == 1.0 for r in matrix["oracle"])):
         return _drop(m, dropped, cid, f"harbor: nop={matrix['nop']} oracle={matrix['oracle']}")
     bump("harbor_validated")
-    quality = _step(m, cid, "quality", lambda: factory.quality(task_dir, bundle),
+    quality = _step(m, cid, rev_key("quality", rev), lambda: factory.quality(task_dir, bundle),
                     lambda gs: [serial.gate_to(g) for g in gs], lambda ds: [serial.gate_from(d) for d in ds])
     bad = [g.gate for g in quality if g.gate in BLOCKING_QUALITY and not g.passed]
     if bad:
         return _drop(m, dropped, cid, f"quality: {', '.join(bad)} failed")
     bump("quality_passed")
-    m.record(cid, "validated", {"slug": bundle.slug, "task_dir": task_dir, "bundle": serial.bundle_to(bundle),
+    m.record(cid, rev_key("validated", rev), {"slug": bundle.slug, "task_dir": task_dir, "bundle": serial.bundle_to(bundle),
                                 "score": next((g.score or 0 for g in gates if g.gate == "mutation"), 0)})
 
 
@@ -179,11 +218,12 @@ def generate(factory, run_dir: Path, n_candidates: int = 8, n_ship: int = 5, wor
 
         def work(pair):
             seed, card = pair
-            if seed.seed_id in dropped or m.done(seed.seed_id, "validated"):
-                if m.done(seed.seed_id, "validated"):
-                    for key in ("spec", "consensus_agreed", "gates_passed", "harbor_validated", "quality_passed"):
-                        with lock:
-                            funnel[key] = funnel.get(key, 0) + 1
+            if seed.seed_id in dropped:
+                return
+            if still_valid(m, seed.seed_id):
+                for key in ("spec", "consensus_agreed", "gates_passed", "harbor_validated", "quality_passed"):
+                    with lock:
+                        funnel[key] = funnel.get(key, 0) + 1
                 return
             try:
                 _process(factory, m, seed, card, p2p, dropped, funnel, lock, gate_repairs)
@@ -204,7 +244,7 @@ def generate(factory, run_dir: Path, n_candidates: int = 8, n_ship: int = 5, wor
         round_no = 1
         while batch:
             run_batch(batch)
-            validated_now = sum(1 for s, _ in cards if m.done(s.seed_id, "validated") and s.seed_id not in dropped)
+            validated_now = sum(1 for s, _ in cards if s.seed_id not in dropped and still_valid(m, s.seed_id))
             spare = [c for c in all_cards if c.card_id not in chosen]
             need = n_ship - validated_now
             if need <= 0 or not spare:
@@ -219,7 +259,8 @@ def generate(factory, run_dir: Path, n_candidates: int = 8, n_ship: int = 5, wor
     except BudgetExceeded:
         status = "budget_stop"
 
-    validated = [(c, m.get(c, "validated")) for c in m.state if m.done(c, "validated") and c not in dropped]
+    validated = [(c, latest_stage(m.state[c], "validated")) for c in m.state
+                 if c != RUN and c not in dropped and still_valid(m, c)]
     bundles = {v["slug"]: serial.bundle_from(v["bundle"]) for _, v in validated}
     if len(bundles) > 1:
         matrix = factory.diversity(list(bundles.values()))

@@ -66,6 +66,20 @@ def test_dossier_written_and_lint_still_clean(run):
     assert list(lint_task(run["task_dir"])) == []
 
 
+def test_repaired_revision_is_reported(run):
+    state_path = run["run_dir"] / "state.json"
+    state = json.loads(state_path.read_text())
+    s1 = state["s1"]
+    s1["gates:1"] = [dict(g, score=0.95) if g["gate"] == "mutation" else g for g in s1["gates"]]
+    s1["harbor:1"] = {"nop": [0.0, 0.0, 0.0], "oracle": [1.0, 1.0, 1.0], "rev": 1}
+    s1["quality:1"] = s1["quality"]
+    s1["validated:1"] = s1.pop("validated")
+    state_path.write_text(json.dumps(state))
+    task = collect(run["run_dir"], run["tasks"])["tasks"][0]
+    assert next(g for g in task["gates"] if g["gate"] == "mutation")["score"] == 0.95
+    assert task["harbor"].get("rev") == 1 and task["difficulty"] == "medium"
+
+
 def test_ledger_committed_with_the_run_is_used(run, tmp_path):
     entry = {"provider": "anthropic", "role": "spec_author", "cost_usd": 1.25}
     (run["run_dir"] / "llm-ledger.jsonl").write_text(json.dumps(entry) + "\n")

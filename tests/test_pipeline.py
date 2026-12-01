@@ -15,9 +15,18 @@ CATS = ["param_type", "param_attribute", "parsing_rule", "help_output", "env_con
         "introspection", "interaction"]
 
 
+def make_repaired(bundle):
+    from crosscheck.models import TaskBundle
+
+    return TaskBundle(bundle.slug, bundle.card, bundle.spec, bundle.solution_patch, bundle.test_files, bundle.f2p,
+                      bundle.p2p, {**bundle.metadata, "test_repairs": 1})
+
+
 class FakeFactory:
-    def __init__(self, n=8, fail_consensus=(), fail_mutation=(), spec_error=(), budget_at=None, similar=()):
+    def __init__(self, n=8, fail_consensus=(), fail_mutation=(), spec_error=(), budget_at=None, similar=(),
+                 cheat_share=None, repairable=()):
         self.seeds_list = [Seed(f"s{i}", "issue", f"t{i}", "b", None, i) for i in range(n)]
+        self.cheat_share, self.repairable = dict(cheat_share or {}), set(repairable)
         self.fail_consensus, self.fail_mutation = set(fail_consensus), set(fail_mutation)
         self.spec_error, self.budget_at, self.similar = set(spec_error), budget_at, list(similar)
         self.calls: dict[str, int] = {}
@@ -71,11 +80,20 @@ class FakeFactory:
     def gates(self, bundle):
         self._hit("gates")
         failed = bundle.card.seed_id in self.fail_mutation
-        return [GateResult("mutation", not failed, 0.5 if failed else 0.9, {}), GateResult("leakage", True, 0.0, {})]
+        gates = [GateResult("mutation", not failed, 0.5 if failed else 0.9, {}), GateResult("leakage", True, 0.0, {})]
+        share = self.cheat_share.get(bundle.card.seed_id)
+        if share is not None:
+            if bundle.metadata.get("test_repairs"):
+                share = 0.2  # stronger tests: the example-only cheat now fails most of them
+            # recorded the way the old rule did: only a cheat that passes everything fails the gate
+            gates.append(GateResult("overfit_probe", share < 1.0, share, {"cheat_passed": 9, "f2p": 10}))
+        return gates
 
     def repair_tests(self, bundle, failures):
         self._hit("repair")
-        return None  # no repair possible in the fake
+        if bundle.card.seed_id not in self.repairable:
+            return None
+        return make_repaired(bundle)
 
     def package(self, bundle):
         self._hit("package")
@@ -175,3 +193,32 @@ def test_manifest_records_append_only(tmp_path):
     assert not Manifest(tmp_path).done("c1", "card")
     lines = (tmp_path / "manifest.jsonl").read_text().splitlines()
     assert json.loads(lines[0])["stage"] == "spec"
+
+
+def test_example_only_cheat_above_half_fails_and_is_repaired(tmp_path):
+    factory = FakeFactory(n=2, cheat_share={"s0": 0.9}, repairable={"s0"})
+    summary = generate(factory, tmp_path, n_candidates=2, n_ship=2)
+    m = Manifest(tmp_path)
+    assert factory.calls["repair"] == 1
+    assert m.done("s0", "gates:1") and m.done("s0", "validated:1") and not m.done("s0", "validated")
+    assert len(summary.shipped) == 2
+
+
+def test_example_only_cheat_above_half_drops_when_repair_fails(tmp_path):
+    summary = generate(FakeFactory(n=2, cheat_share={"s0": 0.9}), tmp_path, n_candidates=2, n_ship=2)
+    assert summary.dropped["s0"] == "gates: overfit_probe failed"
+
+
+def test_tightened_rule_reopens_a_validated_task_on_resume(tmp_path, monkeypatch):
+    import crosscheck.pipeline as pipeline
+
+    monkeypatch.setattr(pipeline, "MAX_CHEAT_SHARE", 1.0)  # the old rule: only a perfect cheat fails
+    generate(FakeFactory(n=2, cheat_share={"s0": 0.9}, repairable={"s0"}), tmp_path, n_candidates=2, n_ship=2)
+    assert Manifest(tmp_path).done("s0", "validated")
+    monkeypatch.setattr(pipeline, "MAX_CHEAT_SHARE", 0.5)
+    again = FakeFactory(n=2, cheat_share={"s0": 0.9}, repairable={"s0"})
+    summary = generate(again, tmp_path, n_candidates=2, n_ship=2)
+    assert again.calls.get("repair") == 1 and again.calls.get("spec", 0) == 0  # only the repair path re-runs
+    assert Manifest(tmp_path).done("s0", "validated:1")
+    assert len(summary.shipped) == 2 and again.calls.get("consensus", 0) == 0
+
