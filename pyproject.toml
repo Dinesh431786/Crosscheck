@@ -12,13 +12,17 @@ dependencies = [
     "anthropic>=0.70",
     "openai>=2.0",
     "python-dotenv>=1.1",
+    "tomli-w>=1.2",
 ]
 
 [project.scripts]
 triadforge = "triadforge.cli:app"
 
 [dependency-groups]
-dev = ["pytest>=9.0"]
+dev = [
+    "harbor==0.25.*",
+    "pytest>=9.0",
+]
 
 [build-system]
 requires = ["hatchling"]

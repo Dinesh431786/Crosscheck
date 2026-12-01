@@ -1,0 +1,23 @@
+ENV DEBIAN_FRONTEND=noninteractive PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1{% for key, value in env.items() %} {{ key }}={{ value }}{% endfor %}
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git ca-certificates \
+ && rm -rf /var/lib/apt/lists/* \
+ && git config --system --add safe.directory '*' \
+ && git config --system user.name triadforge \
+ && git config --system user.email triadforge@localhost
+
+WORKDIR /app
+
+# {{ url }} at {{ tag }} ({{ commit }}), re-committed as a single "base" commit:
+# the agent cannot see any upstream history or later commits.
+RUN git init -q . \
+ && git fetch -q --depth 1 {{ url }} {{ commit }} \
+ && git checkout -q FETCH_HEAD \
+ && rm -rf .git \
+ && git init -q -b main \
+ && git add -A \
+ && git commit -q -m "base: {{ tag }} ({{ commit }})" \
+ && git tag base
+
+RUN {{ install_cmds | join(" && ") }}

@@ -32,6 +32,7 @@ class RepoProfile:
     src_roots: list[str]
     env: dict[str, str]
     adapter: str = "pytest"
+    test_deps: list[str] = field(default_factory=list)  # pinned, baked into the verifier image only
 
 
 @dataclass(frozen=True)

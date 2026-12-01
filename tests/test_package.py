@@ -1,0 +1,126 @@
+import json
+import tomllib
+from pathlib import Path
+
+import pytest
+
+from triadforge.models import FeatureCard, Requirement, SpecDoc, TaskBundle
+from triadforge.package import write_task
+from triadforge.profile import load_profile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture
+def profile():
+    return load_profile(ROOT / "profiles" / "click.yaml")
+
+
+@pytest.fixture
+def bundle():
+    card = FeatureCard(
+        card_id="c1", seed_id="s1", title="IntRange step", summary="step constraint",
+        category="param_type", modules=frozenset({"click.types"}), interacts_with=frozenset(), size="S",
+    )
+    spec = SpecDoc(
+        slug="intrange-step", title="Step constraint for IntRange", context="ctx",
+        requirements=[Requirement("R1", "Accept step.")], interface="IntRange(step=...)",
+        examples="ex", out_of_scope="none",
+    )
+    return TaskBundle(
+        slug="intrange-step", card=card, spec=spec,
+        solution_patch="diff --git a/src/click/types.py b/src/click/types.py\n",
+        test_files={"tests/test_tf_intrange_step.py": "def test_r1_step():\n    assert True\n"},
+        f2p=["tests/test_tf_intrange_step.py::test_r1_step"],
+        p2p=["tests/test_basic.py::test_basic_functionality"],
+        metadata={"seed_issue": "https://github.com/pallets/click/issues/1"},
+    )
+
+
+@pytest.fixture
+def task_dir(tmp_path, bundle, profile):
+    return write_task(bundle, profile, tmp_path)
+
+
+def test_task_dir_name(task_dir):
+    assert task_dir.name == "click-intrange-step"
+
+
+def test_task_toml_fields(task_dir):
+    cfg = tomllib.loads((task_dir / "task.toml").read_text(encoding="utf-8"))
+    assert cfg["schema_version"] == "1.4"
+    assert cfg["metadata"]["base_commit"] == "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+    assert cfg["metadata"]["base_tag"] == "8.5.1"
+    assert cfg["metadata"]["license"] == "BSD-3-Clause"
+    assert cfg["metadata"]["repo"] == "https://github.com/pallets/click"
+    assert cfg["verifier"]["environment_mode"] == "separate"
+    assert cfg["artifacts"] == ["/app"]
+    assert cfg["agent"]["user"] == "agent"
+
+
+def test_validates_with_harbor_model(task_dir):
+    from harbor.models.task.config import TaskConfig
+
+    TaskConfig.model_validate(tomllib.loads((task_dir / "task.toml").read_text(encoding="utf-8")))
+
+
+def test_harbor_lint_clean(task_dir):
+    from harbor.lint.task import lint_task
+
+    assert [f"{f.rule}: {f.message}" for f in lint_task(task_dir)] == []
+
+
+def test_scripts_have_no_crlf(task_dir):
+    for path in task_dir.rglob("*"):
+        if path.is_file() and path.suffix in {".sh", ""} | {".py", ".json", ".toml", ".md"}:
+            assert b"\r" not in path.read_bytes(), path
+
+
+def test_solve_checks_patch_first(task_dir):
+    solve = (task_dir / "solution" / "solve.sh").read_text(encoding="utf-8")
+    assert "set -euo pipefail" in solve
+    assert solve.index("git apply --check") < solve.index("git apply /solution/solution.patch")
+    assert (task_dir / "solution" / "solution.patch").read_text(encoding="utf-8").startswith("diff --git")
+
+
+def test_f2p_p2p_json(task_dir, bundle):
+    assert json.loads((task_dir / "tests" / "fail_to_pass.json").read_text()) == bundle.f2p
+    assert json.loads((task_dir / "tests" / "pass_to_pass.json").read_text()) == bundle.p2p
+
+
+def test_feature_tests_and_grader_in_tests_dir(task_dir):
+    tests = task_dir / "tests"
+    for name in ["test_tf_intrange_step.py", "test.sh", "compute_reward.py", "tf_reportlog.py", "Dockerfile"]:
+        assert (tests / name).is_file(), name
+
+
+def test_tests_and_solution_not_in_agent_image(task_dir):
+    dockerfile = (task_dir / "environment" / "Dockerfile").read_text(encoding="utf-8")
+    assert "COPY" not in dockerfile
+    assert "pytest" not in dockerfile
+
+
+def test_repo_pinned_without_history(task_dir, profile):
+    dockerfile = (task_dir / "environment" / "Dockerfile").read_text(encoding="utf-8")
+    assert profile.commit in dockerfile
+    assert "rm -rf .git" in dockerfile
+    assert dockerfile.startswith(f"FROM {profile.base_image}")
+
+
+def test_verifier_image_has_pinned_pytest_and_pristine_tests(task_dir):
+    dockerfile = (task_dir / "tests" / "Dockerfile").read_text(encoding="utf-8")
+    assert "pytest==9.0.2" in dockerfile
+    assert "/opt/pristine" in dockerfile
+
+
+def test_test_sh_restores_pristine_tests(task_dir):
+    test_sh = (task_dir / "tests" / "test.sh").read_text(encoding="utf-8")
+    assert test_sh.index("/opt/pristine/tests") < test_sh.index("python -m pytest")
+    assert "/logs/verifier" in test_sh
+
+
+def test_rewrite_replaces_old_task(tmp_path, bundle, profile):
+    first = write_task(bundle, profile, tmp_path)
+    (first / "stale.txt").write_text("x")
+    second = write_task(bundle, profile, tmp_path)
+    assert not (second / "stale.txt").exists()
