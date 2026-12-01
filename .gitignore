@@ -19,8 +19,10 @@ venv/
 node_modules/
 research/
 .superpowers/
-cache/llm/
-runs/
+# run records are committed; the run-internal package copies are not (shipped tasks live in tasks/)
+runs/*
+!runs/main/
+runs/main/tasks/
 .work/
 
 # deck build inputs / scratch
