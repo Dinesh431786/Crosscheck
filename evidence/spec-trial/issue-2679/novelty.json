@@ -1,0 +1,10 @@
+{
+  "novel": true,
+  "reasons": [],
+  "proposed_names": [
+    "IntRange.show_range",
+    "FloatRange.show_range",
+    "_NumberRangeBase.show_range"
+  ],
+  "kind": "feature"
+}

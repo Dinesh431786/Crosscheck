@@ -42,14 +42,15 @@ class AnthropicProvider:
         output_config: dict = {"effort": effort}
         if schema is not None:
             output_config["format"] = {"type": "json_schema", "schema": schema}
+        # Cache breakpoint on the (large, shared) system prompt so it is reused across
+        # different per-task user messages.
         with self.client.beta.messages.stream(
             model=model,
             max_tokens=max_tokens,
-            system=system,
+            system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": user}],
             thinking={"type": "adaptive"},
             output_config=output_config,
-            cache_control={"type": "ephemeral"},
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
         ) as stream:

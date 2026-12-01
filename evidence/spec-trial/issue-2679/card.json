@@ -1,0 +1,21 @@
+{
+  "card_id": "card-issue-2679",
+  "seed_id": "issue-2679",
+  "title": "Add show_range flag to hide IntRange/FloatRange bounds in option help",
+  "summary": "Add a `show_range` parameter (default True) to IntRange/FloatRange (or the Option) so the automatically appended range description like `[0<=x<=3]` can be suppressed in --help output. When disabled, Option.get_help_extra omits the range entry while range validation and clamping continue to work unchanged.",
+  "category": "help_output",
+  "modules": [
+    "click.core",
+    "click.types"
+  ],
+  "interacts_with": [
+    "FloatRange",
+    "IntRange.clamp",
+    "Option.count",
+    "Option.get_help_extra",
+    "Option.get_help_record",
+    "OptionHelpExtra.range",
+    "_NumberRangeBase.to_info_dict"
+  ],
+  "size": "S"
+}

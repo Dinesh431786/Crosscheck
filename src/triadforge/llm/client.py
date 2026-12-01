@@ -123,8 +123,13 @@ class LLMClient:
                     continue
             response = LLMResponse(result.text, data, result.input_tokens, result.output_tokens, cost, from_cache=False)
             self.cache_dir.mkdir(parents=True, exist_ok=True)
-            cache_file.write_text(json.dumps({"request": request, "role": role, **response.__dict__}, indent=1),
-                                  encoding="utf-8")
+            # Keep cache entries small enough to commit (replay): fingerprint the prompts, don't store them.
+            meta = {
+                "provider": provider, "model": model, "role": role, "effort": effort,
+                "system_sha256": hashlib.sha256(system.encode("utf-8")).hexdigest(), "system_chars": len(system),
+                "user_sha256": hashlib.sha256(user.encode("utf-8")).hexdigest(), "user_chars": len(user),
+            }
+            cache_file.write_text(json.dumps({"request_meta": meta, **response.__dict__}, indent=1), encoding="utf-8")
             return response
         raise LLMOutputError(last_error)
 
