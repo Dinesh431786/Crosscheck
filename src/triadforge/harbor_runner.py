@@ -46,14 +46,17 @@ def run_harbor(
     model: str | None = None,
     env: dict[str, str] | None = None,
     timeout: int = 7200,
+    agent_kwargs: dict[str, str] | None = None,
 ) -> HarborRun:
-    """`harbor run -p <task_dir> -a <agent> -k <k> -o <jobs> --no-delete -y` (+ `-m <model>`)."""
+    """`harbor run -p <task_dir> -a <agent> -k <k> -o <jobs> --no-delete -y` (+ `-m <model>`, `--ak k=v`)."""
     harbor = shutil.which("harbor") or "harbor"
     jobs = Path(out_dir) / f"{Path(task_dir).name}-{agent.replace('/', '_')}-{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}"
     jobs.mkdir(parents=True, exist_ok=True)
     cmd = [harbor, "run", "-p", str(task_dir), "-a", agent, "-k", str(k), "-o", str(jobs), "--no-delete", "-y"]
     if model:
         cmd += ["-m", model]
+    for key, value in (agent_kwargs or {}).items():
+        cmd += ["--ak", f"{key}={value}"]
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env={**os.environ, **(env or {})})
     (jobs / "harbor-cli.log").write_text(f"$ {' '.join(cmd)}\n\n{proc.stdout}\n{proc.stderr}", encoding="utf-8")
     trials = parse_trial_results(jobs)
