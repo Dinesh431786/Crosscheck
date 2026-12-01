@@ -33,6 +33,7 @@ packages = ["src/triadforge"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+norecursedirs = [".*", "fixtures", "build", "dist", "node_modules"]
 markers = [
     "docker: needs a Docker daemon (run on the VM)",
     "harbor: needs Harbor + Docker (run on the VM)",

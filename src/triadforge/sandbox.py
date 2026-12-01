@@ -1,0 +1,110 @@
+"""Fast Docker sandbox for gates: same images and grading logic as the task packages."""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+import uuid
+from pathlib import Path
+
+from triadforge.adapters import get_adapter
+from triadforge.models import RepoProfile
+from triadforge.package import image_context, render_template, write_text_lf
+from triadforge.reward import load_outcomes
+
+_PREPARE = """#!/bin/bash
+set -euo pipefail
+cd /app
+{apply}
+{overlay}
+{feature}
+set +e
+{extra}
+bash /tests/runner.sh > /out/runner.log 2>&1
+cp {outcomes} /out/outcomes.jsonl 2>/dev/null
+cp /logs/verifier/pytest.log /out/pytest.log 2>/dev/null
+exit 0
+"""
+
+
+class SandboxError(RuntimeError):
+    pass
+
+
+class Sandbox:
+    def __init__(self, profile: RepoProfile, workdir: Path, docker: str = "docker", timeout: int = 1800):
+        self.profile = profile
+        self.workdir = Path(workdir)
+        self.docker = docker
+        self.timeout = timeout
+        self.adapter = get_adapter(profile.adapter)
+        tag = profile.commit[:12]
+        self.env_tag = f"triadforge/{profile.name}-env:{tag}"
+        self.verifier_tag = f"triadforge/{profile.name}-verifier:{tag}"
+
+    def _image_exists(self, tag: str) -> bool:
+        return subprocess.run([self.docker, "image", "inspect", tag], capture_output=True).returncode == 0
+
+    def _build(self, tag: str, context: Path) -> None:
+        proc = subprocess.run([self.docker, "build", "-q", "-t", tag, str(context)], capture_output=True, text=True)
+        if proc.returncode != 0:
+            raise SandboxError(f"docker build {tag} failed:\n{proc.stderr[-4000:]}")
+
+    def ensure_images(self) -> tuple[str, str]:
+        ctx = image_context(self.profile, task_name="sandbox", score=False)
+        if not self._image_exists(self.env_tag):
+            context = self.workdir / "images" / "env"
+            write_text_lf(context / "Dockerfile", render_template("environment/Dockerfile.j2", ctx))
+            self._build(self.env_tag, context)
+        if not self._image_exists(self.verifier_tag):
+            context = self.workdir / "images" / "verifier"
+            write_text_lf(context / "Dockerfile", render_template("tests/Dockerfile.j2", ctx))
+            write_text_lf(context / "runner.sh", render_template("tests/test.sh.j2", ctx))
+            for name, content in self.adapter.support_files().items():
+                write_text_lf(context / name, content)
+            self._build(self.verifier_tag, context)
+        return self.env_tag, self.verifier_tag
+
+    def run_tests(
+        self,
+        *,
+        patch: str | None,
+        test_files: dict[str, str],
+        overlay: dict[str, str] | None = None,
+        runs: int = 1,
+        extra_shell: str = "",
+    ) -> list[dict[str, str]]:
+        """Apply patch + overlay, add feature tests, run the suite `runs` times; return outcomes per run."""
+        self.ensure_images()
+        results = []
+        for _ in range(runs):
+            run_dir = self.workdir / "runs" / uuid.uuid4().hex[:12]
+            in_dir, out_dir = run_dir / "in", run_dir / "out"
+            in_dir.mkdir(parents=True)
+            out_dir.mkdir(parents=True)
+            if patch:
+                write_text_lf(in_dir / "solution.patch", patch)
+            for rel, content in (overlay or {}).items():
+                write_text_lf(in_dir / "overlay" / rel, content)
+            for rel, content in test_files.items():
+                write_text_lf(in_dir / "feature" / Path(rel).name, content)
+            write_text_lf(
+                in_dir / "prepare.sh",
+                _PREPARE.format(
+                    apply="git apply /in/solution.patch" if patch else "",
+                    overlay="cp -a /in/overlay/. /app/" if overlay else "",
+                    feature="cp /in/feature/*.py /tests/" if test_files else "",
+                    extra=extra_shell,
+                    outcomes=self.adapter.outcomes_path(),
+                ),
+            )
+            proc = subprocess.run(
+                [self.docker, "run", "--rm", "--network", "none",
+                 "-v", f"{in_dir}:/in:ro", "-v", f"{out_dir}:/out", self.verifier_tag, "bash", "/in/prepare.sh"],
+                capture_output=True, text=True, timeout=self.timeout,
+            )
+            if proc.returncode != 0:
+                raise SandboxError(f"sandbox run failed ({proc.returncode}):\n{proc.stderr[-4000:]}")
+            results.append(load_outcomes(out_dir / "outcomes.jsonl"))
+            shutil.rmtree(in_dir, ignore_errors=True)
+        return results

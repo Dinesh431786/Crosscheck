@@ -11,12 +11,15 @@ cd /app
 rm -rf "/app/{{ test_dir }}"
 cp -a /opt/pristine/tests "/app/{{ test_dir }}"
 chmod -R u+w "/app/{{ test_dir }}"
-cp /tests/test_tf_*.py "/app/{{ test_dir }}/"
+if compgen -G "/tests/test_tf_*.py" > /dev/null; then
+  cp /tests/test_tf_*.py "/app/{{ test_dir }}/"
+fi
 
-export PYTHONPATH=/tests TF_REPORT=/logs/verifier/outcomes.jsonl{% for key, value in env.items() %} {{ key }}={{ value }}{% endfor %}
+export PYTHONPATH=/tests TF_REPORT={{ outcomes_path }}{% for key, value in env.items() %} {{ key }}={{ value }}{% endfor %}
 
-python -m pytest -p tf_reportlog -p no:cacheprovider -q "/app/{{ test_dir }}" > /logs/verifier/pytest.log 2>&1
-echo "pytest exit code: $?"
-
+{{ test_command }} > /logs/verifier/pytest.log 2>&1
+echo "test run exit code: $?"
+{% if score %}
 python /tests/compute_reward.py \
-  /logs/verifier/outcomes.jsonl /tests/fail_to_pass.json /tests/pass_to_pass.json /logs/verifier
+  {{ outcomes_path }} /tests/fail_to_pass.json /tests/pass_to_pass.json /logs/verifier
+{% endif %}

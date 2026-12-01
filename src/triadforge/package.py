@@ -11,6 +11,7 @@ import tomli_w
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from triadforge import __version__
+from triadforge.adapters import get_adapter
 from triadforge.models import RepoProfile, TaskBundle
 
 TEMPLATES = Path(str(files("triadforge") / "templates"))
@@ -23,6 +24,33 @@ def _jinja() -> Environment:
         keep_trailing_newline=True,
         autoescape=False,
     )
+
+
+def image_context(profile: RepoProfile, task_name: str, score: bool = True) -> dict:
+    """Template variables shared by the task package and the Docker sandbox."""
+    adapter = get_adapter(profile.adapter)
+    return {
+        "base_image": profile.base_image,
+        "url": profile.url,
+        "tag": profile.tag,
+        "commit": profile.commit,
+        "install_cmds": profile.install_cmds,
+        "test_dir": profile.test_dir,
+        "test_deps": profile.test_deps,
+        "env": profile.env,
+        "task_name": task_name,
+        "test_command": adapter.test_command(profile.test_dir),
+        "outcomes_path": adapter.outcomes_path(),
+        "score": score,
+    }
+
+
+def render_template(name: str, ctx: dict) -> str:
+    return _jinja().get_template(name).render(ctx)
+
+
+def write_text_lf(path: Path, text: str) -> None:
+    _write(path, text)
 
 
 def _write(path: Path, text: str) -> None:
@@ -62,31 +90,20 @@ def write_task(bundle: TaskBundle, profile: RepoProfile, out_root: Path) -> Path
     task_dir = Path(out_root) / f"{profile.name}-{bundle.slug}"
     if task_dir.exists():
         shutil.rmtree(task_dir)
-    env = _jinja()
-    ctx = {
-        "base_image": profile.base_image,
-        "url": profile.url,
-        "tag": profile.tag,
-        "commit": profile.commit,
-        "install_cmds": profile.install_cmds,
-        "test_dir": profile.test_dir,
-        "test_deps": profile.test_deps,
-        "env": profile.env,
-        "task_name": f"{profile.name}-{bundle.slug}",
-    }
+    ctx = image_context(profile, task_name=f"{profile.name}-{bundle.slug}", score=True)
 
     _write(task_dir / "instruction.md", bundle.spec.render())
     _write(task_dir / "task.toml", tomli_w.dumps(task_config(bundle, profile)))
-    _write(task_dir / "environment" / "Dockerfile", env.get_template("environment/Dockerfile.j2").render(ctx))
+    _write(task_dir / "environment" / "Dockerfile", render_template("environment/Dockerfile.j2", ctx))
 
     _write(task_dir / "solution" / "solve.sh", (TEMPLATES / "solution" / "solve.sh").read_text(encoding="utf-8"))
     _write(task_dir / "solution" / "solution.patch", bundle.solution_patch)
 
     tests = task_dir / "tests"
-    _write(tests / "Dockerfile", env.get_template("tests/Dockerfile.j2").render(ctx))
-    _write(tests / "test.sh", env.get_template("tests/test.sh.j2").render(ctx))
-    for helper in ("compute_reward.py", "tf_reportlog.py"):
-        _write(tests / helper, (TEMPLATES / "tests" / helper).read_text(encoding="utf-8"))
+    _write(tests / "Dockerfile", render_template("tests/Dockerfile.j2", ctx))
+    _write(tests / "test.sh", render_template("tests/test.sh.j2", ctx))
+    for name, content in get_adapter(profile.adapter).support_files().items():
+        _write(tests / name, content)
     _write(tests / "fail_to_pass.json", json.dumps(bundle.f2p, indent=2) + "\n")
     _write(tests / "pass_to_pass.json", json.dumps(bundle.p2p, indent=2) + "\n")
     for rel_path, content in bundle.test_files.items():
