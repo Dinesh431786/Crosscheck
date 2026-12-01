@@ -22,3 +22,8 @@ research/
 cache/llm/
 runs/
 .work/
+
+# deck build inputs / scratch
+deck/template/
+deck/.unpacked/
+deck/render/
