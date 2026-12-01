@@ -8,6 +8,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from triadforge.harbor_runner import parse_trial_results
 from triadforge.models import GateResult
 
 
@@ -52,4 +53,6 @@ def check_gate(task_dir: Path, jobs_dir: Path, model: str = "anthropic/claude-op
     if not reports:
         return GateResult("harbor_check", False, None,
                           {"error": f"no report (exit {proc.returncode})", "stderr": proc.stderr[-3000:]})
-    return parse_check_report(reports[-1])
+    result = parse_check_report(reports[-1])
+    result.details["trial_dirs"] = [str(path) for path, _ in parse_trial_results(reports[-1].parent)]
+    return result

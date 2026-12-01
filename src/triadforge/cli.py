@@ -38,6 +38,41 @@ def baseline(
         raise typer.Exit(code=1)
 
 
+@app.command()
+def generate(
+    profile: Annotated[Path, typer.Option(help="Repository profile YAML.")] = Path("profiles/click.yaml"),
+    models: Annotated[Path, typer.Option(help="Model settings YAML.")] = Path("profiles/models.yaml"),
+    seeds: Annotated[Path, typer.Option(help="Issue snapshot JSON.")] = Path("seeds/click-issues.json"),
+    n: Annotated[int, typer.Option("--n", help="Candidates to build.")] = 8,
+    ship: Annotated[int, typer.Option(help="Tasks to ship.")] = 5,
+    run_id: Annotated[str, typer.Option(help="Run id (resumes if it exists).")] = "main",
+    workers: Annotated[int, typer.Option(help="Candidates processed in parallel.")] = 2,
+    llm_seeds: Annotated[int, typer.Option(help="Extra LLM-proposed seeds.")] = 6,
+    replay: Annotated[bool, typer.Option(help="Serve every LLM call from the recorded cache; no live calls.")] = False,
+    workdir: Annotated[Path, typer.Option(help="Scratch directory.")] = Path(".work"),
+    ship_dir: Annotated[Path, typer.Option(help="Where shipped task packages go.")] = Path("tasks"),
+) -> None:
+    """Run the factory end to end: seeds -> specs -> blind roles -> consensus -> gates -> Harbor -> ship."""
+    from triadforge.factory import LiveFactory, load_models
+    from triadforge.llm.client import make_client
+    from triadforge.pipeline import generate as run_generate
+    from triadforge.profile import load_profile
+
+    repo_profile = load_profile(profile)
+    run_dir = Path("runs") / run_id
+    llm = make_client(cache_dir=Path("cache/llm"), ledger_path=workdir / "llm-ledger.jsonl", replay=replay)
+    factory = LiveFactory(
+        repo_profile, workdir, run_dir, llm, models=load_models(models), seeds_path=seeds, ship_dir=ship_dir,
+        repo_slug=repo_profile.url.removeprefix("https://github.com/"), llm_seeds=llm_seeds,
+    )
+    summary = run_generate(factory, run_dir, n_candidates=n, n_ship=ship, workers=workers)
+    typer.echo(f"status={summary.status} shipped={len(summary.shipped)} {summary.shipped}")
+    typer.echo(f"funnel={summary.funnel}")
+    typer.echo(f"cost={summary.cost}")
+    for candidate, reason in sorted(summary.dropped.items()):
+        typer.echo(f"  dropped {candidate}: {reason[:140]}")
+
+
 @app.callback()
 def main(
     version: Annotated[

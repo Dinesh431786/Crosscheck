@@ -59,3 +59,14 @@ def test_harbor_oracle_one(golden_task):
 def test_harbor_oracle_fails_on_bad_patch(golden_task):
     run = run_harbor(golden_task["bad"], "oracle", golden_task["jobs"])
     assert run.rewards != [1.0]
+
+
+def test_parse_agent_usage(tmp_path):
+    from triadforge.harbor_runner import parse_agent_usage
+
+    trial = tmp_path / "t1"
+    trial.mkdir()
+    (trial / "result.json").write_text(json.dumps({"trial_name": "t1", "agent_result": {
+        "n_input_tokens": 26898, "n_output_tokens": 2720, "n_cache_tokens": 19355, "cost_usd": 0.09}}))
+    assert parse_agent_usage(trial) == {"input_tokens": 26898, "output_tokens": 2720, "cache_tokens": 19355}
+    assert parse_agent_usage(tmp_path / "missing") == {"input_tokens": 0, "output_tokens": 0, "cache_tokens": 0}

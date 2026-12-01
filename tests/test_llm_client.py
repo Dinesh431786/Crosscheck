@@ -113,3 +113,11 @@ def test_live_smoke(tmp_path, provider):
         user="What is the capital of France?", schema=schema, effort="low", max_tokens=2000,
     )
     assert "paris" in response.data["capital"].lower()
+
+
+def test_record_external_usage(tmp_path):
+    client = _client(tmp_path, FakeProvider([ProviderResult("x", 1, 1)]))
+    cost = client.record_external(role="agent:implementer", provider="anthropic", model="claude-opus-5-5",
+                                  input_tokens=1_000_000, output_tokens=0, cache_tokens=0)
+    assert cost == pytest.approx(4.0)
+    assert client.spent("anthropic") == pytest.approx(4.0)

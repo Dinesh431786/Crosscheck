@@ -73,6 +73,7 @@ def solver_gate(
     max_turns: int = 80,
 ) -> GateResult:
     rewards: dict[str, float | None] = {}
+    trial_dirs: dict[str, list[str]] = {}
     rulings: list[dict] = []
     for model in models:
         env, kwargs = settings_fn(model) if settings_fn else ({}, {})
@@ -80,8 +81,10 @@ def solver_gate(
                      agent_kwargs={"max_turns": str(max_turns), **kwargs})
         reward = run.rewards[0] if run.rewards else None
         rewards[model] = reward
+        trial_dirs[model] = [str(d) for d in run.trial_dirs]
         if reward is not None and reward < 1.0 and judge_fn is not None:
             rulings.append({"model": model, **judge_fn(model, run)})
     unfair = [r for r in rulings if r["verdict"] == "test_overspecified"]
     return GateResult("solver_panel", not unfair, None,
-                      {"rewards": rewards, "difficulty": difficulty(list(rewards.values())), "rulings": rulings})
+                      {"rewards": rewards, "difficulty": difficulty(list(rewards.values())), "rulings": rulings,
+                       "trial_dirs": trial_dirs})

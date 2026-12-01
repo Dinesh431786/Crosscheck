@@ -38,6 +38,19 @@ def parse_trial_results(root: Path) -> list[tuple[Path, float | None]]:
     return found
 
 
+def parse_agent_usage(trial_dir: Path) -> dict[str, int]:
+    """Token usage the agent reported for one trial (LiteLLM counts; n_input_tokens includes cached)."""
+    usage = {"input_tokens": 0, "output_tokens": 0, "cache_tokens": 0}
+    path = Path(trial_dir) / "result.json"
+    if not path.exists():
+        return usage
+    agent = (json.loads(path.read_text(encoding="utf-8")).get("agent_result") or {})
+    usage["input_tokens"] = int(agent.get("n_input_tokens") or 0)
+    usage["output_tokens"] = int(agent.get("n_output_tokens") or 0)
+    usage["cache_tokens"] = int(agent.get("n_cache_tokens") or 0)
+    return usage
+
+
 def run_harbor(
     task_dir: Path,
     agent: str,

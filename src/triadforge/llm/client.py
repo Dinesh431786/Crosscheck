@@ -70,6 +70,22 @@ class LLMClient:
         with self.ledger_path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(entry) + "\n")
 
+    def record_external(self, *, role: str, provider: str, model: str, input_tokens: int, output_tokens: int,
+                        cache_tokens: int = 0) -> float:
+        """Add spend from calls made outside this client (e.g. Harbor agents) to the ledger.
+        `input_tokens` includes cached tokens, as LiteLLM reports them."""
+        result = ProviderResult("", max(input_tokens - cache_tokens, 0), output_tokens, cache_read_tokens=cache_tokens)
+        cost = cost_usd(provider, model, result)
+        self._record({"ts": time.time(), "provider": provider, "model": model, "role": role, "cost_usd": cost,
+                      "input_tokens": input_tokens, "output_tokens": output_tokens, "cache_read_tokens": cache_tokens,
+                      "external": True})
+        return cost
+
+    def check_budget(self, provider: str) -> None:
+        budget = self.budgets_usd.get(provider, DEFAULT_BUDGET_USD)
+        if self.spent(provider) >= budget:
+            raise BudgetExceeded(f"{provider} spend reached the ${budget:.2f} cap")
+
     # ---- calls --------------------------------------------------------------------------
     def complete(
         self,
