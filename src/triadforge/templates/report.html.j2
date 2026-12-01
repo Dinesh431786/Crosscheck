@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TriadForge factory report</title>
+<style>
+:root { --bg:#ffffff; --fg:#16181d; --muted:#5b6170; --line:#e3e5ea; --card:#f6f7f9; --ok:#1a7f37; --bad:#c62828; --accent:#2f5bd3; }
+@media (prefers-color-scheme: dark) { :root { --bg:#111317; --fg:#e8eaee; --muted:#9aa1ad; --line:#2a2e36; --card:#181b21; --ok:#4ac26b; --bad:#ef6b6b; --accent:#7c9cff; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:1080px; margin:0 auto; padding:28px 16px 64px; }
+h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:19px; margin:36px 0 10px; padding-top:12px; border-top:1px solid var(--line); }
+h3 { font-size:15px; margin:18px 0 6px; } p, li { color:var(--fg); } .muted { color:var(--muted); }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:18px 0; }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; }
+.kpi b { display:block; font-size:22px; } .kpi span { color:var(--muted); font-size:13px; }
+.scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:13.5px; margin:6px 0 14px; }
+th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; } code { font-size:12.5px; }
+.ok { color:var(--ok); font-weight:600; } .bad { color:var(--bad); font-weight:600; }
+pre { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; overflow-x:auto; font-size:12.5px; }
+</style>
+</head>
+<body>
+<main>
+<h1>TriadForge — factory report</h1>
+<p class="muted">Consensus coding-task factory · pallets/click 8.5.1 · run status: <b>{{ status }}</b></p>
+
+<div class="kpis">
+  <div class="kpi"><b>{{ funnel.get('seeds', 0) }}</b><span>seeds considered</span></div>
+  <div class="kpi"><b>{{ funnel.get('novel', 0) }}</b><span>novel feature requests</span></div>
+  <div class="kpi"><b>{{ funnel.get('selected', 0) }}</b><span>diverse candidates built</span></div>
+  <div class="kpi"><b>{{ funnel.get('shipped', 0) }}</b><span>tasks shipped</span></div>
+  <div class="kpi"><b>{{ baseline_p2p }}</b><span>regression tests protected</span></div>
+  <div class="kpi"><b>${{ '%.2f' % (cost.get('anthropic', 0) + cost.get('azure', 0)) }}</b><span>model spend</span></div>
+</div>
+
+<h2>1 · Working implementation</h2>
+<p>One command builds tasks end to end; every stage is persisted and resumable, and LLM calls are recorded for replay.
+Each shipped task was run through the organisers' exact Harbor commands three times.</p>
+<pre>uv run triadforge generate --profile profiles/click.yaml --n 8 --ship 5
+uv run triadforge validate tasks/        # no API keys needed
+uv run triadforge report</pre>
+<div class="scroll"><table>
+<tr><th>task</th><th>nop (×3, expect 0.0)</th><th>oracle (×3, expect 1.0)</th></tr>
+{% for t in tasks %}
+<tr><td><code>{{ t.task_name }}</code></td>
+<td class="{{ 'ok' if t.harbor.get('nop') and t.harbor.get('nop')|max == 0.0 else 'bad' }}">{{ t.harbor.get('nop') }}</td>
+<td class="{{ 'ok' if t.harbor.get('oracle') and t.harbor.get('oracle')|min == 1.0 else 'bad' }}">{{ t.harbor.get('oracle') }}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">not run</td></tr>{% endfor %}
+</table></div>
+
+<h2>2 · Accuracy &amp; validation</h2>
+<p>A task ships only if the blind tests fail on the base commit, pass on the blind implementation, keep all
+{{ baseline_p2p }} regression tests green, and survive attacks on the tests themselves.</p>
+<div class="scroll"><table>
+<tr><th>task</th><th>tests (F2P)</th><th>consensus</th>{% for name in ['mutation','semantic_mutants','overfit_probe','leakage'] %}<th>{{ name }}</th>{% endfor %}<th>harbor lint</th><th>harbor check</th><th>key-free re-validation</th></tr>
+{% for t in tasks %}
+<tr><td><code>{{ t.slug }}</code></td><td>{{ t.f2p }}</td>
+<td>{{ t.consensus_rounds }} round(s){% if t.rulings %}<br><span class="muted">{{ t.rulings|join(', ') }}</span>{% endif %}</td>
+{% for name in ['mutation','semantic_mutants','overfit_probe','leakage'] %}
+{% set g = (t.gates|selectattr('gate','equalto',name)|list|first) %}
+<td>{% if g %}<span class="{{ 'ok' if g.passed else 'bad' }}">{{ 'pass' if g.passed else 'FAIL' }}</span>{% if g.score is not none %} · {{ g.score }}{% endif %}{% if name == 'mutation' and g.details %}<br><span class="muted">{{ g.details.get('killed') }}/{{ g.details.get('total') }} killed</span>{% endif %}{% else %}<span class="muted">not run</span>{% endif %}</td>
+{% endfor %}
+<td>{% if t.lint %}<span class="{{ 'ok' if t.lint.passed else 'bad' }}">{{ 'clean' if t.lint.passed else 'findings' }}</span>{% else %}<span class="muted">not run</span>{% endif %}</td>
+<td>{% if t.harbor_check %}{{ t.harbor_check.get('score') }}{% if t.harbor_check.details and t.harbor_check.details.get('failed') %}<br><span class="muted">failed: {{ t.harbor_check.details.failed|join(', ') }}</span>{% endif %}{% else %}<span class="muted">not run</span>{% endif %}</td>
+<td>{% if t.validation %}<span class="{{ 'ok' if t.validation.ok else 'bad' }}">{{ 'ok' if t.validation.ok else 'FAIL' }}</span>{% else %}<span class="muted">not run</span>{% endif %}</td></tr>
+{% endfor %}
+</table></div>
+
+<h2>3 · Meaningful variation</h2>
+<p>Candidates were selected for maximum distance in behaviour space (category × modules × interacting features), and
+variation is re-measured on the finished patches: overlap of changed functions and of specification text.</p>
+<div class="scroll"><table>
+<tr><th>task</th><th>category</th><th>modules</th><th>requirements</th><th>seed</th></tr>
+{% for t in tasks %}<tr><td>{{ t.title }}</td><td>{{ t.category }}</td><td>{{ t.modules|join(', ') }}</td><td>{{ t.requirements }}</td><td class="muted">{{ t.seed }}</td></tr>{% endfor %}
+</table></div>
+<p>Categories covered: {% for c, n in categories.items() %}<b>{{ c }}</b> ({{ n }}){% if not loop.last %}, {% endif %}{% else %}<span class="muted">not run</span>{% endfor %}.
+{% if diversity.get('summary') %} Mean changed-function distance <b>{{ diversity.summary.get('mean_function_distance') }}</b>,
+mean specification distance <b>{{ diversity.summary.get('mean_spec_distance') }}</b>, pairs flagged too similar: <b>{{ diversity.summary.get('too_similar') }}</b>.{% endif %}</p>
+{% if diversity.get('pairs') %}
+<div class="scroll"><table><tr><th>pair</th><th>same category</th><th>changed-function overlap</th><th>spec overlap</th></tr>
+{% for pair, v in diversity.pairs.items() %}<tr><td><code>{{ pair }}</code></td><td>{{ v.same_category }}</td><td>{{ v.function_jaccard }}</td><td>{{ v.spec_jaccard }}</td></tr>{% endfor %}
+</table></div>{% endif %}
+
+<h2>4 · Originality &amp; engineering</h2>
+<ul>
+<li><b>Blind, cross-family authoring.</b> The reference implementation (Claude) and the hidden tests (GPT) are written in separate sandboxes from the instruction alone; a task ships only when they agree. Disagreements go to an arbiter whose rulings sharpen the instruction.</li>
+<li><b>Attacks on the tests.</b> Mechanical mutants on the reference's added lines (with a full-suite second pass), GPT-written plausible-but-wrong variants, and a cheater that hard-codes only the instruction's examples.</li>
+<li><b>Real feature requests.</b> Seeds come from open click issues with no linked pull request, plus model proposals, filtered by a novelty judge and symbol checks against the release and upstream <code>main</code>.</li>
+<li><b>Hardening.</b> Pristine regression tests restored before grading, no upstream git history in the agent image, separate no-network verifier, pinned images and dependencies.</li>
+</ul>
+<h3>Funnel and drop reasons</h3>
+<p>{% for reason, n in drop_reasons.items() %}<b>{{ reason }}</b>: {{ n }}{% if not loop.last %} · {% endif %}{% else %}<span class="muted">no drops recorded</span>{% endfor %}</p>
+<div class="scroll"><table><tr><th>candidate</th><th>reason</th></tr>
+{% for c, r in dropped %}<tr><td><code>{{ c }}</code></td><td class="muted">{{ r }}</td></tr>{% endfor %}
+</table></div>
+<h3>Spend by provider and role</h3>
+<div class="scroll"><table><tr><th>provider · role</th><th>USD</th></tr>
+{% for k, v in ledger %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% else %}<tr><td colspan="2" class="muted">not run</td></tr>{% endfor %}
+</table></div>
+<h3>Manual fixes</h3>
+<p>{% if manual_fixes %}{% for f in manual_fixes %}{{ f }}<br>{% endfor %}{% else %}None — every shipped task was produced by the pipeline without hand edits.{% endif %}</p>
+
+<h2>5 · Practical impact</h2>
+<p>Each task is a ready-to-use evaluation and training environment for coding agents. Two agents attempted every
+shipped task from the instruction alone; their results calibrate difficulty and show the tasks separate stronger from weaker runs.</p>
+<div class="scroll"><table><tr><th>task</th><th>difficulty</th>{% for m in (tasks[0].solver_rewards.keys() if tasks else []) %}<th>{{ m }}</th>{% endfor %}</tr>
+{% for t in tasks %}<tr><td>{{ t.slug }}</td><td><b>{{ t.difficulty }}</b></td>{% for m, r in t.solver_rewards.items() %}<td>{{ r }}</td>{% endfor %}</tr>
+{% else %}<tr><td colspan="2" class="muted">not run</td></tr>{% endfor %}
+</table></div>
+
+<h2>Models and tools declared</h2>
+<ul>
+{% for role, model in models.items() if role != 'direct' %}<li>{{ role }}: <code>{{ model }}</code></li>{% endfor %}
+<li>Direct calls: Claude via the Anthropic API{% if models.get('direct') %} (<code>{{ models.direct.anthropic }}</code>){% endif %}; GPT via Azure OpenAI{% if models.get('direct') %} (<code>{{ models.direct.azure }}</code>){% endif %}.</li>
+<li>Harbor 0.25 (task format, nop/oracle, terminus-2 agent, lint, check); Docker; pytest 9.0.2; LiteLLM (inside Harbor).</li>
+<li>Development assistant: Claude Code (not used by the pipeline).</li>
+</ul>
+</main>
+</body>
+</html>

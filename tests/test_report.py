@@ -1,0 +1,66 @@
+import json
+
+import pytest
+
+from tests.conftest import make_golden_bundle
+from triadforge import serial
+from triadforge.package import write_task
+from triadforge.report import collect, render_report, write_dossier
+
+RUBRIC = ["Working implementation", "Accuracy &amp; validation", "Meaningful variation",
+          "Originality &amp; engineering", "Practical impact"]
+
+
+@pytest.fixture
+def run(tmp_path, click_profile):
+    bundle = make_golden_bundle(p2p=["tests/test_basic.py::p"])
+    tasks = tmp_path / "tasks"
+    task_dir = write_task(bundle, click_profile, tasks)
+    run_dir = tmp_path / "runs" / "main"
+    run_dir.mkdir(parents=True)
+    gates = [{"gate": "mutation", "passed": True, "score": 0.9, "details": {"total": 20, "killed": 18}},
+             {"gate": "leakage", "passed": True, "score": 2.0, "details": {}}]
+    quality = [{"gate": "harbor_lint", "passed": True, "score": None, "details": {"findings": []}},
+               {"gate": "solver_panel", "passed": True, "score": None,
+                "details": {"rewards": {"anthropic/claude-opus-5-5": 1.0, "openai/gpt-6.2-sol": 0.5},
+                            "difficulty": "medium", "rulings": []}}]
+    state = {
+        "_run": {"baseline": ["tests/test_basic.py::p"], "selection": ["card-s1"],
+                 "diversity": {"pairs": {}, "too_similar": [], "summary": {"pairs": 0}}},
+        "s1": {"card": serial.card_to(bundle.card), "spec": serial.spec_to(bundle.spec),
+               "consensus": {"status": "agreed", "rounds": 2, "rulings": [{"verdict": "test_wrong", "explanation": "x"}]},
+               "gates": gates, "harbor": {"nop": [0.0, 0.0, 0.0], "oracle": [1.0, 1.0, 1.0]}, "quality": quality,
+               "validated": {"slug": bundle.slug, "task_dir": str(task_dir), "bundle": serial.bundle_to(bundle)}},
+        "s2": {"dropped": "consensus: no agreement after 3 rounds"},
+    }
+    (run_dir / "state.json").write_text(json.dumps(state))
+    (run_dir / "summary.json").write_text(json.dumps({
+        "status": "complete", "shipped": [bundle.slug], "dropped": {"s2": state["s2"]["dropped"]},
+        "funnel": {"seeds": 2, "novel": 2, "selected": 2, "shipped": 1}, "cost": {"anthropic": 3.2, "azure": 1.1}}))
+    return {"run_dir": run_dir, "tasks": tasks, "task_dir": task_dir}
+
+
+def test_report_has_rubric_sections(run, tmp_path):
+    out = tmp_path / "report.html"
+    render_report(collect(run["run_dir"], run["tasks"]), out)
+    html = out.read_text(encoding="utf-8")
+    for heading in RUBRIC:
+        assert heading in html, heading
+    assert "intrange-step" in html and "medium" in html and "test_wrong" in html
+
+
+def test_report_renders_with_partial_run(run, tmp_path):
+    data = collect(run["run_dir"], run["tasks"], validation_dir=tmp_path / "missing", ledger_path=tmp_path / "none")
+    out = tmp_path / "report.html"
+    render_report(data, out)
+    assert "not run" in out.read_text(encoding="utf-8")
+
+
+def test_dossier_written_and_lint_still_clean(run):
+    from harbor.lint.task import lint_task
+
+    data = collect(run["run_dir"], run["tasks"])
+    write_dossier(run["task_dir"], data["tasks"][0])
+    assert (run["task_dir"] / "dossier" / "README.md").exists()
+    assert json.loads((run["task_dir"] / "dossier" / "dossier.json").read_text())["slug"] == "intrange-step"
+    assert list(lint_task(run["task_dir"])) == []

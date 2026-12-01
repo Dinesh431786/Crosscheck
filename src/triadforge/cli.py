@@ -104,6 +104,27 @@ def validate(
         raise typer.Exit(code=1)
 
 
+@app.command()
+def report(
+    run_id: Annotated[str, typer.Option(help="Run id under runs/.")] = "main",
+    tasks_dir: Annotated[Path, typer.Option("--tasks", help="Shipped task packages.")] = Path("tasks"),
+    validation: Annotated[Path, typer.Option(help="Validation reports directory.")] = Path("validation"),
+    models: Annotated[Path, typer.Option(help="Model settings YAML.")] = Path("profiles/models.yaml"),
+    out: Annotated[Path, typer.Option(help="HTML report path.")] = Path("reports/factory-report.html"),
+    workdir: Annotated[Path, typer.Option(help="Scratch directory (cost ledger).")] = Path(".work"),
+) -> None:
+    """Write per-task evidence dossiers and the factory report (no LLM calls)."""
+    from triadforge.report import collect, render_report, write_dossier
+
+    data = collect(Path("runs") / run_id, tasks_dir, validation_dir=validation,
+                   ledger_path=workdir / "llm-ledger.jsonl", models_path=models)
+    for task in data["tasks"]:
+        if (tasks_dir / task["task_name"]).exists():
+            write_dossier(tasks_dir / task["task_name"], task)
+    render_report(data, out)
+    typer.echo(f"report: {out} ({len(data['tasks'])} tasks, status {data['status']})")
+
+
 @app.callback()
 def main(
     version: Annotated[
