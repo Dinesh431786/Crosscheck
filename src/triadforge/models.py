@@ -1,0 +1,105 @@
+"""Core data types shared by every stage."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Literal
+
+Category = Literal[
+    "param_type",
+    "param_attribute",
+    "parsing_rule",
+    "help_output",
+    "env_config",
+    "error_reporting",
+    "introspection",
+    "interaction",
+]
+CATEGORIES: tuple[str, ...] = Category.__args__  # type: ignore[attr-defined]
+
+
+@dataclass(frozen=True)
+class RepoProfile:
+    name: str
+    url: str
+    tag: str
+    commit: str
+    license: str
+    language: str
+    base_image: str
+    install_cmds: list[str]
+    test_dir: str
+    src_roots: list[str]
+    env: dict[str, str]
+    adapter: str = "pytest"
+
+
+@dataclass(frozen=True)
+class Seed:
+    seed_id: str
+    source: Literal["issue", "llm"]
+    title: str
+    body: str
+    url: str | None = None
+    issue_number: int | None = None
+
+
+@dataclass(frozen=True)
+class FeatureCard:
+    card_id: str
+    seed_id: str
+    title: str
+    summary: str
+    category: Category
+    modules: frozenset[str]
+    interacts_with: frozenset[str]
+    size: Literal["S", "M", "L"]
+
+
+@dataclass(frozen=True)
+class Requirement:
+    rid: str
+    text: str
+
+
+@dataclass
+class SpecDoc:
+    slug: str
+    title: str
+    context: str
+    requirements: list[Requirement]
+    interface: str
+    examples: str
+    out_of_scope: str
+
+    def render(self) -> str:
+        """Render the agent-facing instruction.md."""
+        reqs = "\n".join(f"{r.rid}. {r.text}" for r in self.requirements)
+        return (
+            f"# {self.title}\n\n"
+            f"## Context\n\n{self.context.strip()}\n\n"
+            f"## Requirements\n\n{reqs}\n\n"
+            f"## Interface\n\n{self.interface.strip()}\n\n"
+            f"## Examples (normative)\n\n{self.examples.strip()}\n\n"
+            f"## Out of scope\n\n{self.out_of_scope.strip()}\n"
+        )
+
+
+@dataclass
+class TaskBundle:
+    slug: str
+    card: FeatureCard
+    spec: SpecDoc
+    solution_patch: str
+    test_files: dict[str, str]
+    f2p: list[str]
+    p2p: list[str]
+    metadata: dict = field(default_factory=dict)
+
+
+@dataclass
+class GateResult:
+    gate: str
+    passed: bool
+    score: float | None = None
+    details: dict = field(default_factory=dict)

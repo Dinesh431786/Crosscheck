@@ -1,0 +1,18 @@
+# Repository profile: pallets/click at release 8.5.1
+name: click
+url: https://github.com/pallets/click
+tag: "8.5.1"
+commit: cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+license: BSD-3-Clause
+language: python
+base_image: python:3.12-slim
+install_cmds:
+  - pip install -e .
+test_dir: tests
+src_roots:
+  - src/click
+adapter: pytest
+env:
+  COLUMNS: "80"
+  TERM: dumb
+  PYTHONHASHSEED: "0"
