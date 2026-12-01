@@ -1,3 +1,0 @@
-{"ts": 1796140716.4720984, "provider": "anthropic", "model": "claude-opus-5-5", "role": "novelty_judge", "cost_usd": 0.070673, "input_tokens": 377, "output_tokens": 499, "cache_read_tokens": 0, "stop_reason": "end_turn"}
-{"ts": 1796140720.4462414, "provider": "anthropic", "model": "claude-opus-5-5", "role": "card_classifier", "cost_usd": 0.065913, "input_tokens": 377, "output_tokens": 244, "cache_read_tokens": 0, "stop_reason": "end_turn"}
-{"ts": 1796140753.6717238, "provider": "anthropic", "model": "claude-opus-5-5", "role": "spec_author", "cost_usd": 0.855666, "input_tokens": 639, "output_tokens": 3445, "cache_read_tokens": 0, "stop_reason": "end_turn"}
