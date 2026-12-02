@@ -25,7 +25,7 @@ CrossCheck treats each of these as something to **measure and gate**, not assume
 | Seeds from real open issues with no linked PR, plus LLM proposals | LLM-only ideas; removing existing features | Realism and no contamination: features must not exist at 8.5.1 or on upstream `main`, and public PR code is likely training data. |
 | Planned and measured variation | prompt for "different" tasks | Variation is the hardest property to get and the easiest to fake; changed-function overlap on real patches is hard to fake. |
 | Harbor as both output format and sandbox | custom Docker agent loop | Reuses Harbor's isolation, agent integrations and trial records; the same tool the judges use. |
-| Separate verifier image, pristine regression tests, single-commit repo, non-root agent, no network for grading | Harbor's shared-verifier default | Anti-cheating: the agent cannot see upstream history, tests or solution, cannot edit the regression suite, and grading is hermetic. Passes `harbor lint` default rules. |
+| Separate verifier image, pristine regression tests, single-commit repo, non-root agent, no network for grading | Harbor's shared-verifier default | Anti-cheating: the agent cannot see upstream history, tests or solution, cannot edit the regression suite, and grading is hermetic. pytest runs as `python -P -m pytest -c <pristine config> --rootdir=/app --confcutdir=/app/tests`, so files an agent leaves in `/app` (a `pytest.py`, a plugin of the same name as ours, a root `conftest.py`, a `pytest.ini`) are never loaded. Passes `harbor lint` default rules. |
 | Persisted stage manifest + recorded LLM calls + key-free validation | one-shot script | Repeatability: interrupted runs resume, shipped tasks re-validate without API keys, and generation can be replayed from the record. |
 
 ## 3. Assumptions
@@ -101,6 +101,21 @@ factory fixed with tests, and the run resumed from its manifest):
 - **Fixed batch.** With three of eight candidates dropped, the run could no longer reach five tasks. The
   pipeline now tops up from unused feature cards.
 
+A self-review after the run found five more problems, each fixed with a test that failed first:
+
+- **Reward hacking (critical).** The grader ran `python -m pytest` from `/app`, which puts `/app` first on
+  `sys.path` and lets pytest read a root `conftest.py` or `pytest.ini`. An agent could shadow pytest or the
+  outcome plugin, or rewrite failing reports, and collect 1.0. Four attack tests (root conftest, shadow
+  `pytest.py`, shadow plugin, `pytest.ini` loading a planted plugin) forged results on the old grader and fail
+  to on the new one.
+- **One broken candidate stopped the run**, and a resume crashed again on the same candidate. Unexpected
+  errors now drop that candidate with the error as the reason.
+- **A hanging test** (an infinite-loop mutant, say) stalled the run for 30 minutes and left its container
+  running. Test runs are now time-limited inside the container, like Harbor's verifier.
+- **Funnel counts were per invocation**, so they were wrong after a resume. They are now read from the run
+  record, judged under the current rules.
+- **Concurrent cost-ledger writes lost lines** (34 of 1,600 in a test); ledger access is now locked.
+
 ## 9. Name
 
 The project was renamed from TriadForge to CrossCheck on 2026-12-01, during the main run. Logs in
@@ -110,6 +125,7 @@ The project was renamed from TriadForge to CrossCheck on 2026-12-01, during the 
 
 - Agent runs are not replayable call-by-call; `--replay` re-uses recorded stage outputs and LLM responses.
 - The solver panel uses one attempt per model, so difficulty labels are coarse.
+- The grader's `python -P` needs Python 3.11 or newer in the verifier image (click's image uses 3.12).
 - `harbor check` is not part of the pipeline. In Harbor 0.25 its evaluator trial (terminus-2 agent) finishes
   but then fails with `DownloadVerifierDirError` on every task, also with a pre-created `/logs`; its default
   agent is Claude Code, which this pipeline does not use. The solver panel and its unfair-test judge cover

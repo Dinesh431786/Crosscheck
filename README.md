@@ -82,6 +82,7 @@ Each shipped task in `tasks/` passed all of these, and its evidence is in `tasks
 | Blind consensus | tests written from the spec alone pass on an implementation written from the spec alone |
 | Fail-to-pass on base | every feature test fails on the unmodified repository (nop → 0.0) |
 | Regression protection | all existing tests stay green; they are restored from a read-only pristine copy before grading, so an agent cannot delete or skip them |
+| Tamper-proof grading | pytest runs with `python -P`, the repository's pristine pytest config and `--confcutdir` at the restored tests, so a `pytest.py`, outcome plugin, `conftest.py` or `pytest.ini` that an agent leaves in the repository cannot forge a result (four attack tests) |
 | Mechanical mutation | deliberately broken versions of the reference's new lines are caught (≥ 80%, equivalent mutants excluded) |
 | Semantic mutants | GPT-written plausible-but-wrong implementations are all caught |
 | Overfit probe | an implementation that hard-codes only the instruction's examples fails at least half of the feature tests, so it can earn at most half the reward |
@@ -113,7 +114,8 @@ functions.
 - **Grounded realism**: seeds are real open click issues with no linked pull request (74 open, 40 dropped
   for an existing PR), plus model proposals, all checked against 8.5.1 *and* upstream `main`.
 - **Hardened packages**: single-commit repository with no upstream history, non-root agent, separate
-  no-network verifier image with pinned pytest, pristine regression tests, content-hashed images.
+  no-network verifier image with pinned pytest, pristine regression tests and pytest config, a grader that
+  ignores files an agent plants in the repository, time-limited test runs, content-hashed images.
 - **Repeatable**: resumable stage manifest, recorded LLM calls, key-free validation, a factory container.
 - **Reusable**: everything repository-specific lives in `profiles/click.yaml` and a small test-runner
   adapter (`src/crosscheck/adapters/`).

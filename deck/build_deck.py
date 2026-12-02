@@ -35,6 +35,7 @@ BLUE_T, ORANGE_T = RGBColor(0xE6, 0xF0, 0xF9), RGBColor(0xFB, 0xEF, 0xE4)
 INK, MUTED, WHITE = RGBColor(0x1F, 0x1F, 0x1F), RGBColor(0x5A, 0x5F, 0x66), RGBColor(0xFF, 0xFF, 0xFF)
 TINT, GREY_T, LINE = RGBColor(0xF3, 0xF5, 0xF8), RGBColor(0xEC, 0xEE, 0xF1), RGBColor(0xC9, 0xD0, 0xD8)
 GREEN = RGBColor(0x2E, 0x7D, 0x32)
+GREEN_T, RED_T = RGBColor(0x8F, 0xD1, 0x9E), RGBColor(0xF2, 0x8B, 0x82)  # console text
 HEAD, BODY, MONO = "League Spartan Medium", "League Spartan", "Courier New"
 HEADING_Y = 0.72
 # The organisers' mandatory template (public Google Slides link), exported as .pptx; not committed.
@@ -377,43 +378,30 @@ def slide_flow(slide, n):
              name=f"Legend label {lab}")
 
 
-def slide_mock(slide, n, shot: Path | None):
+def slide_real_output(slide, console: Path, shot: Path):
+    """Optional template slide: real output only -- the verbatim console output of `crosscheck validate`
+    on the shipped tasks (saved by scripts/finish_run.sh) and a screenshot of the generated report."""
     keep_heading(text_shapes(slide)[0])
-    f, tasks = n["funnel"], n["tasks"]
-    lines = [
-        ("$ crosscheck generate --n 8 --ship 5", WHITE),
-        (f"  seeds {f.get('seeds', 0)} · novel {f.get('novel', 0)} · selected {f.get('selected', 0)}",
-         LINE),
-        (f"  agreed {f.get('consensus_agreed', 0)} · gates {f.get('gates_passed', 0)} · "
-         f"harbor {f.get('harbor_validated', 0)}", LINE),
-        (f"  shipped {n['shipped']} -> tasks/", RGBColor(0x8F, 0xD1, 0x9E)),
-        ("", LINE),
-        ("$ crosscheck validate tasks/   # no keys", WHITE),
-    ]
-    for t in tasks[:5]:
-        name = t["slug"][:30]
-        lines.append((f"  {name:<30} 0.0x3 1.0x3 ok", RGBColor(0x8F, 0xD1, 0x9E)))
-    lines += [("", LINE), ("$ crosscheck report", WHITE), ("  -> reports/factory-report.html", LINE)]
-    term = box(slide, 0.4, 1.3, 4.5, 3.75, fill=INK, name="Terminal mock", radius=0.08)
+    lines = console.read_text(encoding="utf-8").splitlines()
+    colours = [GREEN_T if line.startswith("OK ") else RED_T if line.startswith("FAIL") else
+               WHITE if line.startswith("$") else LINE for line in lines]
+    height = 0.32 + 0.155 * len(lines)
+    term = box(slide, 0.4, 1.2, 9.2, height, fill=INK, name="Console output", radius=0.06)
     term.text_frame.text = ""
-    text(slide, 0.6, 1.48, 4.2, 3.5, [[(t, {"color": c})] for t, c in lines], size=9, font=MONO,
-         name="Terminal text")
-    text(slide, 0.4, 5.1, 4.5, 0.25, "Command-line factory: generate, validate, report", size=9.5, color=MUTED,
-         name="Terminal caption")
-    if shot and shot.exists():
-        pic = slide.shapes.add_picture(str(shot), Inches(5.1), Inches(1.3), width=Inches(4.5))
-        if pic.height > Inches(3.75):
-            pic.height = Inches(3.75)
-            pic.crop_bottom = 0
-        pic.name = "Report screenshot"
-        frame = box(slide, 5.1, 1.3, 4.5, pic.height / 914400, fill=None, line=LINE, shape=MSO_SHAPE.RECTANGLE,
-                    name="Report frame")
-        frame.text_frame.text = ""
-    else:
-        box(slide, 5.1, 1.3, 4.5, 3.75, fill=TINT, line=LINE, name="Report placeholder",
-            paras=[[("factory-report.html", {"bold": True})]], size=12)
-    text(slide, 5.1, 5.1, 4.5, 0.25, "Evidence report: funnel, gates, diversity, solver panel, cost", size=9.5,
-         color=MUTED, name="Report caption")
+    text(slide, 0.55, 1.33, 8.95, height - 0.2, [[(line, {"color": c})] for line, c in zip(lines, colours)],
+         size=7.5, font=MONO, name="Console text")
+    pic_top = 1.2 + height + 0.3
+    pic = slide.shapes.add_picture(str(shot), Inches(0.4), Inches(pic_top), width=Inches(9.2))
+    room = Inches(5.05 - pic_top)
+    if pic.height > room:  # keep the top of the report (funnel and gates); crop the rest
+        pic.crop_bottom = 1 - room / pic.height
+        pic.height = room
+    pic.name = "Report screenshot"
+    frame = box(slide, 0.4, pic_top, 9.2, pic.height / 914400, fill=None, line=LINE, shape=MSO_SHAPE.RECTANGLE,
+                name="Report frame")
+    frame.text_frame.text = ""
+    text(slide, 0.4, 5.1, 9.2, 0.25, "Real output, not a mock-up: `crosscheck validate` on the shipped tasks (no API "
+         "keys) and the generated evidence report", size=9, color=MUTED, name="Real output caption")
 
 
 def slide_architecture(slide, n):
@@ -628,12 +616,16 @@ def main() -> None:
     ap.add_argument("--validation", default=str(ROOT / "validation"))
     ap.add_argument("--ledger", default=None)
     ap.add_argument("--shot", default=str(ROOT / "deck/assets/report.png"))
+    ap.add_argument("--console", default=str(ROOT / "evidence/validate-output.txt"))
     ap.add_argument("--leader", required=True)
     ap.add_argument("--out", default=str(ROOT / "deck/CrossCheck-deck.pptx"))
     args = ap.parse_args()
 
     if not Path(args.template).exists():
         sys.exit(f"template missing: curl -L -o {args.template} {TEMPLATE_URL}")
+    for real, how in ((args.console, "run scripts/finish_run.sh"), (args.shot, "screenshot reports/factory-report.html")):
+        if not Path(real).exists():
+            sys.exit(f"{real} missing ({how}); the deck shows real output only")
     data = collect(Path(args.run), Path(args.tasks), Path(args.validation),
                    Path(args.ledger) if args.ledger else None)
     if not data["tasks"]:
@@ -646,7 +638,7 @@ def main() -> None:
     slide_opportunity(s[2], n)
     slide_features(s[3], n)
     slide_flow(s[4], n)
-    slide_mock(s[5], n, Path(args.shot))
+    slide_real_output(s[5], Path(args.console), Path(args.shot))
     slide_architecture(s[6], n)
     slide_tech(s[7], n)
     slide_cost(s[8], n)

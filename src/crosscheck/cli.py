@@ -129,6 +129,18 @@ def report(
         typer.echo(f"readme: {readme} {'updated' if updated else 'has no RESULTS markers; unchanged'}")
 
 
+@app.command()
+def reprice(
+    ledger: Annotated[Path, typer.Argument(help="Cost ledger (JSON lines).")] = Path(".work/llm-ledger.jsonl"),
+) -> None:
+    """Recompute every recorded cost with the current price table (no LLM calls); the first recorded
+    figure stays in each entry as cost_usd_recorded."""
+    from crosscheck.llm.client import reprice_ledger
+
+    before, after = reprice_ledger(ledger)
+    typer.echo(f"{ledger}: ${before:.2f} -> ${after:.2f}")
+
+
 @app.callback()
 def main(
     version: Annotated[
