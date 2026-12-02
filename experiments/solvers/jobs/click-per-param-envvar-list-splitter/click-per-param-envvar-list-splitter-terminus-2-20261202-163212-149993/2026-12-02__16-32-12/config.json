@@ -1,0 +1,22 @@
+{
+    "job_name": "2026-12-02__16-32-12",
+    "jobs_dir": "experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163212-149993",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "terminus-2",
+            "model_name": "anthropic/claude-sonnet-5-5",
+            "kwargs": {
+                "max_turns": 80
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-per-param-envvar-list-splitter"
+        }
+    ]
+}

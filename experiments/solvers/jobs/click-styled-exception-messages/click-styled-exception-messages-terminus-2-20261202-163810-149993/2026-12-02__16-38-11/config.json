@@ -1,0 +1,22 @@
+{
+    "job_name": "2026-12-02__16-38-11",
+    "jobs_dir": "experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163810-149993",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "terminus-2",
+            "model_name": "anthropic/claude-sonnet-5-5",
+            "kwargs": {
+                "max_turns": 80
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-styled-exception-messages"
+        }
+    ]
+}

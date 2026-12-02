@@ -1,0 +1,970 @@
+[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ clear
+[?2004l[H[J[3J[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ cd /app && ls -la && find . -name exceptions.py -path '*click*' | head
+[?2004ltotal 396
+drwxr-xr-x 1 agent agent   4096 Dec  1 18:24 [0m[01;34m.[0m
+drwxr-xr-x 1 root  root    4096 Dec  2 16:39 [01;34m..[0m
+drwxr-xr-x 1 agent agent   4096 Dec  1 18:24 [01;34m.devcontainer[0m
+-rw-r--r-- 1 agent agent    233 Dec  1 18:24 .editorconfig
+drwxr-xr-x 1 agent agent   4096 Dec  1 18:24 [01;34m.git[0m
+drwxr-xr-x 1 agent agent   4096 Dec  1 18:24 [01;34m.github[0m
+-rw-r--r-- 1 agent agent     81 Dec  1 18:24 .gitignore
+-rw-r--r-- 1 agent agent    925 Dec  1 18:24 .pre-commit-config.yaml
+-rw-r--r-- 1 agent agent    504 Dec  1 18:24 .readthedocs.yaml
+-rw-r--r-- 1 agent agent  72227 Dec  1 18:24 CHANGES.md
+-rw-r--r-- 1 agent agent   1475 Dec  1 18:24 LICENSE.txt
+-rw-r--r-- 1 agent agent   1778 Dec  1 18:24 README.md
+drwxr-xr-x 1 agent agent   4096 Dec  1 18:24 [01;34mdocs[0m
+drwxr-xr-x 1 agent agent   4096 Dec  1 18:24 [01;34mexamples[0m
+-rw-r--r-- 1 agent agent   5320 Dec  1 18:24 pyproject.toml
+drwxr-xr-x 1 agent agent   4096 Dec  1 18:24 [01;34msrc[0m
+drwxr-xr-x 1 agent agent   4096 Dec  1 18:24 [01;34mtests[0m
+-rw-r--r-- 1 agent agent 258435 Dec  1 18:24 uv.lock
+./src/click/exceptions.py
+[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ cat src/click/exceptions.py
+[?2004lfrom __future__ import annotations
+
+import collections.abc as cabc
+import typing as t
+from gettext import gettext as _
+from gettext import ngettext
+
+from ._compat import get_text_stderr
+from .globals import resolve_color_default
+from .utils import echo
+from .utils import format_filename
+
+if t.TYPE_CHECKING:
+    from .core import Command
+    from .core import Context
+    from .core import Parameter
+
+
+def _join_param_hints(param_hint: cabc.Sequence[str] | str | None) -> str | None:
+    if param_hint is not None and not isinstance(param_hint, str):
+        return " / ".join(repr(x) for x in param_hint)
+
+    return param_hint
+
+
+def _format_possibilities(possibilities: list[str]) -> str:
+    possibility_str = ", ".join(repr(p) for p in sorted(possibilities))
+    return ngettext(
+        "Did you mean {possibility}?",
+        "(Did you mean one of: {possibilities}?)",
+        len(possibilities),
+    ).format(possibility=possibility_str, possibilities=possibility_str)
+
+
+class ClickException(Exception):
+    """An exception that Click can handle and show to the user."""
+
+    #: The exit code for this exception.
+    exit_code: t.ClassVar[int] = 1
+
+    show_color: t.Final[bool | None]
+    message: t.Final[str]
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message)
+        # The context will be removed by the time we print the message, so cache
+        # the color settings here to be used later on (in `show`)
+        self.show_color = resolve_color_default()
+        self.message = message
+
+    def format_message(self) -> str:
+        return self.message
+
+    def __str__(self) -> str:
+        return self.message
+
+    def show(self, file: t.IO[t.Any] | None = None) -> None:
+        if file is None:
+            file = get_text_stderr()
+
+        echo(
+            _("Error: {message}").format(message=self.format_message()),
+            file=file,
+            color=self.show_color,
+        )
+
+
+class UsageError(ClickException):
+    """An internal exception that signals a usage error.  This typically
+    aborts any further handling.
+
+    :param message: the error message to display.
+    :param ctx: optionally the context that caused this error.  Click will
+                fill in the context automatically in some situations.
+    """
+
+    exit_code: t.ClassVar[int] = 2
+
+    ctx: Context | None
+    cmd: t.Final[Command | None]
+
+    def __init__(self, message: str, ctx: Context | None = None) -> None:
+        super().__init__(message)
+        self.ctx = ctx
+        self.cmd = self.ctx.command if self.ctx else None
+
+    def show(self, file: t.IO[t.Any] | None = None) -> None:
+        if file is None:
+            file = get_text_stderr()
+        color = None
+        hint = ""
+        if (
+            self.ctx is not None
+            and self.ctx.command.get_help_option(self.ctx) is not None
+        ):
+            help_names = self.ctx.command.get_help_option_names(self.ctx)
+            # Pick the longest name (like ``--help`` over ``-h``) for
+            # readability in error messages.
+            hint = _("Try '{command} {option}' for help.").format(
+                command=self.ctx.command_path,
+                option=max(help_names, key=len),
+            )
+            hint = f"{hint}\n"
+        if self.ctx is not None:
+            color = self.ctx.color
+            echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
+        echo(
+            _("Error: {message}").format(message=self.format_message()),
+            file=file,
+            color=color,
+        )
+
+
+class BadParameter(UsageError):
+    """An exception that formats out a standardized error message for a
+    bad parameter.  This is useful when thrown from a callback or type as
+    Click will attach contextual information to it (for instance, which
+    parameter it is).
+
+    .. versionadded:: 2.0
+
+    :param param: the parameter object that caused this error.  This can
+                  be left out, and Click will attach this info itself
+                  if possible.
+    :param param_hint: a string that shows up as parameter name.  This
+                       can be used as alternative to `param` in cases
+                       where custom validation should happen.  If it is
+                       a string it's used as such, if it's a list then
+                       each item is quoted and separated.
+    """
+
+    param: Parameter | None
+    param_hint: cabc.Sequence[str] | str | None
+
+    def __init__(
+        self,
+        message: str,
+        ctx: Context | None = None,
+        param: Parameter | None = None,
+        param_hint: cabc.Sequence[str] | str | None = None,
+    ) -> None:
+        super().__init__(message, ctx)
+        self.param = param
+        self.param_hint = param_hint
+
+    def format_message(self) -> str:
+        if self.param_hint is not None:
+            param_hint = self.param_hint
+        elif self.param is not None:
+            param_hint = self.param.get_error_hint(self.ctx)
+        else:
+            return _("Invalid value: {message}").format(message=self.message)
+
+        return _("Invalid value for {param_hint}: {message}").format(
+            param_hint=_join_param_hints(param_hint), message=self.message
+        )
+
+
+class MissingParameter(BadParameter):
+    """Raised if click required an option or argument but it was not
+    provided when invoking the script.
+
+    .. versionadded:: 4.0
+
+    :param param_type: a string that indicates the type of the parameter.
+                       The default is to inherit the parameter type from
+                       the given `param`.  Valid values are ``'parameter'``,
+                       ``'option'`` or ``'argument'``.
+    """
+
+    param_type: t.Final[str | None]
+
+    def __init__(
+        self,
+        message: str | None = None,
+        ctx: Context | None = None,
+        param: Parameter | None = None,
+        param_hint: cabc.Sequence[str] | str | None = None,
+        param_type: str | None = None,
+    ) -> None:
+        super().__init__(message or "", ctx, param, param_hint)
+        self.param_type = param_type
+
+    def format_message(self) -> str:
+        if self.param_hint is not None:
+            param_hint: cabc.Sequence[str] | str | None = self.param_hint
+        elif self.param is not None:
+            param_hint = self.param.get_error_hint(self.ctx)
+        else:
+            param_hint = None
+
+        param_hint = _join_param_hints(param_hint)
+        param_hint = f" {param_hint}" if param_hint else ""
+
+        param_type = self.param_type
+        if param_type is None and self.param is not None:
+            param_type = self.param.param_type_name
+
+        msg = self.message
+        if self.param is not None:
+            msg_extra = self.param.type.get_missing_message(
+                param=self.param, ctx=self.ctx
+            )
+            if msg_extra:
+                if msg:
+                    msg += f". {msg_extra}"
+                else:
+                    msg = msg_extra
+
+        msg = f" {msg}" if msg else ""
+
+        # Translate param_type for known types.
+        if param_type == "argument":
+            missing = _("Missing argument")
+        elif param_type == "option":
+            missing = _("Missing option")
+        elif param_type == "parameter":
+            missing = _("Missing parameter")
+        else:
+            missing = _("Missing {param_type}").format(param_type=param_type)
+
+        return f"{missing}{param_hint}.{msg}"
+
+    def __str__(self) -> str:
+        if not self.message:
+            param_name = self.param.name if self.param else None
+            return _("Missing parameter: {param_name}").format(param_name=param_name)
+        else:
+            return self.message
+
+
+class NoSuchOption(UsageError):
+    """Raised if Click attempted to handle an option that does not exist.
+
+    .. versionadded:: 4.0
+    """
+
+    option_name: t.Final[str]
+    possibilities: t.Final[list[str] | None]
+
+    def __init__(
+        self,
+        option_name: str,
+        message: str | None = None,
+        possibilities: cabc.Iterable[str] | None = None,
+        ctx: Context | None = None,
+    ) -> None:
+        if message is None:
+            message = _("No such option {name!r}.").format(name=option_name)
+
+        super().__init__(message, ctx)
+        self.option_name = option_name
+
+        if possibilities:
+            from difflib import get_close_matches
+
+            possibilities_ = get_close_matches(option_name, possibilities)
+        else:
+            possibilities_ = None
+        self.possibilities = possibilities_
+
+    def format_message(self) -> str:
+        if not self.possibilities:
+            return self.message
+        return f"{self.message} {_format_possibilities(self.possibilities)}"
+
+
+class NoSuchCommand(UsageError):
+    """Raised if Click attempted to handle a command that does not exist.
+
+    .. versionadded:: 8.4.0
+    """
+
+    command_name: t.Final[str]
+    possibilities: t.Final[list[str] | None]
+
+    def __init__(
+        self,
+        command_name: str,
+        message: str | None = None,
+        possibilities: cabc.Iterable[str] | None = None,
+        ctx: Context | None = None,
+    ) -> None:
+        if message is None:
+            message = _("No such command {name!r}.").format(name=command_name)
+
+        super().__init__(message, ctx)
+        self.command_name = command_name
+
+        if possibilities:
+            from difflib import get_close_matches
+
+            possibilities_ = get_close_matches(command_name, possibilities)
+        else:
+            possibilities_ = None
+        self.possibilities = possibilities_
+
+    def format_message(self) -> str:
+        if not self.possibilities:
+            return self.message
+        return f"{self.message} {_format_possibilities(self.possibilities)}"
+
+
+class BadOptionUsage(UsageError):
+    """Raised if an option is generally supplied but the use of the option
+    was incorrect.  This is for instance raised if the number of arguments
+    for an option is not correct.
+
+    .. versionadded:: 4.0
+
+    :param option_name: the name of the option being used incorrectly.
+    """
+
+    option_name: t.Final[str]
+
+    def __init__(
+        self, option_name: str, message: str, ctx: Context | None = None
+    ) -> None:
+        super().__init__(message, ctx)
+        self.option_name = option_name
+
+
+class BadArgumentUsage(UsageError):
+    """Raised if an argument is generally supplied but the use of the argument
+    was incorrect.  This is for instance raised if the number of values
+    for an argument is not correct.
+
+    .. versionadded:: 6.0
+    """
+
+
+class NoArgsIsHelpError(UsageError):
+    ctx: Context
+
+    def __init__(self, ctx: Context) -> None:
+        super().__init__(ctx.get_help(), ctx=ctx)
+
+    def show(self, file: t.IO[t.Any] | None = None) -> None:
+        echo(self.format_message(), file=file, err=True, color=self.ctx.color)
+
+
+class FileError(ClickException):
+    """Raised if a file cannot be opened."""
+
+    ui_filename: t.Final[str]
+    filename: t.Final[str]
+
+    def __init__(self, filename: str, hint: str | None = None) -> None:
+        if hint is None:
+            hint = _("unknown error")
+
+        super().__init__(hint)
+        self.ui_filename = format_filename(filename)
+        self.filename = filename
+
+    def format_message(self) -> str:
+        return _("Could not open file {filename!r}: {message}").format(
+            filename=self.ui_filename, message=self.message
+        )
+
+
+class Abort(RuntimeError):
+    """An internal signalling exception that signals Click to abort."""
+
+
+class Exit(RuntimeError):
+    """An exception that indicates that the application should exit with some
+    status code.
+
+    :param code: the status code to exit with.
+    """
+
+    __slots__ = ("exit_code",)
+
+    exit_code: t.Final[int]
+
+    def __init__(self, code: int = 0) -> None:
+        self.exit_code = code
+[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ cat > /tmp/patch_err.py << 'EOF'
+[?2004l[?2004h> p = 'src/click/exceptions.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> 
+[?2004l[?2004h> s = s.replace('from .utils import echo\n', 'from .utils import echo\nfrom .utils import style\n', 1)
+[?2004l[?2004h> assert 'from .utils import style' in s
+[?2004l[?2004h> 
+[?2004l[?2004h> old_attr = '''    exit_code: t.ClassVar[int] = 1
+[?2004l[?2004h> 
+[?2004l[?2004h>     show_color'''
+[?2004l[?2004h> new_attr = '''    exit_code: t.ClassVar[int] = 1
+[?2004l[?2004h> 
+[?2004l[?2004h>     #: Optional mapping of keyword arguments passed to ``click.style`` when
+[?2004l[?2004h>     #: rendering the ``Error: ...`` line. ``None`` means unstyled.
+[?2004l[?2004h>     error_style: cabc.Mapping[str, t.Any] | None = None
+[?2004l[?2004h> 
+[?2004l[?2004h>     show_color'''
+[?2004l[?2004h> assert s.count(old_attr) == 1
+[?2004l[?2004h> s = s.replace(old_attr, new_attr)
+[?2004l[?2004h> 
+[?2004l[?2004h> old1 = '''        echo(\n            _("Error: {message}").format(message=self.format_message()),\n            file=file,\n            color=self.show_color,\n        )\n'''
+[?2004l[?2004h> new1 = '''        line = _("Error: {message}").format(message=self.format_message())\n        if self.error_style:\n            line = style(line, **self.error_style)\n        echo(line, file=file, color=self.show_color)\n'''
+[?2004l[?2004h> assert s.count(old1) == 1, s.count(old1)
+[?2004l[?2004h> s = s.replace(old1, new1)
+[?2004l[?2004h> 
+[?2004l[?2004h> old2 = '''        echo(\n            _("Error: {message}").format(message=self.format_message()),\n            file=file,\n            color=color,\n        )\n'''
+[?2004l[?2004h> new2 = '''        line = _("Error: {message}").format(message=self.format_message())\n        if self.error_style:\n            line = style(line, **self.error_style)\n        echo(line, file=file, color=color)\n'''
+[?2004l[?2004h> assert s.count(old2) == 1, s.count(old2)
+[?2004l[?2004h> s = s.replace(old2, new2)
+[?2004l[?2004h> 
+[?2004l[?2004h> open(p, 'w').write(s)
+[?2004l[?2004h> print('patched')
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ python3 /tmp/patch_err.py && git diff --stat
+[?2004lpatched
+[?1h= src/click/exceptions.py | 23 [32m+++++++++++++[m[31m----------[m[m
+ 1 file changed, 13 insertions(+), 10 deletions(-)[m
+[K[?1l>[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ cat > /tmp/check_err.py << 'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> 
+[?2004l[?2004h> class RedError(click.ClickException):
+[?2004l[?2004h>     error_style = {'fg': 'red', 'bold': True}
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> def cli():
+[?2004l[?2004h>     raise RedError('bad')
+[?2004l[?2004h> 
+[?2004l[?2004h> r = CliRunner().invoke(cli, color=True)
+[?2004l[?2004h> print(repr(r.stderr), r.exit_code)
+[?2004l[?2004h> assert r.stderr == '\x1b[31m\x1b[1mError: bad\x1b[0m\n'
+[?2004l[?2004h> assert r.exit_code == 1
+[?2004l[?2004h> assert CliRunner().invoke(cli).stderr == 'Error: bad\n'
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> def cli2():
+[?2004l[?2004h>     pass
+[?2004l[?2004h> 
+[?2004l[?2004h> click.UsageError.error_style = {'fg': 'red'}
+[?2004l[?2004h> r = CliRunner().invoke(cli2, ['--x'], color=True)
+[?2004l[?2004h> print(repr(r.stderr), r.exit_code)
+[?2004l[?2004h> assert r.stderr.endswith('\n\n\x1b[31mError: No such option \'--x\'.\x1b[0m\n')
+[?2004l[?2004h> assert r.exit_code == 2
+[?2004l[?2004h> r = CliRunner().invoke(cli2, ['--x'], color=False)
+[?2004l[?2004h> assert '\x1b' not in r.stderr
+[?2004l[?2004h> click.UsageError.error_style = None
+[?2004l[?2004h> 
+[?2004l[?2004h> e = click.ClickException('oops')
+[?2004l[?2004h> e.error_style = {'fg': 'notacolor'}
+[?2004l[?2004h> try:
+[?2004l[?2004h>     e.show()
+[?2004l[?2004h> except ValueError:
+[?2004l[?2004h>     print('ValueError ok')
+[?2004l[?2004h> print('all checks passed')
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ PYTHONPATH=src python3 /tmp/check_err.py
+[?2004lTraceback (most recent call last):
+  File "/tmp/check_err.py", line 1, in <module>
+    import click
+  File "/app/src/click/__init__.py", line 10, in <module>
+    from .core import Argument as Argument
+  File "/app/src/click/core.py", line 23, in <module>
+    from . import types
+  File "/app/src/click/types.py", line 17, in <module>
+    from .exceptions import BadParameter
+  File "/app/src/click/exceptions.py", line 11, in <module>
+    from .utils import style
+ImportError: cannot import name 'style' from 'click.utils' (/app/src/click/utils.py)
+[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ PYTHONPATH=src python3 -m pytest -q tests/test_exceptions.py tests/test_testing.py 2>&1 | tail -n 5
+[?2004l/usr/local/bin/python3: No module named pytest
+[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ cat > /tmp/fix_imp.py << 'EOF'
+[?2004l[?2004h> p = 'src/click/exceptions.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> s = s.replace('from .utils import echo\nfrom .utils import style\n', 'from .utils import echo\n', 1)
+[?2004l[?2004h> assert 'from .utils import style' not in s
+[?2004l[?2004h> old = '        if self.error_style:\n            line = style(line, **self.error_style)\n'
+[?2004l[?2004h> new = '        if self.error_style:\n            from .termui import style\n\n            line = style(line, **self.error_style)\n'
+[?2004l[?2004h> assert s.count(old) == 2, s.count(old)
+[?2004l[?2004h> s = s.replace(old, new)
+[?2004l[?2004h> open(p, 'w').write(s)
+[?2004l[?2004h> print('fixed')
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ python3 /tmp/fix_imp.py && PYTHONPATH=src python3 /tmp/check_err.py
+[?2004lfixed
+'\x1b[31m\x1b[1mError: bad\x1b[0m\n' 1
+"Usage: cli2 [OPTIONS]\nTry 'cli2 --help' for help.\n\n\x1b[31mError: No such option '--x'.\x1b[0m\n" 2
+ValueError ok
+all checks passed
+[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ uv run --offline pytest -q tests/test_exceptions.py tests/test_testing.py 2>&1 | tail -n 8
+[?2004lbash: uv: command not found
+[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ git diff
+[?2004l[?1h=[1mdiff --git a/src/click/exceptions.py b/src/click/exceptions.py[m[m
+[1mindex 6272c38..2c63909 100644[m[m
+[1m--- a/src/click/exceptions.py[m[m
+[1m+++ b/src/click/exceptions.py[m[m
+[36m@@ -38,6 +38,10 @@[m [mclass ClickException(Exception):[m[m
+     #: The exit code for this exception.[m[m
+     exit_code: t.ClassVar[int] = 1[m[m
+ [m[m
+[32m+[m[32m    #: Optional mapping of keyword arguments passed to ``click.style`` when[m[m
+[32m+[m[32m    #: rendering the ``Error: ...`` line. ``None`` means unstyled.[m[m
+[32m+[m[32m    error_style: cabc.Mapping[str, t.Any] | None = None[m[m
+[32m+[m[m
+     show_color: t.Final[bool | None][m[m
+     message: t.Final[str][m[m
+ [m[m
+[36m@@ -58,11 +62,12 @@[m [mclass ClickException(Exception):[m[m
+         if file is None:[m[m
+             file = get_text_stderr()[m[m
+ [m[m
+[31m-        echo([m[m
+[31m-            _("Error: {message}").format(message=self.format_message()),[m[m
+[31m-            file=file,[m[m
+[31m-            color=self.show_color,[m[m
+[31m-        )[m[m
+[32m+[m[32m        line = _("Error: {message}").format(message=self.format_message())[m[m
+[32m+[m[32m        if self.error_style:[m[m
+[32m+[m[32m            from .termui import style[m[m
+[32m+[m[m
+[32m+[m[32m            line = style(line, **self.error_style)[m[m
+[32m+[m[32m        echo(line, file=file, color=self.show_color)[m[m
+ [m[m
+ [m[m
+ class UsageError(ClickException):[m[m
+[36m@@ -104,11 +109,12 @@[m [mclass UsageError(ClickException):[m[m
+         if self.ctx is not None:[m[m
+             color = self.ctx.color[m[m
+             echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)[m[m
+[31m-        echo([m[m
+[31m-            _("Error: {message}").format(message=self.format_message()),[m[m
+:[K[K:[K[K-[Klog file: [K  [K--[Kdd[K  [K..[Kvv[Kee[Knn[Kvv[K  [K22[K>>[K//[Kdd[Kee[Kvv[K//[Knn[Kuu[Kll[Kll[K;;[K  [Kpp[Kyy[Ktt[Khh[Koo[Knn[K33[K  [K--[Kmm[K  [Kpp[Kii[Kpp[K  [Kii[Knn[Kss[Ktt[Kaa[Kll[Kll[K  [K--[Kqq[K  [K--[K--[Kuu[Kss[Kee[Krr[K  [Kpp[Kyy[Ktt[Kee[Kss[Ktt[K  [K22[K>>[K&&[K11[K  [K||[K  [Ktt[Kaa[Kii[Kll[K  [K--[Knn[K  [K22[K;;[K  [Kee[Kcc[Khh[Koo[K  [Kdd[Koo[Knn[Kee[K[K:[K[K[K:[K[K[HM[1m~[0m
+[40;1H[K:[K[K[7mNo previous tag  (press RETURN)[27m[40;1H[K[K[K[7mFinishing logfile... (interrupt to abort)[27m[K...skipping...
+[m
+                   [1mSUMMARY[0m [1mOF[0m [1mLESS[0m [1mCOMMANDS[0m[m
+[m
+      Commands marked with * may be preceded by a number, [4mN[24m.[m
+      Notes in parentheses indicate the behavior if [4mN[24m is given.[m
+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.[m
+[m
+  h  H                 Display this help.[m
+  q  :q  Q  :Q  ZZ     Exit.[m
+ ---------------------------------------------------------------------------[m
+[m
+                           [1mMOVING[0m[m
+[m
+  e  ^E  j  ^N  CR  *  Forward  one line   (or [4mN[24m lines).[m
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or [4mN[24m lines).[m
+  f  ^F  ^V  SPACE  *  Forward  one window (or [4mN[24m lines).[m
+  b  ^B  ESC-v      *  Backward one window (or [4mN[24m lines).[m
+  z                 *  Forward  one window (and set window to [4mN[24m).[m
+  w                 *  Backward one window (and set window to [4mN[24m).[m
+  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.[m
+  d  ^D             *  Forward  one half-window (and set half-window to [4mN[24m).[m
+  u  ^U             *  Backward one half-window (and set half-window to [4mN[24m).[m
+  ESC-)  RightArrow *  Right one half screen width (or [4mN[24m positions).[m
+  ESC-(  LeftArrow  *  Left  one half screen width (or [4mN[24m positions).[m
+  ESC-}  ^RightArrow   Right to last column displayed.[m
+  ESC-{  ^LeftArrow    Left  to first column.[m
+  F                    Forward forever; like "tail -f".[m
+  ESC-F                Like F but stop when search pattern is found.[m
+  r  ^R  ^L            Repaint screen.[m
+  R                    Repaint screen, discarding buffered input.[m
+        ---------------------------------------------------[m
+        Default "window" is the screen height.[m
+        Default "half-window" is half of the screen height.[m
+ ---------------------------------------------------------------------------[m
+[m
+                          [1mSEARCHING[0m[m
+[m
+  /[4mpattern[24m          *  Search forward for ([4mN[24m-th) matching line.[m
+  ?[4mpattern[24m          *  Search backward for ([4mN[24m-th) matching line.[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K/[K[K[7mNo previous regular expression  (press RETURN)[27m[40;1H[K[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mNo previous tag  (press RETURN)[27m[40;1H[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K-[Klog file: [Krr[Kcc[K  [Kpp[Kyy[Ktt[Khh[Koo[Knn[K33[K  [K--[Kmm[K  [Kpp[Kyy[Ktt[Kee[Kss[Ktt[K  [K--[Kqq[K  [Ktt[Kee[Kss[Ktt[Kss[K//[Ktt[Kee[Kss[Ktt[K__[Kee[Kxx[Kcc[Kee[Kpp[Ktt[Kii[Koo[Knn[Kss[K..[Kpp[Kyy[K  [Ktt[Kee[Kss[Ktt[Kss[K//[Ktt[Kee[Kss[Ktt[K__[Ktt[Kee[Kss[Ktt[Kii[Knn[Kgg[K..[Kpp[Kyy[K  [Ktt[Kee[Kss[Ktt[Kss[K//[Ktt[Kee[Kss[Ktt[K__[Ktt[Kee[Krr[Kmm[Kuu[Kii[K..[Kpp[Kyy[K  [K22[K>>[K&&[K11[K  [K||[K  [Ktt[Kaa[Kii[Kll[K  [K--[Knn[K  [K88[K[K[7mCannot write to "rc python3 -m pytest -q tests/test_exceptions.py tests/test_testing.py tests/test_termui.py"  (press RETURN)[27m[40;1H[K[K[7mCannot write to "rc python3 -m pytest -q tests/test_exceptions.py tests/test_testing.py tests/test_termui.py"  (press RETURN)[27m[40;1H[K...skipping...
+[1m~[0m
+[1mdiff --git a/src/click/exceptions.py b/src/click/exceptions.py[m[m
+[1mindex 6272c38..2c63909 100644[m[m
+[1m--- a/src/click/exceptions.py[m[m
+[1m+++ b/src/click/exceptions.py[m[m
+[36m@@ -38,6 +38,10 @@[m [mclass ClickException(Exception):[m[m
+     #: The exit code for this exception.[m[m
+     exit_code: t.ClassVar[int] = 1[m[m
+ [m[m
+[32m+[m[32m    #: Optional mapping of keyword arguments passed to ``click.style`` when[m[m
+[32m+[m[32m    #: rendering the ``Error: ...`` line. ``None`` means unstyled.[m[m
+[32m+[m[32m    error_style: cabc.Mapping[str, t.Any] | None = None[m[m
+[32m+[m[m
+     show_color: t.Final[bool | None][m[m
+     message: t.Final[str][m[m
+ [m[m
+[36m@@ -58,11 +62,12 @@[m [mclass ClickException(Exception):[m[m
+         if file is None:[m[m
+             file = get_text_stderr()[m[m
+ [m[m
+[31m-        echo([m[m
+[31m-            _("Error: {message}").format(message=self.format_message()),[m[m
+[31m-            file=file,[m[m
+[31m-            color=self.show_color,[m[m
+[31m-        )[m[m
+[32m+[m[32m        line = _("Error: {message}").format(message=self.format_message())[m[m
+[32m+[m[32m        if self.error_style:[m[m
+[32m+[m[32m            from .termui import style[m[m
+[32m+[m[m
+[32m+[m[32m            line = style(line, **self.error_style)[m[m
+[32m+[m[32m        echo(line, file=file, color=self.show_color)[m[m
+ [m[m
+ [m[m
+ class UsageError(ClickException):[m[m
+[36m@@ -104,11 +109,12 @@[m [mclass UsageError(ClickException):[m[m
+         if self.ctx is not None:[m[m
+             color = self.ctx.color[m[m
+             echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)[m[m
+[31m-        echo([m[m
+:[K[K:[K[K[31m-            _("Error: {message}").format(message=self.format_message()),[m[m
+:[K[K:[K[K...skipping...
+[1mdiff --git a/src/click/exceptions.py b/src/click/exceptions.py[m[m
+[1mindex 6272c38..2c63909 100644[m[m
+[1m--- a/src/click/exceptions.py[m[m
+[1m+++ b/src/click/exceptions.py[m[m
+[36m@@ -38,6 +38,10 @@[m [mclass ClickException(Exception):[m[m
+     #: The exit code for this exception.[m[m
+     exit_code: t.ClassVar[int] = 1[m[m
+ [m[m
+[32m+[m[32m    #: Optional mapping of keyword arguments passed to ``click.style`` when[m[m
+[32m+[m[32m    #: rendering the ``Error: ...`` line. ``None`` means unstyled.[m[m
+[32m+[m[32m    error_style: cabc.Mapping[str, t.Any] | None = None[m[m
+[32m+[m[m
+     show_color: t.Final[bool | None][m[m
+     message: t.Final[str][m[m
+ [m[m
+[36m@@ -58,11 +62,12 @@[m [mclass ClickException(Exception):[m[m
+         if file is None:[m[m
+             file = get_text_stderr()[m[m
+ [m[m
+[31m-        echo([m[m
+[31m-            _("Error: {message}").format(message=self.format_message()),[m[m
+[31m-            file=file,[m[m
+[31m-            color=self.show_color,[m[m
+[31m-        )[m[m
+[32m+[m[32m        line = _("Error: {message}").format(message=self.format_message())[m[m
+[32m+[m[32m        if self.error_style:[m[m
+[32m+[m[32m            from .termui import style[m[m
+[32m+[m[m
+[32m+[m[32m            line = style(line, **self.error_style)[m[m
+[32m+[m[32m        echo(line, file=file, color=self.show_color)[m[m
+ [m[m
+ [m[m
+ class UsageError(ClickException):[m[m
+[36m@@ -104,11 +109,12 @@[m [mclass UsageError(ClickException):[m[m
+         if self.ctx is not None:[m[m
+             color = self.ctx.color[m[m
+             echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)[m[m
+[31m-        echo([m[m
+[31m-            _("Error: {message}").format(message=self.format_message()),[m[m
+:[K[K:[K[K[31m-            file=file,[m[m
+[31m-            color=color,[m[m
+[31m-        )[m[m
+[32m+[m[32m        line = _("Error: {message}").format(message=self.format_message())[m[m
+[32m+[m[32m        if self.error_style:[m[m
+[32m+[m[32m            from .termui import style[m[m
+[32m+[m[m
+[32m+[m[32m            line = style(line, **self.error_style)[m[m
+[32m+[m[32m        echo(line, file=file, color=color)[m[m
+ [m[m
+ [m[m
+ class BadParameter(UsageError):[m[m
+[K[7m(END)[27m[K[K[7m(END)[27m[K[K[HM[32m+[m[m
+[HM[32m+[m[32m    error_style: cabc.Mapping[str, t.Any] | None = None[m[m
+[HM[32m+[m[32m    #: rendering the ``Error: ...`` line. ``None`` means unstyled.[m[m
+[HM[32m+[m[32m    #: Optional mapping of keyword arguments passed to ``click.style`` when[m[m
+[HM [m[m
+[HM     exit_code: t.ClassVar[int] = 1[m[m
+[HM     #: The exit code for this exception.[m[m
+[HM[36m@@ -38,6 +38,10 @@[m [mclass ClickException(Exception):[m[m
+[HM[1m+++ b/src/click/exceptions.py[m[m
+[HM[1m--- a/src/click/exceptions.py[m[m
+[HM[1mindex 6272c38..2c63909 100644[m[m
+[HM[1mdiff --git a/src/click/exceptions.py b/src/click/exceptions.py[m[m
+[40;1H[K:[K[K:[K[K...skipping...
+[1mdiff --git a/src/click/exceptions.py b/src/click/exceptions.py[m[m
+[1mindex 6272c38..2c63909 100644[m[m
+[1m--- a/src/click/exceptions.py[m[m
+[1m+++ b/src/click/exceptions.py[m[m
+[36m@@ -38,6 +38,10 @@[m [mclass ClickException(Exception):[m[m
+     #: The exit code for this exception.[m[m
+     exit_code: t.ClassVar[int] = 1[m[m
+ [m[m
+[32m+[m[32m    #: Optional mapping of keyword arguments passed to ``click.style`` when[m[m
+[32m+[m[32m    #: rendering the ``Error: ...`` line. ``None`` means unstyled.[m[m
+[32m+[m[32m    error_style: cabc.Mapping[str, t.Any] | None = None[m[m
+[32m+[m[m
+     show_color: t.Final[bool | None][m[m
+     message: t.Final[str][m[m
+ [m[m
+[36m@@ -58,11 +62,12 @@[m [mclass ClickException(Exception):[m[m
+         if file is None:[m[m
+             file = get_text_stderr()[m[m
+ [m[m
+[31m-        echo([m[m
+[31m-            _("Error: {message}").format(message=self.format_message()),[m[m
+[31m-            file=file,[m[m
+[31m-            color=self.show_color,[m[m
+[31m-        )[m[m
+[32m+[m[32m        line = _("Error: {message}").format(message=self.format_message())[m[m
+[32m+[m[32m        if self.error_style:[m[m
+[32m+[m[32m            from .termui import style[m[m
+[32m+[m[m
+[32m+[m[32m            line = style(line, **self.error_style)[m[m
+[32m+[m[32m        echo(line, file=file, color=self.show_color)[m[m
+ [m[m
+ [m[m
+ class UsageError(ClickException):[m[m
+[36m@@ -104,11 +109,12 @@[m [mclass UsageError(ClickException):[m[m
+         if self.ctx is not None:[m[m
+             color = self.ctx.color[m[m
+             echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)[m[m
+[31m-        echo([m[m
+[31m-            _("Error: {message}").format(message=self.format_message()),[m[m
+:[K[K[7mNo next tag  (press RETURN)[27m[40;1H[K[K:[K[K...skipping...
+     show_color: t.Final[bool | None][m[m
+     message: t.Final[str][m[m
+ [m[m
+[36m@@ -58,11 +62,12 @@[m [mclass ClickException(Exception):[m[m
+         if file is None:[m[m
+             file = get_text_stderr()[m[m
+ [m[m
+[31m-        echo([m[m
+[31m-            _("Error: {message}").format(message=self.format_message()),[m[m
+[31m-            file=file,[m[m
+[31m-            color=self.show_color,[m[m
+[31m-        )[m[m
+[32m+[m[32m        line = _("Error: {message}").format(message=self.format_message())[m[m
+[32m+[m[32m        if self.error_style:[m[m
+[32m+[m[32m            from .termui import style[m[m
+[32m+[m[m
+[32m+[m[32m            line = style(line, **self.error_style)[m[m
+[32m+[m[32m        echo(line, file=file, color=self.show_color)[m[m
+ [m[m
+ [m[m
+ class UsageError(ClickException):[m[m
+[36m@@ -104,11 +109,12 @@[m [mclass UsageError(ClickException):[m[m
+         if self.ctx is not None:[m[m
+             color = self.ctx.color[m[m
+             echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)[m[m
+[31m-        echo([m[m
+[31m-            _("Error: {message}").format(message=self.format_message()),[m[m
+[31m-            file=file,[m[m
+[31m-            color=color,[m[m
+[31m-        )[m[m
+[32m+[m[32m        line = _("Error: {message}").format(message=self.format_message())[m[m
+[32m+[m[32m        if self.error_style:[m[m
+[32m+[m[32m            from .termui import style[m[m
+[32m+[m[m
+[32m+[m[32m            line = style(line, **self.error_style)[m[m
+[32m+[m[32m        echo(line, file=file, color=color)[m[m
+ [m[m
+ [m[m
+ class BadParameter(UsageError):[m[m
+[7m(END)[27m[K[K[7m(END)[27m[K[K[7mNo previous tag  (press RETURN)[27m[40;1H[K[K_[K[7m?n?f%f .?m(%T %i of %m) ..?e(END) ?x- Next\: %x..%t  (press RETURN)[27m[40;1H[K[K[7m(END)[27m[K[K[K[7m(END)[27m[K[KExamine: [KRR[K==[Kcc[Kaa[Ktt[K  [KPP[KAA[KGG[KEE[KRR[K==[Kcc[Kaa[Ktt[K;;[K  [Kgg[Kii[Ktt[K  [K--[K--[Knn[Koo[K--[Kpp[Kaa[Kgg[Kee[Krr[K  [Kss[Ktt[Kaa[Ktt[Kuu[Kss[K  [K--[K--[Kss[Khh[Koo[Krr[Ktt[K[K[7mR=cat: No such file or directory  (press RETURN)[27m[40;1H[K[K[7mPAGER=cat: No such file or directory  (press RETURN)[27m[40;1H[K[K[7mgit: No such file or directory  (press RETURN)[27m[40;1H[K[K[7m--no-pager: No such file or directory  (press RETURN)[27m[40;1H[K[K[7mstatus: No such file or directory  (press RETURN)[27m[40;1H[K[K[7m--short: No such file or directory  (press RETURN)[27m[40;1H[K[K?[K[K[7mNo previous regular expression  (press RETURN)[27m[40;1H[K[K:[K33[K[K[7mNo next tag  (press RETURN)[27m[40;1H[K[K[K...skipping...
+[m
+                   [1mSUMMARY[0m [1mOF[0m [1mLESS[0m [1mCOMMANDS[0m[m
+[m
+      Commands marked with * may be preceded by a number, [4mN[24m.[m
+      Notes in parentheses indicate the behavior if [4mN[24m is given.[m
+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.[m
+[m
+  h  H                 Display this help.[m
+  q  :q  Q  :Q  ZZ     Exit.[m
+ ---------------------------------------------------------------------------[m
+[m
+                           [1mMOVING[0m[m
+[m
+  e  ^E  j  ^N  CR  *  Forward  one line   (or [4mN[24m lines).[m
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or [4mN[24m lines).[m
+  f  ^F  ^V  SPACE  *  Forward  one window (or [4mN[24m lines).[m
+  b  ^B  ESC-v      *  Backward one window (or [4mN[24m lines).[m
+  z                 *  Forward  one window (and set window to [4mN[24m).[m
+  w                 *  Backward one window (and set window to [4mN[24m).[m
+  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.[m
+  d  ^D             *  Forward  one half-window (and set half-window to [4mN[24m).[m
+  u  ^U             *  Backward one half-window (and set half-window to [4mN[24m).[m
+  ESC-)  RightArrow *  Right one half screen width (or [4mN[24m positions).[m
+  ESC-(  LeftArrow  *  Left  one half screen width (or [4mN[24m positions).[m
+  ESC-}  ^RightArrow   Right to last column displayed.[m
+  ESC-{  ^LeftArrow    Left  to first column.[m
+  F                    Forward forever; like "tail -f".[m
+  ESC-F                Like F but stop when search pattern is found.[m
+  r  ^R  ^L            Repaint screen.[m
+  R                    Repaint screen, discarding buffered input.[m
+        ---------------------------------------------------[m
+        Default "window" is the screen height.[m
+        Default "half-window" is half of the screen height.[m
+ ---------------------------------------------------------------------------[m
+[m
+                          [1mSEARCHING[0m[m
+[m
+  /[4mpattern[24m          *  Search forward for ([4mN[24m-th) matching line.[m
+  ?[4mpattern[24m          *  Search backward for ([4mN[24m-th) matching line.[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K-[K[7mMedium prompt  (press RETURN)[27m[40;1H[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K  n                 *  Repeat previous search (for [4mN[24m-th occurrence).[m
+  N                 *  Repeat previous search in reverse direction.[m
+  ESC-n             *  Repeat previous search, spanning files.[m
+  ESC-N             *  Repeat previous search, reverse dir. & spanning files.[m
+  ^O^N  ^On         *  Search forward for ([4mN[24m-th) OSC8 hyperlink.[m
+  ^O^P  ^Op         *  Search backward for ([4mN[24m-th) OSC8 hyperlink.[m
+  ^O^L  ^Ol            Jump to the currently selected OSC8 hyperlink.[m
+  ESC-u                Undo (toggle) search highlighting.[m
+  ESC-U                Clear search highlighting.[m
+  &[4mpattern[24m          *  Display only matching lines.[m
+        ---------------------------------------------------[m
+        A search pattern may begin with one or more of:[m
+        ^N or !  Search for NON-matching lines.[m
+        ^E or *  Search multiple files (pass thru END OF FILE).[m
+        ^F or @  Start search at FIRST file (for /) or last file (for ?).[m
+        ^K       Highlight matches, but don't move (KEEP position).[m
+        ^R       Don't use REGULAR EXPRESSIONS.[m
+        ^S [4mn[24m     Search for match in [4mn[24m-th parenthesized subpattern.[m
+        ^W       WRAP search if no match found.[m
+        ^L       Enter next character literally into pattern.[m
+ ---------------------------------------------------------------------------[m
+[m
+                           [1mJUMPING[0m[m
+[m
+  g  <  ESC-<       *  Go to first line in file (or line [4mN[24m).[m
+  G  >  ESC->       *  Go to last line in file (or line [4mN[24m).[m
+  p  %              *  Go to beginning of file (or [4mN[24m percent into file).[m
+  t                 *  Go to the ([4mN[24m-th) next tag.[m
+  T                 *  Go to the ([4mN[24m-th) previous tag.[m
+  {  (  [           *  Find close bracket } ) ].[m
+  }  )  ]           *  Find open bracket { ( [.[m
+  ESC-^F [4m<c1>[24m [4m<c2>[24m  *  Find close bracket [4m<c2>[24m.[m
+  ESC-^B [4m<c1>[24m [4m<c2>[24m  *  Find open bracket [4m<c1>[24m.[m
+        ---------------------------------------------------[m
+        Each "find close bracket" command goes forward to the close bracket [m
+          matching the ([4mN[24m-th) open bracket in the top line.[m
+        Each "find open bracket" command goes backward to the open bracket [m
+          matching the ([4mN[24m-th) close bracket in the bottom line.[m
+[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K/[K[K[7mNo previous regular expression  (press RETURN)[27m[40;1H[K[K-[Klog file: [Ktt[Kaa[Kll[Kll[K  [K--[Kqq[K  [K--[K--[Kuu[Kss[Kee[Krr[K  [Kpp[Kyy[Ktt[Kee[Kss[Ktt[K  [K22[K>>[K&&[K11[K  [K||[K  [Ktt[Kaa[Kii[Kll[K  [K--[Knn[K  [K22[K;;[K  [Kee[Kcc[Khh[Koo[K  [KII[KNN[KSS[KTT[KAA[KLL[KLL[K__[KDD[KOO[KNN[KEE[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[HM  ?[4mpattern[24m          *  Search backward for ([4mN[24m-th) matching line.[m
+[HM  /[4mpattern[24m          *  Search forward for ([4mN[24m-th) matching line.[m
+[HM[m
+[HM                          [1mSEARCHING[0m[m
+[HM[m
+[HM ---------------------------------------------------------------------------[m
+[HM        Default "half-window" is half of the screen height.[m
+[HM        Default "window" is the screen height.[m
+[HM        ---------------------------------------------------[m
+[HM  R                    Repaint screen, discarding buffered input.[m
+[HM  r  ^R  ^L            Repaint screen.[m
+[HM  ESC-F                Like F but stop when search pattern is found.[m
+[HM  F                    Forward forever; like "tail -f".[m
+[HM  ESC-{  ^LeftArrow    Left  to first column.[m
+[HM  ESC-}  ^RightArrow   Right to last column displayed.[m
+[HM  ESC-(  LeftArrow  *  Left  one half screen width (or [4mN[24m positions).[m
+[HM  ESC-)  RightArrow *  Right one half screen width (or [4mN[24m positions).[m
+[HM  u  ^U             *  Backward one half-window (and set half-window to [4mN[24m).[m
+[HM  d  ^D             *  Forward  one half-window (and set half-window to [4mN[24m).[m
+[HM  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.[m
+[HM  w                 *  Backward one window (and set window to [4mN[24m).[m
+[HM  z                 *  Forward  one window (and set window to [4mN[24m).[m
+[HM  b  ^B  ESC-v      *  Backward one window (or [4mN[24m lines).[m
+[HM  f  ^F  ^V  SPACE  *  Forward  one window (or [4mN[24m lines).[m
+[HM  y  ^Y  k  ^K  ^P  *  Backward one line   (or [4mN[24m lines).[m
+[HM  e  ^E  j  ^N  CR  *  Forward  one line   (or [4mN[24m lines).[m
+[HM[m
+[HM                           [1mMOVING[0m[m
+[HM[m
+[HM ---------------------------------------------------------------------------[m
+[HM  q  :q  Q  :Q  ZZ     Exit.[m
+[HM  h  H                 Display this help.[m
+[HM[m
+[HM      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.[m
+[HM      Notes in parentheses indicate the behavior if [4mN[24m is given.[m
+[HM      Commands marked with * may be preceded by a number, [4mN[24m.[m
+[HM[m
+[HM                   [1mSUMMARY[0m [1mOF[0m [1mLESS[0m [1mCOMMANDS[0m[m
+[HM[m
+[40;1H[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[HM[1m~[0m
+[40;1H[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mNo previous tag  (press RETURN)[27m[40;1H[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K?[K[K[7mNo previous regular expression  (press RETURN)[27m[40;1H[K[K  ?[4mpattern[24m          *  Search backward for ([4mN[24m-th) matching line.[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mNo previous tag  (press RETURN)[27m[40;1H[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K-[Klog file: [Krr[Kcc[K  [Kpp[Kyy[Ktt[Khh[Koo[Knn[K33[K  [K--[Kmm[K  [Kpp[Kyy[Ktt[Kee[Kss[Ktt[K  [K--[Kqq[K  [K--[Kpp[K  [Knn[Koo[K::[Kcc[Kaa[Kcc[Khh[Kee[Kpp[Krr[Koo[Kvv[Kii[Kdd[Kee[Krr[K  [Ktt[Kee[Kss[Ktt[Kss[K//[Ktt[Kee[Kss[Ktt[K__[Kee[Kxx[Kcc[Kee[Kpp[Ktt[Kii[Koo[Knn[Kss[K..[Kpp[Kyy[K  [Ktt[Kee[Kss[Ktt[Kss[K//[Ktt[Kee[Kss[Ktt[K__[Ktt[Kee[Kss[Ktt[Kii[Knn[Kgg[K..[Kpp[Kyy[K  [Ktt[Kee[Kss[Ktt[Kss[K//[Ktt[Kee[Kss[Ktt[K__[Ktt[Kee[Krr[Kmm[Kuu[Kii[K..[Kpp[Kyy[K  [K22[K>>[K&&[K11[K  [K||[K  [Ktt[Kaa[Kii[Kll[K  [K--[Knn[K  [K88[K[K[7mLog file is already in use  (press RETURN)[27m[40;1H[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K...skipping...
+     show_color: t.Final[bool | None][m[m
+     message: t.Final[str][m[m
+ [m[m
+[36m@@ -58,11 +62,12 @@[m [mclass ClickException(Exception):[m[m
+         if file is None:[m[m
+             file = get_text_stderr()[m[m
+ [m[m
+[31m-        echo([m[m
+[31m-            _("Error: {message}").format(message=self.format_message()),[m[m
+[31m-            file=file,[m[m
+[31m-            color=self.show_color,[m[m
+[31m-        )[m[m
+[32m+[m[32m        line = _("Error: {message}").format(message=self.format_message())[m[m
+[32m+[m[32m        if self.error_style:[m[m
+[32m+[m[32m            from .termui import style[m[m
+[32m+[m[m
+[32m+[m[32m            line = style(line, **self.error_style)[m[m
+[32m+[m[32m        echo(line, file=file, color=self.show_color)[m[m
+ [m[m
+ [m[m
+ class UsageError(ClickException):[m[m
+[36m@@ -104,11 +109,12 @@[m [mclass UsageError(ClickException):[m[m
+         if self.ctx is not None:[m[m
+             color = self.ctx.color[m[m
+             echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)[m[m
+[31m-        echo([m[m
+[31m-            _("Error: {message}").format(message=self.format_message()),[m[m
+[31m-            file=file,[m[m
+[31m-            color=color,[m[m
+[31m-        )[m[m
+[32m+[m[32m        line = _("Error: {message}").format(message=self.format_message())[m[m
+[32m+[m[32m        if self.error_style:[m[m
+[32m+[m[32m            from .termui import style[m[m
+[32m+[m[m
+[32m+[m[32m            line = style(line, **self.error_style)[m[m
+[32m+[m[32m        echo(line, file=file, color=color)[m[m
+ [m[m
+ [m[m
+ class BadParameter(UsageError):[m[m
+[7mbyte 2196[27m[K[K[?1l>[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ export GIT_PAGER=cat PAGER=cat
+[?2004l[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ python3 -m pip install -q --user pytest 2>&1 | tail -n 2; echo INSTALL_DONE
+[?2004lINSTALL_DONE
+[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ PYTHONPATH=src python3 -m pytest -q -p no:cacheprovider tests/test_exceptions.py tests/test_testing.py tests/test_termui.py 2>&1 | tail -n 8
+[?2004lERROR: file or directory not found: tests/test_exceptions.py
+
+
+no tests ran in 0.00s
+[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ ls tests/
+[?2004l[0m[01;34m__pycache__[0m              test_basic.py               test_compat.py          test_deprecations.py  test_info_dict.py      test_shell_completion.py  [01;34mtest_types[0m
+conftest.py              test_chain.py               test_context.py         [01;34mtest_exceptions[0m       test_normalization.py  test_stream_lifecycle.py  [01;34mtest_utils[0m
+test_abort_interrupt.py  test_command_decorators.py  test_custom_classes.py  test_formatting.py    test_options.py        test_termui.py            [01;34mtyping[0m
+test_arguments.py        test_commands.py            test_defaults.py        test_imports.py       test_parser.py         test_testing.py
+[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ PYTHONPATH=src python3 -m pytest -q -p no:cacheprovider tests 2>&1 | tail -n 15
+[?2004l........................................................................................................................................................ [ 24%]
+........................................................................................................................................................ [ 30%]
+........................................................................................................................................................ [ 37%]
+........................................................................................................................................................ [ 43%]
+........................................................................................................................................................ [ 49%]
+........................................................................................................................................................ [ 55%]
+........................................................................................................................................................ [ 61%]
+............................sssssssssssssssssssss..................ss................................................................................... [ 67%]
+.......................................................................................................................................s................ [ 74%]
+........................................................................................................................................................ [ 80%]
+........................................................................................................................................................ [ 86%]
+........................................................................................................................................................ [ 92%]
+........................................................................................................................................................ [ 98%]
+...........................                                                                                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.96s
+[?2004h[01;32magent@c8d9315ef6d1[00m:[01;34m/app[00m$ 

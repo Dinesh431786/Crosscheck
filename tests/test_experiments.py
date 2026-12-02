@@ -45,4 +45,4 @@ def test_missing_reward_counts_as_unsolved(tmp_path, click_profile):
         return HarborRun(agent=agent, rewards=[], job_dir=out_dir, trial_dirs=[])  # the trial crashed
 
     result = solver_experiment(_tasks(tmp_path, click_profile)[:1], ["m"], tmp_path / "out", run_fn=run)
-    assert result["solve_rate"] == {"m": 0.0} and result["mean_reward"] == {"m": None}
+    assert result["solve_rate"] == {"m": None} and result["mean_reward"] == {"m": None}  # no result is not 0%

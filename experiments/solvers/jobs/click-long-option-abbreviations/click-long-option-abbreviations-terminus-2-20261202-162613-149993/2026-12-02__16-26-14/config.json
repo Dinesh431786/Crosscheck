@@ -1,0 +1,22 @@
+{
+    "job_name": "2026-12-02__16-26-14",
+    "jobs_dir": "experiments/solvers/jobs/click-long-option-abbreviations/click-long-option-abbreviations-terminus-2-20261202-162613-149993",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "terminus-2",
+            "model_name": "anthropic/claude-sonnet-5-5",
+            "kwargs": {
+                "max_turns": 80
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-long-option-abbreviations"
+        }
+    ]
+}

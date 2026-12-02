@@ -1,0 +1,19 @@
+{
+    "task": {
+        "path": "tasks/click-context-normalized-args"
+    },
+    "trial_name": "click-context-normalized-args__VGeXYjm",
+    "trials_dir": "experiments/solvers/jobs/click-context-normalized-args/click-context-normalized-args-terminus-2-20261202-161345-149993/2026-12-02__16-13-45",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 80
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5584efbe-13b3-478e-a47c-63aec217fa6b"
+}

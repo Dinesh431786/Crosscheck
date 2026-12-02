@@ -1,0 +1,22 @@
+{
+    "job_name": "2026-12-02__16-18-44",
+    "jobs_dir": "experiments/solvers/jobs/click-duration-param-type/click-duration-param-type-terminus-2-20261202-161844-149993",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "terminus-2",
+            "model_name": "anthropic/claude-sonnet-5-5",
+            "kwargs": {
+                "max_turns": 80
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-duration-param-type"
+        }
+    ]
+}

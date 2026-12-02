@@ -1,0 +1,5 @@
+[?2004h[01;32magent@a99207a50d80[00m:[01;34m/app[00m$ asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004h[01;32magent@a99207a50d80[00m:[01;34m/app[00m$ clear
+[?2004l[H[J[3J[?2004h[01;32magent@a99207a50d80[00m:[01;34m/app[00m$ 

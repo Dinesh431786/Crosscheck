@@ -1,0 +1,99 @@
+{
+  "models": [
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-haiku-5-5"
+  ],
+  "tasks": {
+    "click-context-normalized-args": {
+      "rewards": {
+        "anthropic/claude-sonnet-5-5": null,
+        "anthropic/claude-haiku-5-5": 1.0
+      },
+      "difficulty": "easy",
+      "rulings": [],
+      "trial_dirs": {
+        "anthropic/claude-sonnet-5-5": [
+          "experiments/solvers/jobs/click-context-normalized-args/click-context-normalized-args-terminus-2-20261202-161024-149993/2026-12-02__16-10-24/click-context-normalized-args__5baKur7"
+        ],
+        "anthropic/claude-haiku-5-5": [
+          "experiments/solvers/jobs/click-context-normalized-args/click-context-normalized-args-terminus-2-20261202-161345-149993/2026-12-02__16-13-45/click-context-normalized-args__VGeXYjm"
+        ]
+      }
+    },
+    "click-duration-param-type": {
+      "rewards": {
+        "anthropic/claude-sonnet-5-5": null,
+        "anthropic/claude-haiku-5-5": 1.0
+      },
+      "difficulty": "easy",
+      "rulings": [],
+      "trial_dirs": {
+        "anthropic/claude-sonnet-5-5": [
+          "experiments/solvers/jobs/click-duration-param-type/click-duration-param-type-terminus-2-20261202-161844-149993/2026-12-02__16-18-44/click-duration-param-type__Gz8U56x"
+        ],
+        "anthropic/claude-haiku-5-5": [
+          "experiments/solvers/jobs/click-duration-param-type/click-duration-param-type-terminus-2-20261202-161935-149993/2026-12-02__16-19-36/click-duration-param-type__8smojvc"
+        ]
+      }
+    },
+    "click-long-option-abbreviations": {
+      "rewards": {
+        "anthropic/claude-sonnet-5-5": null,
+        "anthropic/claude-haiku-5-5": 1.0
+      },
+      "difficulty": "easy",
+      "rulings": [],
+      "trial_dirs": {
+        "anthropic/claude-sonnet-5-5": [
+          "experiments/solvers/jobs/click-long-option-abbreviations/click-long-option-abbreviations-terminus-2-20261202-162613-149993/2026-12-02__16-26-14/click-long-option-abbreviations__EKTA57h"
+        ],
+        "anthropic/claude-haiku-5-5": [
+          "experiments/solvers/jobs/click-long-option-abbreviations/click-long-option-abbreviations-terminus-2-20261202-162705-149993/2026-12-02__16-27-05/click-long-option-abbreviations__Udh9hiP"
+        ]
+      }
+    },
+    "click-per-param-envvar-list-splitter": {
+      "rewards": {
+        "anthropic/claude-sonnet-5-5": null,
+        "anthropic/claude-haiku-5-5": 1.0
+      },
+      "difficulty": "easy",
+      "rulings": [],
+      "trial_dirs": {
+        "anthropic/claude-sonnet-5-5": [
+          "experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163212-149993/2026-12-02__16-32-12/click-per-param-envvar-list-spli__cqHGWGr"
+        ],
+        "anthropic/claude-haiku-5-5": [
+          "experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04/click-per-param-envvar-list-spli__ivKXmWw"
+        ]
+      }
+    },
+    "click-styled-exception-messages": {
+      "rewards": {
+        "anthropic/claude-sonnet-5-5": null,
+        "anthropic/claude-haiku-5-5": 1.0
+      },
+      "difficulty": "easy",
+      "rulings": [],
+      "trial_dirs": {
+        "anthropic/claude-sonnet-5-5": [
+          "experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163810-149993/2026-12-02__16-38-11/click-styled-exception-messages__4ERJFQw"
+        ],
+        "anthropic/claude-haiku-5-5": [
+          "experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163902-149993/2026-12-02__16-39-02/click-styled-exception-messages__VeNdtwh"
+        ]
+      }
+    }
+  },
+  "solve_rate": {
+    "anthropic/claude-sonnet-5-5": null,
+    "anthropic/claude-haiku-5-5": 1.0
+  },
+  "mean_reward": {
+    "anthropic/claude-sonnet-5-5": null,
+    "anthropic/claude-haiku-5-5": 1.0
+  },
+  "notes": {
+    "anthropic/claude-sonnet-5-5": "every trial failed before solving: the API key has no access to this model (PermissionDeniedError in each trial's exception.txt); no result, not a 0% score"
+  }
+}

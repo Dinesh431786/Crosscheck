@@ -1,0 +1,34 @@
+$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks/click-per-param-envvar-list-splitter -a terminus-2 -k 1 -o experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163212-149993 --no-delete -y -m anthropic/claude-sonnet-5-5 --ak max_turns=80
+
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:47 0:00:00
+adhoc • terminus-2 • claude-sonnet-5-5
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      0 │          1 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Exception             ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ PermissionDeniedError │     1 │
+└───────────────────────┴───────┘
+
+Job Info
+Total runtime: 47s
+Results written to 
+experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-en
+vvar-list-splitter-terminus-2-20261202-163212-149993/2026-12-02__16-32-12/result
+.json
+Inspect results by running `harbor view 
+experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-en
+vvar-list-splitter-terminus-2-20261202-163212-149993`
+Share results by running `harbor upload 
+experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-en
+vvar-list-splitter-terminus-2-20261202-163212-149993/2026-12-02__16-32-12`
+
+
+max_turns (f.k.a. max_episodes) artificially limited to 80. Consider removing this limit for better task completion.
+Unknown Error in LLM interaction: litellm.PermissionDeniedError: AnthropicException - {"type":"error","error":{"type":"permission_error","message":"model: \"claude-sonnet-5-5\" is suspended for this organization until 2026-12-02T17:13:06Z. The suspension is temporary.","details":{"error_code":"model_access_suspended"}},"request_id":"req_011ChdDixrnR6UpWpBWsSqwe"}
+Unknown Error in LLM interaction: litellm.PermissionDeniedError: AnthropicException - {"type":"error","error":{"type":"permission_error","message":"model: \"claude-sonnet-5-5\" is suspended for this organization until 2026-12-02T17:13:06Z. The suspension is temporary.","details":{"error_code":"model_access_suspended"}},"request_id":"req_011ChdDjarjYCBTLTvdcDztk"}
+Unknown Error in LLM interaction: litellm.PermissionDeniedError: AnthropicException - {"type":"error","error":{"type":"permission_error","message":"model: \"claude-sonnet-5-5\" is suspended for this organization until 2026-12-02T17:13:06Z. The suspension is temporary.","details":{"error_code":"model_access_suspended"}},"request_id":"req_011ChdDkDd5HzwWAuwXBwN13"}

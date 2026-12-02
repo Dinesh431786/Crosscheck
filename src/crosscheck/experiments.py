@@ -36,10 +36,14 @@ def solver_experiment(
     def rewards_of(model):
         return [t["rewards"][model] for t in tasks.values() if t["rewards"][model] is not None]
 
+    def rate(model):  # over the trials that produced a reward; a model with none has no rate (not 0%)
+        rewards = rewards_of(model)
+        return sum(r == 1.0 for r in rewards) / len(rewards) if rewards else None
+
     result = {
         "models": models,
         "tasks": tasks,
-        "solve_rate": {m: sum(t["rewards"][m] == 1.0 for t in tasks.values()) / len(tasks) for m in models},
+        "solve_rate": {m: rate(m) for m in models},
         "mean_reward": {m: (sum(rewards_of(m)) / len(rewards_of(m)) if rewards_of(m) else None) for m in models},
     }
     out_dir.mkdir(parents=True, exist_ok=True)

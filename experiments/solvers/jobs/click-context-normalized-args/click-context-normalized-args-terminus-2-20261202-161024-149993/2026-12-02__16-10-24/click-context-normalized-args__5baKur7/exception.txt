@@ -1,0 +1,139 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/llms/anthropic/chat/handler.py", line 423, in acompletion_function
+    response: Final = await async_handler.post(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py", line 372, in async_wrapper
+    result: Final = await func(*args, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/llms/custom_httpx/http_handler.py", line 1054, in post
+    await _raise_masked_async_error(e, stream)
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/llms/custom_httpx/http_handler.py", line 665, in _raise_masked_async_error
+    raise MaskedHTTPStatusError(e, message=_text, text=_text) from None
+litellm.llms.custom_httpx.http_handler.MaskedHTTPStatusError: Client error '403 Forbidden' for url 'https://api.anthropic.com/v1/messages'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/main.py", line 965, in acompletion
+    response = await _resolve_dispatched_chat_response(init_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/main.py", line 1035, in _resolve_dispatched_chat_response
+    return await pending
+           ^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/llms/anthropic/chat/handler.py", line 585, in acompletion_dispatch
+    return await self.acompletion_function(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/llms/anthropic/chat/handler.py", line 446, in acompletion_function
+    raise AnthropicError(
+litellm.llms.anthropic.common_utils.AnthropicError: {"type":"error","error":{"type":"permission_error","message":"model: \"claude-sonnet-5-5\" is suspended for this organization until 2026-12-02T17:13:06Z. The suspension is temporary.","details":{"error_code":"model_access_suspended"}},"request_id":"req_011ChdCGodKXJLghgP9eN7Er"}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 609, in run
+    await self._run()
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py", line 40, in _run
+    await self._run_agent()
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py", line 76, in _run_agent
+    await self._run_agent_phase(
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 769, in _run_agent_phase
+    await asyncio.wait_for(
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py", line 1833, in run
+    await self._run_agent_loop(
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py", line 1500, in _run_agent_loop
+    ) = await self._handle_llm_interaction(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py", line 1378, in _handle_llm_interaction
+    llm_response = await self._query_llm(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py", line 1369, in _query_llm
+    raise e
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py", line 1218, in _query_llm
+    llm_response = await chat.chat(
+                   ^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/harbor/llms/chat.py", line 89, in chat
+    llm_response: LLMResponse = await self._model.call(
+                                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/harbor/llms/lite_llm.py", line 425, in call
+    self._handle_litellm_error(e)
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/harbor/llms/lite_llm.py", line 660, in _handle_litellm_error
+    raise e
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/harbor/llms/lite_llm.py", line 389, in call
+    response = await litellm.acompletion(**completion_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/chat_completions/dispatch.py", line 130, in acompletion
+    return await _ADISPATCH.arun(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/rust_bridge/dispatch.py", line 108, in arun
+    return await python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/utils.py", line 2859, in wrapper_async
+    raise e
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/utils.py", line 2648, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/main.py", line 1023, in acompletion
+    raise exception_type(
+          ^^^^^^^^^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2999, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2751, in exception_type
+    _map_anthropic_exception(
+  File "/home/ubuntu/tf-run/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 669, in _map_anthropic_exception
+    raise PermissionDeniedError(
+litellm.exceptions.PermissionDeniedError: litellm.PermissionDeniedError: AnthropicException - {"type":"error","error":{"type":"permission_error","message":"model: \"claude-sonnet-5-5\" is suspended for this organization until 2026-12-02T17:13:06Z. The suspension is temporary.","details":{"error_code":"model_access_suspended"}},"request_id":"req_011ChdCGodKXJLghgP9eN7Er"}

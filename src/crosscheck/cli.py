@@ -152,9 +152,11 @@ def solve(
         tasks, names, out, judge_factory=lambda bundle: make_llm_judge(llm, bundle), settings_fn=model_settings,
         on_trials=lambda model, trials: track_agent_spend(llm, "agent:experiment_solver", model, trials))
     for model in names:
-        mean = result["mean_reward"][model]
-        typer.echo(f"{model}: solved {result['solve_rate'][model]:.0%} of {len(tasks)} tasks, mean reward "
-                   f"{'n/a' if mean is None else f'{mean:.2f}'}")
+        rate, mean = result["solve_rate"][model], result["mean_reward"][model]
+        if rate is None:
+            typer.echo(f"{model}: no trial produced a reward (see the trials' exception.txt)")
+        else:
+            typer.echo(f"{model}: solved {rate:.0%} of the tasks it attempted, mean reward {mean:.2f}")
     typer.echo(f"results: {out}/solver-experiment.json")
 
 

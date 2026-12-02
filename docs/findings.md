@@ -74,7 +74,13 @@ Measured from the ledger at published prices: Anthropic $14.37 (specs, judges, a
 and the retired `harbor check`), Azure $3.41 (test author, solver, semantic variants, cheats). GPT-6.2 Sol is
 priced at Microsoft's published Global Standard rates; see `src/crosscheck/llm/pricing.py`.
 
-## Not yet measured
+## Smaller solver: the tasks do not separate models yet
 
-Smaller models as solvers (to show whether these tasks separate weaker agents from stronger ones) are the
-next experiment; results will be added here when they exist.
+`crosscheck solve` ran Claude Haiku 5.5, Anthropic's smallest model, once on each shipped task (instruction
+only, same Harbor `terminus-2` agent; `experiments/solvers/solver-experiment.json`). **It solved all five**,
+reward 1.0 each. Sonnet 5.5 was also requested but every trial was refused by the API (the key has no access
+to that model), so it has no result.
+
+This is the clearest weakness of the current tasks: with ~700-930-word instructions that state every rule,
+each normative example and the exact interface, the features are well within reach of small models. The
+tasks are valid and fair, but as a benchmark they do not discriminate between today's models.

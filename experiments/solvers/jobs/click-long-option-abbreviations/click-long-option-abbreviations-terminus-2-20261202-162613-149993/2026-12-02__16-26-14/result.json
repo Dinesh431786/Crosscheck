@@ -1,0 +1,37 @@
+{
+    "id": "41c910b0-572d-4629-8edd-ca1d206c6fe3",
+    "started_at": "2026-12-02T16:26:16.899475",
+    "updated_at": "2026-12-02T16:27:04.462386",
+    "finished_at": "2026-12-02T16:27:04.462386",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "terminus-2__claude-sonnet-5-5__adhoc": {
+                "n_trials": 0,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {
+                    "PermissionDeniedError": [
+                        "click-long-option-abbreviations__EKTA57h"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0,
+        "cost_usd": null
+    }
+}

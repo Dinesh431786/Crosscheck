@@ -1,0 +1,19 @@
+{
+    "task": {
+        "path": "tasks/click-per-param-envvar-list-splitter"
+    },
+    "trial_name": "click-per-param-envvar-list-spli__ivKXmWw",
+    "trials_dir": "experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 80
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "1630f713-1e6e-40cd-9c72-ac99f4a3bfbb"
+}

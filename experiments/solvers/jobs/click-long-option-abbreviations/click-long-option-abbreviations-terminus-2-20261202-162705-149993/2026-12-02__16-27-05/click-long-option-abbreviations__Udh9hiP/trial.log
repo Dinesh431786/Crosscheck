@@ -1,0 +1,18 @@
+max_turns (f.k.a. max_episodes) artificially limited to 80. Consider removing this limit for better task completion.
+Skipping image OS validation for hb__cb9bb9281d806d11e9494ad3152aea1c: docker inspect returned 1
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers/jobs/click-long-option-abbreviations/click-long-option-abbreviations-terminus-2-20261202-162705-149993/2026-12-02__16-27-05/click-long-option-abbreviations__Udh9hiP/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-long-option-abbreviations/click-long-option-abbreviations-terminus-2-20261202-162705-149993/2026-12-02__16-27-05/click-long-option-abbreviations__Udh9hiP/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-long-option-abbreviations/click-long-option-abbreviations-terminus-2-20261202-162705-149993/2026-12-02__16-27-05/click-long-option-abbreviations__Udh9hiP/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers/jobs/click-long-option-abbreviations/click-long-option-abbreviations-terminus-2-20261202-162705-149993/2026-12-02__16-27-05/click-long-option-abbreviations__Udh9hiP/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-long-option-abbreviations/click-long-option-abbreviations-terminus-2-20261202-162705-149993/2026-12-02__16-27-05/click-long-option-abbreviations__Udh9hiP/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers/jobs/click-long-option-abbreviations/click-long-option-abbreviations-terminus-2-20261202-162705-149993/2026-12-02__16-27-05/click-long-option-abbreviations__Udh9hiP/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-long-option-abbreviations/click-long-option-abbreviations-terminus-2-20261202-162705-149993/2026-12-02__16-27-05/click-long-option-abbreviations__Udh9hiP/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers/jobs/click-long-option-abbreviations/click-long-option-abbreviations-terminus-2-20261202-162705-149993/2026-12-02__16-27-05/click-long-option-abbreviations__Udh9hiP/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-long-option-abbreviations/click-long-option-abbreviations-terminus-2-20261202-162705-149993/2026-12-02__16-27-05/click-long-option-abbreviations__Udh9hiP/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-long-option-abbreviations/click-long-option-abbreviations-terminus-2-20261202-162705-149993/2026-12-02__16-27-05/click-long-option-abbreviations__Udh9hiP/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__437efbfdccd8dee26fb201dd648048a0: docker inspect returned 1

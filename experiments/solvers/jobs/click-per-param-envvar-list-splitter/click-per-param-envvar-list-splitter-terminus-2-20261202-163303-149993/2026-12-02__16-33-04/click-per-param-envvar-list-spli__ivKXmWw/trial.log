@@ -1,0 +1,23 @@
+max_turns (f.k.a. max_episodes) artificially limited to 80. Consider removing this limit for better task completion.
+Skipping image OS validation for hb__cb9bb9281d806d11e9494ad3152aea1c: docker inspect returned 1
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04/click-per-param-envvar-list-spli__ivKXmWw/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04/click-per-param-envvar-list-spli__ivKXmWw/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04/click-per-param-envvar-list-spli__ivKXmWw/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04/click-per-param-envvar-list-spli__ivKXmWw/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04/click-per-param-envvar-list-spli__ivKXmWw/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04/click-per-param-envvar-list-spli__ivKXmWw/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04/click-per-param-envvar-list-spli__ivKXmWw/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04/click-per-param-envvar-list-spli__ivKXmWw/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04/click-per-param-envvar-list-spli__ivKXmWw/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04/click-per-param-envvar-list-spli__ivKXmWw/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04/click-per-param-envvar-list-spli__ivKXmWw/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04/click-per-param-envvar-list-spli__ivKXmWw/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-terminus-2-20261202-163303-149993/2026-12-02__16-33-04/click-per-param-envvar-list-spli__ivKXmWw/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__8608288f11c69d508200b927271b0e34: docker inspect returned 1

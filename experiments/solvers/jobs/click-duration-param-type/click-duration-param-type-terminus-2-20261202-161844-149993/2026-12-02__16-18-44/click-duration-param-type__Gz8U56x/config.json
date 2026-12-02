@@ -1,0 +1,19 @@
+{
+    "task": {
+        "path": "tasks/click-duration-param-type"
+    },
+    "trial_name": "click-duration-param-type__Gz8U56x",
+    "trials_dir": "experiments/solvers/jobs/click-duration-param-type/click-duration-param-type-terminus-2-20261202-161844-149993/2026-12-02__16-18-44",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-sonnet-5-5",
+        "kwargs": {
+            "max_turns": 80
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "be34fc42-b0f1-43ea-82a1-de036b91a5c8"
+}

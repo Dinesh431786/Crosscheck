@@ -1,0 +1,22 @@
+max_turns (f.k.a. max_episodes) artificially limited to 80. Consider removing this limit for better task completion.
+Skipping image OS validation for hb__cb9bb9281d806d11e9494ad3152aea1c: docker inspect returned 1
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163902-149993/2026-12-02__16-39-02/click-styled-exception-messages__VeNdtwh/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163902-149993/2026-12-02__16-39-02/click-styled-exception-messages__VeNdtwh/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163902-149993/2026-12-02__16-39-02/click-styled-exception-messages__VeNdtwh/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163902-149993/2026-12-02__16-39-02/click-styled-exception-messages__VeNdtwh/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163902-149993/2026-12-02__16-39-02/click-styled-exception-messages__VeNdtwh/agent/trajectory.json
+Parser warnings: - Command 1 should end with newline when followed by another command. Otherwise the two commands will be concatenated together on the same line.
+Trajectory dumped to experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163902-149993/2026-12-02__16-39-02/click-styled-exception-messages__VeNdtwh/agent/trajectory.json
+Parser warnings: - Command 2 should end with newline when followed by another command. Otherwise the two commands will be concatenated together on the same line.
+Trajectory dumped to experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163902-149993/2026-12-02__16-39-02/click-styled-exception-messages__VeNdtwh/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163902-149993/2026-12-02__16-39-02/click-styled-exception-messages__VeNdtwh/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163902-149993/2026-12-02__16-39-02/click-styled-exception-messages__VeNdtwh/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163902-149993/2026-12-02__16-39-02/click-styled-exception-messages__VeNdtwh/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163902-149993/2026-12-02__16-39-02/click-styled-exception-messages__VeNdtwh/agent/trajectory.json
+Trajectory dumped to experiments/solvers/jobs/click-styled-exception-messages/click-styled-exception-messages-terminus-2-20261202-163902-149993/2026-12-02__16-39-02/click-styled-exception-messages__VeNdtwh/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__62e6c9d57d688b6961588593a014067d: docker inspect returned 1
