@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "0c8cf383344d9f72c6495fab99e0d9dfc4b5688856c0f3cb91a924884fccb43b",
+  "user_chars": 1169
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, Group.__init__ accepts (name, commands, invoke_without_command, no_args_is_help, subcommand_metavar, chain, result_callback) plus inherited Command kwargs. None of these is sort_commands or any other ordering control. There is no Group.sort_commands attribute, and CommandCollection only has sources, add_source, get_command and list_commands. Group.list_commands currently returns sorted(self.commands), so registration order can only be kept by subclassing. The change is self-contained in core.py and can be tested offline with CliRunner by checking help output, shell completion results and to_info_dict ordering.\",\"proposed_names\":[\"Group.sort_commands\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, Group.__init__ accepts (name, commands, invoke_without_command, no_args_is_help, subcommand_metavar, chain, result_callback) plus inherited Command kwargs. None of these is sort_commands or any other ordering control. There is no Group.sort_commands attribute, and CommandCollection only has sources, add_source, get_command and list_commands. Group.list_commands currently returns sorted(self.commands), so registration order can only be kept by subclassing. The change is self-contained in core.py and can be tested offline with CliRunner by checking help output, shell completion results and to_info_dict ordering.",
+  "proposed_names": [
+   "Group.sort_commands"
+  ]
+ },
+ "input_tokens": 403,
+ "output_tokens": 259,
+ "cost_usd": 0.0091594,
+ "from_cache": false
+}

@@ -1,0 +1,41 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "a989448859b1075c47acc5308f7702f597bdf1068d8c1d51d9c1c59cf1150d7c",
+  "user_chars": 4061
+ },
+ "text": "{\"title\":\"Add pluggable CustomHelp class API for commands and groups\",\"summary\":\"Introduce abstract CustomHelp and CustomHelpLoad base classes plus new Command/Group kwargs (custom_help, custom_help_settings, custom_help_settings_call, optionally custom_help_cascade) so applications can supply a standalone help-page renderer that receives flattened command/group data. Click's built-in help rendering is refactored into a private default implementation, and help display (both direct --help and help shown after usage errors) is routed through the configured class, cascading to subcommands by default.\",\"category\":\"help_output\",\"modules\":[\"click.core\",\"click.formatting\",\"click.exceptions\",\"click.decorators\"],\"interacts_with\":[\"Command.format_help\",\"Command.get_help\",\"Group.format_commands\",\"Context.formatter_class\",\"Context.get_help\",\"HelpFormatter\",\"NoArgsIsHelpError\",\"UsageError.show\",\"Context.parent\",\"Command.to_info_dict\"],\"size\":\"L\"}",
+ "data": {
+  "title": "Add pluggable CustomHelp class API for commands and groups",
+  "summary": "Introduce abstract CustomHelp and CustomHelpLoad base classes plus new Command/Group kwargs (custom_help, custom_help_settings, custom_help_settings_call, optionally custom_help_cascade) so applications can supply a standalone help-page renderer that receives flattened command/group data. Click's built-in help rendering is refactored into a private default implementation, and help display (both direct --help and help shown after usage errors) is routed through the configured class, cascading to subcommands by default.",
+  "category": "help_output",
+  "modules": [
+   "click.core",
+   "click.formatting",
+   "click.exceptions",
+   "click.decorators"
+  ],
+  "interacts_with": [
+   "Command.format_help",
+   "Command.get_help",
+   "Group.format_commands",
+   "Context.formatter_class",
+   "Context.get_help",
+   "HelpFormatter",
+   "NoArgsIsHelpError",
+   "UsageError.show",
+   "Context.parent",
+   "Command.to_info_dict"
+  ],
+  "size": "L"
+ },
+ "input_tokens": 1368,
+ "output_tokens": 327,
+ "cost_usd": 0.014393,
+ "from_cache": false
+}

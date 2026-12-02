@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-long-option-abbreviations"
+    },
+    "trial_name": "click-long-option-abbreviations__YNhT2wj",
+    "trials_dir": "evidence/organiser-commands/click-long-option-abbreviations/oracle/2026-12-02__15-53-42",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "530e305f-7903-41d7-bae0-cfecd88c29f1"
+}

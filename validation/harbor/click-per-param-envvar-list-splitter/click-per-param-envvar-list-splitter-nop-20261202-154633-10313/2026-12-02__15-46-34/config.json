@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "validation/harbor/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-nop-20261202-154633-10313",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-per-param-envvar-list-splitter"
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-02__15-42-10",
+    "jobs_dir": "validation/harbor/click-duration-param-type/click-duration-param-type-oracle-20261202-154210-10313",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-duration-param-type"
+        }
+    ]
+}

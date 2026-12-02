@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-02__15-55-08",
+    "jobs_dir": "evidence/organiser-commands/click-per-param-envvar-list-splitter/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-per-param-envvar-list-splitter"
+        }
+    ]
+}

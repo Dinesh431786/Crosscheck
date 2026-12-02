@@ -1,0 +1,30 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "ee7518345ab1da9c4daf6c20f19bc48f0b3b627e5ba09049692efa1699bab9d1",
+  "user_chars": 4064
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The request asks for built-in support for running Click commands inside an already-running asyncio event loop: awaitable invocation of commands, coroutine callbacks, and a completion signal that also fires when help or exit short-circuits a command. At 8.5.1 the API surface has only synchronous entry points (Command.main, Command.invoke, Context.invoke). There is no async main or invoke, no handling of coroutine callbacks, and no async-aware context. This is a genuine behaviour change, and it can be implemented in pure Python with the standard library's asyncio and tested offline using asyncio.run in pytest.\",\"proposed_names\":[\"Command.main_async\",\"Command.invoke_async\",\"Context.invoke_async\",\"Group.invoke_async\",\"CliRunner.invoke_async\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The request asks for built-in support for running Click commands inside an already-running asyncio event loop: awaitable invocation of commands, coroutine callbacks, and a completion signal that also fires when help or exit short-circuits a command. At 8.5.1 the API surface has only synchronous entry points (Command.main, Command.invoke, Context.invoke). There is no async main or invoke, no handling of coroutine callbacks, and no async-aware context. This is a genuine behaviour change, and it can be implemented in pure Python with the standard library's asyncio and tested offline using asyncio.run in pytest.",
+  "proposed_names": [
+   "Command.main_async",
+   "Command.invoke_async",
+   "Context.invoke_async",
+   "Group.invoke_async",
+   "CliRunner.invoke_async"
+  ]
+ },
+ "input_tokens": 1395,
+ "output_tokens": 284,
+ "cost_usd": 0.0136274,
+ "from_cache": false
+}

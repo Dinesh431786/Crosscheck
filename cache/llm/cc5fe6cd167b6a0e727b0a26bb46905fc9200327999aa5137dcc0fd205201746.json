@@ -1,0 +1,25 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "equivalence_judge",
+  "effort": "high",
+  "system_sha256": "d5d5ab15ae4b25382ae51a928f3c8fa8362e6e75e228f4f507d4e0b96e6c5859",
+  "system_chars": 532,
+  "user_sha256": "fd1e272e51e6762af4cbc58347c1cb5c3098cf25b906c470a93173078b850398",
+  "user_chars": 14942
+ },
+ "text": "{\"equivalent\":[0,1,4,6]}",
+ "data": {
+  "equivalent": [
+   0,
+   1,
+   4,
+   6
+  ]
+ },
+ "input_tokens": 6144,
+ "output_tokens": 845,
+ "cost_usd": 0.041476,
+ "from_cache": false
+}

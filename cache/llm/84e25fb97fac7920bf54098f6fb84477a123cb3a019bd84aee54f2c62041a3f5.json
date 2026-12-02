@@ -1,0 +1,30 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "7127eff314227e4b335d8b87f77cd71675aab7e02d41efe6122d717fd28a2084",
+  "user_chars": 2074
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, echo() and the other output helpers (secho, the help/usage error display, the progress bar defaults) fall back to the private click.utils._default_text_stdout/_default_text_stderr, which are thin wrappers over _compat.get_text_stdout/get_text_stderr. The API surface has no public, context-aware way to override them: Context.__init__ takes no stdout/stderr parameters, and nothing in click.utils or click.globals lets you set the default stream. The only partial workaround is CliRunner.isolation, which swaps sys.stdout process-wide and is meant for testing. Adding public hooks (for example Context-level stdout/stderr attributes, or a contextvar-backed setter) is a new capability. It can be implemented in the repo and tested offline with StringIO streams.\",\"proposed_names\":[\"Context.stdout\",\"Context.stderr\",\"get_text_stdout\",\"get_text_stderr\",\"set_default_streams\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, echo() and the other output helpers (secho, the help/usage error display, the progress bar defaults) fall back to the private click.utils._default_text_stdout/_default_text_stderr, which are thin wrappers over _compat.get_text_stdout/get_text_stderr. The API surface has no public, context-aware way to override them: Context.__init__ takes no stdout/stderr parameters, and nothing in click.utils or click.globals lets you set the default stream. The only partial workaround is CliRunner.isolation, which swaps sys.stdout process-wide and is meant for testing. Adding public hooks (for example Context-level stdout/stderr attributes, or a contextvar-backed setter) is a new capability. It can be implemented in the repo and tested offline with StringIO streams.",
+  "proposed_names": [
+   "Context.stdout",
+   "Context.stderr",
+   "get_text_stdout",
+   "get_text_stderr",
+   "set_default_streams"
+  ]
+ },
+ "input_tokens": 751,
+ "output_tokens": 343,
+ "cost_usd": 0.0122314,
+ "from_cache": false
+}

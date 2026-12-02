@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "validation/harbor/click-context-normalized-args/click-context-normalized-args-nop-20261202-153845-10313",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-context-normalized-args"
+        }
+    ]
+}

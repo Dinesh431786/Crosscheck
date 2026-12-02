@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click-long-option-abbreviations"
+    },
+    "trial_name": "click-long-option-abbreviations__kmUZPnz",
+    "trials_dir": "validation/harbor/click-long-option-abbreviations/click-long-option-abbreviations-nop-20261202-154405-10313/2026-12-02__15-44-05",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ebecc584-aa95-4c80-a8ca-7d10c2a7df7b"
+}

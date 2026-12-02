@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "b0e8c4af3e3ffdeb2d164a5247cfea297985f8e7cd7ea4eb09e2636070b02273",
+  "user_chars": 609
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, click.core.iter_params_for_processing(invocation_order, declaration_order) always sorts parameters by eagerness and then by command-line invocation order. Command.parse_args calls it with no way to change that. Neither Command.__init__ nor Context.__init__ (including its context_settings keys) has a setting to process parameters in declaration order. The request adds a new opt-in behaviour that can be tested offline with CliRunner by checking callback execution order.\",\"proposed_names\":[\"Context.process_params_in_declaration_order\",\"Command.process_params_in_declaration_order\",\"Command.get_params_processing_order\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, click.core.iter_params_for_processing(invocation_order, declaration_order) always sorts parameters by eagerness and then by command-line invocation order. Command.parse_args calls it with no way to change that. Neither Command.__init__ nor Context.__init__ (including its context_settings keys) has a setting to process parameters in declaration order. The request adds a new opt-in behaviour that can be tested offline with CliRunner by checking callback execution order.",
+  "proposed_names": [
+   "Context.process_params_in_declaration_order",
+   "Command.process_params_in_declaration_order",
+   "Command.get_params_processing_order"
+  ]
+ },
+ "input_tokens": 191,
+ "output_tokens": 367,
+ "cost_usd": 0.0104714,
+ "from_cache": false
+}

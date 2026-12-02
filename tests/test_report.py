@@ -80,6 +80,17 @@ def test_repaired_revision_is_reported(run):
     assert task["harbor"].get("rev") == 1 and task["difficulty"] == "medium"
 
 
+def test_run_ledger_wins_over_a_shared_workdir_ledger(run, tmp_path):
+    """The workdir ledger is shared by every run (and smoke tests); the run's own copy is the one to report."""
+    shared = tmp_path / "work" / "llm-ledger.jsonl"
+    shared.parent.mkdir()
+    shared.write_text(json.dumps({"provider": "anthropic", "role": "smoke", "cost_usd": 0.5}) + "\n")
+    (run["run_dir"] / "llm-ledger.jsonl").write_text(
+        json.dumps({"provider": "azure", "role": "test_author", "cost_usd": 2.0}) + "\n")
+    data = collect(run["run_dir"], run["tasks"], ledger_path=shared)
+    assert data["ledger"] == [("azure · test_author", 2.0)]
+
+
 def test_ledger_committed_with_the_run_is_used(run, tmp_path):
     entry = {"provider": "anthropic", "role": "spec_author", "cost_usd": 1.25}
     (run["run_dir"] / "llm-ledger.jsonl").write_text(json.dumps(entry) + "\n")

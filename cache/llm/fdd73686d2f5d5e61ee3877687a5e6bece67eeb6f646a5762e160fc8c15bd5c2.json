@@ -1,0 +1,21 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "solver_judge",
+  "effort": "high",
+  "system_sha256": "8b670765168f317cabedeb1aaedc52141989d2a33cefa12d69e93c892a3a25ee",
+  "system_chars": 654,
+  "user_sha256": "9a0e655cb05043575e9f5f366900cf20aa59348850653119868b4a4e1ad6cbfa",
+  "user_chars": 23169
+ },
+ "text": "{\"verdict\":\"test_overspecified\",\"explanation\":\"No hidden feature test failed. The only failures are the regression tests tests/test_info_dict.py::test_parameter[IntRange ParamType] and [FloatRange ParamType]. Each compares IntRange(0, 10, clamp=True).to_info_dict() and FloatRange(-0.5, 0.5).to_info_dict() against an exact old dict that has no 'show_range' key. R4 explicitly requires the new 'show_range' key, and says it must be present for the default True as well. Example 4 also requires FloatRange(0.0, 1.0).to_info_dict()['show_range'] to be True. The agent's output contains the extra {'show_range': True}, which is exactly what the spec mandates. Any implementation that follows R4 must fail these outdated exact-equality regression assertions, so the fault lies with the tests, not the solver.\"}",
+ "data": {
+  "verdict": "test_overspecified",
+  "explanation": "No hidden feature test failed. The only failures are the regression tests tests/test_info_dict.py::test_parameter[IntRange ParamType] and [FloatRange ParamType]. Each compares IntRange(0, 10, clamp=True).to_info_dict() and FloatRange(-0.5, 0.5).to_info_dict() against an exact old dict that has no 'show_range' key. R4 explicitly requires the new 'show_range' key, and says it must be present for the default True as well. Example 4 also requires FloatRange(0.0, 1.0).to_info_dict()['show_range'] to be True. The agent's output contains the extra {'show_range': True}, which is exactly what the spec mandates. Any implementation that follows R4 must fail these outdated exact-equality regression assertions, so the fault lies with the tests, not the solver."
+ },
+ "input_tokens": 9119,
+ "output_tokens": 300,
+ "cost_usd": 0.042476,
+ "from_cache": false
+}

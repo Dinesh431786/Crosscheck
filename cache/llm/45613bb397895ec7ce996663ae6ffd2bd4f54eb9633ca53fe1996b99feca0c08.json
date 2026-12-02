@@ -1,0 +1,29 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "fe76f40ce8a60e321d465c913ce0d4a64c9369149ab7e8fa7795634d7f87d86c",
+  "user_chars": 1088
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, `_NumberRangeBase.__init__` accepts only (min, max, min_open, max_open, clamp), and `IntRange` / `FloatRange` inherit that signature. `Option.__init__` has show_default, show_choices and show_envvar, but no range-display toggle. `OptionHelpExtra` has a `range` key, which `Option.get_help_extra` fills automatically whenever the type is a number range. The only exception is `count` options with min 0 and no max, so `IntRange(0, 3, clamp=True)` with `count=True` still shows `[0<=x<=3]`. There is no way to hide it, so this is a new behaviour change. It can be built and tested offline by checking `--help` output with `CliRunner`.\",\"proposed_names\":[\"IntRange.show_range\",\"FloatRange.show_range\",\"_NumberRangeBase.show_range\",\"Option.show_range\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, `_NumberRangeBase.__init__` accepts only (min, max, min_open, max_open, clamp), and `IntRange` / `FloatRange` inherit that signature. `Option.__init__` has show_default, show_choices and show_envvar, but no range-display toggle. `OptionHelpExtra` has a `range` key, which `Option.get_help_extra` fills automatically whenever the type is a number range. The only exception is `count` options with min 0 and no max, so `IntRange(0, 3, clamp=True)` with `count=True` still shows `[0<=x<=3]`. There is no way to hide it, so this is a new behaviour change. It can be built and tested offline by checking `--help` output with `CliRunner`.",
+  "proposed_names": [
+   "IntRange.show_range",
+   "FloatRange.show_range",
+   "_NumberRangeBase.show_range",
+   "Option.show_range"
+  ]
+ },
+ "input_tokens": 377,
+ "output_tokens": 505,
+ "cost_usd": 0.013975399999999999,
+ "from_cache": false
+}

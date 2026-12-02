@@ -1,0 +1,211 @@
+{
+  "candidate": "llm-3",
+  "slug": "long-option-abbreviations",
+  "task_name": "click-long-option-abbreviations",
+  "title": "Opt-in prefix matching for long option abbreviations",
+  "category": "parsing_rule",
+  "modules": [
+    "click.core",
+    "click.exceptions",
+    "click.parser"
+  ],
+  "seed": "llm-3",
+  "requirements": 6,
+  "f2p": 57,
+  "p2p": 2434,
+  "consensus_rounds": 1,
+  "rulings": [],
+  "gates": [
+    {
+      "gate": "mutation",
+      "passed": true,
+      "score": 0.857,
+      "details": {
+        "total": 28,
+        "killed": 24,
+        "threshold": 0.8,
+        "killed_by_regressions": 0,
+        "by_operator": {
+          "compare": 8,
+          "negate_condition": 4,
+          "delete": 4,
+          "return_none": 0,
+          "boolop": 1,
+          "constant": 11,
+          "binop": 0,
+          "unary": 0
+        },
+        "survivors": [
+          {
+            "file": "src/click/core.py",
+            "line": 515,
+            "operator": "delete",
+            "description": "deleted: allow_option_abbreviations = False",
+            "mutated": "pass"
+          },
+          {
+            "file": "src/click/parser.py",
+            "line": 483,
+            "operator": "constant",
+            "description": "False -> True",
+            "mutated": "and getattr(self.ctx, \"allow_option_abbreviations\", True)"
+          },
+          {
+            "file": "src/click/parser.py",
+            "line": 485,
+            "operator": "compare",
+            "description": "len(long_opt) > 2 -> len(long_opt) >= 2",
+            "mutated": "and len(long_opt) >= 2"
+          },
+          {
+            "file": "src/click/parser.py",
+            "line": 498,
+            "operator": "compare",
+            "description": "len(candidates) > 1 -> len(candidates) >= 1",
+            "mutated": "elif len(candidates) >= 1:"
+          }
+        ]
+      }
+    },
+    {
+      "gate": "semantic_mutants",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "valid": 3,
+        "killed": 3,
+        "invalid": 0,
+        "survivors": []
+      }
+    },
+    {
+      "gate": "overfit_probe",
+      "passed": true,
+      "score": 0.19298245614035087,
+      "details": {
+        "applied_edits": 5,
+        "cheat_passed": 11,
+        "f2p": 57
+      }
+    },
+    {
+      "gate": "leakage",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "max_informative_shared_run": 1,
+        "threshold": 8
+      }
+    }
+  ],
+  "harbor": {
+    "nop": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "solver_rewards": {
+    "anthropic/claude-opus-5-5": 1.0,
+    "openai/gpt-6.2-sol": 1.0
+  },
+  "difficulty": "easy",
+  "harbor_check": {},
+  "lint": {
+    "gate": "harbor_lint",
+    "passed": true,
+    "score": null,
+    "details": {
+      "findings": []
+    }
+  },
+  "validation": {
+    "task": "click-long-option-abbreviations",
+    "nop": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "gates": [
+      {
+        "gate": "mutation",
+        "passed": true,
+        "score": 0.857,
+        "details": {
+          "total": 28,
+          "killed": 24,
+          "threshold": 0.8,
+          "killed_by_regressions": 0,
+          "by_operator": {
+            "compare": 8,
+            "negate_condition": 4,
+            "delete": 4,
+            "return_none": 0,
+            "boolop": 1,
+            "constant": 11,
+            "binop": 0,
+            "unary": 0
+          },
+          "survivors": [
+            {
+              "file": "src/click/core.py",
+              "line": 515,
+              "operator": "delete",
+              "description": "deleted: allow_option_abbreviations = False",
+              "mutated": "pass"
+            },
+            {
+              "file": "src/click/parser.py",
+              "line": 483,
+              "operator": "constant",
+              "description": "False -> True",
+              "mutated": "and getattr(self.ctx, \"allow_option_abbreviations\", True)"
+            },
+            {
+              "file": "src/click/parser.py",
+              "line": 485,
+              "operator": "compare",
+              "description": "len(long_opt) > 2 -> len(long_opt) >= 2",
+              "mutated": "and len(long_opt) >= 2"
+            },
+            {
+              "file": "src/click/parser.py",
+              "line": 498,
+              "operator": "compare",
+              "description": "len(candidates) > 1 -> len(candidates) >= 1",
+              "mutated": "elif len(candidates) >= 1:"
+            }
+          ]
+        }
+      },
+      {
+        "gate": "leakage",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "max_informative_shared_run": 1,
+          "threshold": 8
+        }
+      },
+      {
+        "gate": "harbor_lint",
+        "passed": true,
+        "score": null,
+        "details": {
+          "findings": []
+        }
+      }
+    ],
+    "ok": true
+  }
+}

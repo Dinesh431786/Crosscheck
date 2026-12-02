@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-styled-exception-messages"
+    },
+    "trial_name": "click-styled-exception-messages__76cNodQ",
+    "trials_dir": "validation/harbor/click-styled-exception-messages/click-styled-exception-messages-oracle-20261202-154919-10313/2026-12-02__15-49-19",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "fadda33f-ac5e-47c3-9fe4-e5e56b4b9028"
+}

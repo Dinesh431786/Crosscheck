@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "c36f18b0534322636f0d009af545ad110f57d1f21295a4bc379a0cd0f5605c89",
+  "user_chars": 2301
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The request is framed and titled as a bug report. PowerShellComplete exists at 8.5.1 with get_completion_args() and source_vars(), and it uses split_arg_string() (shlex, posix=True), which drops backslashes in unquoted Windows paths. The source template also does not quote prog_name. The proposed patch corrects this behaviour by adding a PowerShell-aware splitter and quoting the program name. That is a defect fix, not a new capability, so the candidate fails criterion 1. It would be in scope, since it is pure string handling that can be unit-tested offline. The corrected behaviour does not exist yet.\",\"proposed_names\":[\"split_powershell_arg_string\",\"PowerShellComplete.get_completion_args\",\"PowerShellComplete.source_vars\"]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The request is framed and titled as a bug report. PowerShellComplete exists at 8.5.1 with get_completion_args() and source_vars(), and it uses split_arg_string() (shlex, posix=True), which drops backslashes in unquoted Windows paths. The source template also does not quote prog_name. The proposed patch corrects this behaviour by adding a PowerShell-aware splitter and quoting the program name. That is a defect fix, not a new capability, so the candidate fails criterion 1. It would be in scope, since it is pure string handling that can be unit-tested offline. The corrected behaviour does not exist yet.",
+  "proposed_names": [
+   "split_powershell_arg_string",
+   "PowerShellComplete.get_completion_args",
+   "PowerShellComplete.source_vars"
+  ]
+ },
+ "input_tokens": 909,
+ "output_tokens": 463,
+ "cost_usd": 0.0152634,
+ "from_cache": false
+}

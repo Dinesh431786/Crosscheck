@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "061b0e55de4318652a239509b4467c3aa5172b367c9ff4cbfb15a0bde11ad60d",
+  "user_chars": 1278
+ },
+ "text": "{\"kind\":\"other\",\"scope_ok\":false,\"already_exists\":false,\"evidence\":\"This is a meta/tracking issue that organizes future parser work. It lists other issues (#2771, #2783, #2676, #2768, #1279, #928) along with their triage status. It does not specify a single concrete feature or behaviour change that could be implemented and tested. It is project-management coordination rather than a feature request, so it fails the 'feature or behaviour change' criterion.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "other",
+  "scope_ok": false,
+  "already_exists": false,
+  "evidence": "This is a meta/tracking issue that organizes future parser work. It lists other issues (#2771, #2783, #2676, #2768, #1279, #928) along with their triage status. It does not specify a single concrete feature or behaviour change that could be implemented and tested. It is project-management coordination rather than a feature request, so it fails the 'feature or behaviour change' criterion.",
+  "proposed_names": []
+ },
+ "input_tokens": 474,
+ "output_tokens": 163,
+ "cost_usd": 0.0075233999999999995,
+ "from_cache": false
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click-styled-exception-messages"
+    },
+    "trial_name": "click-styled-exception-messages__A6XM9tg",
+    "trials_dir": "validation/harbor/click-styled-exception-messages/click-styled-exception-messages-nop-20261202-154835-10313/2026-12-02__15-48-35",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b8af2cf1-adcd-4ae0-a060-0bb20556cc30"
+}

@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/organiser-commands/click-styled-exception-messages/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-styled-exception-messages"
+        }
+    ]
+}

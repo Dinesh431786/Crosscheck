@@ -1,0 +1,170 @@
+{
+  "candidate": "llm-5",
+  "slug": "per-param-envvar-list-splitter",
+  "task_name": "click-per-param-envvar-list-splitter",
+  "title": "Add per-parameter envvar_list_splitter for multi-value environment variables",
+  "category": "env_config",
+  "modules": [
+    "click.core",
+    "click.types"
+  ],
+  "seed": "llm-5",
+  "requirements": 6,
+  "f2p": 47,
+  "p2p": 2434,
+  "consensus_rounds": 2,
+  "rulings": [
+    "test_wrong"
+  ],
+  "gates": [
+    {
+      "gate": "mutation",
+      "passed": true,
+      "score": 0.941,
+      "details": {
+        "total": 17,
+        "killed": 16,
+        "threshold": 0.8,
+        "killed_by_regressions": 0,
+        "by_operator": {
+          "compare": 3,
+          "negate_condition": 4,
+          "delete": 4,
+          "return_none": 3,
+          "boolop": 1,
+          "constant": 1,
+          "binop": 0,
+          "unary": 1
+        },
+        "survivors": [
+          {
+            "file": "src/click/core.py",
+            "line": 2363,
+            "operator": "constant",
+            "description": "string constant replaced",
+            "mutated": "raise ValueError('__mut__')"
+          }
+        ]
+      }
+    },
+    {
+      "gate": "semantic_mutants",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "valid": 3,
+        "killed": 3,
+        "invalid": 0,
+        "survivors": []
+      }
+    },
+    {
+      "gate": "overfit_probe",
+      "passed": true,
+      "score": 0.40425531914893614,
+      "details": {
+        "applied_edits": 4,
+        "cheat_passed": 19,
+        "f2p": 47
+      }
+    },
+    {
+      "gate": "leakage",
+      "passed": true,
+      "score": 3.0,
+      "details": {
+        "max_informative_shared_run": 3,
+        "threshold": 8
+      }
+    }
+  ],
+  "harbor": {
+    "nop": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "solver_rewards": {
+    "anthropic/claude-opus-5-5": 1.0,
+    "openai/gpt-6.2-sol": 1.0
+  },
+  "difficulty": "easy",
+  "harbor_check": {},
+  "lint": {
+    "gate": "harbor_lint",
+    "passed": true,
+    "score": null,
+    "details": {
+      "findings": []
+    }
+  },
+  "validation": {
+    "task": "click-per-param-envvar-list-splitter",
+    "nop": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "gates": [
+      {
+        "gate": "mutation",
+        "passed": true,
+        "score": 0.941,
+        "details": {
+          "total": 17,
+          "killed": 16,
+          "threshold": 0.8,
+          "killed_by_regressions": 0,
+          "by_operator": {
+            "compare": 3,
+            "negate_condition": 4,
+            "delete": 4,
+            "return_none": 3,
+            "boolop": 1,
+            "constant": 1,
+            "binop": 0,
+            "unary": 1
+          },
+          "survivors": [
+            {
+              "file": "src/click/core.py",
+              "line": 2363,
+              "operator": "constant",
+              "description": "string constant replaced",
+              "mutated": "raise ValueError('__mut__')"
+            }
+          ]
+        }
+      },
+      {
+        "gate": "leakage",
+        "passed": true,
+        "score": 3.0,
+        "details": {
+          "max_informative_shared_run": 3,
+          "threshold": 8
+        }
+      },
+      {
+        "gate": "harbor_lint",
+        "passed": true,
+        "score": null,
+        "details": {
+          "findings": []
+        }
+      }
+    ],
+    "ok": true
+  }
+}

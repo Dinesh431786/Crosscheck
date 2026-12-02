@@ -1,0 +1,38 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "968df8495ef59f49fe8f2d99dc871043727138364474f4bcf603eb2e240f1396",
+  "user_chars": 1175
+ },
+ "text": "{\"title\":\"Add sort_commands option to Group to list subcommands in registration order\",\"summary\":\"Add a `sort_commands` keyword argument (default True) to `Group.__init__`, usable via `@click.group(sort_commands=False)` and supported by `CommandCollection`, so that `list_commands()` returns names in registration order instead of alphabetically. For `CommandCollection`, names are listed source by source in registration order with duplicates removed (first occurrence wins), and the ordering shows up in help output, shell completion and `to_info_dict()`.\",\"category\":\"help_output\",\"modules\":[\"click.core\",\"click.decorators\"],\"interacts_with\":[\"Group.list_commands\",\"Group.add_command\",\"Group.command\",\"Group.format_commands\",\"Group.to_info_dict\",\"Group.shell_complete\",\"CommandCollection.list_commands\",\"CommandCollection.add_source\",\"click.group\"],\"size\":\"S\"}",
+ "data": {
+  "title": "Add sort_commands option to Group to list subcommands in registration order",
+  "summary": "Add a `sort_commands` keyword argument (default True) to `Group.__init__`, usable via `@click.group(sort_commands=False)` and supported by `CommandCollection`, so that `list_commands()` returns names in registration order instead of alphabetically. For `CommandCollection`, names are listed source by source in registration order with duplicates removed (first occurrence wins), and the ordering shows up in help output, shell completion and `to_info_dict()`.",
+  "category": "help_output",
+  "modules": [
+   "click.core",
+   "click.decorators"
+  ],
+  "interacts_with": [
+   "Group.list_commands",
+   "Group.add_command",
+   "Group.command",
+   "Group.format_commands",
+   "Group.to_info_dict",
+   "Group.shell_complete",
+   "CommandCollection.list_commands",
+   "CommandCollection.add_source",
+   "click.group"
+  ],
+  "size": "S"
+ },
+ "input_tokens": 403,
+ "output_tokens": 295,
+ "cost_usd": 0.009893,
+ "from_cache": false
+}

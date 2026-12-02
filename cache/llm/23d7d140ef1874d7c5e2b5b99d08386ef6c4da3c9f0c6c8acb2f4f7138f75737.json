@@ -1,0 +1,32 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "b105ede84fc7670f830a4cd2196143ed614d4b72e9cacd5d2e90f8aac9abeeab",
+  "user_chars": 4055
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The candidate is a WIP design for a pluggable help-page API. It would add `custom_help`, `custom_help_settings` and `custom_help_settings_call` kwargs on Command/Group, plus `CustomHelp`/`CustomHelpLoad` ABCs and an `InvocationSource` enum. None of these exist at 8.5.1. Today, customization goes only through `Context.formatter_class`, `Context.make_formatter`, `HelpFormatter`, and overriding `Command.format_help` and its `format_*` methods. That is related but not a pluggable help-class API. The change would be implementable and testable offline in pure Python. It is, however, underspecified: it is marked WIP, has open design questions and only partial example code.\",\"proposed_names\":[\"CustomHelp\",\"CustomHelpLoad\",\"InvocationSource\",\"Command.custom_help\",\"Command.custom_help_settings\",\"Command.custom_help_settings_call\",\"Group.custom_help_cascade\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The candidate is a WIP design for a pluggable help-page API. It would add `custom_help`, `custom_help_settings` and `custom_help_settings_call` kwargs on Command/Group, plus `CustomHelp`/`CustomHelpLoad` ABCs and an `InvocationSource` enum. None of these exist at 8.5.1. Today, customization goes only through `Context.formatter_class`, `Context.make_formatter`, `HelpFormatter`, and overriding `Command.format_help` and its `format_*` methods. That is related but not a pluggable help-class API. The change would be implementable and testable offline in pure Python. It is, however, underspecified: it is marked WIP, has open design questions and only partial example code.",
+  "proposed_names": [
+   "CustomHelp",
+   "CustomHelpLoad",
+   "InvocationSource",
+   "Command.custom_help",
+   "Command.custom_help_settings",
+   "Command.custom_help_settings_call",
+   "Group.custom_help_cascade"
+  ]
+ },
+ "input_tokens": 1368,
+ "output_tokens": 687,
+ "cost_usd": 0.021579400000000002,
+ "from_cache": false
+}

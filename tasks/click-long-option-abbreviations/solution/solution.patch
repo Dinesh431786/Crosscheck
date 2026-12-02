@@ -1,0 +1,67 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..0ad5ed4 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -360,6 +360,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        allow_option_abbreviations: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +508,16 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if allow_option_abbreviations is None:
++            if parent is not None:
++                allow_option_abbreviations = parent.allow_option_abbreviations
++            else:
++                allow_option_abbreviations = False
++
++        #: Resolve unambiguous prefixes of long options (names starting
++        #: with ``--``) to the full option name.
++        self.allow_option_abbreviations: bool = bool(allow_option_abbreviations)
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+diff --git a/src/click/parser.py b/src/click/parser.py
+index 4fcbf7c..f323b17 100644
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -478,6 +478,33 @@ class _OptionParser:
+             long_opt = arg
+         norm_long_opt = _normalize_opt(long_opt, self.ctx)
+ 
++        if (
++            self.ctx is not None
++            and getattr(self.ctx, "allow_option_abbreviations", False)
++            and arg[:2] == "--"
++            and len(long_opt) > 2
++            and norm_long_opt not in self._long_opt
++        ):
++            candidates = sorted(
++                {
++                    name
++                    for name in self._long_opt
++                    if name.startswith("--") and name.startswith(norm_long_opt)
++                }
++            )
++
++            if len(candidates) == 1:
++                norm_long_opt = candidates[0]
++            elif len(candidates) > 1:
++                raise BadOptionUsage(
++                    norm_long_opt,
++                    _(
++                        "Option {name!r} is ambiguous"
++                        " (possible options: {possibilities})."
++                    ).format(name=norm_long_opt, possibilities=", ".join(candidates)),
++                    ctx=self.ctx,
++                )
++
+         # At this point we will match the (assumed) long option through
+         # the long option matching code.  Note that this allows options
+         # like "-foo" to be matched as long options.

@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "7842ad43869fe43316647bd17dbfe682058ab67da87f22fb83162d7df21391a8",
+  "user_chars": 1420
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":true,\"evidence\":\"This is a regression report: `/other` was handled as an unknown command in Click 5.1, but from 6.0 it shows the group's help instead. It asks for a fix to parsing behaviour, not a new capability, so it fails the feature-only criterion. In 8.5.1 the parser treats a token as an option only if its prefix is in `_OptionParser`/`Context._opt_prefixes`, which by default contains only '-' and '--'. So `/other` should already resolve as an unknown subcommand and raise `NoSuchCommand`, meaning the expected behaviour very likely already holds. I inferred this from the API surface, not by running the test.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": true,
+  "evidence": "This is a regression report: `/other` was handled as an unknown command in Click 5.1, but from 6.0 it shows the group's help instead. It asks for a fix to parsing behaviour, not a new capability, so it fails the feature-only criterion. In 8.5.1 the parser treats a token as an option only if its prefix is in `_OptionParser`/`Context._opt_prefixes`, which by default contains only '-' and '--'. So `/other` should already resolve as an unknown subcommand and raise `NoSuchCommand`, meaning the expected behaviour very likely already holds. I inferred this from the API surface, not by running the test.",
+  "proposed_names": []
+ },
+ "input_tokens": 482,
+ "output_tokens": 548,
+ "cost_usd": 0.015255399999999999,
+ "from_cache": false
+}

@@ -1,0 +1,68 @@
+schema_version = "1.4"
+artifacts = [
+    "/app",
+]
+
+[task]
+name = "crosscheck/click-long-option-abbreviations"
+description = "Opt-in prefix matching for long option abbreviations"
+keywords = [
+    "feature-development",
+    "click",
+    "parsing_rule",
+]
+
+[metadata]
+repo = "https://github.com/pallets/click"
+base_tag = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+language = "python"
+category = "parsing_rule"
+modules = [
+    "click.core",
+    "click.exceptions",
+    "click.parser",
+]
+factory = "crosscheck 0.1.0"
+seed_issue = "llm-3"
+consensus_rounds = 1
+consensus_rulings = 0
+test_repairs = 1
+repair_rulings = 0
+mutation_equivalent = 0
+difficulty = "easy"
+
+[metadata.gates.mutation]
+passed = true
+score = 0.857
+
+[metadata.gates.semantic_mutants]
+passed = true
+score = 1.0
+
+[metadata.gates.overfit_probe]
+passed = true
+score = 0.19298245614035087
+
+[metadata.gates.leakage]
+passed = true
+score = 1.0
+
+[metadata.solver_rewards]
+claude-opus-5-5 = 1.0
+"gpt-6.2-sol" = 1.0
+
+[verifier]
+environment_mode = "separate"
+network_mode = "no-network"
+timeout_sec = 600.0
+
+[agent]
+user = "agent"
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

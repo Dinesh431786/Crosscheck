@@ -1,0 +1,65 @@
+schema_version = "1.4"
+artifacts = [
+    "/app",
+]
+
+[task]
+name = "crosscheck/click-styled-exception-messages"
+description = "Configurable styling for Click exception error messages"
+keywords = [
+    "feature-development",
+    "click",
+    "error_reporting",
+]
+
+[metadata]
+repo = "https://github.com/pallets/click"
+base_tag = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+language = "python"
+category = "error_reporting"
+modules = [
+    "click.core",
+    "click.exceptions",
+]
+factory = "crosscheck 0.1.0"
+seed_issue = "https://github.com/pallets/click/issues/944"
+consensus_rounds = 1
+consensus_rulings = 0
+mutation_equivalent = 0
+difficulty = "easy"
+
+[metadata.gates.mutation]
+passed = true
+score = 1.0
+
+[metadata.gates.semantic_mutants]
+passed = true
+score = 1.0
+
+[metadata.gates.overfit_probe]
+passed = true
+score = 0.13793103448275862
+
+[metadata.gates.leakage]
+passed = true
+score = 2.0
+
+[metadata.solver_rewards]
+claude-opus-5-5 = 1.0
+"gpt-6.2-sol" = 1.0
+
+[verifier]
+environment_mode = "separate"
+network_mode = "no-network"
+timeout_sec = 600.0
+
+[agent]
+user = "agent"
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

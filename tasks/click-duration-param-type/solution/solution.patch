@@ -1,0 +1,103 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..c26227e 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -1435,3 +1437,72 @@ class OptionHelpExtra(t.TypedDict, total=False):
+     default: str
+     range: str
+     required: str
++
++
++_DURATION_COMPONENT_RE = re.compile(
++    r"([0-9]+(?:\.[0-9]+)?)(ms|s|m|h|d|w)", re.IGNORECASE
++)
++_DURATION_NUMBER_RE = re.compile(r"[0-9]+(?:\.[0-9]+)?")
++_DURATION_UNITS: dict[str, str] = {
++    "ms": "milliseconds",
++    "s": "seconds",
++    "m": "minutes",
++    "h": "hours",
++    "d": "days",
++    "w": "weeks",
++}
++
++
++class Duration(ParamType[timedelta]):
++    """Converts a human-friendly time span such as ``30s``, ``1h30m`` or
++    ``250ms`` into a :class:`datetime.timedelta`.
++
++    Supported units (case-insensitive) are ``ms``, ``s``, ``m``, ``h``,
++    ``d`` and ``w``. Components are concatenated without whitespace and
++    summed. A bare number is interpreted as seconds. A
++    :class:`~datetime.timedelta` is returned unchanged, and ``int`` or
++    ``float`` values are interpreted as seconds.
++    """
++
++    name = "duration"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            return value
++
++        try:
++            if isinstance(value, bool):
++                raise ValueError
++            if isinstance(value, (int, float)):
++                return timedelta(seconds=value)
++            if not isinstance(value, str):
++                raise ValueError
++
++            text = value.strip()
++            if _DURATION_NUMBER_RE.fullmatch(text):
++                return timedelta(seconds=float(text))
++            if not text:
++                raise ValueError
++
++            kwargs: dict[str, float] = {}
++            pos = 0
++            while pos < len(text):
++                m = _DURATION_COMPONENT_RE.match(text, pos)
++                if m is None:
++                    raise ValueError
++                key = _DURATION_UNITS[m.group(2).lower()]
++                kwargs[key] = kwargs.get(key, 0.0) + float(m.group(1))
++                pos = m.end()
++
++            return timedelta(**kwargs)
++        except (ValueError, OverflowError, TypeError):
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++    def __repr__(self) -> str:
++        return "Duration"

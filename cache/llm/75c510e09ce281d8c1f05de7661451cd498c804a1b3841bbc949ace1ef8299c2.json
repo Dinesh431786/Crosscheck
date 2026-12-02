@@ -1,0 +1,35 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "5e02ef2099de0e392e5bcb14dcaa444e680b5ce4fa5771df563ef17fde921a01",
+  "user_chars": 1348
+ },
+ "text": "{\"title\":\"Add suffixes= restriction to click.Path\",\"summary\":\"Add an optional `suffixes` argument to `click.Path` that requires the converted filename to end with one of the given (case-insensitive, possibly multi-part) suffixes, skipping the `-` placeholder and existing directories, and failing with a Path-style error message listing the suffixes in order. `Path.to_info_dict()` gains a `suffixes` key holding a tuple of the configured suffixes or `None`.\",\"category\":\"param_type\",\"modules\":[\"click.types\"],\"interacts_with\":[\"Path.allow_dash\",\"Path.dir_okay\",\"Path.exists\",\"Path.to_info_dict\",\"PathInfoDict\",\"ParamType.fail\",\"Path.convert\"],\"size\":\"S\"}",
+ "data": {
+  "title": "Add suffixes= restriction to click.Path",
+  "summary": "Add an optional `suffixes` argument to `click.Path` that requires the converted filename to end with one of the given (case-insensitive, possibly multi-part) suffixes, skipping the `-` placeholder and existing directories, and failing with a Path-style error message listing the suffixes in order. `Path.to_info_dict()` gains a `suffixes` key holding a tuple of the configured suffixes or `None`.",
+  "category": "param_type",
+  "modules": [
+   "click.types"
+  ],
+  "interacts_with": [
+   "Path.allow_dash",
+   "Path.dir_okay",
+   "Path.exists",
+   "Path.to_info_dict",
+   "PathInfoDict",
+   "ParamType.fail",
+   "Path.convert"
+  ],
+  "size": "S"
+ },
+ "input_tokens": 497,
+ "output_tokens": 251,
+ "cost_usd": 0.009389,
+ "from_cache": false
+}

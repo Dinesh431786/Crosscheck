@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "d003d7de91bfb26afa456789fe78ee0fce94ddf7ba98b91c7d57ad8460ee38c9",
+  "user_chars": 163454
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"Violates R2: equal-length aliases are resolved in favor of the last declared name instead of the first.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"        def canon(names: t.Sequence[str]) -> str:\\n            return max(names, key=len)\",\n      \"replace\": \"        def canon(names: t.Sequence[str]) -> str:\\n            return max(reversed(names), key=len)\"\n    },\n    {\n      \"description\": \"Violates R5: options sourced from the default map are omitted along with ordinary defaults.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"                    source = self.get_parameter_source(name)\\n                    if source == ParameterSource.DEFAULT:\\n                        continue\",\n      \"replace\": \"                    source = self.get_parameter_source(name)\\n                    if source in (ParameterSource.DEFAULT, ParameterSource.DEFAULT_MAP):\\n                        continue\"\n    },\n    {\n      \"description\": \"Violates R6: the separator is inserted only when the first positional token starts with a dash, leaving later dash-prefixed positional tokens unprotected.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"        if any(tok.startswith(\\\"-\\\") for tok in arg_tokens):\\n            arg_tokens.insert(0, \\\"--\\\")\",\n      \"replace\": \"        if arg_tokens and arg_tokens[0].startswith(\\\"-\\\"):\\n            arg_tokens.insert(0, \\\"--\\\")\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "Violates R2: equal-length aliases are resolved in favor of the last declared name instead of the first.",
+    "file": "src/click/core.py",
+    "search": "        def canon(names: t.Sequence[str]) -> str:\n            return max(names, key=len)",
+    "replace": "        def canon(names: t.Sequence[str]) -> str:\n            return max(reversed(names), key=len)"
+   },
+   {
+    "description": "Violates R5: options sourced from the default map are omitted along with ordinary defaults.",
+    "file": "src/click/core.py",
+    "search": "                    source = self.get_parameter_source(name)\n                    if source == ParameterSource.DEFAULT:\n                        continue",
+    "replace": "                    source = self.get_parameter_source(name)\n                    if source in (ParameterSource.DEFAULT, ParameterSource.DEFAULT_MAP):\n                        continue"
+   },
+   {
+    "description": "Violates R6: the separator is inserted only when the first positional token starts with a dash, leaving later dash-prefixed positional tokens unprotected.",
+    "file": "src/click/core.py",
+    "search": "        if any(tok.startswith(\"-\") for tok in arg_tokens):\n            arg_tokens.insert(0, \"--\")",
+    "replace": "        if arg_tokens and arg_tokens[0].startswith(\"-\"):\n            arg_tokens.insert(0, \"--\")"
+   }
+  ]
+ },
+ "input_tokens": 35229,
+ "output_tokens": 325,
+ "cost_usd": 0.182645,
+ "from_cache": false
+}

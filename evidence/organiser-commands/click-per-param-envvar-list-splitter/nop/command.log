@@ -1,0 +1,26 @@
+$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks/click-per-param-envvar-list-splitter -a nop -k 1 -o evidence/organiser-commands/click-per-param-envvar-list-splitter/nop --no-delete -y
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:40 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 40s
+Results written to 
+evidence/organiser-commands/click-per-param-envvar-list-splitter/nop/2026-12-02_
+_15-54-24/result.json
+Inspect results by running `harbor view 
+evidence/organiser-commands/click-per-param-envvar-list-splitter/nop`
+Share results by running `harbor upload 
+evidence/organiser-commands/click-per-param-envvar-list-splitter/nop/2026-12-02_
+_15-54-24`
+

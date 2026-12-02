@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "06d396d1e32f7b0ff1046216412244842448e7f6ac9e8599ccf3700a6f0b7f9e",
+  "user_chars": 1806
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The request is to let a `\\\\b` marker that appears mid-paragraph (preceded by only a single newline) keep its following lines unwrapped. Today `click.formatting.wrap_text` with `preserve_paragraphs=True` splits text into paragraphs on blank lines and only honours `\\\\b` when it opens its own paragraph. As a result, the reporter must either add a blank line (which shows up as an extra empty line) or lose the line breaks entirely. This matches Click's documented behaviour, so it is not a bug in 8.5.1. Supporting it means changing how `wrap_text` and `HelpFormatter.write_text` parse paragraphs, which is a behaviour change. It can be implemented inside `formatting.py` and tested offline with pytest by checking help output. No existing parameter or API offers single-newline preservation.\",\"proposed_names\":[\"wrap_text\",\"HelpFormatter.write_text\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The request is to let a `\\b` marker that appears mid-paragraph (preceded by only a single newline) keep its following lines unwrapped. Today `click.formatting.wrap_text` with `preserve_paragraphs=True` splits text into paragraphs on blank lines and only honours `\\b` when it opens its own paragraph. As a result, the reporter must either add a blank line (which shows up as an extra empty line) or lose the line breaks entirely. This matches Click's documented behaviour, so it is not a bug in 8.5.1. Supporting it means changing how `wrap_text` and `HelpFormatter.write_text` parse paragraphs, which is a behaviour change. It can be implemented inside `formatting.py` and tested offline with pytest by checking help output. No existing parameter or API offers single-newline preservation.",
+  "proposed_names": [
+   "wrap_text",
+   "HelpFormatter.write_text"
+  ]
+ },
+ "input_tokens": 592,
+ "output_tokens": 624,
+ "cost_usd": 0.017215400000000002,
+ "from_cache": false
+}

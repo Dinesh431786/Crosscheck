@@ -1,0 +1,29 @@
+$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks/click-duration-param-type -a nop -k 3 -o validation/harbor/click-duration-param-type/click-duration-param-type-nop-20261202-154124-10313 --no-delete -y
+
+  3/3 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:41 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      3 │          0 │ 0.000 │  0.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     3 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 41s
+Results written to 
+validation/harbor/click-duration-param-type/click-duration-param-type-nop-202612
+02-154124-10313/2026-12-02__15-41-25/result.json
+Inspect results by running `harbor view 
+validation/harbor/click-duration-param-type/click-duration-param-type-nop-202612
+02-154124-10313`
+Share results by running `harbor upload 
+validation/harbor/click-duration-param-type/click-duration-param-type-nop-202612
+02-154124-10313/2026-12-02__15-41-25`
+
+

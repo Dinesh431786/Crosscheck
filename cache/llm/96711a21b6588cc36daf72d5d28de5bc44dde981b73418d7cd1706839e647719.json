@@ -1,0 +1,38 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "b60ab8fe7875bd6ef537ddab81ed2249df0989ac8906c48cbbd4afcba83c953d",
+  "user_chars": 2139
+ },
+ "text": "{\"title\": \"Add option to require whitespace between short option and its value\", \"summary\": \"Add a configurable setting (per option or per context) that rejects attached values for short options such as `-hmyhost` or `-vhmyhost`, so the value must be passed as the next separate argument. The default keeps today's POSIX-style behaviour, and when the setting is enabled an attached value raises a usage error instead of being silently consumed.\", \"category\": \"parsing_rule\", \"modules\": [\"click.parser\", \"click.core\", \"click.decorators\"], \"interacts_with\": [\"_OptionParser.parse_args\", \"_Option.takes_value\", \"Option.is_flag\", \"Option.__init__\", \"Context.__init__\", \"NoSuchOption\", \"BadOptionUsage\", \"Option.to_info_dict\"], \"size\": \"M\"}",
+ "data": {
+  "title": "Add option to require whitespace between short option and its value",
+  "summary": "Add a configurable setting (per option or per context) that rejects attached values for short options such as `-hmyhost` or `-vhmyhost`, so the value must be passed as the next separate argument. The default keeps today's POSIX-style behaviour, and when the setting is enabled an attached value raises a usage error instead of being silently consumed.",
+  "category": "parsing_rule",
+  "modules": [
+   "click.parser",
+   "click.core",
+   "click.decorators"
+  ],
+  "interacts_with": [
+   "_OptionParser.parse_args",
+   "_Option.takes_value",
+   "Option.is_flag",
+   "Option.__init__",
+   "Context.__init__",
+   "NoSuchOption",
+   "BadOptionUsage",
+   "Option.to_info_dict"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 756,
+ "output_tokens": 266,
+ "cost_usd": 0.010725,
+ "from_cache": false
+}

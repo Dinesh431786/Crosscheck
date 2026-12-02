@@ -352,7 +352,7 @@ def slide_flow(slide, n):
     arrow(slide, xs[4] + w / 2, y1 + h, xs[4] + w / 2, y2)
 
     # row 2 runs right-to-left
-    row2 = [("Quality checks", f"lint · solvers · check: {f.get('quality_passed', 0)}", "check"),
+    row2 = [("Quality checks", f"lint · solver panel: {f.get('quality_passed', 0)}", "check"),
             ("Harbor nop/oracle", f"×3 each: {f.get('harbor_validated', 0)} pass", "check"),
             ("Attack gates", f"{f.get('gates_passed', 0)} pass (repairs)", "gpt"),
             ("Consensus", f"{f.get('consensus_agreed', 0)} agreed (arbiter)", "claude")]
@@ -448,7 +448,7 @@ def slide_architecture(slide, n):
                [("click image · pytest 9.0.2 + outcome plugin · no network", {"size": 8.5, "color": MUTED})]])
     box(slide, 7.35, 3.35, 2.25, 1.0, fill=GREY_T, line=LINE, name="Exec harbor",
         paras=[[("Harbor 0.25", {"bold": True, "size": 10})],
-               [("terminus-2 agents · nop · oracle · lint · check", {"size": 8.5, "color": MUTED})]])
+               [("terminus-2 agents · nop · oracle · lint", {"size": 8.5, "color": MUTED})]])
     # outputs (bottom)
     outs = [("tasks/", "Harbor packages + dossier"), ("runs/main/", "manifest + summary"),
             ("cache/llm/", "recorded calls"), ("reports/", "factory-report.html")]
@@ -472,10 +472,10 @@ def slide_tech(slide, n):
     keep_heading(text_shapes(slide)[0])
     groups = [
         ("Orchestration", BLUE, ["Python 3.12", "uv", "Typer", "Jinja2", "PyYAML", f"pytest ({n['tests']} tests)"]),
-        ("Task format & execution", INK, ["Harbor 0.25", "terminus-2 / nop / oracle", "harbor lint + check",
+        ("Task format & execution", INK, ["Harbor 0.25", "terminus-2 / nop / oracle", "harbor lint",
                                           "Docker", "pytest 9.0.2", "custom outcome plugin"]),
-        ("Models", ORANGE, ["Claude Opus 5.5 (Anthropic API)", "gpt-6.2-sol (Azure OpenAI)",
-                            "adaptive thinking", "prompt caching", "structured outputs", "LiteLLM in Harbor"]),
+        ("Models", ORANGE, ["Claude Opus 5.5 (Anthropic API)", "gpt-6.2-sol (Azure OpenAI)", "LiteLLM in Harbor",
+                            "adaptive thinking, prompt caching, structured outputs"]),
         ("Infrastructure", INK, ["AWS EC2 m6i.2xlarge", "Ubuntu 22.04", "factory container", "GitHub",
                                  "Claude Code (dev assistant only)"]),
     ]
@@ -487,11 +487,12 @@ def slide_tech(slide, n):
              name=f"Tech title {title}")
         cx, cy = x + 0.2, y + 0.6
         for chip in chips:
-            cw = 0.056 * len(chip) + 0.25
+            cw = 0.068 * len(chip) + 0.3
             if cx + cw > x + 4.35:
                 cx, cy = x + 0.2, cy + 0.38
-            box(slide, cx, cy, cw, 0.3, fill=WHITE, line=LINE, name=f"Chip {chip}",
-                paras=[[(chip, {})]], size=9.5, margin=0.05, radius=0.15)
+            chip_box = box(slide, cx, cy, cw, 0.3, fill=WHITE, line=LINE, name=f"Chip {chip}",
+                           paras=[[(chip, {})]], size=9.5, margin=0.05, radius=0.15)
+            chip_box.text_frame.word_wrap = False  # a chip label never breaks across lines
             cx += cw + 0.1
 
 
@@ -515,7 +516,7 @@ def slide_cost(slide, n):
     roles: dict[str, float] = {}
     for key, value in n["ledger"]:
         provider, _, role = key.partition(" · ")
-        role = role.replace("agent:", "").replace("_", " ")
+        role = role.replace("agent:", "").replace("harbor_check", "harbor check, retired").replace("_", " ")
         label = f"{role} ({'Claude' if provider == 'anthropic' else 'GPT'})"
         roles[label] = roles.get(label, 0) + value
     top = sorted(roles.items(), key=lambda kv: -kv[1])[:7][::-1]

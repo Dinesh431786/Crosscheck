@@ -1,0 +1,210 @@
+{
+  "candidate": "issue-1279",
+  "slug": "context-normalized-args",
+  "task_name": "click-context-normalized-args",
+  "title": "Add Context.to_args() to serialize parsed parameters into a normalized argument list",
+  "category": "introspection",
+  "modules": [
+    "click.core"
+  ],
+  "seed": "https://github.com/pallets/click/issues/1279",
+  "requirements": 7,
+  "f2p": 32,
+  "p2p": 2434,
+  "consensus_rounds": 1,
+  "rulings": [],
+  "gates": [
+    {
+      "gate": "mutation",
+      "passed": true,
+      "score": 0.925,
+      "details": {
+        "total": 40,
+        "killed": 37,
+        "threshold": 0.8,
+        "killed_by_regressions": 0,
+        "by_operator": {
+          "compare": 7,
+          "negate_condition": 6,
+          "delete": 6,
+          "return_none": 6,
+          "boolop": 4,
+          "constant": 6,
+          "binop": 2,
+          "unary": 3
+        },
+        "survivors": [
+          {
+            "file": "src/click/core.py",
+            "line": 992,
+            "operator": "constant",
+            "description": "0 -> 1",
+            "mutated": "n = 1"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 965,
+            "operator": "return_none",
+            "description": "return value replaced by None",
+            "mutated": "return None"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 968,
+            "operator": "return_none",
+            "description": "return value replaced by None",
+            "mutated": "return None"
+          }
+        ]
+      }
+    },
+    {
+      "gate": "semantic_mutants",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "valid": 3,
+        "killed": 3,
+        "invalid": 0,
+        "survivors": []
+      }
+    },
+    {
+      "gate": "overfit_probe",
+      "passed": true,
+      "score": 0.03125,
+      "details": {
+        "applied_edits": 1,
+        "cheat_passed": 1,
+        "f2p": 32
+      }
+    },
+    {
+      "gate": "leakage",
+      "passed": true,
+      "score": 2.0,
+      "details": {
+        "max_informative_shared_run": 2,
+        "threshold": 8
+      }
+    }
+  ],
+  "harbor": {
+    "nop": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "solver_rewards": {
+    "anthropic/claude-opus-5-5": 1.0,
+    "openai/gpt-6.2-sol": 1.0
+  },
+  "difficulty": "easy",
+  "harbor_check": {
+    "gate": "harbor_check",
+    "passed": false,
+    "score": null,
+    "details": {
+      "outcomes": {},
+      "failed": [],
+      "errors": [
+        "Check trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: .work/check/click-context-normalized-args/2026-12-01__17-07-16/check-click-context-normalized-a__rwD7tM2"
+      ],
+      "report": ".work/check/click-context-normalized-args/2026-12-01__17-07-16/check_report.json",
+      "trial_dirs": [
+        ".work/check/click-context-normalized-args/2026-12-01__17-07-16/check-click-context-normalized-a__rwD7tM2"
+      ]
+    }
+  },
+  "lint": {
+    "gate": "harbor_lint",
+    "passed": true,
+    "score": null,
+    "details": {
+      "findings": []
+    }
+  },
+  "validation": {
+    "task": "click-context-normalized-args",
+    "nop": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "gates": [
+      {
+        "gate": "mutation",
+        "passed": true,
+        "score": 0.925,
+        "details": {
+          "total": 40,
+          "killed": 37,
+          "threshold": 0.8,
+          "killed_by_regressions": 0,
+          "by_operator": {
+            "compare": 7,
+            "negate_condition": 6,
+            "delete": 6,
+            "return_none": 6,
+            "boolop": 4,
+            "constant": 6,
+            "binop": 2,
+            "unary": 3
+          },
+          "survivors": [
+            {
+              "file": "src/click/core.py",
+              "line": 992,
+              "operator": "constant",
+              "description": "0 -> 1",
+              "mutated": "n = 1"
+            },
+            {
+              "file": "src/click/core.py",
+              "line": 965,
+              "operator": "return_none",
+              "description": "return value replaced by None",
+              "mutated": "return None"
+            },
+            {
+              "file": "src/click/core.py",
+              "line": 968,
+              "operator": "return_none",
+              "description": "return value replaced by None",
+              "mutated": "return None"
+            }
+          ]
+        }
+      },
+      {
+        "gate": "leakage",
+        "passed": true,
+        "score": 2.0,
+        "details": {
+          "max_informative_shared_run": 2,
+          "threshold": 8
+        }
+      },
+      {
+        "gate": "harbor_lint",
+        "passed": true,
+        "score": null,
+        "details": {
+          "findings": []
+        }
+      }
+    ],
+    "ok": true
+  }
+}

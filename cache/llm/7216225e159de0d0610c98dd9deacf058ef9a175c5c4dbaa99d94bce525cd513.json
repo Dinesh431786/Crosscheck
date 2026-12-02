@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "9553168a748079d5d355e08efe275a2a818d4acd002dcb905bfa780dccd2797f",
+  "user_chars": 1579
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"In Option._parse_decls at 8.5.1, a name derived from the longest option declaration is normalised by replacing '-' with '_' and lowercasing. If the result is not a valid Python identifier, the name is set to None. With expose_value=False the option is still accepted, but with name=None. So '--foo.foo' reaches callbacks with param.name None, while '--bar-bar' becomes 'bar_bar'. The request is to keep the derived non-identifier name, such as 'foo.foo', for unexposed options. That is a behaviour change, not a doc or refactor task. It can be implemented in core.py and tested offline with CliRunner. Nothing in the 8.5.1 API surface provides it: no new parameter or attribute exists for it, and Parameter.name / Option.name already exist but return None in this case.\",\"proposed_names\":[\"Option.name\",\"Parameter.name\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "In Option._parse_decls at 8.5.1, a name derived from the longest option declaration is normalised by replacing '-' with '_' and lowercasing. If the result is not a valid Python identifier, the name is set to None. With expose_value=False the option is still accepted, but with name=None. So '--foo.foo' reaches callbacks with param.name None, while '--bar-bar' becomes 'bar_bar'. The request is to keep the derived non-identifier name, such as 'foo.foo', for unexposed options. That is a behaviour change, not a doc or refactor task. It can be implemented in core.py and tested offline with CliRunner. Nothing in the 8.5.1 API surface provides it: no new parameter or attribute exists for it, and Parameter.name / Option.name already exist but return None in this case.",
+  "proposed_names": [
+   "Option.name",
+   "Parameter.name"
+  ]
+ },
+ "input_tokens": 564,
+ "output_tokens": 680,
+ "cost_usd": 0.0182234,
+ "from_cache": false
+}

@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "64ce32ddf1de94f7aed00ab122e02d47206b65c7c95abe8d0f15ca796e62d8cf",
+  "user_chars": 979
+ },
+ "text": "{\"kind\":\"other\",\"scope_ok\":false,\"already_exists\":false,\"evidence\":\"This is a meta/tracking issue that gathers discussion about project design opinions, mostly drawn from documentation rewriting. It links to other issues (#2822, #2824) but proposes no concrete feature, option or behaviour change of its own. It is a discussion and documentation task, so there is nothing implementable or testable here.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "other",
+  "scope_ok": false,
+  "already_exists": false,
+  "evidence": "This is a meta/tracking issue that gathers discussion about project design opinions, mostly drawn from documentation rewriting. It links to other issues (#2822, #2824) but proposes no concrete feature, option or behaviour change of its own. It is a discussion and documentation task, so there is nothing implementable or testable here.",
+  "proposed_names": []
+ },
+ "input_tokens": 327,
+ "output_tokens": 145,
+ "cost_usd": 0.0065753999999999995,
+ "from_cache": false
+}

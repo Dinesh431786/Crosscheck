@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "evidence/organiser-commands/click-per-param-envvar-list-splitter/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-per-param-envvar-list-splitter"
+        }
+    ]
+}

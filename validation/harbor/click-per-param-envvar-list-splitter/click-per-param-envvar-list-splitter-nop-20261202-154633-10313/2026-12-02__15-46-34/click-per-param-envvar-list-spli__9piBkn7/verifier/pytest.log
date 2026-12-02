@@ -1,0 +1,3091 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+....................................sssssssssssssssssssss............... [ 63%]
+...ss................................................................... [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+.......s...........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...... [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+..........................................................               [100%]
+=================================== FAILURES ===================================
+_____________ test_r1_constructor_stores_public_attribute[option] ______________
+
+constructor = <class 'click.core.Option'>, decls = ['--entries']
+
+    @pytest.mark.parametrize(
+        ("constructor", "decls"),
+        [(click.Option, ["--entries"]), (click.Argument, ["entries"])],
+        ids=["option", "argument"],
+    )
+    def test_r1_constructor_stores_public_attribute(constructor, decls):
+        """The value is stored on the instance as the public attribute `envvar_list_splitter`."""
+        implicit = constructor(decls)
+>       explicit = constructor(decls, envvar_list_splitter=None)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6d5ee0>
+param_decls = ['--entries'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar_list_splitter': None}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+____________ test_r1_constructor_stores_public_attribute[argument] _____________
+
+constructor = <class 'click.core.Argument'>, decls = ['entries']
+
+    @pytest.mark.parametrize(
+        ("constructor", "decls"),
+        [(click.Option, ["--entries"]), (click.Argument, ["entries"])],
+        ids=["option", "argument"],
+    )
+    def test_r1_constructor_stores_public_attribute(constructor, decls):
+        """The value is stored on the instance as the public attribute `envvar_list_splitter`."""
+        implicit = constructor(decls)
+>       explicit = constructor(decls, envvar_list_splitter=None)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7d278e2556a0>
+param_decls = ['entries'], required = True, help = None
+attrs = {'envvar_list_splitter': None}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3733: TypeError
+______________ test_r1_constructor_rejects_empty_splitter[option] ______________
+
+constructor = <class 'click.core.Option'>, decls = ['--entries']
+
+    @pytest.mark.parametrize(
+        ("constructor", "decls"),
+        [(click.Option, ["--entries"]), (click.Argument, ["entries"])],
+        ids=["option", "argument"],
+    )
+    def test_r1_constructor_rejects_empty_splitter(constructor, decls):
+        """Passing `envvar_list_splitter=""` (empty string) raises `ValueError` at construction time."""
+        with pytest.raises(ValueError):
+>           constructor(decls, envvar_list_splitter="")
+
+tests/test_tf_per_param_envvar_list_splitter.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6d78f0>
+param_decls = ['--entries'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar_list_splitter': ''}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+_____________ test_r1_constructor_rejects_empty_splitter[argument] _____________
+
+constructor = <class 'click.core.Argument'>, decls = ['entries']
+
+    @pytest.mark.parametrize(
+        ("constructor", "decls"),
+        [(click.Option, ["--entries"]), (click.Argument, ["entries"])],
+        ids=["option", "argument"],
+    )
+    def test_r1_constructor_rejects_empty_splitter(constructor, decls):
+        """Passing `envvar_list_splitter=""` (empty string) raises `ValueError` at construction time."""
+        with pytest.raises(ValueError):
+>           constructor(decls, envvar_list_splitter="")
+
+tests/test_tf_per_param_envvar_list_splitter.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7d278d6f4680>
+param_decls = ['entries'], required = True, help = None
+attrs = {'envvar_list_splitter': ''}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3733: TypeError
+________________ test_r1_none_keeps_type_splitting[whitespace] _________________
+
+runner = <click.testing.CliRunner object at 0x7d278d6d6d80>
+value_type = <class 'str'>, raw = '\t cedar  birch\nmaple '
+expected = ('cedar', 'birch', 'maple')
+
+    @pytest.mark.parametrize(
+        ("value_type", "raw", "expected"),
+        [
+            (str, "\t cedar  birch\nmaple ", ("cedar", "birch", "maple")),
+            (click.Path(), f"red oak{os.pathsep}blue spruce", ("red oak", "blue spruce")),
+            (TildeType(), "red oak~blue spruce", ("red oak", "blue spruce")),
+        ],
+        ids=["whitespace", "pathsep", "type-method"],
+    )
+    def test_r1_none_keeps_type_splitting(runner, value_type, raw, expected):
+        """When it is `None`, behaviour is identical to Click 8.5.1."""
+        option = click.option(
+            "--value", multiple=True, type=value_type, envvar="TF_BASELINE",
+            envvar_list_splitter=None,
+        )
+>       cli = click.command()(option(_echo))
+                              ^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6d6360>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = <class 'str'>, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_BASELINE', 'envvar_list_splitter': None}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+__________________ test_r1_none_keeps_type_splitting[pathsep] __________________
+
+runner = <click.testing.CliRunner object at 0x7d278e257a40>
+value_type = <click.types.Path object at 0x7d278e254f80>
+raw = 'red oak:blue spruce', expected = ('red oak', 'blue spruce')
+
+    @pytest.mark.parametrize(
+        ("value_type", "raw", "expected"),
+        [
+            (str, "\t cedar  birch\nmaple ", ("cedar", "birch", "maple")),
+            (click.Path(), f"red oak{os.pathsep}blue spruce", ("red oak", "blue spruce")),
+            (TildeType(), "red oak~blue spruce", ("red oak", "blue spruce")),
+        ],
+        ids=["whitespace", "pathsep", "type-method"],
+    )
+    def test_r1_none_keeps_type_splitting(runner, value_type, raw, expected):
+        """When it is `None`, behaviour is identical to Click 8.5.1."""
+        option = click.option(
+            "--value", multiple=True, type=value_type, envvar="TF_BASELINE",
+            envvar_list_splitter=None,
+        )
+>       cli = click.command()(option(_echo))
+                              ^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278e256570>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = <click.types.Path object at 0x7d278e254f80>
+help = None, hidden = False, show_choices = True, show_envvar = False
+deprecated = False
+attrs = {'envvar': 'TF_BASELINE', 'envvar_list_splitter': None}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+________________ test_r1_none_keeps_type_splitting[type-method] ________________
+
+runner = <click.testing.CliRunner object at 0x7d278d6f7f80>
+value_type = <test_tf_per_param_envvar_list_splitter.TildeType object at 0x7d278e256de0>
+raw = 'red oak~blue spruce', expected = ('red oak', 'blue spruce')
+
+    @pytest.mark.parametrize(
+        ("value_type", "raw", "expected"),
+        [
+            (str, "\t cedar  birch\nmaple ", ("cedar", "birch", "maple")),
+            (click.Path(), f"red oak{os.pathsep}blue spruce", ("red oak", "blue spruce")),
+            (TildeType(), "red oak~blue spruce", ("red oak", "blue spruce")),
+        ],
+        ids=["whitespace", "pathsep", "type-method"],
+    )
+    def test_r1_none_keeps_type_splitting(runner, value_type, raw, expected):
+        """When it is `None`, behaviour is identical to Click 8.5.1."""
+        option = click.option(
+            "--value", multiple=True, type=value_type, envvar="TF_BASELINE",
+            envvar_list_splitter=None,
+        )
+>       cli = click.command()(option(_echo))
+                              ^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6f5430>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True
+type = <test_tf_per_param_envvar_list_splitter.TildeType object at 0x7d278e256de0>
+help = None, hidden = False, show_choices = True, show_envvar = False
+deprecated = False
+attrs = {'envvar': 'TF_BASELINE', 'envvar_list_splitter': None}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+____________ test_r2_splits_literally_then_trims_and_drops[example] ____________
+
+runner = <click.testing.CliRunner object at 0x7d278d6f51c0>, splitter = ','
+raw = 'a, b,,c,', expected = ('a', 'b', 'c')
+
+    @pytest.mark.parametrize(
+        ("splitter", "raw", "expected"),
+        [
+            (",", "a, b,,c,", ("a", "b", "c")),
+            ("<>", "<>\t half<open > name \n<> \t <> last\t<>", ("half<open > name", "last")),
+            (".*", "\tlog file.*.* result.one*two \n", ("log file", "result.one*two")),
+            (" ", "  field\tinside    next  ", ("field\tinside", "next")),
+            ("::", "\t north wing \n", ("north wing",)),
+        ],
+        ids=["example", "literal-token", "not-regex", "space-separator", "no-match"],
+    )
+    def test_r2_splits_literally_then_trims_and_drops(runner, splitter, raw, expected):
+        """It is split on exactly that string, instead of the type's splitter."""
+        option = click.option(
+            "--value", multiple=True, envvar="TF_TEXT", envvar_list_splitter=splitter
+        )
+>       cli = click.command()(option(_echo))
+                              ^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6f6870>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_TEXT', 'envvar_list_splitter': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+_________ test_r2_splits_literally_then_trims_and_drops[literal-token] _________
+
+runner = <click.testing.CliRunner object at 0x7d278d6d44a0>, splitter = '<>'
+raw = '<>\t half<open > name \n<> \t <> last\t<>'
+expected = ('half<open > name', 'last')
+
+    @pytest.mark.parametrize(
+        ("splitter", "raw", "expected"),
+        [
+            (",", "a, b,,c,", ("a", "b", "c")),
+            ("<>", "<>\t half<open > name \n<> \t <> last\t<>", ("half<open > name", "last")),
+            (".*", "\tlog file.*.* result.one*two \n", ("log file", "result.one*two")),
+            (" ", "  field\tinside    next  ", ("field\tinside", "next")),
+            ("::", "\t north wing \n", ("north wing",)),
+        ],
+        ids=["example", "literal-token", "not-regex", "space-separator", "no-match"],
+    )
+    def test_r2_splits_literally_then_trims_and_drops(runner, splitter, raw, expected):
+        """It is split on exactly that string, instead of the type's splitter."""
+        option = click.option(
+            "--value", multiple=True, envvar="TF_TEXT", envvar_list_splitter=splitter
+        )
+>       cli = click.command()(option(_echo))
+                              ^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6d6d20>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_TEXT', 'envvar_list_splitter': '<>'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+___________ test_r2_splits_literally_then_trims_and_drops[not-regex] ___________
+
+runner = <click.testing.CliRunner object at 0x7d278d6f4260>, splitter = '.*'
+raw = '\tlog file.*.* result.one*two \n'
+expected = ('log file', 'result.one*two')
+
+    @pytest.mark.parametrize(
+        ("splitter", "raw", "expected"),
+        [
+            (",", "a, b,,c,", ("a", "b", "c")),
+            ("<>", "<>\t half<open > name \n<> \t <> last\t<>", ("half<open > name", "last")),
+            (".*", "\tlog file.*.* result.one*two \n", ("log file", "result.one*two")),
+            (" ", "  field\tinside    next  ", ("field\tinside", "next")),
+            ("::", "\t north wing \n", ("north wing",)),
+        ],
+        ids=["example", "literal-token", "not-regex", "space-separator", "no-match"],
+    )
+    def test_r2_splits_literally_then_trims_and_drops(runner, splitter, raw, expected):
+        """It is split on exactly that string, instead of the type's splitter."""
+        option = click.option(
+            "--value", multiple=True, envvar="TF_TEXT", envvar_list_splitter=splitter
+        )
+>       cli = click.command()(option(_echo))
+                              ^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6f5fd0>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_TEXT', 'envvar_list_splitter': '.*'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+________ test_r2_splits_literally_then_trims_and_drops[space-separator] ________
+
+runner = <click.testing.CliRunner object at 0x7d278d6f6480>, splitter = ' '
+raw = '  field\tinside    next  ', expected = ('field\tinside', 'next')
+
+    @pytest.mark.parametrize(
+        ("splitter", "raw", "expected"),
+        [
+            (",", "a, b,,c,", ("a", "b", "c")),
+            ("<>", "<>\t half<open > name \n<> \t <> last\t<>", ("half<open > name", "last")),
+            (".*", "\tlog file.*.* result.one*two \n", ("log file", "result.one*two")),
+            (" ", "  field\tinside    next  ", ("field\tinside", "next")),
+            ("::", "\t north wing \n", ("north wing",)),
+        ],
+        ids=["example", "literal-token", "not-regex", "space-separator", "no-match"],
+    )
+    def test_r2_splits_literally_then_trims_and_drops(runner, splitter, raw, expected):
+        """It is split on exactly that string, instead of the type's splitter."""
+        option = click.option(
+            "--value", multiple=True, envvar="TF_TEXT", envvar_list_splitter=splitter
+        )
+>       cli = click.command()(option(_echo))
+                              ^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6f6d50>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_TEXT', 'envvar_list_splitter': ' '}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+___________ test_r2_splits_literally_then_trims_and_drops[no-match] ____________
+
+runner = <click.testing.CliRunner object at 0x7d278d6f45c0>, splitter = '::'
+raw = '\t north wing \n', expected = ('north wing',)
+
+    @pytest.mark.parametrize(
+        ("splitter", "raw", "expected"),
+        [
+            (",", "a, b,,c,", ("a", "b", "c")),
+            ("<>", "<>\t half<open > name \n<> \t <> last\t<>", ("half<open > name", "last")),
+            (".*", "\tlog file.*.* result.one*two \n", ("log file", "result.one*two")),
+            (" ", "  field\tinside    next  ", ("field\tinside", "next")),
+            ("::", "\t north wing \n", ("north wing",)),
+        ],
+        ids=["example", "literal-token", "not-regex", "space-separator", "no-match"],
+    )
+    def test_r2_splits_literally_then_trims_and_drops(runner, splitter, raw, expected):
+        """It is split on exactly that string, instead of the type's splitter."""
+        option = click.option(
+            "--value", multiple=True, envvar="TF_TEXT", envvar_list_splitter=splitter
+        )
+>       cli = click.command()(option(_echo))
+                              ^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6f49b0>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_TEXT', 'envvar_list_splitter': '::'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+____________________ test_r2_converts_every_remaining_item _____________________
+
+runner = <click.testing.CliRunner object at 0x7d278d6d73e0>
+
+    def test_r2_converts_every_remaining_item(runner):
+        """Every resulting item is still converted by the parameter's type."""
+        @click.command()
+>       @click.option(
+            "--value", multiple=True, type=int, envvar="TF_NUMBERS",
+            envvar_list_splitter="=>",
+        )
+
+tests/test_tf_per_param_envvar_list_splitter.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6d5cd0>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_NUMBERS', 'envvar_list_splitter': '=>'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+____________________ test_r2_applies_to_variadic_arguments _____________________
+
+runner = <click.testing.CliRunner object at 0x7d278d6f77d0>
+
+    def test_r2_applies_to_variadic_arguments(runner):
+        """The parameter is multi-value (`multiple=True` or `nargs != 1`, including `nargs=-1` arguments)."""
+        @click.command()
+>       @click.argument("value", nargs=-1, envvar="TF_INPUTS", envvar_list_splitter="//")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7d278d6f5190>
+param_decls = ('value',), required = False, help = None
+attrs = {'envvar': 'TF_INPUTS', 'envvar_list_splitter': '//', 'nargs': -1}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3733: TypeError
+______________________ test_r1_r2_file_splitting[pathsep] ______________________
+
+runner = <click.testing.CliRunner object at 0x7d278d6f5940>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_r1_r2_file_splitting_path0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d278d6f4770>
+custom = False
+
+    @pytest.mark.parametrize("custom", [False, True], ids=["pathsep", "override"])
+    def test_r1_r2_file_splitting(runner, tmp_path, monkeypatch, custom):
+        """The custom splitter takes precedence over the type's splitter for every type, including `click.Path` and `click.File`."""
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / "red notes.txt").write_text("first", encoding="utf-8")
+        (tmp_path / "blue notes.txt").write_text("second", encoding="utf-8")
+        splitter = "||" if custom else None
+        raw = (
+            "||\tred notes.txt || \t || blue notes.txt ||"
+            if custom else f"red notes.txt{os.pathsep}blue notes.txt"
+        )
+    
+        @click.command()
+>       @click.option(
+            "--input-file", multiple=True, type=click.File(encoding="utf-8"),
+            envvar="TF_FILES", envvar_list_splitter=splitter,
+        )
+
+/app/tests/test_tf_per_param_envvar_list_splitter.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/app/src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6f5e50>
+param_decls = ('--input-file',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = <click.types.File object at 0x7d278d6f6f30>
+help = None, hidden = False, show_choices = True, show_envvar = False
+deprecated = False, attrs = {'envvar': 'TF_FILES', 'envvar_list_splitter': None}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+/app/src/click/core.py:3004: TypeError
+_____________________ test_r1_r2_file_splitting[override] ______________________
+
+runner = <click.testing.CliRunner object at 0x7d278d733260>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_r1_r2_file_splitting_over0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d278d733ad0>
+custom = True
+
+    @pytest.mark.parametrize("custom", [False, True], ids=["pathsep", "override"])
+    def test_r1_r2_file_splitting(runner, tmp_path, monkeypatch, custom):
+        """The custom splitter takes precedence over the type's splitter for every type, including `click.Path` and `click.File`."""
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / "red notes.txt").write_text("first", encoding="utf-8")
+        (tmp_path / "blue notes.txt").write_text("second", encoding="utf-8")
+        splitter = "||" if custom else None
+        raw = (
+            "||\tred notes.txt || \t || blue notes.txt ||"
+            if custom else f"red notes.txt{os.pathsep}blue notes.txt"
+        )
+    
+        @click.command()
+>       @click.option(
+            "--input-file", multiple=True, type=click.File(encoding="utf-8"),
+            envvar="TF_FILES", envvar_list_splitter=splitter,
+        )
+
+/app/tests/test_tf_per_param_envvar_list_splitter.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/app/src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d733cb0>
+param_decls = ('--input-file',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = <click.types.File object at 0x7d278d732e40>
+help = None, hidden = False, show_choices = True, show_envvar = False
+deprecated = False, attrs = {'envvar': 'TF_FILES', 'envvar_list_splitter': '||'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+/app/src/click/core.py:3004: TypeError
+__________________ test_r2_overrides_the_type_splitter[path] ___________________
+
+runner = <click.testing.CliRunner object at 0x7d278d6f72c0>
+value_type = <click.types.Path object at 0x7d278e256810>
+
+    @pytest.mark.parametrize("value_type", [click.Path(), TildeType()], ids=["path", "type-method"])
+    def test_r2_overrides_the_type_splitter(runner, value_type):
+        """The custom splitter takes precedence over the type's splitter for every type."""
+        @click.command()
+>       @click.option(
+            "--value", multiple=True, type=value_type, envvar="TF_OVERRIDE",
+            envvar_list_splitter="<->",
+        )
+
+tests/test_tf_per_param_envvar_list_splitter.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6f69c0>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = <click.types.Path object at 0x7d278e256810>
+help = None, hidden = False, show_choices = True, show_envvar = False
+deprecated = False
+attrs = {'envvar': 'TF_OVERRIDE', 'envvar_list_splitter': '<->'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+_______________ test_r2_overrides_the_type_splitter[type-method] _______________
+
+runner = <click.testing.CliRunner object at 0x7d278d6d5cd0>
+value_type = <test_tf_per_param_envvar_list_splitter.TildeType object at 0x7d278e255d00>
+
+    @pytest.mark.parametrize("value_type", [click.Path(), TildeType()], ids=["path", "type-method"])
+    def test_r2_overrides_the_type_splitter(runner, value_type):
+        """The custom splitter takes precedence over the type's splitter for every type."""
+        @click.command()
+>       @click.option(
+            "--value", multiple=True, type=value_type, envvar="TF_OVERRIDE",
+            envvar_list_splitter="<->",
+        )
+
+tests/test_tf_per_param_envvar_list_splitter.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278e253710>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True
+type = <test_tf_per_param_envvar_list_splitter.TildeType object at 0x7d278e255d00>
+help = None, hidden = False, show_choices = True, show_envvar = False
+deprecated = False
+attrs = {'envvar': 'TF_OVERRIDE', 'envvar_list_splitter': '<->'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+___________ test_r3_envvar_list_uses_first_nonempty_name[first-wins] ___________
+
+runner = <click.testing.CliRunner object at 0x7d278d7332f0>
+first = ' first choice ++\tsecond choice ', second = 'ignored++also ignored'
+expected = ('first choice', 'second choice')
+
+    @pytest.mark.parametrize(
+        ("first", "second", "expected"),
+        [
+            (" first choice ++\tsecond choice ", "ignored++also ignored", ("first choice", "second choice")),
+            ("", "  backup ++ ++ reserve ", ("backup", "reserve")),
+            (None, " lower + deck ++ upper ", ("lower + deck", "upper")),
+        ],
+        ids=["first-wins", "skip-empty", "skip-unset"],
+    )
+    def test_r3_envvar_list_uses_first_nonempty_name(runner, first, second, expected):
+        """This covers an explicit `envvar=` given as a string or as a list of names (the first non-empty one is used, as today)."""
+        @click.command()
+>       @click.option(
+            "--value", multiple=True, envvar=["TF_FIRST", "TF_SECOND"],
+            envvar_list_splitter="++",
+        )
+
+tests/test_tf_per_param_envvar_list_splitter.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d733050>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': ['TF_FIRST', 'TF_SECOND'], 'envvar_list_splitter': '++'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+___________ test_r3_envvar_list_uses_first_nonempty_name[skip-empty] ___________
+
+runner = <click.testing.CliRunner object at 0x7d278d733320>, first = ''
+second = '  backup ++ ++ reserve ', expected = ('backup', 'reserve')
+
+    @pytest.mark.parametrize(
+        ("first", "second", "expected"),
+        [
+            (" first choice ++\tsecond choice ", "ignored++also ignored", ("first choice", "second choice")),
+            ("", "  backup ++ ++ reserve ", ("backup", "reserve")),
+            (None, " lower + deck ++ upper ", ("lower + deck", "upper")),
+        ],
+        ids=["first-wins", "skip-empty", "skip-unset"],
+    )
+    def test_r3_envvar_list_uses_first_nonempty_name(runner, first, second, expected):
+        """This covers an explicit `envvar=` given as a string or as a list of names (the first non-empty one is used, as today)."""
+        @click.command()
+>       @click.option(
+            "--value", multiple=True, envvar=["TF_FIRST", "TF_SECOND"],
+            envvar_list_splitter="++",
+        )
+
+tests/test_tf_per_param_envvar_list_splitter.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d732960>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': ['TF_FIRST', 'TF_SECOND'], 'envvar_list_splitter': '++'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+___________ test_r3_envvar_list_uses_first_nonempty_name[skip-unset] ___________
+
+runner = <click.testing.CliRunner object at 0x7d278d6f6ae0>, first = None
+second = ' lower + deck ++ upper ', expected = ('lower + deck', 'upper')
+
+    @pytest.mark.parametrize(
+        ("first", "second", "expected"),
+        [
+            (" first choice ++\tsecond choice ", "ignored++also ignored", ("first choice", "second choice")),
+            ("", "  backup ++ ++ reserve ", ("backup", "reserve")),
+            (None, " lower + deck ++ upper ", ("lower + deck", "upper")),
+        ],
+        ids=["first-wins", "skip-empty", "skip-unset"],
+    )
+    def test_r3_envvar_list_uses_first_nonempty_name(runner, first, second, expected):
+        """This covers an explicit `envvar=` given as a string or as a list of names (the first non-empty one is used, as today)."""
+        @click.command()
+>       @click.option(
+            "--value", multiple=True, envvar=["TF_FIRST", "TF_SECOND"],
+            envvar_list_splitter="++",
+        )
+
+tests/test_tf_per_param_envvar_list_splitter.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6f5d30>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': ['TF_FIRST', 'TF_SECOND'], 'envvar_list_splitter': '++'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+____________________ test_r3_auto_envvar_prefix_for_option _____________________
+
+runner = <click.testing.CliRunner object at 0x7d278d733e90>
+
+    def test_r3_auto_envvar_prefix_for_option(runner):
+        """It also covers a name derived from `Context.auto_envvar_prefix` (`{PREFIX}_{NAME}`) for options."""
+        @click.command()
+>       @click.option("--build-target", multiple=True, envvar_list_splitter=";;")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d731580>
+param_decls = ('--build-target',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar_list_splitter': ';;'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+___________________ test_r4_groups_after_filtering[example] ____________________
+
+runner = <click.testing.CliRunner object at 0x7d278d733ce0>, nargs = 2
+splitter = ',', raw = 'a,b, c,d', expected = (('a', 'b'), ('c', 'd'))
+
+    @pytest.mark.parametrize(
+        ("nargs", "splitter", "raw", "expected"),
+        [
+            (2, ",", "a,b, c,d", (("a", "b"), ("c", "d"))),
+            (2, "@@", " first @@ @@ two words @@ third @@ fourth @@", (("first", "two words"), ("third", "fourth"))),
+            (3, "|", "|one| \t |two|three|four||five|six|", (("one", "two", "three"), ("four", "five", "six"))),
+        ],
+        ids=["example", "filtered-pairs", "filtered-triples"],
+    )
+    def test_r4_groups_after_filtering(runner, nargs, splitter, raw, expected):
+        """The split, stripped and filtered items are grouped into tuples of `nargs` items, in order."""
+        option = click.option(
+            "--value", multiple=True, nargs=nargs, envvar="TF_GROUPS",
+            envvar_list_splitter=splitter,
+        )
+>       cli = click.command()(option(_echo))
+                              ^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d731520>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_GROUPS', 'envvar_list_splitter': ',', 'nargs': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+________________ test_r4_groups_after_filtering[filtered-pairs] ________________
+
+runner = <click.testing.CliRunner object at 0x7d278d731d60>, nargs = 2
+splitter = '@@', raw = ' first @@ @@ two words @@ third @@ fourth @@'
+expected = (('first', 'two words'), ('third', 'fourth'))
+
+    @pytest.mark.parametrize(
+        ("nargs", "splitter", "raw", "expected"),
+        [
+            (2, ",", "a,b, c,d", (("a", "b"), ("c", "d"))),
+            (2, "@@", " first @@ @@ two words @@ third @@ fourth @@", (("first", "two words"), ("third", "fourth"))),
+            (3, "|", "|one| \t |two|three|four||five|six|", (("one", "two", "three"), ("four", "five", "six"))),
+        ],
+        ids=["example", "filtered-pairs", "filtered-triples"],
+    )
+    def test_r4_groups_after_filtering(runner, nargs, splitter, raw, expected):
+        """The split, stripped and filtered items are grouped into tuples of `nargs` items, in order."""
+        option = click.option(
+            "--value", multiple=True, nargs=nargs, envvar="TF_GROUPS",
+            envvar_list_splitter=splitter,
+        )
+>       cli = click.command()(option(_echo))
+                              ^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d730c50>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_GROUPS', 'envvar_list_splitter': '@@', 'nargs': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+_______________ test_r4_groups_after_filtering[filtered-triples] _______________
+
+runner = <click.testing.CliRunner object at 0x7d278d732570>, nargs = 3
+splitter = '|', raw = '|one| \t |two|three|four||five|six|'
+expected = (('one', 'two', 'three'), ('four', 'five', 'six'))
+
+    @pytest.mark.parametrize(
+        ("nargs", "splitter", "raw", "expected"),
+        [
+            (2, ",", "a,b, c,d", (("a", "b"), ("c", "d"))),
+            (2, "@@", " first @@ @@ two words @@ third @@ fourth @@", (("first", "two words"), ("third", "fourth"))),
+            (3, "|", "|one| \t |two|three|four||five|six|", (("one", "two", "three"), ("four", "five", "six"))),
+        ],
+        ids=["example", "filtered-pairs", "filtered-triples"],
+    )
+    def test_r4_groups_after_filtering(runner, nargs, splitter, raw, expected):
+        """The split, stripped and filtered items are grouped into tuples of `nargs` items, in order."""
+        option = click.option(
+            "--value", multiple=True, nargs=nargs, envvar="TF_GROUPS",
+            envvar_list_splitter=splitter,
+        )
+>       cli = click.command()(option(_echo))
+                              ^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d731f70>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_GROUPS', 'envvar_list_splitter': '|', 'nargs': 3}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+_____________________ test_r4_normative_option_count_error _____________________
+
+runner = <click.testing.CliRunner object at 0x7d278d6f72f0>
+
+    def test_r4_normative_option_count_error(runner):
+        """Error: Invalid value for '--pt': Takes 2 values but 3 were given."""
+        @click.command()
+>       @click.option("--pt", nargs=2, envvar="TF_POINT", envvar_list_splitter=",")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:211: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6f7890>
+param_decls = ('--pt',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_POINT', 'envvar_list_splitter': ',', 'nargs': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+_ test_r4_fixed_arity_keeps_existing_count_error[too-few-after-filtering-option] _
+
+runner = <click.testing.CliRunner object at 0x7d278d77dbb0>, kind = 'option'
+raw = '@@ first @@ \t @@', baseline_raw = 'first'
+
+    @pytest.mark.parametrize("kind", ["option", "argument"])
+    @pytest.mark.parametrize(
+        ("raw", "baseline_raw"),
+        [("@@ first @@ \t @@", "first"), (" first @@ second @@@@ third ", "first second third")],
+        ids=["too-few-after-filtering", "too-many-after-filtering"],
+    )
+    def test_r4_fixed_arity_keeps_existing_count_error(runner, kind, raw, baseline_raw):
+        """For a non-multiple parameter with a fixed `nargs > 1`, a wrong item count after splitting produces Click's existing count error."""
+        def make_cli(**kwargs):
+            param = (
+                click.option("--value", **kwargs) if kind == "option"
+                else click.argument("value", **kwargs)
+            )
+            return click.command("check")(param(_echo))
+    
+        baseline = make_cli(nargs=2, envvar="TF_FIXED")
+>       cli = make_cli(nargs=2, envvar="TF_FIXED", envvar_list_splitter="@@")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:236: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tf_per_param_envvar_list_splitter.py:233: in make_cli
+    return click.command("check")(param(_echo))
+                                  ^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d77ec90>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_FIXED', 'envvar_list_splitter': '@@', 'nargs': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+_ test_r4_fixed_arity_keeps_existing_count_error[too-few-after-filtering-argument] _
+
+runner = <click.testing.CliRunner object at 0x7d278d77f200>, kind = 'argument'
+raw = '@@ first @@ \t @@', baseline_raw = 'first'
+
+    @pytest.mark.parametrize("kind", ["option", "argument"])
+    @pytest.mark.parametrize(
+        ("raw", "baseline_raw"),
+        [("@@ first @@ \t @@", "first"), (" first @@ second @@@@ third ", "first second third")],
+        ids=["too-few-after-filtering", "too-many-after-filtering"],
+    )
+    def test_r4_fixed_arity_keeps_existing_count_error(runner, kind, raw, baseline_raw):
+        """For a non-multiple parameter with a fixed `nargs > 1`, a wrong item count after splitting produces Click's existing count error."""
+        def make_cli(**kwargs):
+            param = (
+                click.option("--value", **kwargs) if kind == "option"
+                else click.argument("value", **kwargs)
+            )
+            return click.command("check")(param(_echo))
+    
+        baseline = make_cli(nargs=2, envvar="TF_FIXED")
+>       cli = make_cli(nargs=2, envvar="TF_FIXED", envvar_list_splitter="@@")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:236: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tf_per_param_envvar_list_splitter.py:233: in make_cli
+    return click.command("check")(param(_echo))
+                                  ^^^^^^^^^^^^
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7d278d77e540>
+param_decls = ('value',), required = True, help = None
+attrs = {'envvar': 'TF_FIXED', 'envvar_list_splitter': '@@', 'nargs': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3733: TypeError
+_ test_r4_fixed_arity_keeps_existing_count_error[too-many-after-filtering-option] _
+
+runner = <click.testing.CliRunner object at 0x7d278e258ec0>, kind = 'option'
+raw = ' first @@ second @@@@ third ', baseline_raw = 'first second third'
+
+    @pytest.mark.parametrize("kind", ["option", "argument"])
+    @pytest.mark.parametrize(
+        ("raw", "baseline_raw"),
+        [("@@ first @@ \t @@", "first"), (" first @@ second @@@@ third ", "first second third")],
+        ids=["too-few-after-filtering", "too-many-after-filtering"],
+    )
+    def test_r4_fixed_arity_keeps_existing_count_error(runner, kind, raw, baseline_raw):
+        """For a non-multiple parameter with a fixed `nargs > 1`, a wrong item count after splitting produces Click's existing count error."""
+        def make_cli(**kwargs):
+            param = (
+                click.option("--value", **kwargs) if kind == "option"
+                else click.argument("value", **kwargs)
+            )
+            return click.command("check")(param(_echo))
+    
+        baseline = make_cli(nargs=2, envvar="TF_FIXED")
+>       cli = make_cli(nargs=2, envvar="TF_FIXED", envvar_list_splitter="@@")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:236: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tf_per_param_envvar_list_splitter.py:233: in make_cli
+    return click.command("check")(param(_echo))
+                                  ^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d732930>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_FIXED', 'envvar_list_splitter': '@@', 'nargs': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+_ test_r4_fixed_arity_keeps_existing_count_error[too-many-after-filtering-argument] _
+
+runner = <click.testing.CliRunner object at 0x7d278d77f290>, kind = 'argument'
+raw = ' first @@ second @@@@ third ', baseline_raw = 'first second third'
+
+    @pytest.mark.parametrize("kind", ["option", "argument"])
+    @pytest.mark.parametrize(
+        ("raw", "baseline_raw"),
+        [("@@ first @@ \t @@", "first"), (" first @@ second @@@@ third ", "first second third")],
+        ids=["too-few-after-filtering", "too-many-after-filtering"],
+    )
+    def test_r4_fixed_arity_keeps_existing_count_error(runner, kind, raw, baseline_raw):
+        """For a non-multiple parameter with a fixed `nargs > 1`, a wrong item count after splitting produces Click's existing count error."""
+        def make_cli(**kwargs):
+            param = (
+                click.option("--value", **kwargs) if kind == "option"
+                else click.argument("value", **kwargs)
+            )
+            return click.command("check")(param(_echo))
+    
+        baseline = make_cli(nargs=2, envvar="TF_FIXED")
+>       cli = make_cli(nargs=2, envvar="TF_FIXED", envvar_list_splitter="@@")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:236: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tf_per_param_envvar_list_splitter.py:233: in make_cli
+    return click.command("check")(param(_echo))
+                                  ^^^^^^^^^^^^
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7d278d77e000>
+param_decls = ('value',), required = True, help = None
+attrs = {'envvar': 'TF_FIXED', 'envvar_list_splitter': '@@', 'nargs': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3733: TypeError
+_ test_r5_empty_split_falls_back_without_environment_source[parameter-default-option] _
+
+runner = <click.testing.CliRunner object at 0x7d278d77fdd0>, kind = 'option'
+default_map = None, expected = ('local default', 'reserve')
+
+    @pytest.mark.parametrize("kind", ["option", "argument"])
+    @pytest.mark.parametrize(
+        ("default_map", "expected"),
+        [(None, ("local default", "reserve")), ({"value": "map,item backup"}, ("map,item", "backup"))],
+        ids=["parameter-default", "string-default-map"],
+    )
+    def test_r5_empty_split_falls_back_without_environment_source(runner, kind, default_map, expected):
+        """The value then falls back to `default_map` or to the parameter's default."""
+        kwargs = dict(
+            nargs=2, default=("local default", "reserve"), envvar="TF_FALLBACK",
+            envvar_list_splitter=",",
+        )
+        param = click.option("--value", **kwargs) if kind == "option" else click.argument("value", **kwargs)
+    
+        @click.command()
+>       @param
+         ^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d77fb30>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': ('local default', 'reserve'), 'envvar': 'TF_FALLBACK', 'envvar_list_splitter': ',', 'nargs': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+_ test_r5_empty_split_falls_back_without_environment_source[parameter-default-argument] _
+
+runner = <click.testing.CliRunner object at 0x7d278d77ee40>, kind = 'argument'
+default_map = None, expected = ('local default', 'reserve')
+
+    @pytest.mark.parametrize("kind", ["option", "argument"])
+    @pytest.mark.parametrize(
+        ("default_map", "expected"),
+        [(None, ("local default", "reserve")), ({"value": "map,item backup"}, ("map,item", "backup"))],
+        ids=["parameter-default", "string-default-map"],
+    )
+    def test_r5_empty_split_falls_back_without_environment_source(runner, kind, default_map, expected):
+        """The value then falls back to `default_map` or to the parameter's default."""
+        kwargs = dict(
+            nargs=2, default=("local default", "reserve"), envvar="TF_FALLBACK",
+            envvar_list_splitter=",",
+        )
+        param = click.option("--value", **kwargs) if kind == "option" else click.argument("value", **kwargs)
+    
+        @click.command()
+>       @param
+         ^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7d278d77d940>
+param_decls = ('value',), required = False, help = None
+attrs = {'default': ('local default', 'reserve'), 'envvar': 'TF_FALLBACK', 'envvar_list_splitter': ',', 'nargs': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3733: TypeError
+_ test_r5_empty_split_falls_back_without_environment_source[string-default-map-option] _
+
+runner = <click.testing.CliRunner object at 0x7d278d6f76b0>, kind = 'option'
+default_map = {'value': 'map,item backup'}, expected = ('map,item', 'backup')
+
+    @pytest.mark.parametrize("kind", ["option", "argument"])
+    @pytest.mark.parametrize(
+        ("default_map", "expected"),
+        [(None, ("local default", "reserve")), ({"value": "map,item backup"}, ("map,item", "backup"))],
+        ids=["parameter-default", "string-default-map"],
+    )
+    def test_r5_empty_split_falls_back_without_environment_source(runner, kind, default_map, expected):
+        """The value then falls back to `default_map` or to the parameter's default."""
+        kwargs = dict(
+            nargs=2, default=("local default", "reserve"), envvar="TF_FALLBACK",
+            envvar_list_splitter=",",
+        )
+        param = click.option("--value", **kwargs) if kind == "option" else click.argument("value", **kwargs)
+    
+        @click.command()
+>       @param
+         ^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6f69c0>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': ('local default', 'reserve'), 'envvar': 'TF_FALLBACK', 'envvar_list_splitter': ',', 'nargs': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+_ test_r5_empty_split_falls_back_without_environment_source[string-default-map-argument] _
+
+runner = <click.testing.CliRunner object at 0x7d278d77f620>, kind = 'argument'
+default_map = {'value': 'map,item backup'}, expected = ('map,item', 'backup')
+
+    @pytest.mark.parametrize("kind", ["option", "argument"])
+    @pytest.mark.parametrize(
+        ("default_map", "expected"),
+        [(None, ("local default", "reserve")), ({"value": "map,item backup"}, ("map,item", "backup"))],
+        ids=["parameter-default", "string-default-map"],
+    )
+    def test_r5_empty_split_falls_back_without_environment_source(runner, kind, default_map, expected):
+        """The value then falls back to `default_map` or to the parameter's default."""
+        kwargs = dict(
+            nargs=2, default=("local default", "reserve"), envvar="TF_FALLBACK",
+            envvar_list_splitter=",",
+        )
+        param = click.option("--value", **kwargs) if kind == "option" else click.argument("value", **kwargs)
+    
+        @click.command()
+>       @param
+         ^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7d278d77d0a0>
+param_decls = ('value',), required = False, help = None
+attrs = {'default': ('local default', 'reserve'), 'envvar': 'TF_FALLBACK', 'envvar_list_splitter': ',', 'nargs': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3733: TypeError
+_______________ test_r5_empty_split_for_repeated_grouped_option ________________
+
+runner = <click.testing.CliRunner object at 0x7d278d77d790>
+
+    def test_r5_empty_split_for_repeated_grouped_option(runner):
+        """If a custom splitter is set and no items remain after stripping and dropping empties, the environment variable is treated as if it were unset."""
+        @click.command()
+>       @click.option(
+            "--pair", nargs=2, multiple=True, default=(("sun rise", "moon set"),),
+            envvar="TF_EMPTY_GROUPS", envvar_list_splitter="@@",
+        )
+
+tests/test_tf_per_param_envvar_list_splitter.py:270: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d77e150>
+param_decls = ('--pair',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': (('sun rise', 'moon set'),), 'envvar': 'TF_EMPTY_GROUPS', 'envvar_list_splitter': '@@', 'nargs': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+____________ test_r6_single_value_environment_is_unchanged[option] _____________
+
+runner = <click.testing.CliRunner object at 0x7d278d734530>, kind = 'option'
+
+    @pytest.mark.parametrize("kind", ["option", "argument"])
+    def test_r6_single_value_environment_is_unchanged(runner, kind):
+        """The env string is passed through unchanged and is not stripped."""
+        kwargs = dict(envvar="TF_SINGLE", envvar_list_splitter="||")
+        param = click.option("--value", **kwargs) if kind == "option" else click.argument("value", **kwargs)
+>       cli = click.command()(param(_echo))
+                              ^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:287: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d735ca0>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_SINGLE', 'envvar_list_splitter': '||'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+___________ test_r6_single_value_environment_is_unchanged[argument] ____________
+
+runner = <click.testing.CliRunner object at 0x7d278d77e8d0>, kind = 'argument'
+
+    @pytest.mark.parametrize("kind", ["option", "argument"])
+    def test_r6_single_value_environment_is_unchanged(runner, kind):
+        """The env string is passed through unchanged and is not stripped."""
+        kwargs = dict(envvar="TF_SINGLE", envvar_list_splitter="||")
+        param = click.option("--value", **kwargs) if kind == "option" else click.argument("value", **kwargs)
+>       cli = click.command()(param(_echo))
+                              ^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:287: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7d278d77cf80>
+param_decls = ('value',), required = True, help = None
+attrs = {'envvar': 'TF_SINGLE', 'envvar_list_splitter': '||'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3733: TypeError
+________ test_r6_repeated_command_line_values_are_not_split[env-unset] _________
+
+runner = <click.testing.CliRunner object at 0x7d278e25ba10>, raw = None
+
+    @pytest.mark.parametrize("raw", [None, "env@@ignored"], ids=["env-unset", "env-present"])
+    def test_r6_repeated_command_line_values_are_not_split(runner, raw):
+        """Values given on the command line: they are never split."""
+        @click.command()
+>       @click.option("--value", multiple=True, envvar="TF_CLI", envvar_list_splitter="@@")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:296: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278e25af90>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_CLI', 'envvar_list_splitter': '@@'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+_______ test_r6_repeated_command_line_values_are_not_split[env-present] ________
+
+runner = <click.testing.CliRunner object at 0x7d278d736c60>
+raw = 'env@@ignored'
+
+    @pytest.mark.parametrize("raw", [None, "env@@ignored"], ids=["env-unset", "env-present"])
+    def test_r6_repeated_command_line_values_are_not_split(runner, raw):
+        """Values given on the command line: they are never split."""
+        @click.command()
+>       @click.option("--value", multiple=True, envvar="TF_CLI", envvar_list_splitter="@@")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:296: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d734080>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_CLI', 'envvar_list_splitter': '@@'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+_______ test_r6_nonboolean_flag_keeps_existing_env_interpretation[exact] _______
+
+runner = <click.testing.CliRunner object at 0x7d278d734710>, raw = 'red@mode'
+
+    @pytest.mark.parametrize("raw", ["red@mode", " YeS ", "off", "yes@no"], ids=["exact", "truthy", "falsy", "unrecognized"])
+    def test_r6_nonboolean_flag_keeps_existing_env_interpretation(runner, raw):
+        """Non-boolean flag options: their environment value keeps the existing boolean/`flag_value` interpretation."""
+        def make_cli(**kwargs):
+            option = click.option(
+                "--value", is_flag=True, flag_value="red@mode", default="standby",
+                envvar="TF_MODE", **kwargs,
+            )
+            return click.command()(option(_echo))
+    
+        env = {"TF_MODE": raw}
+        baseline = runner.invoke(make_cli(), [], env=env)
+>       custom = runner.invoke(make_cli(envvar_list_splitter="@"), [], env=env)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tf_per_param_envvar_list_splitter.py:314: in make_cli
+    return click.command()(option(_echo))
+                           ^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d737aa0>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = 'red@mode', multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': 'standby', 'envvar': 'TF_MODE', 'envvar_list_splitter': '@'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+______ test_r6_nonboolean_flag_keeps_existing_env_interpretation[truthy] _______
+
+runner = <click.testing.CliRunner object at 0x7d278d77ef60>, raw = ' YeS '
+
+    @pytest.mark.parametrize("raw", ["red@mode", " YeS ", "off", "yes@no"], ids=["exact", "truthy", "falsy", "unrecognized"])
+    def test_r6_nonboolean_flag_keeps_existing_env_interpretation(runner, raw):
+        """Non-boolean flag options: their environment value keeps the existing boolean/`flag_value` interpretation."""
+        def make_cli(**kwargs):
+            option = click.option(
+                "--value", is_flag=True, flag_value="red@mode", default="standby",
+                envvar="TF_MODE", **kwargs,
+            )
+            return click.command()(option(_echo))
+    
+        env = {"TF_MODE": raw}
+        baseline = runner.invoke(make_cli(), [], env=env)
+>       custom = runner.invoke(make_cli(envvar_list_splitter="@"), [], env=env)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tf_per_param_envvar_list_splitter.py:314: in make_cli
+    return click.command()(option(_echo))
+                           ^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d77c050>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = 'red@mode', multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': 'standby', 'envvar': 'TF_MODE', 'envvar_list_splitter': '@'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+_______ test_r6_nonboolean_flag_keeps_existing_env_interpretation[falsy] _______
+
+runner = <click.testing.CliRunner object at 0x7d278d77d880>, raw = 'off'
+
+    @pytest.mark.parametrize("raw", ["red@mode", " YeS ", "off", "yes@no"], ids=["exact", "truthy", "falsy", "unrecognized"])
+    def test_r6_nonboolean_flag_keeps_existing_env_interpretation(runner, raw):
+        """Non-boolean flag options: their environment value keeps the existing boolean/`flag_value` interpretation."""
+        def make_cli(**kwargs):
+            option = click.option(
+                "--value", is_flag=True, flag_value="red@mode", default="standby",
+                envvar="TF_MODE", **kwargs,
+            )
+            return click.command()(option(_echo))
+    
+        env = {"TF_MODE": raw}
+        baseline = runner.invoke(make_cli(), [], env=env)
+>       custom = runner.invoke(make_cli(envvar_list_splitter="@"), [], env=env)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tf_per_param_envvar_list_splitter.py:314: in make_cli
+    return click.command()(option(_echo))
+                           ^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d77dfa0>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = 'red@mode', multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': 'standby', 'envvar': 'TF_MODE', 'envvar_list_splitter': '@'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+___ test_r6_nonboolean_flag_keeps_existing_env_interpretation[unrecognized] ____
+
+runner = <click.testing.CliRunner object at 0x7d278d731400>, raw = 'yes@no'
+
+    @pytest.mark.parametrize("raw", ["red@mode", " YeS ", "off", "yes@no"], ids=["exact", "truthy", "falsy", "unrecognized"])
+    def test_r6_nonboolean_flag_keeps_existing_env_interpretation(runner, raw):
+        """Non-boolean flag options: their environment value keeps the existing boolean/`flag_value` interpretation."""
+        def make_cli(**kwargs):
+            option = click.option(
+                "--value", is_flag=True, flag_value="red@mode", default="standby",
+                envvar="TF_MODE", **kwargs,
+            )
+            return click.command()(option(_echo))
+    
+        env = {"TF_MODE": raw}
+        baseline = runner.invoke(make_cli(), [], env=env)
+>       custom = runner.invoke(make_cli(envvar_list_splitter="@"), [], env=env)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tf_per_param_envvar_list_splitter.py:314: in make_cli
+    return click.command()(option(_echo))
+                           ^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d733a40>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = 'red@mode', multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': 'standby', 'envvar': 'TF_MODE', 'envvar_list_splitter': '@'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+______________ test_r2_parameters_use_their_own_literal_splitters ______________
+
+runner = <click.testing.CliRunner object at 0x7d278d6f7650>
+
+    def test_r2_parameters_use_their_own_literal_splitters(runner):
+        """It is split on exactly that string, instead of the type's splitter."""
+    
+        @click.command()
+        @click.option(
+            "--left", multiple=True, envvar="TF_LEFT", envvar_list_splitter=" / "
+        )
+>       @click.option(
+            "--right", multiple=True, envvar="TF_RIGHT", envvar_list_splitter="##"
+        )
+
+tests/test_tf_per_param_envvar_list_splitter.py:331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6f4fb0>
+param_decls = ('--right',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_RIGHT', 'envvar_list_splitter': '##'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+___________ test_r2_fixed_arity_converts_the_filtered_items[option] ____________
+
+runner = <click.testing.CliRunner object at 0x7d278d6f6600>, kind = 'option'
+
+    @pytest.mark.parametrize("kind", ["option", "argument"])
+    def test_r2_fixed_arity_converts_the_filtered_items(runner, kind):
+        """Every resulting item is still converted by the parameter's type."""
+        kwargs = dict(nargs=3, type=int, envvar="TF_TRIPLE", envvar_list_splitter="~")
+        if kind == "option":
+            param = click.option("--value", **kwargs)
+        else:
+            param = click.argument("value", **kwargs)
+>       cli = click.command()(param(_echo))
+                              ^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:351: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d6f4ef0>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TF_TRIPLE', 'envvar_list_splitter': '~', 'nargs': 3}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+__________ test_r2_fixed_arity_converts_the_filtered_items[argument] ___________
+
+runner = <click.testing.CliRunner object at 0x7d278d6f5670>, kind = 'argument'
+
+    @pytest.mark.parametrize("kind", ["option", "argument"])
+    def test_r2_fixed_arity_converts_the_filtered_items(runner, kind):
+        """Every resulting item is still converted by the parameter's type."""
+        kwargs = dict(nargs=3, type=int, envvar="TF_TRIPLE", envvar_list_splitter="~")
+        if kind == "option":
+            param = click.option("--value", **kwargs)
+        else:
+            param = click.argument("value", **kwargs)
+>       cli = click.command()(param(_echo))
+                              ^^^^^^^^^^^^
+
+tests/test_tf_per_param_envvar_list_splitter.py:351: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7d278d6f7530>
+param_decls = ('value',), required = True, help = None
+attrs = {'envvar': 'TF_TRIPLE', 'envvar_list_splitter': '~', 'nargs': 3, 'type': <class 'int'>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3733: TypeError
+_______________ test_r5_whitespace_only_env_for_repeated_option ________________
+
+runner = <click.testing.CliRunner object at 0x7d278d730110>
+
+    def test_r5_whitespace_only_env_for_repeated_option(runner):
+        """The environment variable is treated as if it were unset."""
+    
+        @click.command()
+>       @click.option(
+            "--value", multiple=True, default=("spare part",), envvar="TF_WHITESPACE",
+            envvar_list_splitter="@@",
+        )
+
+tests/test_tf_per_param_envvar_list_splitter.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7d278d7306b0>
+param_decls = ('--value',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': ('spare part',), 'envvar': 'TF_WHITESPACE', 'envvar_list_splitter': '@@'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'envvar_list_splitter'
+
+src/click/core.py:3004: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r1_constructor_stores_public_attribute[option]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r1_constructor_stores_public_attribute[argument]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r1_constructor_rejects_empty_splitter[option]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r1_constructor_rejects_empty_splitter[argument]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r1_none_keeps_type_splitting[whitespace]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r1_none_keeps_type_splitting[pathsep]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r1_none_keeps_type_splitting[type-method]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r2_splits_literally_then_trims_and_drops[example]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r2_splits_literally_then_trims_and_drops[literal-token]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r2_splits_literally_then_trims_and_drops[not-regex]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r2_splits_literally_then_trims_and_drops[space-separator]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r2_splits_literally_then_trims_and_drops[no-match]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r2_converts_every_remaining_item
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r2_applies_to_variadic_arguments
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r1_r2_file_splitting[pathsep]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r1_r2_file_splitting[override]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r2_overrides_the_type_splitter[path]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r2_overrides_the_type_splitter[type-method]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r3_envvar_list_uses_first_nonempty_name[first-wins]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r3_envvar_list_uses_first_nonempty_name[skip-empty]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r3_envvar_list_uses_first_nonempty_name[skip-unset]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r3_auto_envvar_prefix_for_option
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r4_groups_after_filtering[example]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r4_groups_after_filtering[filtered-pairs]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r4_groups_after_filtering[filtered-triples]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r4_normative_option_count_error
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r4_fixed_arity_keeps_existing_count_error[too-few-after-filtering-option]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r4_fixed_arity_keeps_existing_count_error[too-few-after-filtering-argument]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r4_fixed_arity_keeps_existing_count_error[too-many-after-filtering-option]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r4_fixed_arity_keeps_existing_count_error[too-many-after-filtering-argument]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r5_empty_split_falls_back_without_environment_source[parameter-default-option]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r5_empty_split_falls_back_without_environment_source[parameter-default-argument]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r5_empty_split_falls_back_without_environment_source[string-default-map-option]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r5_empty_split_falls_back_without_environment_source[string-default-map-argument]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r5_empty_split_for_repeated_grouped_option
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r6_single_value_environment_is_unchanged[option]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r6_single_value_environment_is_unchanged[argument]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r6_repeated_command_line_values_are_not_split[env-unset]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r6_repeated_command_line_values_are_not_split[env-present]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r6_nonboolean_flag_keeps_existing_env_interpretation[exact]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r6_nonboolean_flag_keeps_existing_env_interpretation[truthy]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r6_nonboolean_flag_keeps_existing_env_interpretation[falsy]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r6_nonboolean_flag_keeps_existing_env_interpretation[unrecognized]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r2_parameters_use_their_own_literal_splitters
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r2_fixed_arity_converts_the_filtered_items[option]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r2_fixed_arity_converts_the_filtered_items[argument]
+FAILED tests/test_tf_per_param_envvar_list_splitter.py::test_r5_whitespace_only_env_for_repeated_option
+47 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.88s

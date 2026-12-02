@@ -1,0 +1,38 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "80f6d0f4418db9dc4c4f11168f1ec085a72f2f9e0d4908c1d266d74ddbb3e66c",
+  "user_chars": 861
+ },
+ "text": "{\"title\":\"Allow Choice to accept a callable resolving choices from context\",\"summary\":\"Let click.Choice accept a callable (taking the Context) in place of a static iterable, resolving the list of valid choices lazily at conversion, metavar, help and completion time so it can depend on already-parsed parameters. Conversion, invalid-choice error messages, metavar rendering, shell completion and to_info_dict must all use the dynamically resolved choices.\",\"category\":\"param_type\",\"modules\":[\"click.types\",\"click.core\"],\"interacts_with\":[\"Choice.convert\",\"Choice.get_metavar\",\"Choice.shell_complete\",\"Choice.get_invalid_choice_message\",\"Choice.normalize_choice\",\"Choice.to_info_dict\",\"Option.show_choices\",\"Context.params\",\"Parameter.is_eager\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Allow Choice to accept a callable resolving choices from context",
+  "summary": "Let click.Choice accept a callable (taking the Context) in place of a static iterable, resolving the list of valid choices lazily at conversion, metavar, help and completion time so it can depend on already-parsed parameters. Conversion, invalid-choice error messages, metavar rendering, shell completion and to_info_dict must all use the dynamically resolved choices.",
+  "category": "param_type",
+  "modules": [
+   "click.types",
+   "click.core"
+  ],
+  "interacts_with": [
+   "Choice.convert",
+   "Choice.get_metavar",
+   "Choice.shell_complete",
+   "Choice.get_invalid_choice_message",
+   "Choice.normalize_choice",
+   "Choice.to_info_dict",
+   "Option.show_choices",
+   "Context.params",
+   "Parameter.is_eager"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 339,
+ "output_tokens": 272,
+ "cost_usd": 0.009177,
+ "from_cache": false
+}

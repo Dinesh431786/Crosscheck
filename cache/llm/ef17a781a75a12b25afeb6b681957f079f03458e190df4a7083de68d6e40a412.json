@@ -1,0 +1,37 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "2d0ff2eca429143456797985ab93c6e27a165179ed987a79ae0ffcf053b86281",
+  "user_chars": 4070
+ },
+ "text": "{\"title\":\"Support awaitable invocation of commands inside a running event loop\",\"summary\":\"Add an async entry point (e.g. Command.main_async / Context.invoke awaiting coroutine callbacks) so Click can be embedded inside an already-running asyncio event loop and coroutine command callbacks are awaited rather than requiring asyncio.run. Eager callbacks like --help and ctx.exit must complete cleanly through the same async path so callers can await command completion.\",\"category\":\"interaction\",\"modules\":[\"click.core\",\"click.decorators\"],\"interacts_with\":[\"Command.main\",\"Command.invoke\",\"Group.invoke\",\"Context.invoke\",\"Context.exit\",\"Command.main.standalone_mode\",\"help_option\",\"Group.result_callback\"],\"size\":\"L\"}",
+ "data": {
+  "title": "Support awaitable invocation of commands inside a running event loop",
+  "summary": "Add an async entry point (e.g. Command.main_async / Context.invoke awaiting coroutine callbacks) so Click can be embedded inside an already-running asyncio event loop and coroutine command callbacks are awaited rather than requiring asyncio.run. Eager callbacks like --help and ctx.exit must complete cleanly through the same async path so callers can await command completion.",
+  "category": "interaction",
+  "modules": [
+   "click.core",
+   "click.decorators"
+  ],
+  "interacts_with": [
+   "Command.main",
+   "Command.invoke",
+   "Group.invoke",
+   "Context.invoke",
+   "Context.exit",
+   "Command.main.standalone_mode",
+   "help_option",
+   "Group.result_callback"
+  ],
+  "size": "L"
+ },
+ "input_tokens": 1395,
+ "output_tokens": 250,
+ "cost_usd": 0.012961,
+ "from_cache": false
+}

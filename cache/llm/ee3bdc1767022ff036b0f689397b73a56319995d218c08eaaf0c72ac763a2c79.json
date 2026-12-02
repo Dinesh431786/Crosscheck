@@ -1,0 +1,36 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "1f200dd03dbbdbb6d76323812536fce840800496e0290cdd6f0b69cebec31c9d",
+  "user_chars": 868
+ },
+ "text": "{\"title\":\"Add customizable exception handlers for command callbacks\",\"summary\":\"Allow registering error handlers (e.g. via a Command/Group decorator or context setting) that are invoked when an exception escapes a command callback, similar to Flask's errorhandler. Handlers receive the exception and context and can print custom output (such as a traceback in debug mode or a coloured one-line message) instead of the default augment_usage_errors/main handling.\",\"category\":\"error_reporting\",\"modules\":[\"click.core\",\"click.decorators\",\"click.exceptions\"],\"interacts_with\":[\"augment_usage_errors\",\"Context.invoke\",\"Command.main\",\"ClickException.show\",\"Context.context_settings\",\"Group.invoke\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add customizable exception handlers for command callbacks",
+  "summary": "Allow registering error handlers (e.g. via a Command/Group decorator or context setting) that are invoked when an exception escapes a command callback, similar to Flask's errorhandler. Handlers receive the exception and context and can print custom output (such as a traceback in debug mode or a coloured one-line message) instead of the default augment_usage_errors/main handling.",
+  "category": "error_reporting",
+  "modules": [
+   "click.core",
+   "click.decorators",
+   "click.exceptions"
+  ],
+  "interacts_with": [
+   "augment_usage_errors",
+   "Context.invoke",
+   "Command.main",
+   "ClickException.show",
+   "Context.context_settings",
+   "Group.invoke"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 290,
+ "output_tokens": 235,
+ "cost_usd": 0.065385,
+ "from_cache": false
+}

@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "17ac8b854aa5ec427bfaed0531aafa35f697f1c6080a2134a4c6d4e67dc0aa17",
+  "user_chars": 3562
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The candidate is written as a bug report: shell completion builds contexts with resilient_parsing and never runs the group callback, so ctx.obj is None inside a custom shell_complete function, while normal invocation sets it. Maintainers treat this as intended behaviour, so the report amounts to a bug report or question, not a request for a new option or API. Fixing it would mean running callbacks during completion, which is a behaviour fix for a reported problem rather than a specified new capability. Partial workarounds already exist: obj can be passed through Command.main, or context_settings, or ctx.ensure_object can be used in the completer. Because it fails criterion 1 (it is not a feature request), it is unusable even though it would be implementable and testable offline.\",\"proposed_names\":[\"Command.invoke_on_completion\",\"Context.is_completing\"]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The candidate is written as a bug report: shell completion builds contexts with resilient_parsing and never runs the group callback, so ctx.obj is None inside a custom shell_complete function, while normal invocation sets it. Maintainers treat this as intended behaviour, so the report amounts to a bug report or question, not a request for a new option or API. Fixing it would mean running callbacks during completion, which is a behaviour fix for a reported problem rather than a specified new capability. Partial workarounds already exist: obj can be passed through Command.main, or context_settings, or ctx.ensure_object can be used in the completer. Because it fails criterion 1 (it is not a feature request), it is unusable even though it would be implementable and testable offline.",
+  "proposed_names": [
+   "Command.invoke_on_completion",
+   "Context.is_completing"
+  ]
+ },
+ "input_tokens": 1412,
+ "output_tokens": 550,
+ "cost_usd": 0.019015400000000002,
+ "from_cache": false
+}

@@ -1,0 +1,40 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "b333c39ab2d12b2b6e457d37b83f9e8adac30c3f6a42b5a4cb0019354aa79e04",
+  "user_chars": 1530
+ },
+ "text": "{\"title\":\"Add per-parameter envvar_list_splitter for multi-value env vars\",\"summary\":\"Add an `envvar_list_splitter` argument to `Parameter.__init__`, accepted by `click.option` and `click.argument`. When set, it overrides the type's splitter for env values of multi-value parameters (`multiple=True` or `nargs != 1`), strips whitespace around each item, and drops empty items; command-line values and single-value parameters are unaffected.\",\"category\":\"env_config\",\"modules\":[\"click.core\",\"click.types\"],\"interacts_with\":[\"ParamType.envvar_list_splitter\",\"ParamType.split_envvar_value\",\"Parameter.resolve_envvar_value\",\"Parameter.value_from_envvar\",\"Option.value_from_envvar\",\"Context.auto_envvar_prefix\",\"Parameter.envvar\",\"Option.multiple\",\"Parameter.nargs\",\"Path.envvar_list_splitter\",\"File.envvar_list_splitter\"],\"size\":\"S\"}",
+ "data": {
+  "title": "Add per-parameter envvar_list_splitter for multi-value env vars",
+  "summary": "Add an `envvar_list_splitter` argument to `Parameter.__init__`, accepted by `click.option` and `click.argument`. When set, it overrides the type's splitter for env values of multi-value parameters (`multiple=True` or `nargs != 1`), strips whitespace around each item, and drops empty items; command-line values and single-value parameters are unaffected.",
+  "category": "env_config",
+  "modules": [
+   "click.core",
+   "click.types"
+  ],
+  "interacts_with": [
+   "ParamType.envvar_list_splitter",
+   "ParamType.split_envvar_value",
+   "Parameter.resolve_envvar_value",
+   "Parameter.value_from_envvar",
+   "Option.value_from_envvar",
+   "Context.auto_envvar_prefix",
+   "Parameter.envvar",
+   "Option.multiple",
+   "Parameter.nargs",
+   "Path.envvar_list_splitter",
+   "File.envvar_list_splitter"
+  ],
+  "size": "S"
+ },
+ "input_tokens": 562,
+ "output_tokens": 325,
+ "cost_usd": 0.011129,
+ "from_cache": false
+}

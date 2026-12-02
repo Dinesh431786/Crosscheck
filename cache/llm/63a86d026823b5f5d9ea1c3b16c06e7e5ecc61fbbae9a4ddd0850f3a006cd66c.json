@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "3ee3890702903541af9bbce44aa5224bcab7ac9e32bf5b6d2e62b11ffecdf39d",
+  "user_chars": 1524
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, `envvar_list_splitter` exists only as a class attribute on `ParamType`, overridden by `File` and `Path`. `Parameter.__init__` takes (param_decls, type, required, default, callback, nargs, multiple, metavar, expose_value, is_eager, envvar, shell_complete, deprecated, help), and `Option.__init__` adds no splitter argument either. So there is no per-parameter way to override splitting, and today that requires a custom ParamType subclass. The change is a new argument that alters how env values are split; it is implementable inside the repository and testable offline with CliRunner using `env=`.\",\"proposed_names\":[\"Parameter.envvar_list_splitter\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, `envvar_list_splitter` exists only as a class attribute on `ParamType`, overridden by `File` and `Path`. `Parameter.__init__` takes (param_decls, type, required, default, callback, nargs, multiple, metavar, expose_value, is_eager, envvar, shell_complete, deprecated, help), and `Option.__init__` adds no splitter argument either. So there is no per-parameter way to override splitting, and today that requires a custom ParamType subclass. The change is a new argument that alters how env values are split; it is implementable inside the repository and testable offline with CliRunner using `env=`.",
+  "proposed_names": [
+   "Parameter.envvar_list_splitter"
+  ]
+ },
+ "input_tokens": 562,
+ "output_tokens": 267,
+ "cost_usd": 0.0099554,
+ "from_cache": false
+}

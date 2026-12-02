@@ -1,0 +1,103 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..d60a03f 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -938,6 +938,98 @@ class Context:
+         """
+         self._parameter_source[name] = source
+ 
++    def to_args(self, include_defaults: bool = False) -> list[str]:
++        """Serialize this context's parsed parameters back into a
++        normalized list of command line argument strings.
++
++        Options are emitted first, in declaration order, using their
++        longest name, followed by arguments. Parent and child contexts,
++        and extra ``args``, are not included.
++
++        :param include_defaults: Also emit options whose value came from
++            their default. Arguments are always emitted.
++
++        .. versionadded:: 8.5
++        """
++
++        def fmt(item: t.Any) -> str:
++            if isinstance(item, enum.Enum):
++                return item.name
++            return str(item)
++
++        def canon(names: t.Sequence[str]) -> str:
++            return max(names, key=len)
++
++        def seq(value: t.Any) -> list[t.Any]:
++            if value is None:
++                return []
++            if isinstance(value, (list, tuple)):
++                return list(value)
++            return [value]
++
++        opt_tokens: list[str] = []
++        arg_tokens: list[str] = []
++
++        for param in self.command.params:
++            name = param.name
++            if name is None or name not in self.params:
++                continue
++            value = self.params[name]
++
++            if isinstance(param, Option):
++                if not include_defaults:
++                    source = self.get_parameter_source(name)
++                    if source == ParameterSource.DEFAULT:
++                        continue
++                if not param.opts:
++                    continue
++                primary = canon(param.opts)
++
++                if param.count:
++                    try:
++                        n = int(value or 0)
++                    except (TypeError, ValueError):
++                        n = 0
++                    opt_tokens.extend([primary] * max(n, 0))
++                elif param.is_flag:
++                    if param.is_bool_flag:
++                        if value is None:
++                            continue
++                        if value:
++                            opt_tokens.append(primary)
++                        elif param.secondary_opts:
++                            opt_tokens.append(canon(param.secondary_opts))
++                    elif value is not None and value == param.flag_value:
++                        opt_tokens.append(primary)
++                else:
++                    if value is None:
++                        continue
++                    items = seq(value) if param.multiple else [value]
++                    for item in items:
++                        if item is None:
++                            continue
++                        if param.nargs != 1:
++                            parts = seq(item)
++                            if not parts:
++                                continue
++                            opt_tokens.append(primary)
++                            opt_tokens.extend(fmt(x) for x in parts)
++                        else:
++                            opt_tokens.append(primary)
++                            opt_tokens.append(fmt(item))
++            else:
++                if value is None:
++                    continue
++                if param.nargs != 1 or param.multiple:
++                    arg_tokens.extend(fmt(x) for x in seq(value))
++                else:
++                    arg_tokens.append(fmt(value))
++
++        if any(tok.startswith("-") for tok in arg_tokens):
++            arg_tokens.insert(0, "--")
++
++        return opt_tokens + arg_tokens
++
+     def get_parameter_source(self, name: str) -> ParameterSource | None:
+         """Get the source of a parameter. This indicates the location
+         from which the value of the parameter was obtained.

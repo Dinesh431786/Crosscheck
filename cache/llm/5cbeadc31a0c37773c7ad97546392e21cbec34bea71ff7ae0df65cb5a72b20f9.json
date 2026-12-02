@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "ba16057b6890e9056c3910356e49ccf26fd5e224377671565429fda3601484df",
+  "user_chars": 2495
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, help text handling lives in `wrap_text(text, width, initial_indent, subsequent_indent, preserve_paragraphs)` and `TextWrapper.indent_only`. A paragraph marked with the `\\\\b` escape is only indented, never wrapped; every other paragraph is fully rewrapped, which collapses its line breaks. No mode keeps the author's line breaks while still wrapping each line to the terminal width. Nothing in the API surface covers this: there is no extra `wrap_text` parameter and no `TextWrapper` method for it. The request is a behaviour change (a new wrapping mode, or changing how `\\\\b` blocks render). It is pure string formatting, so it can be implemented and tested offline with `CliRunner` or by calling `wrap_text` directly.\",\"proposed_names\":[\"wrap_text\",\"TextWrapper.wrap_preserving_newlines\",\"HelpFormatter.write_text\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, help text handling lives in `wrap_text(text, width, initial_indent, subsequent_indent, preserve_paragraphs)` and `TextWrapper.indent_only`. A paragraph marked with the `\\b` escape is only indented, never wrapped; every other paragraph is fully rewrapped, which collapses its line breaks. No mode keeps the author's line breaks while still wrapping each line to the terminal width. Nothing in the API surface covers this: there is no extra `wrap_text` parameter and no `TextWrapper` method for it. The request is a behaviour change (a new wrapping mode, or changing how `\\b` blocks render). It is pure string formatting, so it can be implemented and tested offline with `CliRunner` or by calling `wrap_text` directly.",
+  "proposed_names": [
+   "wrap_text",
+   "TextWrapper.wrap_preserving_newlines",
+   "HelpFormatter.write_text"
+  ]
+ },
+ "input_tokens": 719,
+ "output_tokens": 619,
+ "cost_usd": 0.0176234,
+ "from_cache": false
+}

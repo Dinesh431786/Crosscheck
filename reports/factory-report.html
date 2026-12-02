@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrossCheck factory report</title>
+<style>
+:root { --bg:#ffffff; --fg:#16181d; --muted:#5b6170; --line:#e3e5ea; --card:#f6f7f9; --ok:#1a7f37; --bad:#c62828; --accent:#2f5bd3; }
+@media (prefers-color-scheme: dark) { :root { --bg:#111317; --fg:#e8eaee; --muted:#9aa1ad; --line:#2a2e36; --card:#181b21; --ok:#4ac26b; --bad:#ef6b6b; --accent:#7c9cff; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:1080px; margin:0 auto; padding:28px 16px 64px; }
+h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:19px; margin:36px 0 10px; padding-top:12px; border-top:1px solid var(--line); }
+h3 { font-size:15px; margin:18px 0 6px; } p, li { color:var(--fg); } .muted { color:var(--muted); }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:18px 0; }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; }
+.kpi b { display:block; font-size:22px; } .kpi span { color:var(--muted); font-size:13px; }
+.scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:13.5px; margin:6px 0 14px; }
+th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; } code { font-size:12.5px; }
+.ok { color:var(--ok); font-weight:600; } .bad { color:var(--bad); font-weight:600; }
+pre { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; overflow-x:auto; font-size:12.5px; }
+</style>
+</head>
+<body>
+<main>
+<h1>CrossCheck — factory report</h1>
+<p class="muted">Consensus coding-task factory · pallets/click 8.5.1 · run status: <b>complete</b></p>
+
+<div class="kpis">
+  <div class="kpi"><b>40</b><span>seeds considered</span></div>
+  <div class="kpi"><b>14</b><span>novel feature requests</span></div>
+  <div class="kpi"><b>9</b><span>diverse candidates built</span></div>
+  <div class="kpi"><b>5</b><span>tasks shipped</span></div>
+  <div class="kpi"><b>2434</b><span>regression tests protected</span></div>
+  <div class="kpi"><b>$17.78</b><span>model spend</span></div>
+</div>
+
+<h2>1 · Working implementation</h2>
+<p>One command builds tasks end to end; every stage is persisted and resumable, and LLM calls are recorded for replay.
+Each shipped task was run through the organisers' exact Harbor commands three times.</p>
+<pre>uv run crosscheck generate --profile profiles/click.yaml --n 8 --ship 5
+uv run crosscheck validate tasks/        # no API keys needed
+uv run crosscheck report</pre>
+<div class="scroll"><table>
+<tr><th>task</th><th>nop (×3, expect 0.0)</th><th>oracle (×3, expect 1.0)</th></tr>
+
+<tr><td><code>click-context-normalized-args</code></td>
+<td class="ok">[0.0, 0.0, 0.0]</td>
+<td class="ok">[1.0, 1.0, 1.0]</td></tr>
+
+<tr><td><code>click-duration-param-type</code></td>
+<td class="ok">[0.0, 0.0, 0.0]</td>
+<td class="ok">[1.0, 1.0, 1.0]</td></tr>
+
+<tr><td><code>click-long-option-abbreviations</code></td>
+<td class="ok">[0.0, 0.0, 0.0]</td>
+<td class="ok">[1.0, 1.0, 1.0]</td></tr>
+
+<tr><td><code>click-per-param-envvar-list-splitter</code></td>
+<td class="ok">[0.0, 0.0, 0.0]</td>
+<td class="ok">[1.0, 1.0, 1.0]</td></tr>
+
+<tr><td><code>click-styled-exception-messages</code></td>
+<td class="ok">[0.0, 0.0, 0.0]</td>
+<td class="ok">[1.0, 1.0, 1.0]</td></tr>
+
+</table></div>
+
+<h2>2 · Accuracy &amp; validation</h2>
+<p>A task ships only if the blind tests fail on the base commit, pass on the blind implementation, keep all
+2434 regression tests green, and survive attacks on the tests themselves.</p>
+<div class="scroll"><table>
+<tr><th>task</th><th>tests (F2P)</th><th>consensus</th><th>mutation</th><th>semantic_mutants</th><th>overfit_probe</th><th>leakage</th><th>harbor lint</th><th>key-free re-validation</th></tr>
+
+<tr><td><code>context-normalized-args</code></td><td>32</td>
+<td>1 round(s)</td>
+
+
+<td><span class="ok">pass</span> · 0.925<br><span class="muted">37/40 killed</span></td>
+
+
+<td><span class="ok">pass</span> · 1.0</td>
+
+
+<td><span class="ok">pass</span> · 0.03125</td>
+
+
+<td><span class="ok">pass</span> · 2.0</td>
+
+<td><span class="ok">clean</span></td>
+<td><span class="ok">ok</span></td></tr>
+
+<tr><td><code>duration-param-type</code></td><td>125</td>
+<td>1 round(s)</td>
+
+
+<td><span class="ok">pass</span> · 1.0<br><span class="muted">40/40 killed</span></td>
+
+
+<td><span class="ok">pass</span> · 1.0</td>
+
+
+<td><span class="ok">pass</span> · 0.448</td>
+
+
+<td><span class="ok">pass</span> · 2.0</td>
+
+<td><span class="ok">clean</span></td>
+<td><span class="ok">ok</span></td></tr>
+
+<tr><td><code>long-option-abbreviations</code></td><td>57</td>
+<td>1 round(s)</td>
+
+
+<td><span class="ok">pass</span> · 0.857<br><span class="muted">24/28 killed</span></td>
+
+
+<td><span class="ok">pass</span> · 1.0</td>
+
+
+<td><span class="ok">pass</span> · 0.19298245614035087</td>
+
+
+<td><span class="ok">pass</span> · 1.0</td>
+
+<td><span class="ok">clean</span></td>
+<td><span class="ok">ok</span></td></tr>
+
+<tr><td><code>per-param-envvar-list-splitter</code></td><td>47</td>
+<td>2 round(s)<br><span class="muted">test_wrong</span></td>
+
+
+<td><span class="ok">pass</span> · 0.941<br><span class="muted">16/17 killed</span></td>
+
+
+<td><span class="ok">pass</span> · 1.0</td>
+
+
+<td><span class="ok">pass</span> · 0.40425531914893614</td>
+
+
+<td><span class="ok">pass</span> · 3.0</td>
+
+<td><span class="ok">clean</span></td>
+<td><span class="ok">ok</span></td></tr>
+
+<tr><td><code>styled-exception-messages</code></td><td>29</td>
+<td>1 round(s)</td>
+
+
+<td><span class="ok">pass</span> · 1.0<br><span class="muted">7/7 killed</span></td>
+
+
+<td><span class="ok">pass</span> · 1.0</td>
+
+
+<td><span class="ok">pass</span> · 0.13793103448275862</td>
+
+
+<td><span class="ok">pass</span> · 2.0</td>
+
+<td><span class="ok">clean</span></td>
+<td><span class="ok">ok</span></td></tr>
+
+</table></div>
+
+<h2>3 · Meaningful variation</h2>
+<p>Candidates were selected for maximum distance in behaviour space (category × modules × interacting features), and
+variation is re-measured on the finished patches: overlap of changed functions and of specification text.</p>
+<div class="scroll"><table>
+<tr><th>task</th><th>category</th><th>modules</th><th>requirements</th><th>seed</th></tr>
+<tr><td>Add Context.to_args() to serialize parsed parameters into a normalized argument list</td><td>introspection</td><td>click.core</td><td>7</td><td class="muted">https://github.com/pallets/click/issues/1279</td></tr><tr><td>Add a click.Duration parameter type that parses time spans into timedelta</td><td>param_type</td><td>click, click.types</td><td>6</td><td class="muted">llm-1</td></tr><tr><td>Opt-in prefix matching for long option abbreviations</td><td>parsing_rule</td><td>click.core, click.exceptions, click.parser</td><td>6</td><td class="muted">llm-3</td></tr><tr><td>Add per-parameter envvar_list_splitter for multi-value environment variables</td><td>env_config</td><td>click.core, click.types</td><td>6</td><td class="muted">llm-5</td></tr><tr><td>Configurable styling for Click exception error messages</td><td>error_reporting</td><td>click.core, click.exceptions</td><td>6</td><td class="muted">https://github.com/pallets/click/issues/944</td></tr>
+</table></div>
+<p>Categories covered: <b>introspection</b> (1), <b>param_type</b> (1), <b>parsing_rule</b> (1), <b>env_config</b> (1), <b>error_reporting</b> (1).
+ Mean changed-function distance <b>1.0</b>,
+mean specification distance <b>0.774</b>, pairs flagged too similar: <b>0</b>.</p>
+
+<div class="scroll"><table><tr><th>pair</th><th>same category</th><th>changed-function overlap</th><th>spec overlap</th></tr>
+<tr><td><code>context-normalized-args|duration-param-type</code></td><td>False</td><td>0.0</td><td>0.211</td></tr><tr><td><code>context-normalized-args|long-option-abbreviations</code></td><td>False</td><td>0.0</td><td>0.259</td></tr><tr><td><code>context-normalized-args|per-param-envvar-list-splitter</code></td><td>False</td><td>0.0</td><td>0.257</td></tr><tr><td><code>context-normalized-args|styled-exception-messages</code></td><td>False</td><td>0.0</td><td>0.172</td></tr><tr><td><code>duration-param-type|long-option-abbreviations</code></td><td>False</td><td>0.0</td><td>0.199</td></tr><tr><td><code>duration-param-type|per-param-envvar-list-splitter</code></td><td>False</td><td>0.0</td><td>0.256</td></tr><tr><td><code>duration-param-type|styled-exception-messages</code></td><td>False</td><td>0.0</td><td>0.197</td></tr><tr><td><code>long-option-abbreviations|per-param-envvar-list-splitter</code></td><td>False</td><td>0.0</td><td>0.247</td></tr><tr><td><code>long-option-abbreviations|styled-exception-messages</code></td><td>False</td><td>0.0</td><td>0.239</td></tr><tr><td><code>per-param-envvar-list-splitter|styled-exception-messages</code></td><td>False</td><td>0.0</td><td>0.222</td></tr>
+</table></div>
+
+<h2>4 · Originality &amp; engineering</h2>
+<ul>
+<li><b>Blind, cross-family authoring.</b> The reference implementation (Claude) and the hidden tests (GPT) are written in separate sandboxes from the instruction alone; a task ships only when they agree. Disagreements go to an arbiter whose rulings sharpen the instruction.</li>
+<li><b>Attacks on the tests.</b> Mechanical mutants on the reference's added lines (with a full-suite second pass), GPT-written plausible-but-wrong variants, and a cheater that hard-codes only the instruction's examples.</li>
+<li><b>Real feature requests.</b> Seeds come from open click issues with no linked pull request, plus model proposals, filtered by a novelty judge and symbol checks against the release and upstream <code>main</code>.</li>
+<li><b>Hardening.</b> Pristine regression tests restored before grading, no upstream git history in the agent image, separate no-network verifier, pinned images and dependencies.</li>
+</ul>
+<h3>Funnel and drop reasons</h3>
+<p><b>novelty</b>: 26 · <b>gates</b>: 1 · <b>spec</b>: 2 · <b>quality</b>: 1</p>
+<div class="scroll"><table><tr><th>candidate</th><th>reason</th></tr>
+<tr><td><code>issue-1322</code></td><td class="muted">novelty: not a feature request (judged: bug); already exists: This is a regression report: `/other` was handled as an unknown command in Click 5.1, but from 6.0 it shows the group&#39;s help instead. It asks for a fix to parsing behaviour, not a new capability, so it fails the feature-only criterion. In 8.5.1 the parser treats a token as an option only if its prefix is in `_OptionParser`/`Context._opt_prefixes`, which by default contains only &#39;-&#39; and &#39;--&#39;. So `/other` should already resolve as an unknown subcommand and raise `NoSuchCommand`, meaning the expected behaviour very likely already holds. I inferred this from the API surface, not by running the test.</td></tr><tr><td><code>issue-1378</code></td><td class="muted">novelty: symbol open_file already exists at the base commit</td></tr><tr><td><code>issue-1574</code></td><td class="muted">novelty: not a feature request (judged: bug)</td></tr><tr><td><code>issue-2303</code></td><td class="muted">novelty: not a feature request (judged: bug)</td></tr><tr><td><code>issue-2360</code></td><td class="muted">spec: spec examples contains implementation code</td></tr><tr><td><code>issue-2361</code></td><td class="muted">novelty: symbol get_text_stdout already exists at the base commit; symbol get_text_stderr already exists at the base commit</td></tr><tr><td><code>issue-2429</code></td><td class="muted">novelty: not a feature request (judged: bug); already exists: This is a bug report, not a feature request: the File type already has a `lazy` parameter (File.__init__(mode, encoding, errors, lazy, atomic), File.lazy, File.resolve_lazy_flag, _LazyFile). The report says lazy mode behaves differently on Windows, where a missing file raises &#39;No such file or directory&#39;. That is platform-inconsistent behaviour of an existing capability, not a new one. Note that for read mode, click&#39;s lazy file opens the file eagerly to validate it and then closes it, so the Linux behaviour may itself be the anomaly.</td></tr><tr><td><code>issue-2679</code></td><td class="muted">quality: solver_panel failed</td></tr><tr><td><code>issue-2683</code></td><td class="muted">novelty: symbol Command.format_help_text already exists at the base commit; symbol Command.format_epilog already exists at the base commit</td></tr><tr><td><code>issue-2768</code></td><td class="muted">novelty: symbol Option.name already exists at the base commit; symbol Parameter.name already exists at the base commit</td></tr><tr><td><code>issue-2778</code></td><td class="muted">novelty: symbol Option.make_metavar already exists at the base commit</td></tr><tr><td><code>issue-2823</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is a meta/tracking issue that gathers discussion about project design opinions, mostly drawn from documentation rewriting. It links to other issues (#2822, #2824) but proposes no concrete feature, option or behaviour change of its own. It is a discussion and documentation task, so there is nothing implementable or testable here.</td></tr><tr><td><code>issue-2824</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is an opinion/discussion about the documented guidance on variadic arguments (nargs=-1 with required=True), not a request for a new capability. The submitter states &#39;Feature unlocked: N/A&#39;. The behaviour in question already exists: Argument.__init__ accepts required, and Parameter.nargs supports -1, so &#39;at least one&#39; variadic arguments already work via required=True. At most this would be a documentation or wording change, which is out of scope for a feature benchmark.; already exists: This is an opinion/discussion about the documented guidance on variadic arguments (nargs=-1 with required=True), not a request for a new capability. The submitter states &#39;Feature unlocked: N/A&#39;. The behaviour in question already exists: Argument.__init__ accepts required, and Parameter.nargs supports -1, so &#39;at least one&#39; variadic arguments already work via required=True. At most this would be a documentation or wording change, which is out of scope for a feature benchmark.</td></tr><tr><td><code>issue-2834</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is a meta/tracking issue that organizes future parser work. It lists other issues (#2771, #2783, #2676, #2768, #1279, #928) along with their triage status. It does not specify a single concrete feature or behaviour change that could be implemented and tested. It is project-management coordination rather than a feature request, so it fails the &#39;feature or behaviour change&#39; criterion.</td></tr><tr><td><code>issue-2835</code></td><td class="muted">novelty: not a feature request (judged: docs); out of scope: The candidate asks for documentation of existing parser behaviour and parameter/option combinations (possibly a table with correlated tests). It requests no new capability, option, or change in behaviour, so it is a documentation task rather than a feature. It is open-ended and has no concrete testable behavioural change, so it fails the feature criterion and is not a usable benchmark task.</td></tr><tr><td><code>issue-2882</code></td><td class="muted">novelty: symbol wrap_text already exists at the base commit</td></tr><tr><td><code>issue-2917</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This asks for test infrastructure, not a user-facing feature or behaviour change in click. It would add end-to-end tests of shell completion, possibly using the external scrut tool. Exercising completion end to end needs real shells (bash, zsh, fish) installed and an external tool outside the repository&#39;s dependencies, so it is not implementable and testable offline with the repo&#39;s own test runner. No public API names would be added.</td></tr><tr><td><code>issue-3010</code></td><td class="muted">novelty: symbol wrap_text already exists at the base commit; symbol HelpFormatter.write_text already exists at the base commit</td></tr><tr><td><code>issue-3016</code></td><td class="muted">novelty: symbol wrap_text already exists at the base commit; symbol HelpFormatter.write_text already exists at the base commit</td></tr><tr><td><code>issue-3089</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is an open-ended design discussion, not a concrete feature or behaviour change. It proposes two tiers of help generation (Click&#39;s plain built-in help, plus a low-level pluggable hook for libraries like Rich) and invites community input. It has no defined API, behaviour or acceptance criteria, so it cannot be implemented and tested offline as a bounded task. Click 8.5.1 already provides much of the low-level customization it describes: Context.formatter_class, Context.make_formatter, HelpFormatter (write_usage, write_dl, section, write_heading), and the overridable Command.format_help, format_usage, format_help_text, format_options and format_epilog, along with Group.format_commands, Command.get_help and Context.get_help. A dedicated pluggable &#39;help renderer&#39; hook with full invocation info does not exist under that name.</td></tr><tr><td><code>issue-3097</code></td><td class="muted">spec: spec examples contains implementation code</td></tr><tr><td><code>issue-3156</code></td><td class="muted">novelty: not a feature request (judged: refactor)</td></tr><tr><td><code>issue-3406</code></td><td class="muted">novelty: not a feature request (judged: refactor); out of scope: This is an internal refactor. It would swap the existing `Sentinel` enum in `click._utils` (`Sentinel.UNSET`, `Sentinel.FLAG_NEEDS_VALUE`) for PEP 661 `sentinel` objects, with no new user-facing capability or changed output. It is also out of scope: it needs `typing_extensions`, which is not an existing runtime dependency of click 8.5.1, or the Python 3.15 built-in. The feature does not already exist, because the code still uses the Enum-based `Sentinel`, but the candidate fails the feature-type and scope criteria.</td></tr><tr><td><code>issue-3914</code></td><td class="muted">novelty: not a feature request (judged: bug)</td></tr><tr><td><code>issue-3915</code></td><td class="muted">novelty: not a feature request (judged: bug); symbol PowerShellComplete.get_completion_args already exists at the base commit; symbol PowerShellComplete.source_vars already exists at the base commit</td></tr><tr><td><code>issue-473</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is a question about Click 6.0 behaviour, not a feature request. Context.args still exists at 8.5.1 (listed in the Context API surface) and holds leftover arguments when allow_extra_args/ignore_unknown_options are set. It is a support question about an old version, so it is not a feature, and the capability already exists.; already exists: This is a question about Click 6.0 behaviour, not a feature request. Context.args still exists at 8.5.1 (listed in the Context API surface) and holds leftover arguments when allow_extra_args/ignore_unknown_options are set. It is a support question about an old version, so it is not a feature, and the capability already exists.</td></tr><tr><td><code>issue-590</code></td><td class="muted">novelty: not a feature request (judged: refactor); out of scope: This asks for an architectural rewrite of Click&#39;s processing pipeline: parsing, then value callbacks, then command invocation. It is not a defined feature or behaviour change. The author says they are &#39;not yet sure how&#39; to do it. The concrete symptoms cited are bug reports: auto help not invoking callbacks, and chain being broken with a failing test. The request is open-ended with no specified, testable outcome, so it fails both the feature-kind and the scoping criteria.</td></tr><tr><td><code>issue-680</code></td><td class="muted">novelty: not a feature request (judged: other)</td></tr><tr><td><code>issue-928</code></td><td class="muted">gates: semantic_mutants failed</td></tr><tr><td><code>llm-6</code></td><td class="muted">novelty: symbol Choice.get_invalid_choice_message already exists at the base commit</td></tr>
+</table></div>
+<h3>Spend by provider and role</h3>
+<div class="scroll"><table><tr><th>provider · role</th><th>USD</th></tr>
+<tr><td>anthropic · spec_author</td><td>0.856</td></tr><tr><td>anthropic · novelty_judge</td><td>0.071</td></tr><tr><td>anthropic · card_classifier</td><td>0.066</td></tr>
+</table></div>
+<h3>Manual fixes</h3>
+<p>None — every shipped task was produced by the pipeline without hand edits.</p>
+
+<h2>5 · Practical impact</h2>
+<p>Each task is a ready-to-use evaluation and training environment for coding agents. Two agents attempted every
+shipped task from the instruction alone; their results calibrate difficulty and show the tasks separate stronger from weaker runs.</p>
+<div class="scroll"><table><tr><th>task</th><th>difficulty</th><th>anthropic/claude-opus-5-5</th><th>openai/gpt-6.2-sol</th></tr>
+<tr><td>context-normalized-args</td><td><b>easy</b></td><td>1.0</td><td>1.0</td></tr>
+<tr><td>duration-param-type</td><td><b>easy</b></td><td>1.0</td><td>1.0</td></tr>
+<tr><td>long-option-abbreviations</td><td><b>easy</b></td><td>1.0</td><td>1.0</td></tr>
+<tr><td>per-param-envvar-list-splitter</td><td><b>easy</b></td><td>1.0</td><td>1.0</td></tr>
+<tr><td>styled-exception-messages</td><td><b>easy</b></td><td>1.0</td><td>1.0</td></tr>
+
+</table></div>
+
+<h2>Models and tools declared</h2>
+<ul>
+<li>implementer: <code>anthropic/claude-opus-5-5</code></li><li>test_author: <code>openai/gpt-6.2-sol</code></li><li>solver_a: <code>anthropic/claude-opus-5-5</code></li><li>solver_b: <code>openai/gpt-6.2-sol</code></li>
+<li>Direct calls: Claude via the Anthropic API (<code>claude-opus-5-5</code>); GPT via Azure OpenAI (<code>gpt-6.2-sol</code>).</li>
+<li>Harbor 0.25 (task format, nop/oracle, terminus-2 agent, lint, check); Docker; pytest 9.0.2; LiteLLM (inside Harbor).</li>
+<li>Development assistant: Claude Code (not used by the pipeline).</li>
+</ul>
+</main>
+</body>
+</html>

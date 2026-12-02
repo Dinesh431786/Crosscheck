@@ -1,0 +1,40 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "2f0497b973994c8e3ed65d5ab705350bac68cafece0dc8fa7ee77bcc1cffba90",
+  "user_chars": 493
+ },
+ "text": "{\"title\":\"Serialize a Context's parameters into a normalized argument list\",\"summary\":\"Add a method (e.g. Context.to_args or Command.get_normalized_args) that reconstructs a canonical list of command-line argument strings from the parsed parameter values. Parameters are emitted in a stable order with canonical option names and converted values, so any two invocations that yield equivalent params produce an identical list.\",\"category\":\"introspection\",\"modules\":[\"click.core\"],\"interacts_with\":[\"Context.params\",\"Context.get_parameter_source\",\"ParameterSource\",\"Option.multiple\",\"Option.count\",\"Option.is_flag\",\"Option.flag_value\",\"Parameter.nargs\",\"Parameter.opts\",\"Parameter.secondary_opts\",\"Argument\",\"Tuple\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Serialize a Context's parameters into a normalized argument list",
+  "summary": "Add a method (e.g. Context.to_args or Command.get_normalized_args) that reconstructs a canonical list of command-line argument strings from the parsed parameter values. Parameters are emitted in a stable order with canonical option names and converted values, so any two invocations that yield equivalent params produce an identical list.",
+  "category": "introspection",
+  "modules": [
+   "click.core"
+  ],
+  "interacts_with": [
+   "Context.params",
+   "Context.get_parameter_source",
+   "ParameterSource",
+   "Option.multiple",
+   "Option.count",
+   "Option.is_flag",
+   "Option.flag_value",
+   "Parameter.nargs",
+   "Parameter.opts",
+   "Parameter.secondary_opts",
+   "Argument",
+   "Tuple"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 151,
+ "output_tokens": 254,
+ "cost_usd": 0.008065,
+ "from_cache": false
+}

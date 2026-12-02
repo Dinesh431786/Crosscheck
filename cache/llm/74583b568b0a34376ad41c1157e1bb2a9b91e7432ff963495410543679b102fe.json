@@ -1,0 +1,30 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "bbfafdadeaa97c0815e84d233d3ebf62f6bacb515328537997d49497ad3b1de2",
+  "user_chars": 1447
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1 the only help-text markers are the raw control characters: '\\\\b' in formatting.wrap_text (preserve paragraph wrapping) and '\\\\f' in Command.format_help_text / get_short_help_str (truncate help). There is no API for readable textual markers or for configuring alternative markers. The request adds a new capability: self-documenting markers that do the same jobs without backslashes, so docstrings need not be raw. It can be implemented in formatting.py and core.py and tested offline with pytest.\",\"proposed_names\":[\"Context.help_markers\",\"Command.help_end_marker\",\"Command.preserve_whitespace_marker\",\"HelpFormatter.preserve_whitespace_marker\",\"wrap_text\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1 the only help-text markers are the raw control characters: '\\b' in formatting.wrap_text (preserve paragraph wrapping) and '\\f' in Command.format_help_text / get_short_help_str (truncate help). There is no API for readable textual markers or for configuring alternative markers. The request adds a new capability: self-documenting markers that do the same jobs without backslashes, so docstrings need not be raw. It can be implemented in formatting.py and core.py and tested offline with pytest.",
+  "proposed_names": [
+   "Context.help_markers",
+   "Command.help_end_marker",
+   "Command.preserve_whitespace_marker",
+   "HelpFormatter.preserve_whitespace_marker",
+   "wrap_text"
+  ]
+ },
+ "input_tokens": 542,
+ "output_tokens": 270,
+ "cost_usd": 0.0099354,
+ "from_cache": false
+}

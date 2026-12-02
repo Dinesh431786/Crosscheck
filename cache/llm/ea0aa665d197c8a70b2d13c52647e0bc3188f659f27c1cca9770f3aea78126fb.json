@@ -1,0 +1,21 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "solver_judge",
+  "effort": "high",
+  "system_sha256": "8b670765168f317cabedeb1aaedc52141989d2a33cefa12d69e93c892a3a25ee",
+  "system_chars": 654,
+  "user_sha256": "b95137e25a0b2891e74222ed700960ba3d68c1ae10c33c402563fd079ace0a95",
+  "user_chars": 23176
+ },
+ "text": "{\"verdict\":\"test_overspecified\",\"explanation\":\"All hidden feature tests pass. The only failures are the regression tests tests/test_info_dict.py::test_parameter[IntRange ParamType] and [FloatRange ParamType]. They assert that to_info_dict() equals an exact dict without a 'show_range' key, and they fail because the output has the extra item {'show_range': True}. R4 explicitly requires that to_info_dict() include the 'show_range' key 'for both the default True and for False', and Example 4 shows it. Any implementation that follows the instruction will fail these outdated regression assertions. The agent's behaviour is correct; the old regression test expectations conflict with the spec.\"}",
+ "data": {
+  "verdict": "test_overspecified",
+  "explanation": "All hidden feature tests pass. The only failures are the regression tests tests/test_info_dict.py::test_parameter[IntRange ParamType] and [FloatRange ParamType]. They assert that to_info_dict() equals an exact dict without a 'show_range' key, and they fail because the output has the extra item {'show_range': True}. R4 explicitly requires that to_info_dict() include the 'show_range' key 'for both the default True and for False', and Example 4 shows it. Any implementation that follows the instruction will fail these outdated regression assertions. The agent's behaviour is correct; the old regression test expectations conflict with the spec."
+ },
+ "input_tokens": 9120,
+ "output_tokens": 232,
+ "cost_usd": 0.04112,
+ "from_cache": false
+}

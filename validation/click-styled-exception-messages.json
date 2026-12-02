@@ -1,0 +1,55 @@
+{
+  "task": "click-styled-exception-messages",
+  "nop": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "oracle": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "gates": [
+    {
+      "gate": "mutation",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "total": 7,
+        "killed": 7,
+        "threshold": 0.8,
+        "killed_by_regressions": 0,
+        "by_operator": {
+          "compare": 0,
+          "negate_condition": 1,
+          "delete": 4,
+          "return_none": 1,
+          "boolop": 0,
+          "constant": 1,
+          "binop": 0,
+          "unary": 0
+        },
+        "survivors": []
+      }
+    },
+    {
+      "gate": "leakage",
+      "passed": true,
+      "score": 2.0,
+      "details": {
+        "max_informative_shared_run": 2,
+        "threshold": 8
+      }
+    },
+    {
+      "gate": "harbor_lint",
+      "passed": true,
+      "score": null,
+      "details": {
+        "findings": []
+      }
+    }
+  ],
+  "ok": true
+}

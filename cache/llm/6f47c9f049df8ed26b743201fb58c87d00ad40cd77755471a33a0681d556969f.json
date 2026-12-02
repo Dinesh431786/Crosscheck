@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "fa7fef40c5d32db8a2dd8980a8dca3dce4d34508ae42dff29e4199c40d675d0a",
+  "user_chars": 19574
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"Violates R1 by treating an empty mapping as an active style. With color enabled, click.style adds a reset code even though no styling options were supplied.\",\n      \"file\": \"src/click/exceptions.py\",\n      \"search\": \"        if error_style:\\n            from .termui import style\",\n      \"replace\": \"        if error_style is not None:\\n            from .termui import style\"\n    },\n    {\n      \"description\": \"Violates R2 by styling only the formatted message, leaving the translated error prefix and any surrounding text outside the style.\",\n      \"file\": \"src/click/exceptions.py\",\n      \"search\": \"    def _format_error_line(self) -> str:\\n        line = _(\\\"Error: {message}\\\").format(message=self.format_message())\\n        error_style = self.error_style\\n\\n        if error_style:\\n            from .termui import style\\n\\n            line = style(line, **error_style)\\n\\n        return line\",\n      \"replace\": \"    def _format_error_line(self) -> str:\\n        message = self.format_message()\\n        error_style = self.error_style\\n\\n        if error_style:\\n            from .termui import style\\n\\n            message = style(message, **error_style)\\n\\n        return _(\\\"Error: {message}\\\").format(message=message)\"\n    },\n    {\n      \"description\": \"Violates R4 by using the color setting captured at construction for the final UsageError line, even when the supplied context specifies a different setting.\",\n      \"file\": \"src/click/exceptions.py\",\n      \"search\": \"            echo(f\\\"{self.ctx.get_usage()}\\\\n{hint}\\\", file=file, color=color)\\n        echo(\\n            self._format_error_line(),\\n            file=file,\\n            color=color,\\n        )\",\n      \"replace\": \"            echo(f\\\"{self.ctx.get_usage()}\\\\n{hint}\\\", file=file, color=color)\\n        echo(\\n            self._format_error_line(),\\n            file=file,\\n            color=self.show_color,\\n        )\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "Violates R1 by treating an empty mapping as an active style. With color enabled, click.style adds a reset code even though no styling options were supplied.",
+    "file": "src/click/exceptions.py",
+    "search": "        if error_style:\n            from .termui import style",
+    "replace": "        if error_style is not None:\n            from .termui import style"
+   },
+   {
+    "description": "Violates R2 by styling only the formatted message, leaving the translated error prefix and any surrounding text outside the style.",
+    "file": "src/click/exceptions.py",
+    "search": "    def _format_error_line(self) -> str:\n        line = _(\"Error: {message}\").format(message=self.format_message())\n        error_style = self.error_style\n\n        if error_style:\n            from .termui import style\n\n            line = style(line, **error_style)\n\n        return line",
+    "replace": "    def _format_error_line(self) -> str:\n        message = self.format_message()\n        error_style = self.error_style\n\n        if error_style:\n            from .termui import style\n\n            message = style(message, **error_style)\n\n        return _(\"Error: {message}\").format(message=message)"
+   },
+   {
+    "description": "Violates R4 by using the color setting captured at construction for the final UsageError line, even when the supplied context specifies a different setting.",
+    "file": "src/click/exceptions.py",
+    "search": "            echo(f\"{self.ctx.get_usage()}\\n{hint}\", file=file, color=color)\n        echo(\n            self._format_error_line(),\n            file=file,\n            color=color,\n        )",
+    "replace": "            echo(f\"{self.ctx.get_usage()}\\n{hint}\", file=file, color=color)\n        echo(\n            self._format_error_line(),\n            file=file,\n            color=self.show_color,\n        )"
+   }
+  ]
+ },
+ "input_tokens": 4876,
+ "output_tokens": 467,
+ "cost_usd": 0.03372,
+ "from_cache": false
+}

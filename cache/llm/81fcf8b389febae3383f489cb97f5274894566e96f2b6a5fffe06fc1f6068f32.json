@@ -1,0 +1,29 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "85c37744f37511ba571daea98cd59cd0b8b2e9fb630f6edaf51d10b66d31ecc4",
+  "user_chars": 1376
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, File.__init__ accepts only (mode, encoding, errors, lazy, atomic). open_file and open_stream have no parameter for skipping writes. _AtomicFile.close(delete) always replaces the target file with the temp file, so there is no 'only if changed' comparison anywhere. This would be a new behaviour: compare the temp file contents with the existing target, then discard the temp file and keep the original (preserving its mtime) when they are identical. It is testable offline using temp files and mtime/content checks.\",\"proposed_names\":[\"File.only_if_changed\",\"open_file\",\"_AtomicFile.only_if_changed\",\"FileInfoDict.only_if_changed\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, File.__init__ accepts only (mode, encoding, errors, lazy, atomic). open_file and open_stream have no parameter for skipping writes. _AtomicFile.close(delete) always replaces the target file with the temp file, so there is no 'only if changed' comparison anywhere. This would be a new behaviour: compare the temp file contents with the existing target, then discard the temp file and keep the original (preserving its mtime) when they are identical. It is testable offline using temp files and mtime/content checks.",
+  "proposed_names": [
+   "File.only_if_changed",
+   "open_file",
+   "_AtomicFile.only_if_changed",
+   "FileInfoDict.only_if_changed"
+  ]
+ },
+ "input_tokens": 437,
+ "output_tokens": 258,
+ "cost_usd": 0.0092754,
+ "from_cache": false
+}

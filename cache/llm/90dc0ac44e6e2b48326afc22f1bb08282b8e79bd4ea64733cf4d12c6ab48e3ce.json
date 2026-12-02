@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "d87f69b2ac6c99a9770c9cdeb6df71733a5a9016126590a35943b5e08b05d5e3",
+  "user_chars": 1474
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"In the 8.5.1 API surface, Context.__init__ accepts allow_extra_args, allow_interspersed_args, ignore_unknown_options, token_normalize_func and similar settings, but nothing for abbreviation or prefix matching. _OptionParser has no abbreviation logic, and NoSuchOption only offers 'possibilities' as suggestions in the error message. Adding this means changing how the parser resolves long options, which is a new opt-in behaviour that can be tested offline with CliRunner and pytest.\",\"proposed_names\":[\"Context.allow_option_abbreviations\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "In the 8.5.1 API surface, Context.__init__ accepts allow_extra_args, allow_interspersed_args, ignore_unknown_options, token_normalize_func and similar settings, but nothing for abbreviation or prefix matching. _OptionParser has no abbreviation logic, and NoSuchOption only offers 'possibilities' as suggestions in the error message. Adding this means changing how the parser resolves long options, which is a new opt-in behaviour that can be tested offline with CliRunner and pytest.",
+  "proposed_names": [
+   "Context.allow_option_abbreviations"
+  ]
+ },
+ "input_tokens": 499,
+ "output_tokens": 229,
+ "cost_usd": 0.008943399999999999,
+ "from_cache": false
+}

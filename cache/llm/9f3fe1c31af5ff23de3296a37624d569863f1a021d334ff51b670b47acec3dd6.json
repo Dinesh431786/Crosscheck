@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "e03ce1b915309a3a32b39aaaf9f084d12681ef4da8788aab19a5cca5829e164e",
+  "user_chars": 195
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, `Parameter.make_metavar` appends '...' only when `nargs != 1`. `Option` does not override `make_metavar`, and nothing in the help-record path accounts for `multiple=True`. So `-H TEXT` with `multiple=True` currently renders as plain `-H TEXT`. The request changes help output and can be tested offline with `CliRunner` by checking the `--help` text.\",\"proposed_names\":[\"Option.make_metavar\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, `Parameter.make_metavar` appends '...' only when `nargs != 1`. `Option` does not override `make_metavar`, and nothing in the help-record path accounts for `multiple=True`. So `-H TEXT` with `multiple=True` currently renders as plain `-H TEXT`. The request changes help output and can be tested offline with `CliRunner` by checking the `--help` text.",
+  "proposed_names": [
+   "Option.make_metavar"
+  ]
+ },
+ "input_tokens": 78,
+ "output_tokens": 449,
+ "cost_usd": 0.0116594,
+ "from_cache": false
+}

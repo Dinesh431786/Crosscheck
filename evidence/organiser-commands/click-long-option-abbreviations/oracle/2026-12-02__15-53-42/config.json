@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/organiser-commands/click-long-option-abbreviations/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-long-option-abbreviations"
+        }
+    ]
+}

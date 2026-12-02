@@ -1,0 +1,29 @@
+$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks/click-long-option-abbreviations -a oracle -k 3 -o validation/harbor/click-long-option-abbreviations/click-long-option-abbreviations-oracle-20261202-154450-10313 --no-delete -y
+
+  3/3 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:40 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      3 │          0 │ 1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     3 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 40s
+Results written to 
+validation/harbor/click-long-option-abbreviations/click-long-option-abbreviation
+s-oracle-20261202-154450-10313/2026-12-02__15-44-50/result.json
+Inspect results by running `harbor view 
+validation/harbor/click-long-option-abbreviations/click-long-option-abbreviation
+s-oracle-20261202-154450-10313`
+Share results by running `harbor upload 
+validation/harbor/click-long-option-abbreviations/click-long-option-abbreviation
+s-oracle-20261202-154450-10313/2026-12-02__15-44-50`
+
+

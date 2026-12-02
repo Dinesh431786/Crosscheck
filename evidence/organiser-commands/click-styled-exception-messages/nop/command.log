@@ -1,0 +1,26 @@
+$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks/click-styled-exception-messages -a nop -k 1 -o evidence/organiser-commands/click-styled-exception-messages/nop --no-delete -y
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:37 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 37s
+Results written to 
+evidence/organiser-commands/click-styled-exception-messages/nop/2026-12-02__15-5
+5-50/result.json
+Inspect results by running `harbor view 
+evidence/organiser-commands/click-styled-exception-messages/nop`
+Share results by running `harbor upload 
+evidence/organiser-commands/click-styled-exception-messages/nop/2026-12-02__15-5
+5-50`
+

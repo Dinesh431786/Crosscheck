@@ -1,0 +1,36 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "50e9d11751b990a7804ef6c6708336243e183e37ef39a39ca3e286ef806d4b3c",
+  "user_chars": 1094
+ },
+ "text": "{\"title\":\"Add show_range flag to hide numeric range in option help\",\"summary\":\"Add a parameter (e.g. `show_range=False` on IntRange/FloatRange or on Option) that suppresses the automatically appended range description such as `[0<=x<=3]` in an option's --help output. Range validation and clamping must continue to work unchanged; only the help extra rendering is affected, and the setting should be reflected in info dicts.\",\"category\":\"help_output\",\"modules\":[\"click.types\",\"click.core\"],\"interacts_with\":[\"IntRange.clamp\",\"FloatRange\",\"_NumberRangeBase.to_info_dict\",\"Option.get_help_extra\",\"Option.get_help_record\",\"Option.count\",\"OptionHelpExtra.range\"],\"size\":\"S\"}",
+ "data": {
+  "title": "Add show_range flag to hide numeric range in option help",
+  "summary": "Add a parameter (e.g. `show_range=False` on IntRange/FloatRange or on Option) that suppresses the automatically appended range description such as `[0<=x<=3]` in an option's --help output. Range validation and clamping must continue to work unchanged; only the help extra rendering is affected, and the setting should be reflected in info dicts.",
+  "category": "help_output",
+  "modules": [
+   "click.types",
+   "click.core"
+  ],
+  "interacts_with": [
+   "IntRange.clamp",
+   "FloatRange",
+   "_NumberRangeBase.to_info_dict",
+   "Option.get_help_extra",
+   "Option.get_help_record",
+   "Option.count",
+   "OptionHelpExtra.range"
+  ],
+  "size": "S"
+ },
+ "input_tokens": 377,
+ "output_tokens": 247,
+ "cost_usd": 0.008829,
+ "from_cache": false
+}

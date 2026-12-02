@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "validation/harbor/click-long-option-abbreviations/click-long-option-abbreviations-nop-20261202-154405-10313",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-long-option-abbreviations"
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "a71e0f7842027b71cafe9783b6cee57895af849e51e16f9224f23c1748d07d9b",
+  "user_chars": 207468
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"Violates R1 and R2: FloatRange accepts show_range=False but does not forward it, so the instance keeps the default and its range still appears in help.\",\n      \"file\": \"src/click/types.py\",\n      \"search\": \"            clamp=clamp,\\n            show_range=show_range,\\n        )\\n\\n        if (min_open or max_open) and clamp:\",\n      \"replace\": \"            clamp=clamp,\\n        )\\n\\n        if (min_open or max_open) and clamp:\"\n    },\n    {\n      \"description\": \"Violates R4: to_info_dict() omits show_range when it is True, treating the default as implicit even though the key must always be present.\",\n      \"file\": \"src/click/types.py\",\n      \"search\": \"        return _RangeInfoDict(info_dict)  # type: ignore[return-value]\",\n      \"replace\": \"        result = _RangeInfoDict(info_dict)\\n        if self.show_range:\\n            result.pop(\\\"show_range\\\")\\n        return result  # type: ignore[return-value]\"\n    },\n    {\n      \"description\": \"Violates R5: the exception for implicit count ranges is applied to all count options, hiding explicitly bounded ranges even when show_range=True.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"            and self.type.show_range\\n            # skip count with default range type\\n            and not (self.count and self.type.min == 0 and self.type.max is None)\",\n      \"replace\": \"            and self.type.show_range\\n            and not self.count\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "Violates R1 and R2: FloatRange accepts show_range=False but does not forward it, so the instance keeps the default and its range still appears in help.",
+    "file": "src/click/types.py",
+    "search": "            clamp=clamp,\n            show_range=show_range,\n        )\n\n        if (min_open or max_open) and clamp:",
+    "replace": "            clamp=clamp,\n        )\n\n        if (min_open or max_open) and clamp:"
+   },
+   {
+    "description": "Violates R4: to_info_dict() omits show_range when it is True, treating the default as implicit even though the key must always be present.",
+    "file": "src/click/types.py",
+    "search": "        return _RangeInfoDict(info_dict)  # type: ignore[return-value]",
+    "replace": "        result = _RangeInfoDict(info_dict)\n        if self.show_range:\n            result.pop(\"show_range\")\n        return result  # type: ignore[return-value]"
+   },
+   {
+    "description": "Violates R5: the exception for implicit count ranges is applied to all count options, hiding explicitly bounded ranges even when show_range=True.",
+    "file": "src/click/core.py",
+    "search": "            and self.type.show_range\n            # skip count with default range type\n            and not (self.count and self.type.min == 0 and self.type.max is None)",
+    "replace": "            and self.type.show_range\n            and not self.count"
+   }
+  ]
+ },
+ "input_tokens": 46143,
+ "output_tokens": 362,
+ "cost_usd": 0.237955,
+ "from_cache": false
+}

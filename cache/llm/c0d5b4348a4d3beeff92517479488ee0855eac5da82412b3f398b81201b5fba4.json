@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "4eb710d26f58736989c6f4530abb2b9fd34f8c8141c9edcacd03e682af8c6df0",
+  "user_chars": 160872
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"Violates R2: splits on any character in the separator rather than on the complete literal string. Single-character separators still work.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"        if self.envvar_list_splitter:\\n            items = [\\n                item.strip() for item in rv.split(self.envvar_list_splitter)\\n            ]\",\n      \"replace\": \"        if self.envvar_list_splitter:\\n            import re\\n\\n            separator = re.escape(self.envvar_list_splitter)\\n            items = [item.strip() for item in re.split(f\\\"[{separator}]\\\", rv)]\"\n    },\n    {\n      \"description\": \"Violates R5: returns an empty list when all items are filtered out, so Click still treats the value as coming from the environment instead of falling back to defaults.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"            items = [item for item in items if item]\\n            if not items:\\n                return None\\n            return items\",\n      \"replace\": \"            return [item for item in items if item]\"\n    },\n    {\n      \"description\": \"Violates R4: batches repeated values but also incorrectly batches non-repeated fixed-arity values, preventing the usual count validation on the original split items.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"            if self.multiple and self.nargs != 1:\\n                multi_rv = batch(multi_rv, self.nargs)  # type: ignore[assignment]\",\n      \"replace\": \"            if self.nargs != 1 and (self.multiple or self.envvar_list_splitter):\\n                multi_rv = batch(multi_rv, self.nargs)  # type: ignore[assignment]\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "Violates R2: splits on any character in the separator rather than on the complete literal string. Single-character separators still work.",
+    "file": "src/click/core.py",
+    "search": "        if self.envvar_list_splitter:\n            items = [\n                item.strip() for item in rv.split(self.envvar_list_splitter)\n            ]",
+    "replace": "        if self.envvar_list_splitter:\n            import re\n\n            separator = re.escape(self.envvar_list_splitter)\n            items = [item.strip() for item in re.split(f\"[{separator}]\", rv)]"
+   },
+   {
+    "description": "Violates R5: returns an empty list when all items are filtered out, so Click still treats the value as coming from the environment instead of falling back to defaults.",
+    "file": "src/click/core.py",
+    "search": "            items = [item for item in items if item]\n            if not items:\n                return None\n            return items",
+    "replace": "            return [item for item in items if item]"
+   },
+   {
+    "description": "Violates R4: batches repeated values but also incorrectly batches non-repeated fixed-arity values, preventing the usual count validation on the original split items.",
+    "file": "src/click/core.py",
+    "search": "            if self.multiple and self.nargs != 1:\n                multi_rv = batch(multi_rv, self.nargs)  # type: ignore[assignment]",
+    "replace": "            if self.nargs != 1 and (self.multiple or self.envvar_list_splitter):\n                multi_rv = batch(multi_rv, self.nargs)  # type: ignore[assignment]"
+   }
+  ]
+ },
+ "input_tokens": 35180,
+ "output_tokens": 403,
+ "cost_usd": 0.18396,
+ "from_cache": false
+}

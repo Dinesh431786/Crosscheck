@@ -1,0 +1,52 @@
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..747a403 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -38,6 +38,13 @@ class ClickException(Exception):
+     #: The exit code for this exception.
+     exit_code: t.ClassVar[int] = 1
+ 
++    #: Optional style applied to the ``Error: ...`` line by :meth:`show`.
++    #: The items are passed as keyword arguments to :func:`click.style`,
++    #: for example ``{'fg': 'red', 'bold': True}``. Can be set on a
++    #: subclass or on an individual instance. ``None`` or an empty
++    #: mapping disables styling.
++    error_style: cabc.Mapping[str, t.Any] | None = None
++
+     show_color: t.Final[bool | None]
+     message: t.Final[str]
+ 
+@@ -54,12 +61,23 @@ class ClickException(Exception):
+     def __str__(self) -> str:
+         return self.message
+ 
++    def _format_error_line(self) -> str:
++        line = _("Error: {message}").format(message=self.format_message())
++        error_style = self.error_style
++
++        if error_style:
++            from .termui import style
++
++            line = style(line, **error_style)
++
++        return line
++
+     def show(self, file: t.IO[t.Any] | None = None) -> None:
+         if file is None:
+             file = get_text_stderr()
+ 
+         echo(
+-            _("Error: {message}").format(message=self.format_message()),
++            self._format_error_line(),
+             file=file,
+             color=self.show_color,
+         )
+@@ -105,7 +123,7 @@ class UsageError(ClickException):
+             color = self.ctx.color
+             echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
+         echo(
+-            _("Error: {message}").format(message=self.format_message()),
++            self._format_error_line(),
+             file=file,
+             color=color,
+         )

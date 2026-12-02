@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "4ed875e89faa97d065db9b83ed57f37c0a2b185de67d0c8b68704757bb7bd8db",
+  "user_chars": 2133
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"In 8.5.1, `Option.__init__` has no parameter that controls attached short-option values. `Parameter.__init__`, which it inherits from, has none either. `Context.__init__` has no related setting (it only offers allow_extra_args, allow_interspersed_args, ignore_unknown_options and token_normalize_func). The internal `_Option`, `_OptionParser.add_option` and `_ParsingState` classes have no flag for this, and the parser accepts `-hVALUE` and `-vhVALUE` unconditionally. The request is a new, opt-in parsing behaviour whose default keeps current behaviour. It can be implemented in `click/parser.py` and `click/core.py` and tested offline with `CliRunner`.\",\"proposed_names\":[\"Option.allow_attached_value\",\"Option.require_separate_value\",\"Context.allow_attached_short_values\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "In 8.5.1, `Option.__init__` has no parameter that controls attached short-option values. `Parameter.__init__`, which it inherits from, has none either. `Context.__init__` has no related setting (it only offers allow_extra_args, allow_interspersed_args, ignore_unknown_options and token_normalize_func). The internal `_Option`, `_OptionParser.add_option` and `_ParsingState` classes have no flag for this, and the parser accepts `-hVALUE` and `-vhVALUE` unconditionally. The request is a new, opt-in parsing behaviour whose default keeps current behaviour. It can be implemented in `click/parser.py` and `click/core.py` and tested offline with `CliRunner`.",
+  "proposed_names": [
+   "Option.allow_attached_value",
+   "Option.require_separate_value",
+   "Context.allow_attached_short_values"
+  ]
+ },
+ "input_tokens": 756,
+ "output_tokens": 436,
+ "cost_usd": 0.0141114,
+ "from_cache": false
+}

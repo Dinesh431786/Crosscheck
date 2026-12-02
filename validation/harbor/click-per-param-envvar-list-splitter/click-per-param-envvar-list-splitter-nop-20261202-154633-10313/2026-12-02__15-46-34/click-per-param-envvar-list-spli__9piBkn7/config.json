@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click-per-param-envvar-list-splitter"
+    },
+    "trial_name": "click-per-param-envvar-list-spli__9piBkn7",
+    "trials_dir": "validation/harbor/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-nop-20261202-154633-10313/2026-12-02__15-46-34",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d4d4bba7-ab40-480d-b6ff-03c709498227"
+}

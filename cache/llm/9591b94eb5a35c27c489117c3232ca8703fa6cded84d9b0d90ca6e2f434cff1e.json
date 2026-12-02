@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "6d4a4478cb41ce30580d1b265565079e6a71638dc4ba3359e6e3b39e5049a07a",
+  "user_chars": 2355
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"Filed as a bug report: the help page already shows the auto-derived env var, but `Option.get_error_hint(ctx)` only checks `self.envvar` and ignores `ctx.auto_envvar_prefix`, so error messages leave out the hint that the docs say should appear. This fixes inconsistent behaviour rather than adding a capability. It is in scope (local change, testable offline with CliRunner) and the fix is not present at 8.5.1, but it fails criterion 1 because it is a bug fix, not a feature.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "Filed as a bug report: the help page already shows the auto-derived env var, but `Option.get_error_hint(ctx)` only checks `self.envvar` and ignores `ctx.auto_envvar_prefix`, so error messages leave out the hint that the docs say should appear. This fixes inconsistent behaviour rather than adding a capability. It is in scope (local change, testable offline with CliRunner) and the fix is not present at 8.5.1, but it fails criterion 1 because it is a bug fix, not a feature.",
+  "proposed_names": []
+ },
+ "input_tokens": 911,
+ "output_tokens": 215,
+ "cost_usd": 0.0103114,
+ "from_cache": false
+}

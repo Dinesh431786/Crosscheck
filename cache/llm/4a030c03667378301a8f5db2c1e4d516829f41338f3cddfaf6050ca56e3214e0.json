@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "a461db48b56e6ef95e3c8f39bd29042208bc048bcf59d58348a08191d9cd84b0",
+  "user_chars": 1273
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, `Choice.get_invalid_choice_message(value, ctx)` exists, but it only builds the \\\"'x' is not one of ...\\\" message with no close-match hint. `NoSuchOption` and `NoSuchCommand` carry `possibilities`, but `Choice` has no equivalent suggestion logic. The change alters user-visible error output. It can be built with the standard-library `difflib` and fits the existing `normalize_choice` helper. It is testable offline with `CliRunner`.\",\"proposed_names\":[\"Choice.get_invalid_choice_message\",\"Choice.get_close_match\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, `Choice.get_invalid_choice_message(value, ctx)` exists, but it only builds the \"'x' is not one of ...\" message with no close-match hint. `NoSuchOption` and `NoSuchCommand` carry `possibilities`, but `Choice` has no equivalent suggestion logic. The change alters user-visible error output. It can be built with the standard-library `difflib` and fits the existing `normalize_choice` helper. It is testable offline with `CliRunner`.",
+  "proposed_names": [
+   "Choice.get_invalid_choice_message",
+   "Choice.get_close_match"
+  ]
+ },
+ "input_tokens": 460,
+ "output_tokens": 434,
+ "cost_usd": 0.0128874,
+ "from_cache": false
+}

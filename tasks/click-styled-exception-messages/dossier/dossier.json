@@ -1,0 +1,167 @@
+{
+  "candidate": "issue-944",
+  "slug": "styled-exception-messages",
+  "task_name": "click-styled-exception-messages",
+  "title": "Configurable styling for Click exception error messages",
+  "category": "error_reporting",
+  "modules": [
+    "click.core",
+    "click.exceptions"
+  ],
+  "seed": "https://github.com/pallets/click/issues/944",
+  "requirements": 6,
+  "f2p": 29,
+  "p2p": 2434,
+  "consensus_rounds": 1,
+  "rulings": [],
+  "gates": [
+    {
+      "gate": "mutation",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "total": 7,
+        "killed": 7,
+        "threshold": 0.8,
+        "killed_by_regressions": 0,
+        "by_operator": {
+          "compare": 0,
+          "negate_condition": 1,
+          "delete": 4,
+          "return_none": 1,
+          "boolop": 0,
+          "constant": 1,
+          "binop": 0,
+          "unary": 0
+        },
+        "survivors": []
+      }
+    },
+    {
+      "gate": "semantic_mutants",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "valid": 3,
+        "killed": 3,
+        "invalid": 0,
+        "survivors": []
+      }
+    },
+    {
+      "gate": "overfit_probe",
+      "passed": true,
+      "score": 0.13793103448275862,
+      "details": {
+        "applied_edits": 3,
+        "cheat_passed": 4,
+        "f2p": 29
+      }
+    },
+    {
+      "gate": "leakage",
+      "passed": true,
+      "score": 2.0,
+      "details": {
+        "max_informative_shared_run": 2,
+        "threshold": 8
+      }
+    }
+  ],
+  "harbor": {
+    "nop": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "solver_rewards": {
+    "anthropic/claude-opus-5-5": 1.0,
+    "openai/gpt-6.2-sol": 1.0
+  },
+  "difficulty": "easy",
+  "harbor_check": {
+    "gate": "harbor_check",
+    "passed": false,
+    "score": null,
+    "details": {
+      "outcomes": {},
+      "failed": [],
+      "errors": [
+        "Check trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: .work/check/click-styled-exception-messages/2026-12-01__18-05-11/check-click-styled-exception-mes__yZg58wE"
+      ],
+      "report": ".work/check/click-styled-exception-messages/2026-12-01__18-05-11/check_report.json",
+      "trial_dirs": [
+        ".work/check/click-styled-exception-messages/2026-12-01__18-05-11/check-click-styled-exception-mes__yZg58wE"
+      ]
+    }
+  },
+  "lint": {
+    "gate": "harbor_lint",
+    "passed": true,
+    "score": null,
+    "details": {
+      "findings": []
+    }
+  },
+  "validation": {
+    "task": "click-styled-exception-messages",
+    "nop": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "gates": [
+      {
+        "gate": "mutation",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "total": 7,
+          "killed": 7,
+          "threshold": 0.8,
+          "killed_by_regressions": 0,
+          "by_operator": {
+            "compare": 0,
+            "negate_condition": 1,
+            "delete": 4,
+            "return_none": 1,
+            "boolop": 0,
+            "constant": 1,
+            "binop": 0,
+            "unary": 0
+          },
+          "survivors": []
+        }
+      },
+      {
+        "gate": "leakage",
+        "passed": true,
+        "score": 2.0,
+        "details": {
+          "max_informative_shared_run": 2,
+          "threshold": 8
+        }
+      },
+      {
+        "gate": "harbor_lint",
+        "passed": true,
+        "score": null,
+        "details": {
+          "findings": []
+        }
+      }
+    ],
+    "ok": true
+  }
+}

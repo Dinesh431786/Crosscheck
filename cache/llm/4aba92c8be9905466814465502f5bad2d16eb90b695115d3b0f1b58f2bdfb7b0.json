@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "7ef8f8193312feff58ba4dafc883c0e31e13cda7757a5b18ecf0d2dc5f30d4f6",
+  "user_chars": 99542
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"Violates R1 by giving callability precedence over iterability. Enum classes and other callable iterables are treated as dynamic providers instead of static choices.\",\n      \"file\": \"src/click/types.py\",\n      \"search\": \"        if callable(choices) and not isinstance(choices, cabc.Iterable):\\n            self.choices = choices\\n\",\n      \"replace\": \"        if callable(choices):\\n            self.choices = choices\\n\"\n    },\n    {\n      \"description\": \"Violates R2 by restoring parameters only when the provider succeeds. If the provider raises, its edits to ctx.params and any temporary sentinel substitutions remain visible.\",\n      \"file\": \"src/click/types.py\",\n      \"search\": \"        try:\\n            return tuple(choices(ctx))\\n        finally:\\n            if ctx.params is not params:\\n                ctx.params = params\\n            params.clear()\\n            params.update(snapshot)\\n\",\n      \"replace\": \"        resolved = tuple(choices(ctx))\\n        if ctx.params is not params:\\n            ctx.params = params\\n        params.clear()\\n        params.update(snapshot)\\n        return resolved\\n\"\n    },\n    {\n      \"description\": \"Violates R5 by listing choices in option prompts only when they are static. Dynamic choices still validate, but the prompt omits the available values.\",\n      \"file\": \"src/click/termui.py\",\n      \"search\": \"    if type is not None and show_choices and isinstance(type, Choice):\\n        prompt += f\\\" ({', '.join(map(str, type.resolve_choices()))})\\\"\\n\",\n      \"replace\": \"    if show_choices and isinstance(type, Choice) and isinstance(type.choices, tuple):\\n        prompt += f\\\" ({', '.join(map(str, type.choices))})\\\"\\n\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "Violates R1 by giving callability precedence over iterability. Enum classes and other callable iterables are treated as dynamic providers instead of static choices.",
+    "file": "src/click/types.py",
+    "search": "        if callable(choices) and not isinstance(choices, cabc.Iterable):\n            self.choices = choices\n",
+    "replace": "        if callable(choices):\n            self.choices = choices\n"
+   },
+   {
+    "description": "Violates R2 by restoring parameters only when the provider succeeds. If the provider raises, its edits to ctx.params and any temporary sentinel substitutions remain visible.",
+    "file": "src/click/types.py",
+    "search": "        try:\n            return tuple(choices(ctx))\n        finally:\n            if ctx.params is not params:\n                ctx.params = params\n            params.clear()\n            params.update(snapshot)\n",
+    "replace": "        resolved = tuple(choices(ctx))\n        if ctx.params is not params:\n            ctx.params = params\n        params.clear()\n        params.update(snapshot)\n        return resolved\n"
+   },
+   {
+    "description": "Violates R5 by listing choices in option prompts only when they are static. Dynamic choices still validate, but the prompt omits the available values.",
+    "file": "src/click/termui.py",
+    "search": "    if type is not None and show_choices and isinstance(type, Choice):\n        prompt += f\" ({', '.join(map(str, type.resolve_choices()))})\"\n",
+    "replace": "    if show_choices and isinstance(type, Choice) and isinstance(type.choices, tuple):\n        prompt += f\" ({', '.join(map(str, type.choices))})\"\n"
+   }
+  ]
+ },
+ "input_tokens": 23892,
+ "output_tokens": 404,
+ "cost_usd": 0.12754,
+ "from_cache": false
+}

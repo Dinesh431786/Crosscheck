@@ -18,7 +18,26 @@ Target repository: **pallets/click 8.5.1** (`cf19179e8e2fd54c601378cec9e0d21bb12
 ## Results
 
 <!-- RESULTS:START -->
-Results of the main run are summarised here after the run finishes (see `reports/factory-report.html`).
+**Main run** (`runs/main`, status `complete`): 40 seeds → 14 novel → 9 selected → 7 agreed → 5 passed the attacks → 5 Harbor-validated → 5 passed the solver panel → 5 shipped.
+API cost $17.78 (Anthropic $14.37, Azure $3.41), $3.56 per shipped task including dropped candidates.
+
+| Task | Category | Feature tests | Mutant kill | Wrong variants caught | nop ×3 | oracle ×3 | Solvers | Difficulty |
+|---|---|---|---|---|---|---|---|---|
+| [`click-context-normalized-args`](tasks/click-context-normalized-args) | introspection | 32 | 92% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
+| [`click-duration-param-type`](tasks/click-duration-param-type) | param type | 125 | 100% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
+| [`click-long-option-abbreviations`](tasks/click-long-option-abbreviations) | parsing rule | 57 | 86% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
+| [`click-per-param-envvar-list-splitter`](tasks/click-per-param-envvar-list-splitter) | env config | 47 | 94% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
+| [`click-styled-exception-messages`](tasks/click-styled-exception-messages) | error reporting | 29 | 100% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
+
+Dropped (every reason is recorded in `runs/main/summary.json`):
+
+- 26 seeds rejected by the novelty and scope judge (already in click 8.5.1 or on main, bug fixes, or out of scope)
+- `issue-2360`: spec: spec examples contains implementation code
+- `issue-2679`: quality: solver_panel failed
+- `issue-3097`: spec: spec examples contains implementation code
+- `issue-928`: gates: semantic_mutants failed
+
+Full evidence: `reports/factory-report.html` and `tasks/<task>/dossier/`.
 <!-- RESULTS:END -->
 
 ## How it works

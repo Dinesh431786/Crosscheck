@@ -1,0 +1,37 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "32f0ec3b12794bdce8bb8f79a69c1a973cfe95c644be981eeaeb68c11c91bc56",
+  "user_chars": 1480
+ },
+ "text": "{\"title\":\"Add opt-in prefix matching for long option abbreviations\",\"summary\":\"Add an `allow_option_abbreviations` Context setting (inheritable, default False) that lets the parser resolve a non-exact long option token such as `--verb` or `--verb=value` to the single registered long option, including secondary names, that starts with that prefix. An exact match always wins; multiple matches raise a usage error listing the candidates alphabetically, no match keeps the existing NoSuchOption behaviour, and short or custom-prefix options are unaffected.\",\"category\":\"parsing_rule\",\"modules\":[\"click.core\",\"click.parser\",\"click.exceptions\"],\"interacts_with\":[\"Context.ignore_unknown_options\",\"Context.token_normalize_func\",\"Command.context_settings\",\"Option.secondary_opts\",\"NoSuchOption\",\"BadOptionUsage\",\"_OptionParser.parse_args\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add opt-in prefix matching for long option abbreviations",
+  "summary": "Add an `allow_option_abbreviations` Context setting (inheritable, default False) that lets the parser resolve a non-exact long option token such as `--verb` or `--verb=value` to the single registered long option, including secondary names, that starts with that prefix. An exact match always wins; multiple matches raise a usage error listing the candidates alphabetically, no match keeps the existing NoSuchOption behaviour, and short or custom-prefix options are unaffected.",
+  "category": "parsing_rule",
+  "modules": [
+   "click.core",
+   "click.parser",
+   "click.exceptions"
+  ],
+  "interacts_with": [
+   "Context.ignore_unknown_options",
+   "Context.token_normalize_func",
+   "Command.context_settings",
+   "Option.secondary_opts",
+   "NoSuchOption",
+   "BadOptionUsage",
+   "_OptionParser.parse_args"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 499,
+ "output_tokens": 300,
+ "cost_usd": 0.010377,
+ "from_cache": false
+}

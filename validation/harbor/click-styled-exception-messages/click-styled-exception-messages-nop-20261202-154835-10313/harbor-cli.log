@@ -1,0 +1,29 @@
+$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks/click-styled-exception-messages -a nop -k 3 -o validation/harbor/click-styled-exception-messages/click-styled-exception-messages-nop-20261202-154835-10313 --no-delete -y
+
+  3/3 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:40 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      3 │          0 │ 0.000 │  0.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     3 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 40s
+Results written to 
+validation/harbor/click-styled-exception-messages/click-styled-exception-message
+s-nop-20261202-154835-10313/2026-12-02__15-48-35/result.json
+Inspect results by running `harbor view 
+validation/harbor/click-styled-exception-messages/click-styled-exception-message
+s-nop-20261202-154835-10313`
+Share results by running `harbor upload 
+validation/harbor/click-styled-exception-messages/click-styled-exception-message
+s-nop-20261202-154835-10313/2026-12-02__15-48-35`
+
+

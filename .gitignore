@@ -29,3 +29,4 @@ runs/main/tasks/
 deck/template/
 deck/.unpacked/
 deck/render/
+deck/*.pptx

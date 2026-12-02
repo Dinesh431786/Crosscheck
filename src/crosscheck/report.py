@@ -68,9 +68,11 @@ def collect(run_dir: Path, tasks_dir: Path, validation_dir: Path | None = None, 
     tasks.sort(key=lambda t: t["slug"])
 
     ledger = defaultdict(float)
-    ledger_file = Path(ledger_path) if ledger_path else run_dir.parent.parent / ".work" / "llm-ledger.jsonl"
+    # The run's own ledger (saved by scripts/finish_run.sh) is authoritative; the workdir ledger is shared by
+    # every run and smoke test, so it is only the fallback while a run is still in progress.
+    ledger_file = run_dir / "llm-ledger.jsonl"
     if not ledger_file.exists():
-        ledger_file = run_dir / "llm-ledger.jsonl"  # the copy committed with the run
+        ledger_file = Path(ledger_path) if ledger_path else run_dir.parent.parent / ".work" / "llm-ledger.jsonl"
     if ledger_file.exists():
         for line in ledger_file.read_text(encoding="utf-8").splitlines():
             if line.strip():

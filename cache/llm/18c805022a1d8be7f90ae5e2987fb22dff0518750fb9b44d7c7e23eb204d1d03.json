@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "e9eaa41ed8bce7b842293cb1a38113ad3e263cbf76020a59a6aad1f13074103d",
+  "user_chars": 855
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, `Choice.__init__(choices, case_sensitive)` only takes a static sequence of choices. The `Choice` methods (`convert`, `get_metavar`, `get_invalid_choice_message`, `normalize_choice`, `shell_complete`, `to_info_dict`) all read the fixed `Choice.choices` attribute. Nothing resolves choices from a callable using the current `Context`. Passing `type=lambda ...` gives a `FuncParamType`, which calls `func(value)` without the context and provides no choice validation, metavar or completion. So choices that depend on already-parsed parameters are not supported. The change can be built entirely in `types.py` and tested offline with `CliRunner`.\",\"proposed_names\":[\"Choice.get_choices\",\"Choice.resolve_choices\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, `Choice.__init__(choices, case_sensitive)` only takes a static sequence of choices. The `Choice` methods (`convert`, `get_metavar`, `get_invalid_choice_message`, `normalize_choice`, `shell_complete`, `to_info_dict`) all read the fixed `Choice.choices` attribute. Nothing resolves choices from a callable using the current `Context`. Passing `type=lambda ...` gives a `FuncParamType`, which calls `func(value)` without the context and provides no choice validation, metavar or completion. So choices that depend on already-parsed parameters are not supported. The change can be built entirely in `types.py` and tested offline with `CliRunner`.",
+  "proposed_names": [
+   "Choice.get_choices",
+   "Choice.resolve_choices"
+  ]
+ },
+ "input_tokens": 339,
+ "output_tokens": 448,
+ "cost_usd": 0.0126834,
+ "from_cache": false
+}

@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "a7f3393258e02765a1c158b0320043c2e2e7d7b1274601b38d9fc2186f0a1385",
+  "user_chars": 178608
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"Violates R1: treating False as unset prevents a child context from disabling abbreviations when its parent enables them.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"        if allow_option_abbreviations is None:\\n            if parent is not None:\\n\",\n      \"replace\": \"        if not allow_option_abbreviations:\\n            if parent is not None:\\n\"\n    },\n    {\n      \"description\": \"Violates R2 and R3: the length check accidentally requires two characters after `--`, so a unique one-character abbreviation such as `--v` no longer resolves to `--verbose`.\",\n      \"file\": \"src/click/parser.py\",\n      \"search\": \"            and len(long_opt) > 2\\n\",\n      \"replace\": \"            and len(long_opt) > 3\\n\"\n    },\n    {\n      \"description\": \"Violates R4: deduplicating by option object instead of by spelling silently resolves `--col` when `--color` and `--colour` are aliases of the same option.\",\n      \"file\": \"src/click/parser.py\",\n      \"search\": \"            candidates = sorted(\\n                {\\n                    name\\n                    for name in self._long_opt\\n                    if name.startswith(\\\"--\\\") and name.startswith(norm_long_opt)\\n                }\\n            )\",\n      \"replace\": \"            candidates = sorted(\\n                {\\n                    id(option.obj): name\\n                    for name, option in self._long_opt.items()\\n                    if name.startswith(\\\"--\\\") and name.startswith(norm_long_opt)\\n                }.values()\\n            )\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "Violates R1: treating False as unset prevents a child context from disabling abbreviations when its parent enables them.",
+    "file": "src/click/core.py",
+    "search": "        if allow_option_abbreviations is None:\n            if parent is not None:\n",
+    "replace": "        if not allow_option_abbreviations:\n            if parent is not None:\n"
+   },
+   {
+    "description": "Violates R2 and R3: the length check accidentally requires two characters after `--`, so a unique one-character abbreviation such as `--v` no longer resolves to `--verbose`.",
+    "file": "src/click/parser.py",
+    "search": "            and len(long_opt) > 2\n",
+    "replace": "            and len(long_opt) > 3\n"
+   },
+   {
+    "description": "Violates R4: deduplicating by option object instead of by spelling silently resolves `--col` when `--color` and `--colour` are aliases of the same option.",
+    "file": "src/click/parser.py",
+    "search": "            candidates = sorted(\n                {\n                    name\n                    for name in self._long_opt\n                    if name.startswith(\"--\") and name.startswith(norm_long_opt)\n                }\n            )",
+    "replace": "            candidates = sorted(\n                {\n                    id(option.obj): name\n                    for name, option in self._long_opt.items()\n                    if name.startswith(\"--\") and name.startswith(norm_long_opt)\n                }.values()\n            )"
+   }
+  ]
+ },
+ "input_tokens": 38956,
+ "output_tokens": 490,
+ "cost_usd": 0.20458,
+ "from_cache": false
+}

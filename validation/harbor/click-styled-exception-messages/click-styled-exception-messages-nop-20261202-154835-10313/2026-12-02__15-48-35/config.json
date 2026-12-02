@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "validation/harbor/click-styled-exception-messages/click-styled-exception-messages-nop-20261202-154835-10313",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-styled-exception-messages"
+        }
+    ]
+}

@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "c877c5e3728bc1d919b55990e7ce7e9a005a339bfed39103195ec1079b110973",
+  "user_chars": 1870
+ },
+ "text": "{\"kind\":\"other\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The candidate is mainly a support question (\\\"Do you know other approach\u2026\\\", \\\"How to receive\u2026\\\") about reaching deep subcommand info from the root context; it does not specify a concrete behaviour change, so it fails criterion 1. At 8.5.1 the root context only exposes `Context.invoked_subcommand` (the immediate child name), `Context.args` and `Context._protected_args`. Users can already walk the chain themselves with `Group.resolve_command` and `Command.make_context`, but there is no built-in full invoked-subcommand path or leaf context available from the parent before invocation. If reframed as a feature, it would be in scope and testable offline with CliRunner, and it does not exist yet.\",\"proposed_names\":[\"Context.invoked_subcommand_path\",\"Group.resolve_command_path\"]}",
+ "data": {
+  "kind": "other",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The candidate is mainly a support question (\"Do you know other approach\u2026\", \"How to receive\u2026\") about reaching deep subcommand info from the root context; it does not specify a concrete behaviour change, so it fails criterion 1. At 8.5.1 the root context only exposes `Context.invoked_subcommand` (the immediate child name), `Context.args` and `Context._protected_args`. Users can already walk the chain themselves with `Group.resolve_command` and `Command.make_context`, but there is no built-in full invoked-subcommand path or leaf context available from the parent before invocation. If reframed as a feature, it would be in scope and testable offline with CliRunner, and it does not exist yet.",
+  "proposed_names": [
+   "Context.invoked_subcommand_path",
+   "Group.resolve_command_path"
+  ]
+ },
+ "input_tokens": 660,
+ "output_tokens": 574,
+ "cost_usd": 0.016487400000000003,
+ "from_cache": false
+}

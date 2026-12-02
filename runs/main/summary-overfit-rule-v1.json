@@ -1,0 +1,58 @@
+{
+  "status": "complete",
+  "shipped": [
+    "styled-exception-messages",
+    "duration-param-type",
+    "per-param-envvar-list-splitter",
+    "context-normalized-args",
+    "long-option-abbreviations"
+  ],
+  "dropped": {
+    "issue-473": "novelty: not a feature request (judged: other); out of scope: This is a question about Click 6.0 behaviour, not a feature request. Context.args still exists at 8.5.1 (listed in the Context API surface) and holds leftover arguments when allow_extra_args/ignore_unknown_options are set. It is a support question about an old version, so it is not a feature, and the capability already exists.; already exists: This is a question about Click 6.0 behaviour, not a feature request. Context.args still exists at 8.5.1 (listed in the Context API surface) and holds leftover arguments when allow_extra_args/ignore_unknown_options are set. It is a support question about an old version, so it is not a feature, and the capability already exists.",
+    "issue-590": "novelty: not a feature request (judged: refactor); out of scope: This asks for an architectural rewrite of Click's processing pipeline: parsing, then value callbacks, then command invocation. It is not a defined feature or behaviour change. The author says they are 'not yet sure how' to do it. The concrete symptoms cited are bug reports: auto help not invoking callbacks, and chain being broken with a failing test. The request is open-ended with no specified, testable outcome, so it fails both the feature-kind and the scoping criteria.",
+    "issue-680": "novelty: not a feature request (judged: other)",
+    "issue-928": "gates: semantic_mutants failed",
+    "issue-1322": "novelty: not a feature request (judged: bug); already exists: This is a regression report: `/other` was handled as an unknown command in Click 5.1, but from 6.0 it shows the group's help instead. It asks for a fix to parsing behaviour, not a new capability, so it fails the feature-only criterion. In 8.5.1 the parser treats a token as an option only if its prefix is in `_OptionParser`/`Context._opt_prefixes`, which by default contains only '-' and '--'. So `/other` should already resolve as an unknown subcommand and raise `NoSuchCommand`, meaning the expected behaviour very likely already holds. I inferred this from the API surface, not by running the test.",
+    "issue-1378": "novelty: symbol open_file already exists at the base commit",
+    "issue-1574": "novelty: not a feature request (judged: bug)",
+    "issue-2303": "novelty: not a feature request (judged: bug)",
+    "issue-2360": "spec: spec examples contains implementation code",
+    "issue-2361": "novelty: symbol get_text_stdout already exists at the base commit; symbol get_text_stderr already exists at the base commit",
+    "issue-2429": "novelty: not a feature request (judged: bug); already exists: This is a bug report, not a feature request: the File type already has a `lazy` parameter (File.__init__(mode, encoding, errors, lazy, atomic), File.lazy, File.resolve_lazy_flag, _LazyFile). The report says lazy mode behaves differently on Windows, where a missing file raises 'No such file or directory'. That is platform-inconsistent behaviour of an existing capability, not a new one. Note that for read mode, click's lazy file opens the file eagerly to validate it and then closes it, so the Linux behaviour may itself be the anomaly.",
+    "issue-2683": "novelty: symbol Command.format_help_text already exists at the base commit; symbol Command.format_epilog already exists at the base commit",
+    "issue-2768": "novelty: symbol Option.name already exists at the base commit; symbol Parameter.name already exists at the base commit",
+    "issue-2778": "novelty: symbol Option.make_metavar already exists at the base commit",
+    "issue-2823": "novelty: not a feature request (judged: other); out of scope: This is a meta/tracking issue that gathers discussion about project design opinions, mostly drawn from documentation rewriting. It links to other issues (#2822, #2824) but proposes no concrete feature, option or behaviour change of its own. It is a discussion and documentation task, so there is nothing implementable or testable here.",
+    "issue-2824": "novelty: not a feature request (judged: other); out of scope: This is an opinion/discussion about the documented guidance on variadic arguments (nargs=-1 with required=True), not a request for a new capability. The submitter states 'Feature unlocked: N/A'. The behaviour in question already exists: Argument.__init__ accepts required, and Parameter.nargs supports -1, so 'at least one' variadic arguments already work via required=True. At most this would be a documentation or wording change, which is out of scope for a feature benchmark.; already exists: This is an opinion/discussion about the documented guidance on variadic arguments (nargs=-1 with required=True), not a request for a new capability. The submitter states 'Feature unlocked: N/A'. The behaviour in question already exists: Argument.__init__ accepts required, and Parameter.nargs supports -1, so 'at least one' variadic arguments already work via required=True. At most this would be a documentation or wording change, which is out of scope for a feature benchmark.",
+    "issue-2834": "novelty: not a feature request (judged: other); out of scope: This is a meta/tracking issue that organizes future parser work. It lists other issues (#2771, #2783, #2676, #2768, #1279, #928) along with their triage status. It does not specify a single concrete feature or behaviour change that could be implemented and tested. It is project-management coordination rather than a feature request, so it fails the 'feature or behaviour change' criterion.",
+    "issue-2835": "novelty: not a feature request (judged: docs); out of scope: The candidate asks for documentation of existing parser behaviour and parameter/option combinations (possibly a table with correlated tests). It requests no new capability, option, or change in behaviour, so it is a documentation task rather than a feature. It is open-ended and has no concrete testable behavioural change, so it fails the feature criterion and is not a usable benchmark task.",
+    "issue-2882": "novelty: symbol wrap_text already exists at the base commit",
+    "issue-2917": "novelty: not a feature request (judged: other); out of scope: This asks for test infrastructure, not a user-facing feature or behaviour change in click. It would add end-to-end tests of shell completion, possibly using the external scrut tool. Exercising completion end to end needs real shells (bash, zsh, fish) installed and an external tool outside the repository's dependencies, so it is not implementable and testable offline with the repo's own test runner. No public API names would be added.",
+    "issue-3010": "novelty: symbol wrap_text already exists at the base commit; symbol HelpFormatter.write_text already exists at the base commit",
+    "issue-3016": "novelty: symbol wrap_text already exists at the base commit; symbol HelpFormatter.write_text already exists at the base commit",
+    "issue-3089": "novelty: not a feature request (judged: other); out of scope: This is an open-ended design discussion, not a concrete feature or behaviour change. It proposes two tiers of help generation (Click's plain built-in help, plus a low-level pluggable hook for libraries like Rich) and invites community input. It has no defined API, behaviour or acceptance criteria, so it cannot be implemented and tested offline as a bounded task. Click 8.5.1 already provides much of the low-level customization it describes: Context.formatter_class, Context.make_formatter, HelpFormatter (write_usage, write_dl, section, write_heading), and the overridable Command.format_help, format_usage, format_help_text, format_options and format_epilog, along with Group.format_commands, Command.get_help and Context.get_help. A dedicated pluggable 'help renderer' hook with full invocation info does not exist under that name.",
+    "issue-3097": "spec: spec examples contains implementation code",
+    "issue-3156": "novelty: not a feature request (judged: refactor)",
+    "issue-3406": "novelty: not a feature request (judged: refactor); out of scope: This is an internal refactor. It would swap the existing `Sentinel` enum in `click._utils` (`Sentinel.UNSET`, `Sentinel.FLAG_NEEDS_VALUE`) for PEP 661 `sentinel` objects, with no new user-facing capability or changed output. It is also out of scope: it needs `typing_extensions`, which is not an existing runtime dependency of click 8.5.1, or the Python 3.15 built-in. The feature does not already exist, because the code still uses the Enum-based `Sentinel`, but the candidate fails the feature-type and scope criteria.",
+    "issue-3914": "novelty: not a feature request (judged: bug)",
+    "issue-3915": "novelty: not a feature request (judged: bug); symbol PowerShellComplete.get_completion_args already exists at the base commit; symbol PowerShellComplete.source_vars already exists at the base commit",
+    "llm-6": "novelty: symbol Choice.get_invalid_choice_message already exists at the base commit",
+    "issue-2679": "quality: solver_panel failed"
+  },
+  "funnel": {
+    "seeds": 40,
+    "novel": 14,
+    "selected": 9,
+    "spec": 6,
+    "consensus_agreed": 6,
+    "gates_passed": 6,
+    "harbor_validated": 6,
+    "quality_passed": 5,
+    "shipped": 5
+  },
+  "cost": {
+    "anthropic": 13.7193,
+    "azure": 5.6148
+  },
+  "run_dir": "runs/main"
+}
