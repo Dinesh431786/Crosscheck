@@ -1,0 +1,357 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/ubuntu/tf-run
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collected 175 items
+
+tests/test_authoring.py .......                                          [  4%]
+tests/test_baseline.py .......                                           [  8%]
+tests/test_cli.py ..                                                     [  9%]
+tests/test_consensus.py .......                                          [ 13%]
+tests/test_diversity.py ...s..                                           [ 16%]
+tests/test_experiments.py ..                                             [ 17%]
+tests/test_factory.py .......                                            [ 21%]
+tests/test_harbor_runner.py .....                                        [ 24%]
+tests/test_llm_client.py ...............F...                             [ 35%]
+tests/test_llm_gates.py .sssssss......                                   [ 43%]
+tests/test_mutation.py .............                                     [ 50%]
+tests/test_package.py ...............                                    [ 59%]
+tests/test_pipeline.py ...............                                   [ 68%]
+tests/test_profile.py ....                                               [ 70%]
+tests/test_report.py ........                                            [ 74%]
+tests/test_reward.py ........                                            [ 79%]
+tests/test_sandbox.py ..............                                     [ 87%]
+tests/test_seeds.py sss..sssss                                           [ 93%]
+tests/test_spec.py ........                                              [ 97%]
+tests/test_validate.py ....                                              [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_live_smoke[anthropic] __________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_live_smoke_anthropic_0')
+provider = 'anthropic'
+
+    @pytest.mark.llm
+    @pytest.mark.parametrize("provider", ["anthropic", "azure"])
+    def test_live_smoke(tmp_path, provider):
+        from crosscheck.llm.client import make_client, default_model
+    
+        client = make_client(cache_dir=tmp_path / "cache", ledger_path=tmp_path / "ledger.jsonl")
+        schema = {
+            "type": "object",
+            "properties": {"capital": {"type": "string"}},
+            "required": ["capital"],
+            "additionalProperties": False,
+        }
+>       response = client.complete(
+            role="smoke", provider=provider, model=default_model(provider), system="Answer in JSON.",
+            user="What is the capital of France?", schema=schema, effort="low", max_tokens=2000,
+        )
+
+tests/test_llm_client.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/crosscheck/llm/client.py:129: in complete
+    result: ProviderResult = backend.call(
+src/crosscheck/llm/client.py:227: in call
+    return self._backend.call(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/crosscheck/llm/providers.py:47: in call
+    with self.client.beta.messages.stream(
+.venv/lib/python3.12/site-packages/anthropic/lib/streaming/_beta_messages.py:195: in __enter__
+    raw_stream = self.__api_request()
+                 ^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anthropic/_base_client.py:1696: in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anthropic/_base_client.py:1247: in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <anthropic.Anthropic object at 0x77a575d8b3b0>
+cast_to = <class 'anthropic.types.beta.beta_message.BetaMessage'>
+options = FinalRequestOptions(method='post', url='/v1/messages', params={}, headers={'anthropic-user-profile-id': <anthropic.Omi...n JSON.', 'cache_control': {'type': 'ephemeral'}}], 'thinking': {'type': 'adaptive'}, 'stream': True}, extra_json=None)
+stream = True
+stream_cls = anthropic.Stream[typing.Annotated[typing.Union[anthropic.types.beta.beta_raw_message_start_event.BetaRawMessageStartEv...ent, anthropic.types.beta.beta_raw_content_block_stop_event.BetaRawContentBlockStopEvent], UnionDiscriminator('type')]]
+call = None
+
+    def _request(
+        self,
+        cast_to: Type[ResponseT],
+        options: FinalRequestOptions,
+        *,
+        stream: bool = False,
+        stream_cls: type[_StreamT] | None = None,
+        call: ApiCall | None = None,
+    ) -> ResponseT | _StreamT:
+        cast_to = self._maybe_override_cast_to(cast_to, options)
+    
+        input_options = options
+        if input_options.idempotency_key is None and input_options.method.lower() != "get":
+            # ensure the idempotency key is reused between requests
+            input_options.idempotency_key = self._idempotency_key()
+    
+        # The prebuilt chain has no call to record its attempts on.
+        chain = self._middleware_chain if call is None or not self._middleware else self._build_middleware_chain(call)
+        max_retries = input_options.get_max_retries(self.max_retries)
+    
+        for retries_taken in range(max_retries + 1):
+            remaining_retries = max_retries - retries_taken
+    
+            try:
+                if chain is None:
+                    response, prepared = self._attempt_request(
+                        model_copy(input_options), stream=stream, retries_taken=retries_taken, call=call
+                    )
+                    if response.is_success:
+                        result = self._process_response(
+                            cast_to=cast_to,
+                            options=prepared,
+                            response=response,
+                            stream=stream,
+                            stream_cls=stream_cls,
+                            retries_taken=retries_taken,
+                        )
+                        if call is not None:
+                            call_result = call.result(options, response=response, data=result, cast_to=cast_to)
+                            finish_api_call_span(self, call.span, call_result)
+                        return result
+                else:
+                    request = APIRequest(
+                        options=model_copy(input_options),
+                        cast_to=cast_to,
+                        stream=stream,
+                        stream_cls=stream_cls,
+                        retries_taken=retries_taken,
+                    )
+                    chain_result: Any = chain(request)
+                    if not isinstance(chain_result, BaseAPIResponse) or chain_result.http_response.is_success:
+                        value = self._finalize_middleware_result(chain_result, request)
+                        if call is not None:
+                            last_response = (
+                                chain_result.http_response if isinstance(chain_result, BaseAPIResponse) else None
+                            )
+                            call_result = call.result(options, response=last_response, data=value, cast_to=cast_to)
+                            finish_api_call_span(self, call.span, call_result)
+                        return cast(Union[ResponseT, _StreamT], value)
+                    response = chain_result.http_response
+            except Exception as err:
+                should_retry, failed_response = self._should_retry_exception(err)
+                if remaining_retries <= 0 or not should_retry:
+                    raise
+    
+                if failed_response is not None and not failed_response.is_closed:
+                    failed_response.close()
+    
+                self._sleep_for_retry(
+                    retries_taken=retries_taken,
+                    max_retries=max_retries,
+                    options=input_options,
+                    response=failed_response,
+                )
+                continue
+    
+            # the attempt produced an error-status response — possibly inspected,
+            # replaced or passed through by middleware
+            if remaining_retries > 0 and self._should_retry(response):
+                if not response.is_closed:
+                    response.close()
+                self._sleep_for_retry(
+                    retries_taken=retries_taken,
+                    max_retries=max_retries,
+                    options=input_options,
+                    response=response,
+                )
+                continue
+    
+            # If the response is streamed then we need to explicitly read the response
+            # to completion before attempting to access the response text.
+            if not response.is_closed:
+                response.read()
+    
+>           raise self._make_status_error_from_response(response) from None
+E           anthropic.PermissionDeniedError: Error code: 403 - {'type': 'error', 'error': {'type': 'permission_error', 'message': 'model: "claude-opus-5-5" is suspended for this organization until 2026-12-02T17:13:03Z. The suspension is temporary.', 'details': {'error_code': 'model_access_suspended'}}, 'request_id': 'req_011ChdFUC4qgzXspdWLBupFv'}
+
+.venv/lib/python3.12/site-packages/anthropic/_base_client.py:1350: PermissionDeniedError
+==================================== PASSES ====================================
+________________________ test_main_writes_reward_files _________________________
+----------------------------- Captured stdout call -----------------------------
+reward=1.0 f2p=1/1 p2p_failed=0
+=========================== short test summary info ============================
+PASSED tests/test_authoring.py::test_split_patch_separates_tests
+PASSED tests/test_authoring.py::test_split_patch_ignores_edits_to_existing_tests
+PASSED tests/test_authoring.py::test_split_patch_drops_build_junk
+PASSED tests/test_authoring.py::test_implementer_draft_has_no_tests_or_solution
+PASSED tests/test_authoring.py::test_test_author_draft_has_no_implementation
+PASSED tests/test_authoring.py::test_draft_scripts_have_no_crlf
+PASSED tests/test_authoring.py::test_feedback_is_appended_to_instruction
+PASSED tests/test_baseline.py::test_classify_stable
+PASSED tests/test_baseline.py::test_classify_flaky
+PASSED tests/test_baseline.py::test_classify_failure
+PASSED tests/test_baseline.py::test_skipped_everywhere_is_in_no_list
+PASSED tests/test_baseline.py::test_missing_in_one_run_is_flaky
+PASSED tests/test_baseline.py::test_report_round_trips_json
+PASSED tests/test_baseline.py::test_click_baseline_all_pass
+PASSED tests/test_cli.py::test_version
+PASSED tests/test_cli.py::test_generate_can_use_a_separate_llm_cache
+PASSED tests/test_consensus.py::test_agree_first_round
+PASSED tests/test_consensus.py::test_test_wrong_rerun_then_agree
+PASSED tests/test_consensus.py::test_drop_after_max_rounds
+PASSED tests/test_consensus.py::test_base_passing_tests_removed
+PASSED tests/test_consensus.py::test_regression_goes_to_implementer_without_arbiter
+PASSED tests/test_consensus.py::test_spec_ambiguous_revises_and_reruns_both
+PASSED tests/test_consensus.py::test_no_feature_tests_reruns_test_author_once_then_drops
+PASSED tests/test_diversity.py::test_select_prefers_different_category
+PASSED tests/test_diversity.py::test_select_returns_all_when_n_large
+PASSED tests/test_diversity.py::test_select_extends_existing_selection_away_from_chosen
+PASSED tests/test_diversity.py::test_too_similar_flagged
+PASSED tests/test_diversity.py::test_distinct_not_flagged
+PASSED tests/test_experiments.py::test_solver_experiment_measures_each_model_on_each_task
+PASSED tests/test_experiments.py::test_missing_reward_counts_as_unsolved
+PASSED tests/test_factory.py::test_ledger_identity_for_agent_models
+PASSED tests/test_factory.py::test_repair_runs_strengthened_tests_through_consensus
+PASSED tests/test_factory.py::test_overfit_repair_feedback_names_the_share
+PASSED tests/test_factory.py::test_repair_gives_up_and_notes_why
+PASSED tests/test_factory.py::test_ship_renders_from_validated_bundle
+PASSED tests/test_factory.py::test_quality_does_not_run_harbor_check
+PASSED tests/test_factory.py::test_repair_refuses_leakage
+PASSED tests/test_harbor_runner.py::test_parse_trial_results
+PASSED tests/test_harbor_runner.py::test_harbor_nop_zero
+PASSED tests/test_harbor_runner.py::test_harbor_oracle_one
+PASSED tests/test_harbor_runner.py::test_harbor_oracle_fails_on_bad_patch
+PASSED tests/test_harbor_runner.py::test_parse_agent_usage
+PASSED tests/test_llm_client.py::test_cache_hit_skips_provider
+PASSED tests/test_llm_client.py::test_replay_miss_raises
+PASSED tests/test_llm_client.py::test_replay_serves_recorded_response
+PASSED tests/test_llm_client.py::test_cost_opus
+PASSED tests/test_llm_client.py::test_cost_gpt_uses_azure_published_rates
+PASSED tests/test_llm_client.py::test_cost_unknown_model_is_an_error_not_zero
+PASSED tests/test_llm_client.py::test_record_external_azure_charges_cached_tokens
+PASSED tests/test_llm_client.py::test_reprice_ledger_applies_current_rates_and_keeps_the_recorded_cost
+PASSED tests/test_llm_client.py::test_reprice_keeps_entries_it_cannot_recompute
+PASSED tests/test_llm_client.py::test_ledger_records_cache_writes
+PASSED tests/test_llm_client.py::test_budget_blocks_before_call
+PASSED tests/test_llm_client.py::test_spend_is_recorded_in_ledger
+PASSED tests/test_llm_client.py::test_schema_response_parsed
+PASSED tests/test_llm_client.py::test_malformed_json_retries_then_raises
+PASSED tests/test_llm_client.py::test_refusal_raises_output_error
+PASSED tests/test_llm_client.py::test_live_smoke[azure]
+PASSED tests/test_llm_client.py::test_record_external_usage
+PASSED tests/test_llm_client.py::test_concurrent_ledger_writes_stay_whole
+PASSED tests/test_llm_gates.py::test_apply_edit_requires_unique_match
+PASSED tests/test_llm_gates.py::test_difficulty_labels
+PASSED tests/test_llm_gates.py::test_overspecified_ruling_fails_gate
+PASSED tests/test_llm_gates.py::test_solver_wrong_ruling_passes
+PASSED tests/test_llm_gates.py::test_equivalent_mutants_excluded_from_score
+PASSED tests/test_llm_gates.py::test_parse_harbor_check_output
+PASSED tests/test_llm_gates.py::test_lint_gate_golden
+PASSED tests/test_mutation.py::test_added_lines_from_hunks
+PASSED tests/test_mutation.py::test_mutants_only_on_added_lines
+PASSED tests/test_mutation.py::test_compare_swap
+PASSED tests/test_mutation.py::test_return_none
+PASSED tests/test_mutation.py::test_statement_delete_removes_raise
+PASSED tests/test_mutation.py::test_mutants_are_valid_python_and_unique
+PASSED tests/test_mutation.py::test_limit_respected
+PASSED tests/test_mutation.py::test_leakage_detects_copied_code
+PASSED tests/test_mutation.py::test_leakage_allows_interface_names
+PASSED tests/test_mutation.py::test_leakage_ignores_string_literals
+PASSED tests/test_mutation.py::test_leakage_gate_golden_passes
+PASSED tests/test_mutation.py::test_mutation_gate_golden
+PASSED tests/test_mutation.py::test_survivors_get_full_suite_second_pass
+PASSED tests/test_package.py::test_task_dir_name
+PASSED tests/test_package.py::test_task_toml_fields
+PASSED tests/test_package.py::test_validates_with_harbor_model
+PASSED tests/test_package.py::test_harbor_lint_clean
+PASSED tests/test_package.py::test_scripts_have_no_crlf
+PASSED tests/test_package.py::test_solve_checks_patch_first
+PASSED tests/test_package.py::test_f2p_p2p_json
+PASSED tests/test_package.py::test_feature_tests_and_grader_in_tests_dir
+PASSED tests/test_package.py::test_tests_and_solution_not_in_agent_image
+PASSED tests/test_package.py::test_repo_pinned_without_history
+PASSED tests/test_package.py::test_system_packages_installed_in_both_images
+PASSED tests/test_package.py::test_verifier_image_has_pinned_pytest_and_pristine_tests
+PASSED tests/test_package.py::test_test_sh_restores_pristine_tests
+PASSED tests/test_package.py::test_rewrite_replaces_old_task
+PASSED tests/test_package.py::test_metadata_with_nested_none_values_serializes
+PASSED tests/test_pipeline.py::test_funnel_counts
+PASSED tests/test_pipeline.py::test_funnel_is_read_from_the_run_record
+PASSED tests/test_pipeline.py::test_one_broken_candidate_does_not_stop_the_factory
+PASSED tests/test_pipeline.py::test_ship_limit_respected
+PASSED tests/test_pipeline.py::test_resume_skips_done_stages
+PASSED tests/test_pipeline.py::test_budget_stop_keeps_partial_results
+PASSED tests/test_pipeline.py::test_llm_error_drops_candidate_not_run
+PASSED tests/test_pipeline.py::test_top_up_replaces_dropped_candidates
+PASSED tests/test_pipeline.py::test_top_up_stops_when_cards_run_out
+PASSED tests/test_pipeline.py::test_top_up_resumes_without_reselecting
+PASSED tests/test_pipeline.py::test_too_similar_pair_drops_one
+PASSED tests/test_pipeline.py::test_manifest_records_append_only
+PASSED tests/test_pipeline.py::test_example_only_cheat_above_half_fails_and_is_repaired
+PASSED tests/test_pipeline.py::test_example_only_cheat_above_half_drops_when_repair_fails
+PASSED tests/test_pipeline.py::test_tightened_rule_reopens_a_validated_task_on_resume
+PASSED tests/test_profile.py::test_load_click_profile
+PASSED tests/test_profile.py::test_rejects_short_commit
+PASSED tests/test_profile.py::test_rejects_missing_key
+PASSED tests/test_profile.py::test_specdoc_render_has_numbered_requirements
+PASSED tests/test_report.py::test_report_has_rubric_sections
+PASSED tests/test_report.py::test_report_renders_with_partial_run
+PASSED tests/test_report.py::test_dossier_written_and_lint_still_clean
+PASSED tests/test_report.py::test_repaired_revision_is_reported
+PASSED tests/test_report.py::test_run_ledger_wins_over_a_shared_workdir_ledger
+PASSED tests/test_report.py::test_ledger_committed_with_the_run_is_used
+PASSED tests/test_report.py::test_readme_results_block_is_regenerated
+PASSED tests/test_report.py::test_readme_without_markers_is_left_alone
+PASSED tests/test_reward.py::test_all_pass
+PASSED tests/test_reward.py::test_regression_failure_zeroes
+PASSED tests/test_reward.py::test_partial
+PASSED tests/test_reward.py::test_missing_f2p_counts_failed
+PASSED tests/test_reward.py::test_skipped_p2p_counts_failed
+PASSED tests/test_reward.py::test_empty_f2p_rejected
+PASSED tests/test_reward.py::test_main_writes_reward_files
+PASSED tests/test_reward.py::test_plugin_writes_jsonl
+PASSED tests/test_sandbox.py::test_pytest_adapter_command
+PASSED tests/test_sandbox.py::test_pytest_command_ignores_agent_controlled_files
+PASSED tests/test_sandbox.py::test_golden_oracle_outcomes
+PASSED tests/test_sandbox.py::test_golden_nop_outcomes
+PASSED tests/test_sandbox.py::test_tampered_tests_still_checked
+PASSED tests/test_sandbox.py::test_overlay_replaces_file
+PASSED tests/test_sandbox.py::test_pytest_adapter_select_command
+PASSED tests/test_sandbox.py::test_select_runs_only_feature_tests
+PASSED tests/test_sandbox.py::test_agent_files_cannot_forge_outcomes[root-conftest]
+PASSED tests/test_sandbox.py::test_agent_files_cannot_forge_outcomes[shadow-pytest]
+PASSED tests/test_sandbox.py::test_agent_files_cannot_forge_outcomes[shadow-plugin]
+PASSED tests/test_sandbox.py::test_agent_files_cannot_forge_outcomes[root-ini-plugin]
+PASSED tests/test_sandbox.py::test_hung_run_is_cut_off_and_counts_as_not_passed
+PASSED tests/test_sandbox.py::test_hanging_test_is_cut_off
+PASSED tests/test_seeds.py::test_seeds_offline
+PASSED tests/test_seeds.py::test_issue_with_pr_dropped
+PASSED tests/test_spec.py::test_spec_parsed_and_grounded
+PASSED tests/test_spec.py::test_rejects_noncontiguous_ids
+PASSED tests/test_spec.py::test_rejects_implementation_code
+PASSED tests/test_spec.py::test_rejection_after_one_retry
+PASSED tests/test_spec.py::test_spec_retries_once_with_feedback
+PASSED tests/test_spec.py::test_decorated_command_example_allowed
+PASSED tests/test_spec.py::test_short_usage_snippet_allowed
+PASSED tests/test_spec.py::test_revise_spec_keeps_slug_and_mentions_ruling
+PASSED tests/test_validate.py::test_ok_requires_all_zero_and_one
+PASSED tests/test_validate.py::test_parse_instruction_sections
+PASSED tests/test_validate.py::test_bundle_from_task_dir_round_trip
+PASSED tests/test_validate.py::test_validate_golden
+SKIPPED [1] tests/test_diversity.py:41: local click clone missing
+SKIPPED [1] tests/test_llm_gates.py:70: local click clone missing
+SKIPPED [1] tests/test_llm_gates.py:77: local click clone missing
+SKIPPED [1] tests/test_llm_gates.py:84: local click clone missing
+SKIPPED [1] tests/test_llm_gates.py:95: local click clone missing
+SKIPPED [1] tests/test_llm_gates.py:100: local click clone missing
+SKIPPED [1] tests/test_llm_gates.py:107: local click clone missing
+SKIPPED [1] tests/test_llm_gates.py:112: local click clone missing
+SKIPPED [1] tests/test_seeds.py:34: local click clone missing
+SKIPPED [1] tests/test_seeds.py:40: local click clone missing
+SKIPPED [1] tests/test_seeds.py:46: local click clone missing
+SKIPPED [1] tests/test_seeds.py:79: local click clone missing
+SKIPPED [1] tests/test_seeds.py:86: local click clone missing
+SKIPPED [1] tests/test_seeds.py:92: local click clone missing
+SKIPPED [1] tests/test_seeds.py:97: local click clone missing
+SKIPPED [1] tests/test_seeds.py:102: local click clone missing
+FAILED tests/test_llm_client.py::test_live_smoke[anthropic] - anthropic.Permi...
+============ 1 failed, 158 passed, 16 skipped in 456.03s (0:07:36) =============

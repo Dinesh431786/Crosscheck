@@ -34,3 +34,5 @@ deck/*.pptx
 validation/harbor/**/artifacts/
 evidence/organiser-commands/**/artifacts/
 experiments/**/artifacts/
+validation-container/
+.work-e2e/

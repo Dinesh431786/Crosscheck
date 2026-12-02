@@ -1,0 +1,6 @@
+OK   click-context-normalized-args: nop=[0.0, 0.0, 0.0] oracle=[1.0, 1.0, 1.0] mutation=ok(0.925) leakage=ok(2.0) harbor_lint=ok(None)
+OK   click-duration-param-type: nop=[0.0, 0.0, 0.0] oracle=[1.0, 1.0, 1.0] mutation=ok(1.0) leakage=ok(2.0) harbor_lint=ok(None)
+OK   click-long-option-abbreviations: nop=[0.0, 0.0, 0.0] oracle=[1.0, 1.0, 1.0] mutation=ok(0.857) leakage=ok(1.0) harbor_lint=ok(None)
+OK   click-per-param-envvar-list-splitter: nop=[0.0, 0.0, 0.0] oracle=[1.0, 1.0, 1.0] mutation=ok(0.941) leakage=ok(3.0) harbor_lint=ok(None)
+OK   click-styled-exception-messages: nop=[0.0, 0.0, 0.0] oracle=[1.0, 1.0, 1.0] mutation=ok(1.0) leakage=ok(2.0) harbor_lint=ok(None)
+5/5 tasks valid; reports in validation-container/

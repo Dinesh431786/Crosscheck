@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/ubuntu/tf-run
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collected 19 items / 17 deselected / 2 selected
+
+tests/test_llm_client.py ..                                              [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_llm_client.py::test_live_smoke[anthropic]
+PASSED tests/test_llm_client.py::test_live_smoke[azure]
+======================= 2 passed, 17 deselected in 4.88s =======================
