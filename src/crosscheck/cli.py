@@ -136,18 +136,19 @@ def solve(
     tasks_dir: Annotated[Path, typer.Argument(help="Directory of task packages.")] = Path("tasks"),
     models: Annotated[str, typer.Option(help="Comma-separated LiteLLM model strings.")] =
         "anthropic/claude-sonnet-5-5,anthropic/claude-haiku-5-5",
-    out: Annotated[Path, typer.Option(help="Where results go.")] = Path("experiments/solvers"),
-    workdir: Annotated[Path, typer.Option(help="Scratch directory (cost ledger).")] = Path(".work"),
+    out: Annotated[Path, typer.Option(help="Where results and the experiment's own cost ledger go.")] =
+        Path("experiments/solvers"),
 ) -> None:
     """Experiment: more solver agents attempt every shipped task once (instruction only); each failure is
-    judged fair or unfair. Measures difficulty; the tasks are not changed."""
+    judged fair or unfair. Measures difficulty; the tasks are not changed. Spend goes to <out>/llm-ledger.jsonl,
+    never into a factory run's ledger."""
     from crosscheck.experiments import solver_experiment
     from crosscheck.factory import track_agent_spend
     from crosscheck.gates.solvers import make_llm_judge
     from crosscheck.llm.client import make_client
     from crosscheck.stages.authoring import model_settings
 
-    llm = make_client(cache_dir=Path("cache/llm"), ledger_path=workdir / "llm-ledger.jsonl")
+    llm = make_client(cache_dir=Path("cache/llm"), ledger_path=Path(out) / "llm-ledger.jsonl")
     names = [m.strip() for m in models.split(",") if m.strip()]
     tasks = sorted(p.parent for p in Path(tasks_dir).glob("*/task.toml"))
     result = solver_experiment(

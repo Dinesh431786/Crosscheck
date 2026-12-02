@@ -22,3 +22,18 @@ def test_generate_can_use_a_separate_llm_cache(monkeypatch, tmp_path):
     monkeypatch.setattr(client_mod, "make_client", fake_make_client)
     CliRunner().invoke(app, ["generate", "--cache", str(tmp_path / "fresh"), "--run-id", "x"])
     assert seen["cache_dir"] == tmp_path / "fresh"
+
+
+def test_solve_records_spend_in_its_own_ledger(monkeypatch, tmp_path):
+    """An experiment's spend must not be added to a factory run's cost."""
+    import crosscheck.llm.client as client_mod
+
+    seen = {}
+
+    def fake_make_client(cache_dir, ledger_path, replay=False, env_file=None):
+        seen["ledger"] = ledger_path
+        raise SystemExit(0)
+
+    monkeypatch.setattr(client_mod, "make_client", fake_make_client)
+    CliRunner().invoke(app, ["solve", str(tmp_path), "--out", str(tmp_path / "exp")])
+    assert seen["ledger"] == tmp_path / "exp" / "llm-ledger.jsonl"
