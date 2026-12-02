@@ -138,7 +138,7 @@ runs/main/           stage manifest of the main run
 evidence/            golden-task Harbor runs, blind-role smoke, spec trial
 reports/             factory-report.html
 docs/                design spec, implementation plan, technical explanation, model findings
-tests/               135+ unit and integration tests (docker/harbor/llm markers)
+tests/               173 tests: 155 unit, 18 integration (docker / harbor / llm markers)
 ```
 
 ## Models and tools

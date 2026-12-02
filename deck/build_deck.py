@@ -205,7 +205,17 @@ def numbers(data: dict) -> dict:
         "per_task": total / shipped if shipped else 0.0,
         "ledger": data.get("ledger", []),
         "gate": gate,
+        "tests": _test_count(),
     }
+
+
+def _test_count() -> int:
+    """The project's real test count, collected by pytest (all markers)."""
+    import subprocess
+
+    out = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", "-m", ""], cwd=ROOT,
+                         capture_output=True, text=True).stdout.strip().splitlines()
+    return int(out[-1].split()[0].split("/")[-1]) if out else 0
 
 
 def fmt_rewards(values):
@@ -461,7 +471,7 @@ def slide_architecture(slide, n):
 def slide_tech(slide, n):
     keep_heading(text_shapes(slide)[0])
     groups = [
-        ("Orchestration", BLUE, ["Python 3.12", "uv", "Typer", "Jinja2", "PyYAML", "pytest (135+ unit tests)"]),
+        ("Orchestration", BLUE, ["Python 3.12", "uv", "Typer", "Jinja2", "PyYAML", f"pytest ({n['tests']} tests)"]),
         ("Task format & execution", INK, ["Harbor 0.25", "terminus-2 / nop / oracle", "harbor lint + check",
                                           "Docker", "pytest 9.0.2", "custom outcome plugin"]),
         ("Models", ORANGE, ["Claude Opus 5.5 (Anthropic API)", "gpt-6.2-sol (Azure OpenAI)",
