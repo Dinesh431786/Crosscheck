@@ -48,6 +48,30 @@ Anti-goal: a zod "port" that weakens a guarantee click has (tamper-proof grading
 
 Click stays as is: its packages are re-rendered and compared byte for byte, and every click test still passes.
 
+## Changes after the independent review (Fable 5.2, 2026-12-02)
+
+- **Z1 — timing tests would flake.** zod has wall-clock assertions (e.g. `v3/tests/string.test.ts` expects a
+  call to finish within 100 ms; `to-json-schema.test.ts` compares elapsed times). The trial ran unthrottled on
+  8 vCPUs; tasks run with 2 CPUs. → The baseline runs **under the task's own CPU and memory limits, 5 times**;
+  tests that are not stable there are excluded from pass-to-pass by that recorded rule (listed per task), and
+  task memory is raised for `tsc`.
+- **Z2 — restore lists are a blacklist with a hole** (`scripts/enable-compile.ts`, a setup file of the compile
+  project, was missing). → Invert it: the verifier keeps a complete pristine checkout at `/opt/pristine/app`
+  (with its own `node_modules`), copies in **only the agent's non-test source files under
+  `packages/zod/src/`**, and runs vitest there. Every config, setup file and dependency is pristine by
+  construction. Candidates whose reference patch touches anything else are dropped, and the instruction
+  states which paths are graded.
+- **Z3 — scoring of the type-check entries.** A hidden test file is reported by the runtime, compile and
+  type-check projects. → Fail-to-pass = its runtime and compile entries; type-check entries of *existing*
+  tests stay in pass-to-pass (types of existing behaviour must not break); type-check entries of the new
+  test file are not scored (exact types are not part of the specification).
+- **Z4 — agent image.** `chown -R` after install would duplicate the `node_modules` layer and corepack caches
+  pnpm for root only. → Install `pnpm@10.12.1` globally and run the install as the `agent` user.
+
+Revised scope: target **two** zod tasks in `tasks-zod/`, labelled reuse evidence (the rules ask for one
+repository; click remains the submission's task set). Hard stop Dec 5 evening; if Z1 or Z3 blocks it, ship
+the adapter, the baseline and one nop/oracle-valid task with honest wording.
+
 ## Approaches considered
 
 - **zod (chosen)**: per-test results, 41 s suite, same packaging model.
