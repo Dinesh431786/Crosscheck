@@ -51,6 +51,8 @@ def generate(
     replay: Annotated[bool, typer.Option(help="Serve every LLM call from the recorded cache; no live calls.")] = False,
     workdir: Annotated[Path, typer.Option(help="Scratch directory.")] = Path(".work"),
     ship_dir: Annotated[Path, typer.Option(help="Where shipped task packages go.")] = Path("tasks"),
+    cache: Annotated[Path, typer.Option(help="Recorded LLM responses; an empty directory makes every call live.")]
+        = Path("cache/llm"),
 ) -> None:
     """Run the factory end to end: seeds -> specs -> blind roles -> consensus -> gates -> Harbor -> ship."""
     from crosscheck.factory import LiveFactory, load_models
@@ -60,7 +62,7 @@ def generate(
 
     repo_profile = load_profile(profile)
     run_dir = Path("runs") / run_id
-    llm = make_client(cache_dir=Path("cache/llm"), ledger_path=workdir / "llm-ledger.jsonl", replay=replay)
+    llm = make_client(cache_dir=cache, ledger_path=workdir / "llm-ledger.jsonl", replay=replay)
     factory = LiveFactory(
         repo_profile, workdir, run_dir, llm, models=load_models(models), seeds_path=seeds, ship_dir=ship_dir,
         repo_slug=repo_profile.url.removeprefix("https://github.com/"), llm_seeds=llm_seeds,
