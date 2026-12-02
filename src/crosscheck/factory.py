@@ -36,6 +36,15 @@ def ledger_identity(agent_model: str) -> tuple[str, str]:
     return ("anthropic", name) if prefix == "anthropic" else ("azure", name)
 
 
+def track_agent_spend(llm, role: str, model: str, trial_dirs) -> None:
+    """Record what Harbor agent trials spent (as reported in each trial's result.json) in the cost ledger."""
+    provider, priced = ledger_identity(model)
+    for trial in trial_dirs:
+        usage = parse_agent_usage(Path(trial))
+        llm.record_external(role=role, provider=provider, model=priced, input_tokens=usage["input_tokens"],
+                            output_tokens=usage["output_tokens"], cache_tokens=usage["cache_tokens"])
+
+
 class LiveFactory:
     def __init__(self, profile: RepoProfile, workdir: Path, run_dir: Path, llm, *, models: dict,
                  seeds_path: Path, ship_dir: Path, repo_slug: str, llm_seeds: int = 6):
@@ -72,11 +81,7 @@ class LiveFactory:
         return {"repo": self.repo_slug, "tag": self.profile.tag}
 
     def _track(self, role: str, model: str, trial_dirs) -> None:
-        provider, priced = ledger_identity(model)
-        for trial in trial_dirs:
-            usage = parse_agent_usage(trial)
-            self.llm.record_external(role=role, provider=provider, model=priced, input_tokens=usage["input_tokens"],
-                                     output_tokens=usage["output_tokens"], cache_tokens=usage["cache_tokens"])
+        track_agent_spend(self.llm, role, model, trial_dirs)
 
     # ---- stages -----------------------------------------------------------------------------
     def set_p2p(self, p2p: list[str]) -> None:

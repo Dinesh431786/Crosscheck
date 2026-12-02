@@ -130,6 +130,35 @@ def report(
 
 
 @app.command()
+def solve(
+    tasks_dir: Annotated[Path, typer.Argument(help="Directory of task packages.")] = Path("tasks"),
+    models: Annotated[str, typer.Option(help="Comma-separated LiteLLM model strings.")] =
+        "anthropic/claude-sonnet-5-5,anthropic/claude-haiku-5-5",
+    out: Annotated[Path, typer.Option(help="Where results go.")] = Path("experiments/solvers"),
+    workdir: Annotated[Path, typer.Option(help="Scratch directory (cost ledger).")] = Path(".work"),
+) -> None:
+    """Experiment: more solver agents attempt every shipped task once (instruction only); each failure is
+    judged fair or unfair. Measures difficulty; the tasks are not changed."""
+    from crosscheck.experiments import solver_experiment
+    from crosscheck.factory import track_agent_spend
+    from crosscheck.gates.solvers import make_llm_judge
+    from crosscheck.llm.client import make_client
+    from crosscheck.stages.authoring import model_settings
+
+    llm = make_client(cache_dir=Path("cache/llm"), ledger_path=workdir / "llm-ledger.jsonl")
+    names = [m.strip() for m in models.split(",") if m.strip()]
+    tasks = sorted(p.parent for p in Path(tasks_dir).glob("*/task.toml"))
+    result = solver_experiment(
+        tasks, names, out, judge_factory=lambda bundle: make_llm_judge(llm, bundle), settings_fn=model_settings,
+        on_trials=lambda model, trials: track_agent_spend(llm, "agent:experiment_solver", model, trials))
+    for model in names:
+        mean = result["mean_reward"][model]
+        typer.echo(f"{model}: solved {result['solve_rate'][model]:.0%} of {len(tasks)} tasks, mean reward "
+                   f"{'n/a' if mean is None else f'{mean:.2f}'}")
+    typer.echo(f"results: {out}/solver-experiment.json")
+
+
+@app.command()
 def reprice(
     ledger: Annotated[Path, typer.Argument(help="Cost ledger (JSON lines).")] = Path(".work/llm-ledger.jsonl"),
 ) -> None:
