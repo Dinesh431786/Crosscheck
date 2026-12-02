@@ -30,3 +30,7 @@ deck/template/
 deck/.unpacked/
 deck/render/
 deck/*.pptx
+# Harbor trial copies of the whole repository (/app); not evidence
+validation/harbor/**/artifacts/
+evidence/organiser-commands/**/artifacts/
+experiments/**/artifacts/
