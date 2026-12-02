@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks-e2e/click-context-to-normalized-args"
+    },
+    "trial_name": "click-context-to-normalized-args__drLxc33",
+    "trials_dir": "evidence/e2e-organiser-commands/click-context-to-normalized-args/nop/2026-12-02__17-42-43",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "646ecff3-59ad-4f70-a119-c02cf1f4485f"
+}

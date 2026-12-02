@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-02__17-42-43",
+    "jobs_dir": "evidence/e2e-organiser-commands/click-context-to-normalized-args/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks-e2e/click-context-to-normalized-args"
+        }
+    ]
+}

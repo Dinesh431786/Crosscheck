@@ -1,0 +1,116 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..23f1e71 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -938,6 +938,111 @@ class Context:
+         """
+         self._parameter_source[name] = source
+ 
++    def to_args(self, include_defaults: bool = False) -> list[str]:
++        """Serialize this context's parameter values back into a normalized
++        list of command line arguments that re-parses to the same values.
++
++        Options are emitted first in declaration order using their primary
++        (long) name, followed by arguments. Values whose source is
++        :attr:`ParameterSource.DEFAULT` are omitted unless
++        ``include_defaults`` is set. Subcommands are never included.
++
++        :param include_defaults: Also emit values that came from defaults.
++        """
++        import os as _os
++
++        def to_str(value: t.Any) -> str:
++            if isinstance(value, enum.Enum):
++                return str(value.name)
++            if isinstance(value, bool):
++                return "true" if value else "false"
++            if isinstance(value, _os.PathLike):
++                return str(_os.fspath(value))
++            if isinstance(value, bytes):
++                return value.decode("utf-8", errors="replace")
++            return str(value)
++
++        def prefix_len(opt: str) -> int:
++            first = opt[:1]
++            if not first or first.isalnum():
++                return 0
++            return 2 if opt[1:2] == first else 1
++
++        def primary(names: t.Sequence[str]) -> str | None:
++            for n in names:
++                if prefix_len(n) == 2:
++                    return n
++            return names[0] if names else None
++
++        def is_seq(value: t.Any) -> bool:
++            return isinstance(value, (tuple, list))
++
++        option_tokens: list[str] = []
++        argument_tokens: list[str] = []
++        help_option = self.command.get_help_option(self)
++
++        for param in self.command.params:
++            if help_option is not None and param is help_option:
++                continue
++            name = param.name
++            if name is None or name not in self.params:
++                continue
++            if not include_defaults and (
++                self.get_parameter_source(name) is ParameterSource.DEFAULT
++            ):
++                continue
++            value = self.params[name]
++            if value is None or value is UNSET or value == ():
++                continue
++
++            if isinstance(param, Option):
++                opt_name = primary(param.opts)
++                if opt_name is None:
++                    continue
++                items = list(value) if param.multiple and is_seq(value) else [value]
++                for item in items:
++                    if item is None or item is UNSET:
++                        continue
++                    if param.count:
++                        try:
++                            n = int(item)
++                        except (TypeError, ValueError):
++                            continue
++                        option_tokens.extend([opt_name] * max(n, 0))
++                    elif param.is_flag:
++                        if param.is_bool_flag and param.secondary_opts:
++                            if item is True:
++                                option_tokens.append(opt_name)
++                            elif item is False:
++                                sec = primary(param.secondary_opts)
++                                if sec is not None:
++                                    option_tokens.append(sec)
++                        elif param.is_bool_flag and param.flag_value is UNSET:
++                            if item is True:
++                                option_tokens.append(opt_name)
++                        elif item == param.flag_activation_value:
++                            option_tokens.append(opt_name)
++                    elif param.nargs != 1 or (
++                        param.type.is_composite and is_seq(item)
++                    ):
++                        option_tokens.append(opt_name)
++                        if is_seq(item):
++                            option_tokens.extend(to_str(v) for v in item)
++                        else:
++                            option_tokens.append(to_str(item))
++                    else:
++                        option_tokens.extend([opt_name, to_str(item)])
++            else:
++                if is_seq(value) and (param.nargs != 1 or param.type.is_composite):
++                    argument_tokens.extend(to_str(v) for v in value)
++                else:
++                    argument_tokens.append(to_str(value))
++
++        if any(tok.startswith("-") and tok != "-" for tok in argument_tokens):
++            argument_tokens.insert(0, "--")
++
++        return option_tokens + argument_tokens
++
+     def get_parameter_source(self, name: str) -> ParameterSource | None:
+         """Get the source of a parameter. This indicates the location
+         from which the value of the parameter was obtained.

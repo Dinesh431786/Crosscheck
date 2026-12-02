@@ -88,6 +88,12 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:$PWD" -w "
 ```
 
 Every stage result is persisted in `runs/<id>/state.json`, so an interrupted run resumes where it stopped.
+
+**Reproduced from scratch.** A second run with an empty LLM cache (`runs/e2e/`: 60 live model calls, $2.75)
+went seed → spec → blind authors → consensus → attacks → Harbor → solver panel and shipped a valid task
+(`tasks-e2e/`; the organisers' commands give nop 0.0 and oracle 1.0, `evidence/e2e-organiser-commands/`).
+The full test suite, the live API tests and the factory container were also run on the final code
+(`evidence/test-runs/`).
 Every direct LLM call is recorded in `cache/llm/` and every run's costs in a ledger with a hard stop of
 $300 per provider.
 

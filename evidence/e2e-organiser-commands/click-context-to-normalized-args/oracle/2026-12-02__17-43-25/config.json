@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/e2e-organiser-commands/click-context-to-normalized-args/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks-e2e/click-context-to-normalized-args"
+        }
+    ]
+}
