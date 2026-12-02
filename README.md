@@ -137,7 +137,7 @@ tasks/               shipped Harbor task packages (+ dossier/ evidence per task)
 runs/main/           stage manifest of the main run
 evidence/            golden-task Harbor runs, blind-role smoke, spec trial
 reports/             factory-report.html
-docs/                design spec, implementation plan, technical explanation
+docs/                design spec, implementation plan, technical explanation, model findings
 tests/               135+ unit and integration tests (docker/harbor/llm markers)
 ```
 
@@ -150,7 +150,8 @@ tests/               135+ unit and integration tests (docker/harbor/llm markers)
 - Harbor 0.25, Docker, pytest 9.0.2, LiteLLM (inside Harbor).
 - Development assistant: **Claude Code** (used to build the factory; not called by the pipeline).
 
-See [`docs/technical.md`](docs/technical.md) for design decisions, assumptions and limitations.
+See [`docs/technical.md`](docs/technical.md) for design decisions, assumptions and limitations, and
+[`docs/findings.md`](docs/findings.md) for what the run showed about each model's strengths and weaknesses.
 
 ## License
 
