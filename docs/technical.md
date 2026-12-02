@@ -104,10 +104,11 @@ factory fixed with tests, and the run resumed from its manifest):
 A self-review after the run found five more problems, each fixed with a test that failed first:
 
 - **Reward hacking (critical).** The grader ran `python -m pytest` from `/app`, which puts `/app` first on
-  `sys.path` and lets pytest read a root `conftest.py` or `pytest.ini`. An agent could shadow pytest or the
-  outcome plugin, or rewrite failing reports, and collect 1.0. Four attack tests (root conftest, shadow
-  `pytest.py`, shadow plugin, `pytest.ini` loading a planted plugin) forged results on the old grader and fail
-  to on the new one.
+  `sys.path` and lets pytest read a root `conftest.py` or `pytest.ini`. An agent could run its own code inside
+  the grader: a root `conftest.py` that turns every failure into a pass yields 1.0 directly, and a shadow
+  `pytest.py`, a shadow outcome plugin or a `pytest.ini` loading a planted plugin can write any result. All
+  four forged the feature-test outcomes on the old grader and are blocked by the new one
+  (`evidence/attacks/`).
 - **One broken candidate stopped the run**, and a resume crashed again on the same candidate. Unexpected
   errors now drop that candidate with the error as the reason.
 - **A hanging test** (an infinite-loop mutant, say) stalled the run for 30 minutes and left its container

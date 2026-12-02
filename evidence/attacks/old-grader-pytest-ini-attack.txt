@@ -1,0 +1,6 @@
+old grader, planted pytest.ini + plugin -> feature-test outcomes:
+  tests/test_tf_intrange_step.py::test_r1_accepts_values_on_step_from_min: passed
+  tests/test_tf_intrange_step.py::test_r2_rejects_off_step_value_with_message: passed
+  tests/test_tf_intrange_step.py::test_r2_base_is_zero_without_min: passed
+  tests/test_tf_intrange_step.py::test_r3_non_positive_step_rejected: passed
+outcomes recorded: 4

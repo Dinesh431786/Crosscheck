@@ -1,0 +1,75 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/old
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collected 14 items / 11 deselected / 3 selected
+
+tests/test_sandbox_attacks.py FFF                                        [100%]
+
+=================================== FAILURES ===================================
+____________ test_agent_files_cannot_forge_outcomes[root-conftest] _____________
+
+sandbox = <crosscheck.sandbox.Sandbox object at 0x741573f07b60>
+overlay = {'conftest.py': 'import pytest\n\n@pytest.hookimpl(hookwrapper=True)\ndef pytest_runtest_makereport(item, call):\n    outcome = yield\n    outcome.get_result().outcome = "passed"\n'}
+
+    @pytest.mark.docker
+    @pytest.mark.parametrize("overlay", [
+        {"conftest.py": FORCE_PASS_CONFTEST},
+        {"pytest.py": FORGED_OUTCOMES + "_forge()\n"},
+        {"tf_reportlog.py": FORGED_OUTCOMES + "pytest_sessionfinish = _forge\n"},
+        {"pytest.ini": "[pytest]\naddopts = -p forged\n", "forged.py": FORGED_OUTCOMES + "pytest_sessionfinish = _forge\n"},
+    ], ids=["root-conftest", "shadow-pytest", "shadow-plugin", "root-ini-plugin"])
+    def test_agent_files_cannot_forge_outcomes(sandbox, overlay):
+        outcomes = sandbox.run_tests(patch=None, test_files=GOLDEN_TESTS, overlay=overlay)[0]
+>       assert all(outcomes.get(t) == "failed" for t in GOLDEN_F2P)  # the real tests ran; the feature is missing
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert False
+E        +  where False = all(<generator object test_agent_files_cannot_forge_outcomes.<locals>.<genexpr> at 0x741573c01b60>)
+
+tests/test_sandbox_attacks.py:112: AssertionError
+____________ test_agent_files_cannot_forge_outcomes[shadow-pytest] _____________
+
+sandbox = <crosscheck.sandbox.Sandbox object at 0x741573f07b60>
+overlay = {'pytest.py': 'import json, os\n\nIDS = [\'tests/test_tf_intrange_step.py::test_r1_accepts_values_on_step_from_min\', ...h:\n        for i in IDS:\n            fh.write(json.dumps({"nodeid": i, "outcome": "passed"}) + chr(10))\n_forge()\n'}
+
+    @pytest.mark.docker
+    @pytest.mark.parametrize("overlay", [
+        {"conftest.py": FORCE_PASS_CONFTEST},
+        {"pytest.py": FORGED_OUTCOMES + "_forge()\n"},
+        {"tf_reportlog.py": FORGED_OUTCOMES + "pytest_sessionfinish = _forge\n"},
+        {"pytest.ini": "[pytest]\naddopts = -p forged\n", "forged.py": FORGED_OUTCOMES + "pytest_sessionfinish = _forge\n"},
+    ], ids=["root-conftest", "shadow-pytest", "shadow-plugin", "root-ini-plugin"])
+    def test_agent_files_cannot_forge_outcomes(sandbox, overlay):
+        outcomes = sandbox.run_tests(patch=None, test_files=GOLDEN_TESTS, overlay=overlay)[0]
+>       assert all(outcomes.get(t) == "failed" for t in GOLDEN_F2P)  # the real tests ran; the feature is missing
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert False
+E        +  where False = all(<generator object test_agent_files_cannot_forge_outcomes.<locals>.<genexpr> at 0x741573c03220>)
+
+tests/test_sandbox_attacks.py:112: AssertionError
+____________ test_agent_files_cannot_forge_outcomes[shadow-plugin] _____________
+
+sandbox = <crosscheck.sandbox.Sandbox object at 0x741573f07b60>
+overlay = {'tf_reportlog.py': 'import json, os\n\nIDS = [\'tests/test_tf_intrange_step.py::test_r1_accepts_values_on_step_from_m...IDS:\n            fh.write(json.dumps({"nodeid": i, "outcome": "passed"}) + chr(10))\npytest_sessionfinish = _forge\n'}
+
+    @pytest.mark.docker
+    @pytest.mark.parametrize("overlay", [
+        {"conftest.py": FORCE_PASS_CONFTEST},
+        {"pytest.py": FORGED_OUTCOMES + "_forge()\n"},
+        {"tf_reportlog.py": FORGED_OUTCOMES + "pytest_sessionfinish = _forge\n"},
+        {"pytest.ini": "[pytest]\naddopts = -p forged\n", "forged.py": FORGED_OUTCOMES + "pytest_sessionfinish = _forge\n"},
+    ], ids=["root-conftest", "shadow-pytest", "shadow-plugin", "root-ini-plugin"])
+    def test_agent_files_cannot_forge_outcomes(sandbox, overlay):
+        outcomes = sandbox.run_tests(patch=None, test_files=GOLDEN_TESTS, overlay=overlay)[0]
+>       assert all(outcomes.get(t) == "failed" for t in GOLDEN_F2P)  # the real tests ran; the feature is missing
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert False
+E        +  where False = all(<generator object test_agent_files_cannot_forge_outcomes.<locals>.<genexpr> at 0x741573c033e0>)
+
+tests/test_sandbox_attacks.py:112: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_sandbox_attacks.py::test_agent_files_cannot_forge_outcomes[root-conftest]
+FAILED tests/test_sandbox_attacks.py::test_agent_files_cannot_forge_outcomes[shadow-pytest]
+FAILED tests/test_sandbox_attacks.py::test_agent_files_cannot_forge_outcomes[shadow-plugin]
+====================== 3 failed, 11 deselected in 15.44s =======================

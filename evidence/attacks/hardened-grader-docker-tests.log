@@ -1,0 +1,16 @@
+............                                                             [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_baseline.py::test_click_baseline_all_pass
+PASSED tests/test_mutation.py::test_mutation_gate_golden
+PASSED tests/test_sandbox.py::test_golden_oracle_outcomes
+PASSED tests/test_sandbox.py::test_golden_nop_outcomes
+PASSED tests/test_sandbox.py::test_tampered_tests_still_checked
+PASSED tests/test_sandbox.py::test_overlay_replaces_file
+PASSED tests/test_sandbox.py::test_select_runs_only_feature_tests
+PASSED tests/test_sandbox.py::test_agent_files_cannot_forge_outcomes[root-conftest]
+PASSED tests/test_sandbox.py::test_agent_files_cannot_forge_outcomes[shadow-pytest]
+PASSED tests/test_sandbox.py::test_agent_files_cannot_forge_outcomes[shadow-plugin]
+PASSED tests/test_sandbox.py::test_agent_files_cannot_forge_outcomes[root-ini-plugin]
+PASSED tests/test_sandbox.py::test_hanging_test_is_cut_off
+12 passed, 153 deselected in 176.51s (0:02:56)
