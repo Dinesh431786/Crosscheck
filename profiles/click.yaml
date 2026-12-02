@@ -17,7 +17,13 @@ env:
   COLUMNS: "80"
   TERM: dumb
   PYTHONHASHSEED: "0"
+# verifier-only, pinned exactly (pip freeze of the validated image): a new release of any of these
+# must not change grading (click's config turns warnings into errors)
 test_deps:
   - pytest==9.0.2
+  - pluggy==1.7.0
+  - iniconfig==2.3.1
+  - packaging==26.4
+  - Pygments==2.21.0
 system_packages:
   - less

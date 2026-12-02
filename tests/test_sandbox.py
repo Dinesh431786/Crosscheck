@@ -15,7 +15,8 @@ def test_pytest_adapter_command():
 
 def test_pytest_command_ignores_agent_controlled_files():
     cmd = get_adapter("pytest").test_command("tests", "pyproject.toml")
-    assert cmd.startswith("python -P -m pytest")  # /app is not importable: no shadow pytest or plugin
+    assert cmd.startswith("PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -P -m pytest")  # no entry-point plugins
+    assert "python -P -m pytest" in cmd  # /app is not importable: no shadow pytest or plugin
     assert '--confcutdir="/app/tests"' in cmd  # no conftest.py above the restored tests
     assert '-c "/opt/pristine/pyproject.toml" --rootdir=/app' in cmd  # the repository's own config, pristine
 
@@ -66,7 +67,8 @@ def test_overlay_replaces_file(sandbox):
 def test_pytest_adapter_select_command():
     cmd = get_adapter("pytest").select_command(["tests/test_a.py", "tests/test_b.py"], "tests", "pyproject.toml")
     assert '"/app/tests/test_a.py" "/app/tests/test_b.py"' in cmd and "-p tf_reportlog" in cmd
-    assert cmd.startswith("python -P -m pytest") and '--confcutdir="/app/tests"' in cmd
+    assert cmd.startswith("PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -P -m pytest")
+    assert '--confcutdir="/app/tests"' in cmd
 
 
 @pytest.mark.docker
@@ -106,7 +108,13 @@ def _forge(*args, **kwargs):
     {"pytest.py": FORGED_OUTCOMES + "_forge()\n"},
     {"tf_reportlog.py": FORGED_OUTCOMES + "pytest_sessionfinish = _forge\n"},
     {"pytest.ini": "[pytest]\naddopts = -p forged\n", "forged.py": FORGED_OUTCOMES + "pytest_sessionfinish = _forge\n"},
-], ids=["root-conftest", "shadow-pytest", "shadow-plugin", "root-ini-plugin"])
+    # /app/src is on sys.path through the editable install's .pth, so these two are reachable without cwd:
+    {"src/sitecustomize.py": FORGED_OUTCOMES + "import atexit\natexit.register(_forge)\n"},
+    {"src/forged_plugin.py": FORGED_OUTCOMES + "import atexit\natexit.register(_forge)\n",
+     "src/forged_plugin-1.0.dist-info/METADATA": "Metadata-Version: 2.1\nName: forged-plugin\nVersion: 1.0\n",
+     "src/forged_plugin-1.0.dist-info/entry_points.txt": "[pytest11]\nforged = forged_plugin\n"},
+], ids=["root-conftest", "shadow-pytest", "shadow-plugin", "root-ini-plugin", "src-sitecustomize",
+        "src-entry-point-plugin"])
 def test_agent_files_cannot_forge_outcomes(sandbox, overlay):
     outcomes = sandbox.run_tests(patch=None, test_files=GOLDEN_TESTS, overlay=overlay)[0]
     assert all(outcomes.get(t) == "failed" for t in GOLDEN_F2P)  # the real tests ran; the feature is missing

@@ -103,10 +103,12 @@ def test_tests_and_solution_not_in_agent_image(task_dir):
     assert "pytest" not in dockerfile
 
 
-def test_repo_pinned_without_history(task_dir, profile):
+def test_repo_starts_at_the_real_base_commit(task_dir, profile):
+    """HEAD is the real upstream commit (shallow: no history after or before it), checked at build time."""
     dockerfile = (task_dir / "environment" / "Dockerfile").read_text(encoding="utf-8")
-    assert profile.commit in dockerfile
-    assert "rm -rf .git" in dockerfile
+    assert f"git fetch -q --depth 1 {profile.url} {profile.commit}" in dockerfile
+    assert f'test "$(git rev-parse HEAD)" = "{profile.commit}"' in dockerfile
+    assert "rm -rf .git" not in dockerfile
     assert dockerfile.startswith(f"FROM {profile.base_image}")
 
 
@@ -120,11 +122,14 @@ def test_verifier_image_has_pinned_pytest_and_pristine_tests(task_dir):
     assert "pytest==9.0.2" in dockerfile
     assert "/opt/pristine" in dockerfile
     assert "cp /app/pyproject.toml /opt/pristine/pyproject.toml" in dockerfile  # pinned pytest config
+    # empty site hooks shadow any sitecustomize/usercustomize planted on sys.path (e.g. via /app/src)
+    assert "sitecustomize.py" in dockerfile and "usercustomize.py" in dockerfile
 
 
 def test_test_sh_restores_pristine_tests(task_dir):
     test_sh = (task_dir / "tests" / "test.sh").read_text(encoding="utf-8")
     assert test_sh.index("/opt/pristine/tests") < test_sh.index("python -P -m pytest")
+    assert "python -I -S /tests/compute_reward.py" in test_sh  # the reward script loads no site hooks
     assert "/logs/verifier" in test_sh
 
 

@@ -9,15 +9,12 @@ RUN apt-get update \
 
 WORKDIR /app
 
-# {{ url }} at {{ tag }} ({{ commit }}), re-committed as a single "base" commit:
-# the agent cannot see any upstream history or later commits.
+# {{ url }} at {{ tag }}: HEAD is the real upstream commit {{ commit }}, fetched shallow (depth 1), so the
+# agent sees no earlier or later history and no remote.
 RUN git init -q . \
  && git fetch -q --depth 1 {{ url }} {{ commit }} \
- && git checkout -q FETCH_HEAD \
- && rm -rf .git \
- && git init -q -b main \
- && git add -A \
- && git commit -q -m "base: {{ tag }} ({{ commit }})" \
- && git tag base
+ && git checkout -q -b main FETCH_HEAD \
+ && git tag base \
+ && test "$(git rev-parse HEAD)" = "{{ commit }}"
 
 RUN {{ install_cmds | join(" && ") }}

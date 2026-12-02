@@ -43,6 +43,7 @@ def image_context(profile: RepoProfile, task_name: str, score: bool = True) -> d
         "task_name": task_name,
         "test_command": adapter.test_command(profile.test_dir, profile.test_config),
         "outcomes_path": adapter.outcomes_path(),
+        "verifier_setup": adapter.verifier_setup(),
         "score": score,
     }
 

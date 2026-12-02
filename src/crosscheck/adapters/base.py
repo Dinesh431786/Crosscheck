@@ -24,3 +24,7 @@ class Adapter(Protocol):
     def outcomes_path(self) -> str:
         """Where the test run writes its JSON-lines outcomes inside the verifier container."""
         ...
+
+    def verifier_setup(self) -> list[str]:
+        """Extra Dockerfile lines for the verifier image (runner-specific hardening)."""
+        ...

@@ -20,6 +20,6 @@ export PYTHONPATH=/tests TF_REPORT={{ outcomes_path }}{% for key, value in env.i
 {{ test_command }} > /logs/verifier/pytest.log 2>&1
 echo "test run exit code: $?"
 {% if score %}
-python /tests/compute_reward.py \
+python -I -S /tests/compute_reward.py \
   {{ outcomes_path }} /tests/fail_to_pass.json /tests/pass_to_pass.json /logs/verifier
 {% endif %}

@@ -17,6 +17,10 @@ def test_load_click_profile():
     assert profile.env["COLUMNS"] == "80"
     assert profile.adapter == "pytest"
     assert profile.test_config == "pyproject.toml"
+    # every verifier dependency is pinned exactly (a new upstream warning must not break grading)
+    assert profile.test_deps and all("==" in dep for dep in profile.test_deps)
+    assert {dep.split("==")[0].lower() for dep in profile.test_deps} >= {"pytest", "pluggy", "iniconfig",
+                                                                          "packaging", "pygments"}
 
 
 def test_rejects_short_commit(tmp_path):

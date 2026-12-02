@@ -3,6 +3,9 @@ FROM {{ base_image }}
 {% include "_repo_setup.j2" %}
 # Verifier-only test dependencies (pinned; never present in the agent image).
 RUN pip install {{ test_deps | join(" ") }}
+{%- for line in verifier_setup %}
+{{ line }}
+{%- endfor %}
 
 # Pristine copy of the repository's own regression tests (restored before every run, so an agent
 # cannot delete, skip or weaken them) and of its test-runner config (the only config the run reads).

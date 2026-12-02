@@ -20,8 +20,16 @@ PRISTINE = "/opt/pristine"
 
 def _pytest(targets: str, test_dir: str, config: str | None) -> str:
     pinned = f' -c "{PRISTINE}/{config}" --rootdir=/app' if config else ""
-    return (f'python -P -m pytest -p tf_reportlog -p no:cacheprovider -q{pinned} '
+    # PYTEST_DISABLE_PLUGIN_AUTOLOAD: a *.dist-info with a pytest11 entry point planted anywhere on sys.path
+    # (e.g. /app/src, which the editable install adds) is not loaded; our own plugin is loaded with -p
+    return (f'PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -P -m pytest -p tf_reportlog -p no:cacheprovider -q{pinned} '
             f'--confcutdir="/app/{test_dir}" {targets}')
+
+
+# Empty site hooks in the verifier's site-packages. site-packages comes before /app/src on sys.path, so these
+# shadow a sitecustomize.py / usercustomize.py an agent plants in the repository.
+_SHADOW_SITE_HOOKS = ('RUN python -c "import pathlib, site; d = pathlib.Path(site.getsitepackages()[0]); '
+                      "[(d / n).write_text('') for n in ('sitecustomize.py', 'usercustomize.py')]\"")
 
 
 class PytestAdapter:
@@ -41,3 +49,6 @@ class PytestAdapter:
 
     def outcomes_path(self) -> str:
         return "/logs/verifier/outcomes.jsonl"
+
+    def verifier_setup(self) -> list[str]:
+        return [_SHADOW_SITE_HOOKS]
