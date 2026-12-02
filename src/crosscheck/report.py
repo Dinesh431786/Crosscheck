@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -154,6 +155,12 @@ def _gate(task: dict, name: str) -> dict:
     return next((g for g in task["gates"] if g["gate"] == name), {})
 
 
+def _source(seed: str) -> str:
+    """A real issue as a link, or a model-proposed idea."""
+    match = re.search(r"github\.com/[^/]+/[^/]+/issues/(\d+)", seed or "")
+    return f"[issue #{match.group(1)}]({seed})" if match else "model idea"
+
+
 def _solvers(rewards: dict) -> str:
     if not rewards:
         return "n/a"
@@ -167,24 +174,33 @@ def results_markdown(data: dict) -> str:
     tasks = data["tasks"]
     steps = " \u2192 ".join(f"{funnel[k]} {label}" for k, label in FUNNEL_ORDER if k in funnel)
     lines = [
-        f"**Main run** (`runs/main`, status `{data.get('status')}`): {steps}.",
+        f"**Main run** (`runs/main`, status `{data.get('status')}`): {steps}. Funnel stages are counted from the "
+        "run record under the current gate rules.",
         f"API cost ${total:.2f} (Anthropic ${cost.get('anthropic', 0):.2f}, Azure ${cost.get('azure', 0):.2f})"
         + (f", ${total / len(tasks):.2f} per shipped task including dropped candidates." if tasks else "."),
         "",
-        "| Task | Category | Feature tests | Mutant kill | Wrong variants caught | nop \u00d73 | oracle \u00d73 "
-        "| Solvers | Difficulty |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| Task | Source | Category | Feature tests | Mutant kill | Wrong variants caught | nop \u00d73 "
+        "| oracle \u00d73 | Solvers | Difficulty |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for t in tasks:
         sem = _gate(t, "semantic_mutants").get("details", {})
         harbor = t.get("harbor", {})
         lines.append(
-            f"| [`{t['task_name']}`](tasks/{t['task_name']}) | {t['category'].replace('_', ' ')} | {t['f2p']} "
+            f"| [`{t['task_name']}`](tasks/{t['task_name']}) | {_source(t.get('seed', ''))} "
+            f"| {t['category'].replace('_', ' ')} | {t['f2p']} "
             f"| {(_gate(t, 'mutation').get('score') or 0) * 100:.0f}% "
             f"| {sem.get('killed', 0)}/{sem.get('valid', 0)} "
             f"| {' '.join(f'{r:.1f}' for r in harbor.get('nop', [])) or 'n/a'} "
             f"| {' '.join(f'{r:.1f}' for r in harbor.get('oracle', [])) or 'n/a'} "
             f"| {_solvers(t.get('solver_rewards', {}))} | {t.get('difficulty', 'unknown')} |")
+    variation = (data.get("diversity") or {}).get("summary") or {}
+    if variation.get("pairs"):
+        overlap = ("no two tasks change a common function" if variation.get("mean_function_distance") == 1.0 else
+                   f"mean changed-function distance {variation['mean_function_distance']:.2f}")
+        lines += ["", f"Variation, measured on the reference patches over {variation['pairs']} task pairs: {overlap}; "
+                      f"mean specification distance {variation['mean_spec_distance']:.2f}; "
+                      f"{variation['same_category_pairs']} pairs share a category."]
     dropped = data.get("dropped", [])
     screened = [cid for cid, reason in dropped if reason.startswith("novelty")]
     later = [(cid, reason) for cid, reason in dropped if not reason.startswith("novelty")]

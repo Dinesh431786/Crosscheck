@@ -56,6 +56,7 @@ project.
 | Reference implementer, solver A | Claude Opus 5.5 | Harbor `terminus-2` → LiteLLM → Anthropic API |
 | Blind test author, solver B | GPT `gpt-6.2-sol` | Harbor `terminus-2` → LiteLLM → Azure OpenAI v1 |
 | Semantic mutants, example-only cheater | GPT `gpt-6.2-sol` | Azure OpenAI Responses API |
+| Extra solver in the difficulty experiment | Claude Haiku 5.5 | Harbor `terminus-2` → LiteLLM → Anthropic API |
 
 Claude Code was used as the development assistant that built the factory; it is not called by the pipeline.
 Using two model families for the implementer and the test author is deliberate: shared blind spots between
@@ -81,7 +82,8 @@ See the README table. All numbers per task are in `tasks/<task>/dossier/` and in
 ## 8. Failure cases and manual fixes
 
 Every dropped candidate and its reason is in `runs/main/summary.json` and in the report's funnel; when a
-repair gives up, the reason is in `runs/main/notes.jsonl`. Manual edits to generated tasks are forbidden by
+repair gives up, the reason is appended to `runs/<id>/notes.jsonl` (no repair gave up in the final pass, so
+the main run has none). Manual edits to generated tasks are forbidden by
 design; any that became necessary are listed in `manual_fixes.jsonl` (none at the time of writing).
 
 Failures found during the main run, and what changed in the factory as a result (the run was stopped, the
@@ -109,7 +111,16 @@ A self-review after the run found five more problems, each fixed with a test tha
   the grader: a root `conftest.py` that turns every failure into a pass yields 1.0 directly, and a shadow
   `pytest.py`, a shadow outcome plugin or a `pytest.ini` loading a planted plugin can write any result. All
   four forged the feature-test outcomes on the old grader and are blocked by the new one
-  (`evidence/attacks/`).
+  (`evidence/attacks/`). An independent review then found two more doors through `/app/src`, which the
+  editable install puts on `sys.path`: a planted `sitecustomize.py` and a planted plugin package (a
+  `*.dist-info` with a `pytest11` entry point). Both forged outcomes; both are now blocked (empty site hooks
+  in the verifier's site-packages, plugin autoload off, reward script run with `python -I -S`). The agent's
+  own code under test still runs inside the grader, as in any unit-test grading; that limit is stated, not
+  hidden.
+- **Floating verifier dependencies and a re-created base commit.** The verifier pinned only pytest, and
+  click's config turns warnings into errors, so a new release of a pytest dependency could have failed
+  every regression test. All five are now pinned exactly. The task images also re-created the repository
+  as a new single commit; `HEAD` is now the real upstream commit (shallow fetch, checked at build time).
 - **One broken candidate stopped the run**, and a resume crashed again on the same candidate. Unexpected
   errors now drop that candidate with the error as the reason.
 - **A hanging test** (an infinite-loop mutant, say) stalled the run for 30 minutes and left its container

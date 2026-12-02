@@ -68,7 +68,9 @@ LLM proposals ─────┘   (+ symbol checks on       (category ×       
 ## Working implementation
 
 Requirements: Linux with Docker, Python 3.12 and [uv](https://docs.astral.sh/uv/). Harbor 0.25 is a
-dependency of the package.
+dependency of the package. Validation and reports need no API keys. Live generation needs an Anthropic API
+key and an Azure OpenAI deployment (endpoint, key and deployment name in `.env`); the model for each role is
+set in `profiles/models.yaml`.
 
 ```bash
 uv sync
@@ -107,7 +109,7 @@ Each shipped task in `tasks/` passed all of these, and its evidence is in `tasks
 | Blind consensus | tests written from the spec alone pass on an implementation written from the spec alone |
 | Fail-to-pass on base | every feature test fails on the unmodified repository (nop → 0.0) |
 | Regression protection | all existing tests stay green; they are restored from a read-only pristine copy before grading, so an agent cannot delete or skip them |
-| Tamper-proof grading | pytest runs with `python -P`, the repository's pristine pytest config and `--confcutdir` at the restored tests, so a `pytest.py`, outcome plugin, `conftest.py` or `pytest.ini` that an agent leaves in the repository cannot forge a result (four attack tests) |
+| Hardened grading | pytest runs with `python -P`, plugin autoload off, the repository's pristine pytest config and `--confcutdir` at the restored tests, with empty site hooks in the verifier, so a `pytest.py`, outcome plugin, `conftest.py`, `pytest.ini`, `sitecustomize.py` or plugin package that an agent plants in the repository is never loaded (six attack tests, `evidence/attacks/`). The agent's own code under test still runs in the grader, as in any unit-test grading. |
 | Mechanical mutation | deliberately broken versions of the reference's new lines are caught (≥ 80%, equivalent mutants excluded) |
 | Semantic mutants | GPT-written plausible-but-wrong implementations are all caught |
 | Overfit probe | an implementation that hard-codes only the instruction's examples fails at least half of the feature tests, so it can earn at most half the reward |
@@ -137,20 +139,25 @@ functions.
 - **Delivers its target**: when candidates drop, the factory tops up from unused feature ideas, continuing
   the diversity selection.
 - **Grounded realism**: seeds are real open click issues with no linked pull request (74 open, 40 dropped
-  for an existing PR), plus model proposals, all checked against 8.5.1 *and* upstream `main`.
-- **Hardened packages**: single-commit repository with no upstream history, non-root agent, separate
-  no-network verifier image with pinned pytest, pristine regression tests and pytest config, a grader that
-  ignores files an agent plants in the repository, time-limited test runs, content-hashed images.
+  for an existing PR), plus model proposals, all checked against 8.5.1 *and* upstream `main`. Of the five
+  shipped tasks, two come from real issues and three from model ideas (Source column above).
+- **Hardened packages**: the real base commit as `HEAD` with no other history (shallow fetch), non-root
+  agent, separate no-network verifier image with exactly pinned test dependencies, pristine regression
+  tests and pytest config, a grader that does not load files an agent plants, time-limited test runs,
+  content-hashed images.
 - **Repeatable**: resumable stage manifest, recorded LLM calls, key-free validation, a factory container.
-- **Reusable**: everything repository-specific lives in `profiles/click.yaml` and a small test-runner
-  adapter (`src/crosscheck/adapters/`).
+- **Built for reuse, not yet proven on a second repository**: repository settings live in a profile
+  (`profiles/click.yaml`) and the test runner sits behind an adapter interface (`src/crosscheck/adapters/`).
+  Only the pytest adapter exists, and the mutation, API-surface and diversity stages still parse Python; a
+  TypeScript/vitest port to zod is designed in `docs/superpowers/specs/2026-12-02-zod-reuse-design.md`.
 
 ## Practical impact
 
 Coding-agent builders need fresh, uncontaminated, *verified* tasks — for evaluation and for RL training.
 Real feature work (not bug fixes) on a widely used library, validated against its whole existing suite,
-is exactly what is hard to produce by hand. The solver panel's results calibrate each task's difficulty
-and show the tasks separate stronger from weaker runs.
+is exactly what is hard to produce by hand. The solver panel labels each task's difficulty: so far all
+five are easy for both frontier models and for Claude Haiku 5.5 (`docs/findings.md`), so the tasks are
+valid and fair but do not yet separate stronger from weaker models.
 
 ## Repository layout
 
@@ -159,11 +166,14 @@ src/crosscheck/      factory package (stages/, gates/, llm/, adapters/, prompts/
 profiles/            repository profile (click) and model settings
 seeds/               snapshot of click's open issues (offline replay)
 tasks/               shipped Harbor task packages (+ dossier/ evidence per task)
-runs/main/           stage manifest of the main run
-evidence/            golden-task Harbor runs, blind-role smoke, spec trial
+runs/main/           stage manifest, state, summaries and cost ledger of the main run
+runs/e2e/, tasks-e2e/  a fresh end-to-end run with an empty LLM cache and the task it shipped
+validation/          key-free re-validation of every shipped task (Harbor trial logs included)
+experiments/         solver experiment (crosscheck solve)
+evidence/            organisers' commands, grader attacks, test runs, golden task, blind-role smoke
 reports/             factory-report.html
 docs/                design spec, implementation plan, technical explanation, model findings
-tests/               173 tests: 155 unit, 18 integration (docker / harbor / llm markers)
+tests/               unit and integration tests (docker / harbor / llm markers); latest run in evidence/test-runs/
 ```
 
 ## Models and tools
@@ -172,6 +182,7 @@ tests/               173 tests: 155 unit, 18 integration (docker / harbor / llm 
   implementer and solver A (through Harbor's `terminus-2` agent), equivalence and solver judges.
 - **GPT (`gpt-6.2-sol`)** via Azure OpenAI — blind test author and solver B (`terminus-2`), semantic
   mutants, example-only cheater.
+- **Claude Haiku 5.5** via the Anthropic API — extra solver in the difficulty experiment (`crosscheck solve`).
 - Harbor 0.25, Docker, pytest 9.0.2, LiteLLM (inside Harbor).
 - Development assistant: **Claude Code** (used to build the factory; not called by the pipeline).
 

@@ -82,10 +82,17 @@ class SpecDoc:
             f"# {self.title}\n\n"
             f"## Context\n\n{self.context.strip()}\n\n"
             f"## Requirements\n\n{reqs}\n\n"
-            f"## Interface\n\n{self.interface.strip()}\n\n"
-            f"## Examples (normative)\n\n{self.examples.strip()}\n\n"
+            f"## Interface\n\n{_fenced(self.interface)}\n\n"
+            f"## Examples (normative)\n\n{_fenced(self.examples)}\n\n"
             f"## Out of scope\n\n{self.out_of_scope.strip()}\n"
         )
+
+
+def _fenced(section: str) -> str:
+    """Interface and examples are code: fence them unless the author already used fences (unfenced code
+    renders as prose, and a '# comment' line would read as a Markdown heading)."""
+    text = section.strip()
+    return text if "```" in text else f"```\n{text}\n```"
 
 
 @dataclass

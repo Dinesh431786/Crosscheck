@@ -10,6 +10,8 @@ grader must record its four feature tests as failed.
 | `pytest.py` that writes its own outcomes file (shadows pytest) | forged | blocked |
 | `tf_reportlog.py` that writes its own outcomes (shadows our plugin) | forged | blocked |
 | `pytest.ini` loading a planted plugin `forged.py` | forged (all 4 feature tests "passed") | blocked |
+| `src/sitecustomize.py` (on `sys.path` through the editable install) | forged — also on the first hardened grader (3aeb0a7) | blocked |
+| `src/*.dist-info` declaring a `pytest11` plugin | forged — also on the first hardened grader (3aeb0a7) | blocked |
 
 - `old-grader-attacks.log` — the first three attacks against the old grader (`pytest -rA`): each fails the
   check "the feature tests failed", i.e. the forgery worked.
@@ -19,8 +21,13 @@ grader must record its four feature tests as failed.
   blocked, click's 2,434 regression tests still found and passing, golden nop/oracle correct, a hanging test
   cut off.
 
+The last two were found by an independent review after the first hardening; `first-hardened-grader-new-attacks.log`
+shows them forging outcomes on that grader, and `../test-runs/docker-harbor-hardened-2.log` the current grader
+blocking all six.
+
 The root `conftest.py` attack yields a perfect reward directly (every failure becomes a pass). The other three
 run the attacker's code inside the grading process, which is enough to forge any result. The hardened command
-is `python -P -m pytest -c /opt/pristine/pyproject.toml --rootdir=/app --confcutdir=/app/tests`:
+is `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -P -m pytest -c /opt/pristine/pyproject.toml --rootdir=/app
+--confcutdir=/app/tests`, with empty `sitecustomize.py`/`usercustomize.py` in the verifier's site-packages:
 `-P` keeps `/app` off `sys.path`, `-c` reads only the pristine config, and `--confcutdir` stops `conftest.py`
 discovery at the restored test directory.

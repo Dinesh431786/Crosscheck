@@ -122,3 +122,18 @@ def test_readme_without_markers_is_left_alone(run, tmp_path):
     readme.write_text("# no markers\n", encoding="utf-8")
     assert update_readme_results(readme, collect(run["run_dir"], run["tasks"])) is False
     assert readme.read_text(encoding="utf-8") == "# no markers\n"
+
+
+def test_readme_block_shows_source_and_measured_variation(run):
+    from crosscheck.report import results_markdown
+
+    data = collect(run["run_dir"], run["tasks"])
+    data["tasks"][0]["seed"] = "https://github.com/pallets/click/issues/1279"
+    data["diversity"] = {"summary": {"pairs": 10, "mean_function_distance": 1.0, "mean_spec_distance": 0.774,
+                                     "same_category_pairs": 0, "too_similar": 0}}
+    md = results_markdown(data)
+    assert "| Source |" in md and "[issue #1279](https://github.com/pallets/click/issues/1279)" in md
+    assert "no two tasks change a common function" in md and "0.77" in md
+    assert "counted from the run record under the current gate rules" in md
+    data["tasks"][0]["seed"] = "llm-3"
+    assert "| model idea |" in results_markdown(data)

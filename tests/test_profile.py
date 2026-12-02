@@ -54,3 +54,21 @@ def test_specdoc_render_has_numbered_requirements():
     assert "R2. Reject off-step values." in text
     assert "## Interface" in text
     assert "normative" in text.lower()
+
+
+def _spec(interface, examples):
+    return SpecDoc(slug="s", title="T", context="c", requirements=[Requirement("R1", "r")], interface=interface,
+                   examples=examples, out_of_scope="o")
+
+
+def test_render_fences_unfenced_code_sections():
+    """Unfenced code would render as prose on GitHub, and a '# comment' line would become a heading."""
+    text = _spec("def to_args(self) -> list[str]", "# a comment\nctx.to_args() == ['--x']").render()
+    assert "## Interface\n\n```\ndef to_args(self) -> list[str]\n```\n" in text
+    assert "## Examples (normative)\n\n```\n# a comment\nctx.to_args() == ['--x']\n```\n" in text
+
+
+def test_render_keeps_already_fenced_sections():
+    fenced = "Usage:\n\n```python\nx = 1\n```"
+    text = _spec(fenced, fenced).render()
+    assert text.count("```") == 4  # two fenced blocks, not re-wrapped

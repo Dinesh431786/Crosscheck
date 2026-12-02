@@ -206,6 +206,7 @@ def numbers(data: dict) -> dict:
         "ledger": data.get("ledger", []),
         "gate": gate,
         "tests": _test_count(),
+        "variation": (data.get("diversity") or {}).get("summary") or {},
     }
 
 
@@ -241,8 +242,8 @@ def slide_brief(slide, n):
           "code and GPT writes the tests ", {}), ("blind", {"bold": True}),
          (", in separate sandboxes, from the instruction alone. A task ships only when two model families "
           "agree and the tests survive deliberate attacks.", {})],
-        [("Seeds are real open click feature requests with no linked pull request, checked against 8.5.1 and "
-          "upstream main.", {"color": MUTED})],
+        [("Seeds are real open click issues with no linked pull request, plus model ideas, all checked against "
+          "8.5.1 and upstream main.", {"color": MUTED})],
     ], size=13, space_after=8, name="Pitch")
 
     # triad diagram
@@ -284,7 +285,7 @@ def slide_opportunity(slide, n):
             "Variation is measured on the real patches, not asserted.",
         ]),
         ("How it solves the problem", ORANGE, [
-            "Real open feature requests with no linked PR: realistic and uncontaminated.",
+            "Seeds from real open issues with no linked PR, plus model ideas, all checked against 8.5.1 and main.",
             "When authors disagree, an arbiter sharpens the instruction and the ruling is logged.",
             f"Every task keeps all {n['baseline']:,} existing click tests green and re-validates without API keys.",
         ]),
@@ -603,7 +604,15 @@ def slide_requirements(slide, n):
                 f"{solver_txt} ({t.get('difficulty', '?')})"]
         for j, v in enumerate(vals):
             cell(i, j, v, fill=fill, align=PP_ALIGN.LEFT if j == 0 else PP_ALIGN.CENTER)
-    y = 1.25 + tbl_h + 0.3
+    variation = n["variation"]
+    if variation.get("pairs"):
+        overlap = ("no two tasks change a common function" if variation.get("mean_function_distance") == 1.0
+                   else f"changed-function distance {variation['mean_function_distance']:.2f}")
+        text(slide, 0.4, 1.25 + tbl_h + 0.08, 9.2, 0.25,
+             f"Measured variation over {variation['pairs']} task pairs: {overlap}; mean specification distance "
+             f"{variation['mean_spec_distance']:.2f}; {len({t['category'] for t in tasks})} categories.",
+             size=9.5, color=MUTED, name="Variation note")
+    y = 1.25 + tbl_h + 0.45
     items = [("Public repository", "source, profiles, tests, factory container"),
              (f"{n['shipped']} Harbor task packages", "tasks/ with a per-task evidence dossier"),
              ("Validation evidence", "organiser nop/oracle commands, validate output, run manifest"),
