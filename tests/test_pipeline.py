@@ -24,9 +24,9 @@ def make_repaired(bundle):
 
 class FakeFactory:
     def __init__(self, n=8, fail_consensus=(), fail_mutation=(), spec_error=(), budget_at=None, similar=(),
-                 cheat_share=None, repairable=()):
+                 cheat_share=None, repairable=(), crash=()):
         self.seeds_list = [Seed(f"s{i}", "issue", f"t{i}", "b", None, i) for i in range(n)]
-        self.cheat_share, self.repairable = dict(cheat_share or {}), set(repairable)
+        self.cheat_share, self.repairable, self.crash = dict(cheat_share or {}), set(repairable), set(crash)
         self.fail_consensus, self.fail_mutation = set(fail_consensus), set(fail_mutation)
         self.spec_error, self.budget_at, self.similar = set(spec_error), budget_at, list(similar)
         self.calls: dict[str, int] = {}
@@ -79,6 +79,8 @@ class FakeFactory:
 
     def gates(self, bundle):
         self._hit("gates")
+        if bundle.card.seed_id in self.crash:
+            raise RuntimeError("sandbox run failed (125): docker daemon went away")
         failed = bundle.card.seed_id in self.fail_mutation
         gates = [GateResult("mutation", not failed, 0.5 if failed else 0.9, {}), GateResult("leakage", True, 0.0, {})]
         share = self.cheat_share.get(bundle.card.seed_id)
@@ -128,6 +130,26 @@ def test_funnel_counts(tmp_path):
     assert summary.dropped["s3"].startswith("gates")
     assert summary.funnel["selected"] == 8 and summary.funnel["shipped"] == 5
     assert json.loads((tmp_path / "summary.json").read_text())["funnel"]["shipped"] == 5
+
+
+FULL_FUNNEL = {"seeds": 8, "novel": 8, "selected": 8, "spec": 7, "consensus_agreed": 6, "gates_passed": 5,
+               "harbor_validated": 5, "quality_passed": 5, "shipped": 5}
+
+
+def test_funnel_is_read_from_the_run_record(tmp_path):
+    def factory():
+        return FakeFactory(fail_consensus={"s1"}, fail_mutation={"s3"}, spec_error={"s4"})
+
+    first = generate(factory(), tmp_path, n_candidates=8, n_ship=8)
+    assert first.funnel == FULL_FUNNEL
+    resumed = generate(factory(), tmp_path, n_candidates=8, n_ship=8)  # nothing left to do
+    assert resumed.funnel == FULL_FUNNEL  # candidates dropped in the first invocation are still counted
+
+
+def test_one_broken_candidate_does_not_stop_the_factory(tmp_path):
+    summary = generate(FakeFactory(crash={"s2"}), tmp_path, n_candidates=8, n_ship=8)
+    assert summary.status == "complete" and len(summary.shipped) == 7
+    assert summary.dropped["s2"] == "error: RuntimeError: sandbox run failed (125): docker daemon went away"
 
 
 def test_ship_limit_respected(tmp_path):

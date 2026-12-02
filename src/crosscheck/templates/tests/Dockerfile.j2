@@ -4,10 +4,13 @@ FROM {{ base_image }}
 # Verifier-only test dependencies (pinned; never present in the agent image).
 RUN pip install {{ test_deps | join(" ") }}
 
-# Pristine copy of the repository's own regression tests: restored before every
-# run so an agent cannot delete, skip or weaken existing tests.
+# Pristine copy of the repository's own regression tests (restored before every run, so an agent
+# cannot delete, skip or weaken them) and of its test-runner config (the only config the run reads).
 RUN mkdir -p /opt/pristine \
  && cp -a /app/{{ test_dir }} /opt/pristine/tests \
+{%- if test_config %}
+ && cp /app/{{ test_config }} /opt/pristine/{{ test_config }} \
+{%- endif %}
  && chmod -R a-w /opt/pristine
 
 COPY . /tests/

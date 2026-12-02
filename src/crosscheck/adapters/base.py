@@ -8,11 +8,12 @@ from typing import Protocol
 class Adapter(Protocol):
     name: str
 
-    def test_command(self, test_dir: str) -> str:
-        """Shell command (run from /app) that executes the whole suite and writes outcomes.jsonl."""
+    def test_command(self, test_dir: str, config: str | None = None) -> str:
+        """Shell command (run from /app) that executes the whole suite and writes outcomes.jsonl.
+        `config` is the repository's test-runner config file, read from a pristine copy in the verifier."""
         ...
 
-    def select_command(self, paths: list[str]) -> str:
+    def select_command(self, paths: list[str], test_dir: str = "tests", config: str | None = None) -> str:
         """Shell command (run from /app) that executes only the given repo-relative test files."""
         ...
 

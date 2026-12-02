@@ -34,6 +34,7 @@ class RepoProfile:
     adapter: str = "pytest"
     test_deps: list[str] = field(default_factory=list)  # pinned, baked into the verifier image only
     system_packages: list[str] = field(default_factory=list)  # apt packages the repo's own test suite needs
+    test_config: str | None = None  # repo-relative test-runner config; the verifier uses a pristine copy
 
 
 @dataclass(frozen=True)

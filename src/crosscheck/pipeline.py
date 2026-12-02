@@ -83,6 +83,44 @@ def still_valid(m: "Manifest", cid: str) -> bool:
     return all(g.passed for g in gates if g.gate in BLOCKING_GATES)
 
 
+def _gates_pass(stages: dict) -> tuple[bool, int]:
+    """(latest gate results pass under the current rules, their revision)."""
+    keys = [k for k in stages if k == "gates" or (k.startswith("gates:") and k.split(":")[1].isdigit())]
+    if not keys:
+        return False, 0
+    rev = max(_rev_of(k) for k in keys)
+    gates = [rejudge(serial.gate_from(d)) for d in stages[rev_key("gates", rev)]]
+    return all(g.passed for g in gates if g.gate in BLOCKING_GATES), rev
+
+
+def _harbor_ok(matrix: dict | None) -> bool:
+    return bool(matrix and matrix["nop"] and all(r == 0.0 for r in matrix["nop"])
+                and matrix["oracle"] and all(r == 1.0 for r in matrix["oracle"]))
+
+
+def funnel_from_state(m: "Manifest", shipped: int) -> dict[str, int]:
+    """How many candidates reached each stage, read from the persisted run record (so the numbers are the
+    same however many times the run was interrupted and resumed). Later stages are judged at the latest
+    bundle revision under the current rules, so each count is a subset of the one before."""
+    run = m.state.get(RUN, {})
+    chosen = {card for key, cards in run.items() if key == "selection" or key.startswith("selection:")
+              for card in cards}
+    candidates = {c: s for c, s in m.state.items() if c != RUN}
+    selected = {c: s for c, s in candidates.items() if (s.get("card") or {}).get("card_id") in chosen}
+    gated = {c: rev for c, s in selected.items() for ok, rev in [_gates_pass(s)] if ok}
+    return {
+        "seeds": len(run.get("seeds", [])),
+        "novel": sum("card" in s for s in candidates.values()),
+        "selected": len(selected),
+        "spec": sum("spec" in s for s in selected.values()),
+        "consensus_agreed": sum((s.get("consensus") or {}).get("status") == "agreed" for s in selected.values()),
+        "gates_passed": len(gated),
+        "harbor_validated": sum(_harbor_ok(selected[c].get(rev_key("harbor", rev))) for c, rev in gated.items()),
+        "quality_passed": sum(still_valid(m, c) for c in selected),
+        "shipped": shipped,
+    }
+
+
 class StageError(RuntimeError):
     def __init__(self, stage: str, error: Exception):
         super().__init__(f"{stage}: {error}")
@@ -117,21 +155,14 @@ def _drop(m: Manifest, dropped: dict, candidate: str, reason: str) -> None:
     m.record(candidate, "dropped", reason)
 
 
-def _process(factory, m: Manifest, seed, card, p2p: list[str], dropped: dict, funnel: dict, lock, gate_repairs: int):
+def _process(factory, m: Manifest, seed, card, p2p: list[str], dropped: dict, gate_repairs: int):
     cid = seed.seed_id
-
-    def bump(key):
-        with lock:
-            funnel[key] = funnel.get(key, 0) + 1
-
     spec = _step(m, cid, "spec", lambda: factory.spec(card, seed), serial.spec_to, serial.spec_from)
-    bump("spec")
     impl = _step(m, cid, "author:implementer", lambda: factory.author("implementer", spec), serial.role_to, serial.role_from)
     tests = _step(m, cid, "author:test_author", lambda: factory.author("test_author", spec), serial.role_to, serial.role_from)
     cons = _step(m, cid, "consensus", lambda: factory.consensus(spec, impl, tests), serial.consensus_to, serial.consensus_from)
     if cons.status != "agreed":
         return _drop(m, dropped, cid, f"consensus: {cons.reason or 'no agreement'}")
-    bump("consensus_agreed")
 
     bundle = TaskBundle(
         slug=cons.spec.slug, card=card, spec=cons.spec, solution_patch=cons.solution_patch,
@@ -158,7 +189,6 @@ def _process(factory, m: Manifest, seed, card, p2p: list[str], dropped: dict, fu
     failed = [g.gate for g in gates if g.gate in BLOCKING_GATES and not g.passed]
     if failed:
         return _drop(m, dropped, cid, f"gates: {', '.join(failed)} failed")
-    bump("gates_passed")
     bundle.metadata["gates"] = {g.gate: {"passed": g.passed, "score": g.score} for g in gates}
     bundle.metadata["mutation_equivalent"] = next(
         (int(g.details.get("equivalent", 0)) for g in gates if g.gate == "mutation"), 0)
@@ -170,13 +200,11 @@ def _process(factory, m: Manifest, seed, card, p2p: list[str], dropped: dict, fu
     if not (matrix["nop"] and all(r == 0.0 for r in matrix["nop"]) and matrix["oracle"]
             and all(r == 1.0 for r in matrix["oracle"])):
         return _drop(m, dropped, cid, f"harbor: nop={matrix['nop']} oracle={matrix['oracle']}")
-    bump("harbor_validated")
     quality = _step(m, cid, rev_key("quality", rev), lambda: factory.quality(task_dir, bundle),
                     lambda gs: [serial.gate_to(g) for g in gs], lambda ds: [serial.gate_from(d) for d in ds])
     bad = [g.gate for g in quality if g.gate in BLOCKING_QUALITY and not g.passed]
     if bad:
         return _drop(m, dropped, cid, f"quality: {', '.join(bad)} failed")
-    bump("quality_passed")
     m.record(cid, rev_key("validated", rev), {"slug": bundle.slug, "task_dir": task_dir, "bundle": serial.bundle_to(bundle),
                                 "score": next((g.score or 0 for g in gates if g.gate == "mutation"), 0)})
 
@@ -185,8 +213,6 @@ def generate(factory, run_dir: Path, n_candidates: int = 8, n_ship: int = 5, wor
              gate_repairs: int = 2) -> RunSummary:
     m = Manifest(run_dir)
     dropped: dict[str, str] = {c: s["dropped"] for c, s in m.state.items() if "dropped" in s}
-    funnel: dict[str, int] = {}
-    lock = threading.Lock()
     status = "complete"
     try:
         p2p = _step(m, RUN, "baseline", factory.baseline_p2p)
@@ -194,7 +220,6 @@ def generate(factory, run_dir: Path, n_candidates: int = 8, n_ship: int = 5, wor
             factory.set_p2p(p2p)  # also needed when the baseline came from a resumed run
         seeds = _step(m, RUN, "seeds", factory.seeds, lambda ss: [serial.seed_to(s) for s in ss],
                       lambda ds: [serial.seed_from(d) for d in ds])
-        funnel["seeds"] = len(seeds)
         cards = []
         for seed in seeds:
             if seed.seed_id in dropped and not m.done(seed.seed_id, "card"):
@@ -209,26 +234,23 @@ def generate(factory, run_dir: Path, n_candidates: int = 8, n_ship: int = 5, wor
                                           serial.card_to, serial.card_from)))
             except StageError as exc:
                 _drop(m, dropped, seed.seed_id, str(exc))
-        funnel["novel"] = len(cards)
         all_cards = [c for _, c in cards]
         chosen = list(_step(m, RUN, "selection",
                             lambda: [c.card_id for c in select_diverse(all_cards, n_candidates)]))
         batch = [(s, c) for s, c in cards if c.card_id in chosen]
-        funnel["selected"] = len(chosen)
 
         def work(pair):
             seed, card = pair
-            if seed.seed_id in dropped:
-                return
-            if still_valid(m, seed.seed_id):
-                for key in ("spec", "consensus_agreed", "gates_passed", "harbor_validated", "quality_passed"):
-                    with lock:
-                        funnel[key] = funnel.get(key, 0) + 1
+            if seed.seed_id in dropped or still_valid(m, seed.seed_id):
                 return
             try:
-                _process(factory, m, seed, card, p2p, dropped, funnel, lock, gate_repairs)
+                _process(factory, m, seed, card, p2p, dropped, gate_repairs)
             except StageError as exc:
                 _drop(m, dropped, seed.seed_id, str(exc))
+            except BudgetExceeded:
+                raise
+            except Exception as exc:  # one broken candidate (sandbox, Harbor, git) must not stop the factory
+                _drop(m, dropped, seed.seed_id, f"error: {type(exc).__name__}: {str(exc)[:300]}")
 
         def run_batch(pairs):
             if workers <= 1:
@@ -254,7 +276,6 @@ def generate(factory, run_dir: Path, n_candidates: int = 8, n_ship: int = 5, wor
             extra = _step(m, RUN, f"selection:{round_no}",
                           lambda: [c.card_id for c in select_diverse(spare, need, already=already)])
             chosen += extra
-            funnel["selected"] = len(chosen)
             batch = [(s, c) for s, c in cards if c.card_id in extra]
     except BudgetExceeded:
         status = "budget_stop"
@@ -279,7 +300,6 @@ def generate(factory, run_dir: Path, n_candidates: int = 8, n_ship: int = 5, wor
     for candidate, record in survivors[:n_ship]:
         factory.ship(record["task_dir"], record["slug"], serial.bundle_from(record["bundle"]))
         shipped.append(record["slug"])
-    funnel["shipped"] = len(shipped)
-    summary = RunSummary(status, shipped, dropped, funnel, factory.cost(), str(run_dir))
+    summary = RunSummary(status, shipped, dropped, funnel_from_state(m, len(shipped)), factory.cost(), str(run_dir))
     (Path(run_dir) / "summary.json").write_text(json.dumps(asdict(summary), indent=2), encoding="utf-8")
     return summary

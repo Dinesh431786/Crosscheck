@@ -16,6 +16,7 @@ def test_load_click_profile():
     assert profile.license == "BSD-3-Clause"
     assert profile.env["COLUMNS"] == "80"
     assert profile.adapter == "pytest"
+    assert profile.test_config == "pyproject.toml"
 
 
 def test_rejects_short_commit(tmp_path):

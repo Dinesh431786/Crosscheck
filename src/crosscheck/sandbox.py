@@ -21,7 +21,9 @@ cd /app
 {feature}
 set +e
 {extra}
-{run}
+# the test run is time-limited, like Harbor's verifier: a hang (e.g. an infinite-loop mutant) ends the
+# run with no outcomes for the unfinished tests, which then count as not passed
+timeout -k 10 {run_timeout} bash /in/run.sh
 cp {outcomes} /out/outcomes.jsonl 2>/dev/null
 cp /logs/verifier/pytest.log /out/pytest.log 2>/dev/null
 exit 0
@@ -33,11 +35,11 @@ class SandboxError(RuntimeError):
 
 
 class Sandbox:
-    def __init__(self, profile: RepoProfile, workdir: Path, docker: str = "docker", timeout: int = 1800):
+    def __init__(self, profile: RepoProfile, workdir: Path, docker: str = "docker", run_timeout: int = 600):
         self.profile = profile
         self.workdir = Path(workdir)
         self.docker = docker
-        self.timeout = timeout
+        self.run_timeout = run_timeout  # seconds per test run inside the container (the verifier allows 600)
         self.adapter = get_adapter(profile.adapter)
         tag = profile.commit[:12]
         self.env_tag = f"crosscheck/{profile.name}-env:{tag}"
@@ -96,7 +98,8 @@ class Sandbox:
                 "mkdir -p /logs/verifier && "
                 f'cp /tests/test_tf_*.py "/app/{self.profile.test_dir}/" 2>/dev/null; '
                 f"export PYTHONPATH=/tests TF_REPORT={self.adapter.outcomes_path()} {exports}; "
-                f"{self.adapter.select_command(select)} > /logs/verifier/pytest.log 2>&1"
+                f"{self.adapter.select_command(select, self.profile.test_dir, self.profile.test_config)}"
+                " > /logs/verifier/pytest.log 2>&1"
             )
         else:
             run_cmd = "bash /tests/runner.sh > /out/runner.log 2>&1"
@@ -114,6 +117,7 @@ class Sandbox:
                 write_text_lf(in_dir / "overlay" / rel, content)
             for rel, content in test_files.items():
                 write_text_lf(in_dir / "feature" / Path(rel).name, content)
+            write_text_lf(in_dir / "run.sh", f"#!/bin/bash\n{run_cmd}\n")
             write_text_lf(
                 in_dir / "prepare.sh",
                 _PREPARE.format(
@@ -121,18 +125,24 @@ class Sandbox:
                     overlay="cp -a /in/overlay/. /app/" if overlay else "",
                     feature="cp /in/feature/*.py /tests/" if test_files else "",
                     extra=extra_shell,
-                    run=run_cmd,
+                    run_timeout=self.run_timeout,
                     outcomes=self.adapter.outcomes_path(),
                 ),
             )
-            proc = subprocess.run(
-                [self.docker, "run", "--rm", "--network", "none",
-                 "-v", f"{in_dir}:/in:ro", "-v", f"{out_dir}:/out", self.verifier_tag, "bash", "/in/prepare.sh"],
-                capture_output=True, text=True, timeout=self.timeout,
-            )
-            if proc.returncode != 0:
+            name = f"crosscheck-sb-{run_dir.name}"
+            try:
+                proc = subprocess.run(
+                    [self.docker, "run", "--rm", "--name", name, "--network", "none",
+                     "-v", f"{in_dir}:/in:ro", "-v", f"{out_dir}:/out", self.verifier_tag, "bash", "/in/prepare.sh"],
+                    capture_output=True, text=True, timeout=self.run_timeout + 120,  # backs up the inner limit
+                )
+            except subprocess.TimeoutExpired:
+                # killing the docker client does not stop the container; remove it, count nothing as passed
+                subprocess.run([self.docker, "rm", "-f", name], capture_output=True)
+                proc = None
+            if proc is not None and proc.returncode != 0:
                 raise SandboxError(f"sandbox run failed ({proc.returncode}):\n{proc.stderr[-4000:]}")
-            results.append(load_outcomes(out_dir / "outcomes.jsonl"))
+            results.append(load_outcomes(out_dir / "outcomes.jsonl") if proc is not None else {})
             self.last_logs.append(out_dir / "pytest.log")
             shutil.rmtree(in_dir, ignore_errors=True)
         return results

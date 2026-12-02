@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -52,13 +53,16 @@ class LLMClient:
         self.budgets_usd = budgets_usd
         self.replay = replay
         self.providers = providers or {}
+        self._ledger_lock = threading.Lock()  # pipeline workers record spend concurrently
 
     # ---- ledger -------------------------------------------------------------------------
     def spent(self, provider: str) -> float:
-        if not self.ledger_path.exists():
-            return 0.0
+        with self._ledger_lock:
+            if not self.ledger_path.exists():
+                return 0.0
+            text = self.ledger_path.read_text(encoding="utf-8")
         total = 0.0
-        for line in self.ledger_path.read_text(encoding="utf-8").splitlines():
+        for line in text.splitlines():
             if line.strip():
                 entry = json.loads(line)
                 if entry.get("provider") == provider:
@@ -66,9 +70,11 @@ class LLMClient:
         return total
 
     def _record(self, entry: dict) -> None:
-        self.ledger_path.parent.mkdir(parents=True, exist_ok=True)
-        with self.ledger_path.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(entry) + "\n")
+        line = json.dumps(entry) + "\n"
+        with self._ledger_lock:
+            self.ledger_path.parent.mkdir(parents=True, exist_ok=True)
+            with self.ledger_path.open("a", encoding="utf-8") as fh:
+                fh.write(line)
 
     def record_external(self, *, role: str, provider: str, model: str, input_tokens: int, output_tokens: int,
                         cache_tokens: int = 0) -> float:

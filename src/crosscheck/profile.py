@@ -19,7 +19,7 @@ class ProfileError(ValueError):
 
 def load_profile(path: Path) -> RepoProfile:
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
-    optional = {"adapter", "test_deps", "system_packages"}
+    optional = {"adapter", "test_deps", "system_packages", "test_config"}
     required = [f.name for f in fields(RepoProfile) if f.name not in optional]
     missing = [k for k in required if k not in data]
     if missing:

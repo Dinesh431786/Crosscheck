@@ -116,11 +116,12 @@ def test_verifier_image_has_pinned_pytest_and_pristine_tests(task_dir):
     dockerfile = (task_dir / "tests" / "Dockerfile").read_text(encoding="utf-8")
     assert "pytest==9.0.2" in dockerfile
     assert "/opt/pristine" in dockerfile
+    assert "cp /app/pyproject.toml /opt/pristine/pyproject.toml" in dockerfile  # pinned pytest config
 
 
 def test_test_sh_restores_pristine_tests(task_dir):
     test_sh = (task_dir / "tests" / "test.sh").read_text(encoding="utf-8")
-    assert test_sh.index("/opt/pristine/tests") < test_sh.index("python -m pytest")
+    assert test_sh.index("/opt/pristine/tests") < test_sh.index("python -P -m pytest")
     assert "/logs/verifier" in test_sh
 
 

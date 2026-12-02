@@ -121,3 +121,23 @@ def test_record_external_usage(tmp_path):
                                   input_tokens=1_000_000, output_tokens=0, cache_tokens=0)
     assert cost == pytest.approx(4.0)
     assert client.spent("anthropic") == pytest.approx(4.0)
+
+
+def test_concurrent_ledger_writes_stay_whole(tmp_path):
+    """Two pipeline workers record agent spend at the same time; every ledger line must stay intact."""
+    import threading
+
+    client = LLMClient(cache_dir=tmp_path / "c", ledger_path=tmp_path / "ledger.jsonl", budgets_usd={})
+
+    def spend():
+        for _ in range(200):
+            client.record_external(role="agent:solver", provider="anthropic", model="claude-opus-5-5",
+                                   input_tokens=1000, output_tokens=100)
+
+    workers = [threading.Thread(target=spend) for _ in range(8)]
+    for w in workers:
+        w.start()
+    for w in workers:
+        w.join()
+    lines = (tmp_path / "ledger.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 1600 and all(json.loads(line)["role"] == "agent:solver" for line in lines)
