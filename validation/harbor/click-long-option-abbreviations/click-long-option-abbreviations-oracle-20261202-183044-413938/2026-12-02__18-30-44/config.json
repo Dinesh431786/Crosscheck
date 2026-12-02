@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "validation/harbor/click-long-option-abbreviations/click-long-option-abbreviations-oracle-20261202-183044-413938",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-long-option-abbreviations"
+        }
+    ]
+}

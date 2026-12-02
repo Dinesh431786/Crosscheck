@@ -1,0 +1,29 @@
+$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks/click-per-param-envvar-list-splitter -a nop -k 3 -o validation/harbor/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-nop-20261202-183225-413938 --no-delete -y
+
+  3/3 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:41 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      3 │          0 │ 0.000 │  0.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     3 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 41s
+Results written to 
+validation/harbor/click-per-param-envvar-list-splitter/click-per-param-envvar-li
+st-splitter-nop-20261202-183225-413938/2026-12-02__18-32-25/result.json
+Inspect results by running `harbor view 
+validation/harbor/click-per-param-envvar-list-splitter/click-per-param-envvar-li
+st-splitter-nop-20261202-183225-413938`
+Share results by running `harbor upload 
+validation/harbor/click-per-param-envvar-list-splitter/click-per-param-envvar-li
+st-splitter-nop-20261202-183225-413938/2026-12-02__18-32-25`
+
+

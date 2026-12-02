@@ -34,11 +34,13 @@ R6. Invalid style values fail like `click.style` does, and only when `show()` is
 
 ## Interface
 
+```
 New attribute on `click.ClickException` (from `click.exceptions`): `error_style: collections.abc.Mapping[str, typing.Any] | None = None`.
 - It is a class-level default that subclasses inherit, e.g. `click.UsageError.error_style`, `click.BadParameter.error_style`.
 - It may be assigned on a subclass or on an individual exception instance.
 - Its items are forwarded as keyword arguments to `click.style` when rendering the `Error: ...` line in `ClickException.show()` and `UsageError.show()`.
 - No signature of any existing constructor or method changes.
+```
 
 ## Examples (normative)
 

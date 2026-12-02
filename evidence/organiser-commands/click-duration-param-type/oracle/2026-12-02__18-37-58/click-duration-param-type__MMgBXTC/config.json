@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-duration-param-type"
+    },
+    "trial_name": "click-duration-param-type__MMgBXTC",
+    "trials_dir": "evidence/organiser-commands/click-duration-param-type/oracle/2026-12-02__18-37-58",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "43051636-920d-437f-9a6f-cdd70f3db4c7"
+}

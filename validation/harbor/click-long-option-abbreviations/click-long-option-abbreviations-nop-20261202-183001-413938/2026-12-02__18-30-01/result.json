@@ -1,0 +1,43 @@
+{
+    "id": "6c54e10e-9d16-46df-9eb6-6432e0cb68cd",
+    "started_at": "2026-12-02T18:30:01.723285",
+    "updated_at": "2026-12-02T18:30:41.257719",
+    "finished_at": "2026-12-02T18:30:41.257719",
+    "n_total_trials": 3,
+    "stats": {
+        "n_completed_trials": 3,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "nop__adhoc": {
+                "n_trials": 3,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {
+                    "2": 0.0
+                },
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "click-long-option-abbreviations__tL4NFkD",
+                            "click-long-option-abbreviations__VpxGM3R",
+                            "click-long-option-abbreviations__o4LDgFj"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

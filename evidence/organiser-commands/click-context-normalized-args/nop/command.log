@@ -1,5 +1,5 @@
 $ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks/click-context-normalized-args -a nop -k 1 -o evidence/organiser-commands/click-context-normalized-args/nop --no-delete -y
-  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:38 0:00:00
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:36 0:00:00
 adhoc • nop
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -14,13 +14,13 @@ adhoc • nop
 └────────┴───────┘
 
 Job Info
-Total runtime: 38s
+Total runtime: 36s
 Results written to 
-evidence/organiser-commands/click-context-normalized-args/nop/2026-12-02__15-50-
-10/result.json
+evidence/organiser-commands/click-context-normalized-args/nop/2026-12-02__18-35-
+55/result.json
 Inspect results by running `harbor view 
 evidence/organiser-commands/click-context-normalized-args/nop`
 Share results by running `harbor upload 
-evidence/organiser-commands/click-context-normalized-args/nop/2026-12-02__15-50-
-10`
+evidence/organiser-commands/click-context-normalized-args/nop/2026-12-02__18-35-
+55`
 

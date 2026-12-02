@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-02__18-37-58",
+    "jobs_dir": "evidence/organiser-commands/click-duration-param-type/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-duration-param-type"
+        }
+    ]
+}

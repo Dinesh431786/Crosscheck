@@ -15,7 +15,9 @@ R6. `envvar_list_splitter` has no effect in three cases. (a) Single-value parame
 
 ## Interface
 
+```
 New keyword argument on `click.Parameter.__init__`: `envvar_list_splitter: str | None = None`. It is forwarded automatically by `click.Option(...)`, `click.Argument(...)`, `@click.option(...)` and `@click.argument(...)`. The value is stored as the public instance attribute `Parameter.envvar_list_splitter`. A non-empty string enables custom splitting of environment values for multi-value parameters. `None` keeps the type-based splitting. `""` raises `ValueError` when the parameter is constructed.
+```
 
 ## Examples (normative)
 

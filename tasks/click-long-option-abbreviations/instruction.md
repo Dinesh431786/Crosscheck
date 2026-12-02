@@ -15,10 +15,13 @@ R6. Short options (e.g. `-v`, `-vx`, `-ofile`) are never prefix-matched. Tokens 
 
 ## Interface
 
+```
 New keyword argument on `click.Context.__init__`: `allow_option_abbreviations: bool | None = None`, which is also accepted as a `context_settings` key. New instance attribute `click.Context.allow_option_abbreviations: bool`. It is inherited from the parent context when not given, and is `False` for a root context. Ambiguity errors are raised as the existing `click.BadOptionUsage` (a `UsageError`, exit code 2). No other public API changes.
+```
 
 ## Examples (normative)
 
+```
 @click.command(context_settings={"allow_option_abbreviations": True})
 @click.option("--verbose", is_flag=True)
 @click.option("--version-file")
@@ -41,6 +44,7 @@ def cli(verbose, version_file, name, names, color): ...
 - Same command without the setting: `cli --verb` -> unchanged `No such option` error, exit code 2
 
 Inheritance: for a `@click.group(context_settings={"allow_option_abbreviations": True})` with a subcommand that has `--force`, `group sub --fo` resolves to `--force`.
+```
 
 ## Out of scope
 

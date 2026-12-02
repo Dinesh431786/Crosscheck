@@ -1,5 +1,5 @@
 $ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks/click-duration-param-type -a oracle -k 1 -o evidence/organiser-commands/click-duration-param-type/oracle --no-delete -y
-  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:38 0:00:00
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:36 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -14,13 +14,13 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 38s
+Total runtime: 36s
 Results written to 
-evidence/organiser-commands/click-duration-param-type/oracle/2026-12-02__15-52-1
+evidence/organiser-commands/click-duration-param-type/oracle/2026-12-02__18-37-5
 8/result.json
 Inspect results by running `harbor view 
 evidence/organiser-commands/click-duration-param-type/oracle`
 Share results by running `harbor upload 
-evidence/organiser-commands/click-duration-param-type/oracle/2026-12-02__15-52-1
+evidence/organiser-commands/click-duration-param-type/oracle/2026-12-02__18-37-5
 8`
 

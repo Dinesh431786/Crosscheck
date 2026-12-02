@@ -15,10 +15,13 @@ R6. The type works for options and arguments in the usual ways: with `multiple=T
 
 ## Interface
 
+```
 New public class `Duration` in `click.types`, re-exported at top level as `click.Duration`. It is a subclass of `click.ParamType` (generic as `ParamType[datetime.timedelta]`). Constructor: `Duration()` takes no arguments. Class attribute `name = "duration"`. It implements `convert(value, param, ctx) -> datetime.timedelta` per the requirements, and `__repr__` returns `"Duration"`. There are no other new public names.
+```
 
 ## Examples (normative)
 
+```
 from datetime import timedelta
 import click
 from click.testing import CliRunner
@@ -51,6 +54,7 @@ r = CliRunner().invoke(cli, ["--timeout", "abc"])
 r.exit_code == 2
 "Error: Invalid value for '--timeout': 'abc' is not a valid duration." in r.output
 "--timeout DURATION" in CliRunner().invoke(cli, ["--help"]).output
+```
 
 ## Out of scope
 

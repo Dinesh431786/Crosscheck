@@ -1,5 +1,5 @@
 $ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks/click-context-normalized-args -a oracle -k 1 -o evidence/organiser-commands/click-context-normalized-args/oracle --no-delete -y
-  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:37 0:00:00
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:36 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -14,13 +14,13 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 37s
+Total runtime: 36s
 Results written to 
-evidence/organiser-commands/click-context-normalized-args/oracle/2026-12-02__15-
-50-53/result.json
+evidence/organiser-commands/click-context-normalized-args/oracle/2026-12-02__18-
+36-36/result.json
 Inspect results by running `harbor view 
 evidence/organiser-commands/click-context-normalized-args/oracle`
 Share results by running `harbor upload 
-evidence/organiser-commands/click-context-normalized-args/oracle/2026-12-02__15-
-50-53`
+evidence/organiser-commands/click-context-normalized-args/oracle/2026-12-02__18-
+36-36`
 

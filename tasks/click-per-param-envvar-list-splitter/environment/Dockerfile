@@ -11,16 +11,13 @@ RUN apt-get update \
 
 WORKDIR /app
 
-# https://github.com/pallets/click at 8.5.1 (cf19179e8e2fd54c601378cec9e0d21bb12b6fb1), re-committed as a single "base" commit:
-# the agent cannot see any upstream history or later commits.
+# https://github.com/pallets/click at 8.5.1: HEAD is the real upstream commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1, fetched shallow (depth 1), so the
+# agent sees no earlier or later history and no remote.
 RUN git init -q . \
  && git fetch -q --depth 1 https://github.com/pallets/click cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 \
- && git checkout -q FETCH_HEAD \
- && rm -rf .git \
- && git init -q -b main \
- && git add -A \
- && git commit -q -m "base: 8.5.1 (cf19179e8e2fd54c601378cec9e0d21bb12b6fb1)" \
- && git tag base
+ && git checkout -q -b main FETCH_HEAD \
+ && git tag base \
+ && test "$(git rev-parse HEAD)" = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
 
 RUN pip install -e .
 

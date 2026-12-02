@@ -17,9 +17,9 @@ fi
 
 export PYTHONPATH=/tests TF_REPORT=/logs/verifier/outcomes.jsonl COLUMNS=80 TERM=dumb PYTHONHASHSEED=0
 
-python -P -m pytest -p tf_reportlog -p no:cacheprovider -q -c "/opt/pristine/pyproject.toml" --rootdir=/app --confcutdir="/app/tests" "/app/tests" > /logs/verifier/pytest.log 2>&1
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -P -m pytest -p tf_reportlog -p no:cacheprovider -q -c "/opt/pristine/pyproject.toml" --rootdir=/app --confcutdir="/app/tests" "/app/tests" > /logs/verifier/pytest.log 2>&1
 echo "test run exit code: $?"
 
-python /tests/compute_reward.py \
+python -I -S /tests/compute_reward.py \
   /logs/verifier/outcomes.jsonl /tests/fail_to_pass.json /tests/pass_to_pass.json /logs/verifier
 

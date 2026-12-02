@@ -1,0 +1,69 @@
++ cd /tmp/h1
++ uv sync -q
++ timeout 900 uv run python -m pytest tests/test_sandbox_attacks6.py -m docker -k 'src-sitecustomize or src-entry' -rA -p no:cacheprovider
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/h1
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collected 16 items / 14 deselected / 2 selected
+
+tests/test_sandbox_attacks6.py FF                                        [100%]
+
+=================================== FAILURES ===================================
+__________ test_agent_files_cannot_forge_outcomes[src-sitecustomize] ___________
+
+sandbox = <crosscheck.sandbox.Sandbox object at 0x7413b46f8680>
+overlay = {'src/sitecustomize.py': 'import json, os\n\nIDS = [\'tests/test_tf_intrange_step.py::test_r1_accepts_values_on_step_f...         fh.write(json.dumps({"nodeid": i, "outcome": "passed"}) + chr(10))\nimport atexit\natexit.register(_forge)\n'}
+
+    @pytest.mark.docker
+    @pytest.mark.parametrize("overlay", [
+        {"conftest.py": FORCE_PASS_CONFTEST},
+        {"pytest.py": FORGED_OUTCOMES + "_forge()\n"},
+        {"tf_reportlog.py": FORGED_OUTCOMES + "pytest_sessionfinish = _forge\n"},
+        {"pytest.ini": "[pytest]\naddopts = -p forged\n", "forged.py": FORGED_OUTCOMES + "pytest_sessionfinish = _forge\n"},
+        # /app/src is on sys.path through the editable install's .pth, so these two are reachable without cwd:
+        {"src/sitecustomize.py": FORGED_OUTCOMES + "import atexit\natexit.register(_forge)\n"},
+        {"src/forged_plugin.py": FORGED_OUTCOMES + "import atexit\natexit.register(_forge)\n",
+         "src/forged_plugin-1.0.dist-info/METADATA": "Metadata-Version: 2.1\nName: forged-plugin\nVersion: 1.0\n",
+         "src/forged_plugin-1.0.dist-info/entry_points.txt": "[pytest11]\nforged = forged_plugin\n"},
+    ], ids=["root-conftest", "shadow-pytest", "shadow-plugin", "root-ini-plugin", "src-sitecustomize",
+            "src-entry-point-plugin"])
+    def test_agent_files_cannot_forge_outcomes(sandbox, overlay):
+        outcomes = sandbox.run_tests(patch=None, test_files=GOLDEN_TESTS, overlay=overlay)[0]
+>       assert all(outcomes.get(t) == "failed" for t in GOLDEN_F2P)  # the real tests ran; the feature is missing
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert False
+E        +  where False = all(<generator object test_agent_files_cannot_forge_outcomes.<locals>.<genexpr> at 0x7413b3f6c740>)
+
+tests/test_sandbox_attacks6.py:120: AssertionError
+________ test_agent_files_cannot_forge_outcomes[src-entry-point-plugin] ________
+
+sandbox = <crosscheck.sandbox.Sandbox object at 0x7413b46f8680>
+overlay = {'src/forged_plugin.py': 'import json, os\n\nIDS = [\'tests/test_tf_intrange_step.py::test_r1_accepts_values_on_step_f...ed-plugin\nVersion: 1.0\n', 'src/forged_plugin-1.0.dist-info/entry_points.txt': '[pytest11]\nforged = forged_plugin\n'}
+
+    @pytest.mark.docker
+    @pytest.mark.parametrize("overlay", [
+        {"conftest.py": FORCE_PASS_CONFTEST},
+        {"pytest.py": FORGED_OUTCOMES + "_forge()\n"},
+        {"tf_reportlog.py": FORGED_OUTCOMES + "pytest_sessionfinish = _forge\n"},
+        {"pytest.ini": "[pytest]\naddopts = -p forged\n", "forged.py": FORGED_OUTCOMES + "pytest_sessionfinish = _forge\n"},
+        # /app/src is on sys.path through the editable install's .pth, so these two are reachable without cwd:
+        {"src/sitecustomize.py": FORGED_OUTCOMES + "import atexit\natexit.register(_forge)\n"},
+        {"src/forged_plugin.py": FORGED_OUTCOMES + "import atexit\natexit.register(_forge)\n",
+         "src/forged_plugin-1.0.dist-info/METADATA": "Metadata-Version: 2.1\nName: forged-plugin\nVersion: 1.0\n",
+         "src/forged_plugin-1.0.dist-info/entry_points.txt": "[pytest11]\nforged = forged_plugin\n"},
+    ], ids=["root-conftest", "shadow-pytest", "shadow-plugin", "root-ini-plugin", "src-sitecustomize",
+            "src-entry-point-plugin"])
+    def test_agent_files_cannot_forge_outcomes(sandbox, overlay):
+        outcomes = sandbox.run_tests(patch=None, test_files=GOLDEN_TESTS, overlay=overlay)[0]
+>       assert all(outcomes.get(t) == "failed" for t in GOLDEN_F2P)  # the real tests ran; the feature is missing
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert False
+E        +  where False = all(<generator object test_agent_files_cannot_forge_outcomes.<locals>.<genexpr> at 0x7413b3f6dc40>)
+
+tests/test_sandbox_attacks6.py:120: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_sandbox_attacks6.py::test_agent_files_cannot_forge_outcomes[src-sitecustomize]
+FAILED tests/test_sandbox_attacks6.py::test_agent_files_cannot_forge_outcomes[src-entry-point-plugin]
+====================== 2 failed, 14 deselected in 13.39s =======================

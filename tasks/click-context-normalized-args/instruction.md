@@ -16,14 +16,17 @@ R7. Normalization and round-trip. The result depends only on the command definit
 
 ## Interface
 
+```
 New public method on `click.Context`:
 
     def to_args(self, include_defaults: bool = False) -> list[str]
 
 It returns a freshly built list of strings on each call. It does not modify the context, its params, or its parameter sources.
+```
 
 ## Examples (normative)
 
+```
 import enum, click
 
 class Color(enum.Enum):
@@ -63,6 +66,7 @@ sw.make_context("sw", ["--lower"]).to_args() == ["--lower"]
 def q(quiet): pass
 q.make_context("q", ["-q"]).to_args() == ["--quiet"]
 q.make_context("q", []).to_args(include_defaults=True) == []
+```
 
 ## Out of scope
 

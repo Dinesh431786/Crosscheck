@@ -1,5 +1,5 @@
 $ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks/click-long-option-abbreviations -a nop -k 1 -o evidence/organiser-commands/click-long-option-abbreviations/nop --no-delete -y
-  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:38 0:00:00
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:37 0:00:00
 adhoc • nop
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -14,13 +14,13 @@ adhoc • nop
 └────────┴───────┘
 
 Job Info
-Total runtime: 38s
+Total runtime: 37s
 Results written to 
-evidence/organiser-commands/click-long-option-abbreviations/nop/2026-12-02__15-5
-3-00/result.json
+evidence/organiser-commands/click-long-option-abbreviations/nop/2026-12-02__18-3
+8-39/result.json
 Inspect results by running `harbor view 
 evidence/organiser-commands/click-long-option-abbreviations/nop`
 Share results by running `harbor upload 
-evidence/organiser-commands/click-long-option-abbreviations/nop/2026-12-02__15-5
-3-00`
+evidence/organiser-commands/click-long-option-abbreviations/nop/2026-12-02__18-3
+8-39`
 

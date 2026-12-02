@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-per-param-envvar-list-splitter"
+    },
+    "trial_name": "click-per-param-envvar-list-spli__KeZ6DLS",
+    "trials_dir": "validation/harbor/click-per-param-envvar-list-splitter/click-per-param-envvar-list-splitter-oracle-20261202-183310-413938/2026-12-02__18-33-10",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "9f9c31cc-d074-4ee6-a1ab-badf7bbd42cc"
+}

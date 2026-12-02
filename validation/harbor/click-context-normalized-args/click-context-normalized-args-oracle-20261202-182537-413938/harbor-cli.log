@@ -1,0 +1,29 @@
+$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks/click-context-normalized-args -a oracle -k 3 -o validation/harbor/click-context-normalized-args/click-context-normalized-args-oracle-20261202-182537-413938 --no-delete -y
+
+  3/3 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:38 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      3 │          0 │ 1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     3 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 38s
+Results written to 
+validation/harbor/click-context-normalized-args/click-context-normalized-args-or
+acle-20261202-182537-413938/2026-12-02__18-25-37/result.json
+Inspect results by running `harbor view 
+validation/harbor/click-context-normalized-args/click-context-normalized-args-or
+acle-20261202-182537-413938`
+Share results by running `harbor upload 
+validation/harbor/click-context-normalized-args/click-context-normalized-args-or
+acle-20261202-182537-413938/2026-12-02__18-25-37`
+
+

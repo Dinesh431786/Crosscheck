@@ -1,5 +1,5 @@
 $ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks/click-long-option-abbreviations -a oracle -k 1 -o evidence/organiser-commands/click-long-option-abbreviations/oracle --no-delete -y
-  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:38 0:00:00
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:37 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -14,13 +14,13 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 38s
+Total runtime: 37s
 Results written to 
 evidence/organiser-commands/click-long-option-abbreviations/oracle/2026-12-02__1
-5-53-42/result.json
+8-39-20/result.json
 Inspect results by running `harbor view 
 evidence/organiser-commands/click-long-option-abbreviations/oracle`
 Share results by running `harbor upload 
 evidence/organiser-commands/click-long-option-abbreviations/oracle/2026-12-02__1
-5-53-42`
+8-39-20`
 

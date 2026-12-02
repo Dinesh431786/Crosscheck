@@ -1,0 +1,29 @@
+$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks/click-styled-exception-messages -a oracle -k 3 -o validation/harbor/click-styled-exception-messages/click-styled-exception-messages-oracle-20261202-183505-413938 --no-delete -y
+
+  3/3 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:39 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      3 │          0 │ 1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     3 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 39s
+Results written to 
+validation/harbor/click-styled-exception-messages/click-styled-exception-message
+s-oracle-20261202-183505-413938/2026-12-02__18-35-06/result.json
+Inspect results by running `harbor view 
+validation/harbor/click-styled-exception-messages/click-styled-exception-message
+s-oracle-20261202-183505-413938`
+Share results by running `harbor upload 
+validation/harbor/click-styled-exception-messages/click-styled-exception-message
+s-oracle-20261202-183505-413938/2026-12-02__18-35-06`
+
+

@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "validation/harbor/click-duration-param-type/click-duration-param-type-nop-20261202-182725-413938",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-duration-param-type"
+        }
+    ]
+}

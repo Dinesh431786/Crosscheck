@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-per-param-envvar-list-splitter"
+    },
+    "trial_name": "click-per-param-envvar-list-spli__PmcFijf",
+    "trials_dir": "evidence/organiser-commands/click-per-param-envvar-list-splitter/oracle/2026-12-02__18-40-44",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "04fdb959-e0cf-4cf0-8e4f-0620e335dc1f"
+}
