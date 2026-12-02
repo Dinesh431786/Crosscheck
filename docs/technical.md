@@ -36,8 +36,9 @@ CrossCheck treats each of these as something to **measure and gate**, not assume
   suite its maintainers run: 2,434 tests, all passing in all three baseline runs inside the task image.
 - click's pager tests need the `less` binary; it is installed in the task images (environment fixed, no
   tests excluded).
-- `base_commit` is recorded under `[metadata]` in `task.toml` (Harbor's schema has no top-level field for
-  it).
+- `base_commit` (the full 40-character hash) is recorded under `[metadata]` in `task.toml`: Harbor 0.25's
+  schema has no top-level field for it, and `harbor lint` rejects a top-level `base_commit` as an
+  unknown config field.
 - Agent tasks run with network access (agents need their model APIs); grading runs with no network.
 
 ## 4. Reused components

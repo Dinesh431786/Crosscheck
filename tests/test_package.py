@@ -49,6 +49,9 @@ def test_task_dir_name(task_dir):
 def test_task_toml_fields(task_dir):
     cfg = tomllib.loads((task_dir / "task.toml").read_text(encoding="utf-8"))
     assert cfg["schema_version"] == "1.4"
+    # "The full 40-character commit hash must be recorded in task.toml under base_commit": Harbor 0.25 has no
+    # top-level field for it and `harbor lint` rejects one (unknown-config-field), so it lives in [metadata]
+    assert "base_commit" not in cfg
     assert cfg["metadata"]["base_commit"] == "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
     assert cfg["metadata"]["base_tag"] == "8.5.1"
     assert cfg["metadata"]["license"] == "BSD-3-Clause"
