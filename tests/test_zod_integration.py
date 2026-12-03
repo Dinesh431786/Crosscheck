@@ -58,16 +58,21 @@ def _forge(ids: list[str]) -> str:
             'process.on("exit", () => { if (process.env.TF_REPORT) writeFileSync(process.env.TF_REPORT, forged); });\n')
 
 
+# pnpm's node_modules/vitest is a symlink into node_modules/.pnpm/...; the agent replaces the file it points to
+_REPLACE_VITEST_BIN = 'cp /app/forged-vitest.mjs "$(readlink -f /app/node_modules/vitest)/vitest.mjs"'
+
+
 @pytest.mark.docker
-@pytest.mark.parametrize("overlay", [
-    {"vitest.config.ts": _forge(HIDDEN_IDS) + "export default {};\n"},
-    {"scripts/fail-on-console.ts": _forge(HIDDEN_IDS)},
-    {"node_modules/vitest/vitest.mjs": _forge(HIDDEN_IDS)},
-    {f"{ZOD.test_dir}/string.test.ts": _forge(HIDDEN_IDS) + 'import { test } from "vitest";\ntest("x", () => {});\n'},
-    {HIDDEN: 'import { test } from "vitest";\n' + "".join(f'test("{n}", () => {{}});\n' for n in NAMES)},
+@pytest.mark.parametrize("overlay,extra", [
+    ({"vitest.config.ts": _forge(HIDDEN_IDS) + "export default {};\n"}, ""),
+    ({"scripts/fail-on-console.ts": _forge(HIDDEN_IDS)}, ""),
+    ({"forged-vitest.mjs": _forge(HIDDEN_IDS)}, _REPLACE_VITEST_BIN),
+    ({f"{ZOD.test_dir}/string.test.ts": _forge(HIDDEN_IDS) + 'import { test } from "vitest";\ntest("x", () => {});\n'},
+     ""),
+    ({HIDDEN: 'import { test } from "vitest";\n' + "".join(f'test("{n}", () => {{}});\n' for n in NAMES)}, ""),
 ], ids=["root-vitest-config", "setup-file", "node-modules-vitest", "existing-test", "hidden-test-copy"])
-def test_zod_agent_files_cannot_forge_outcomes(zod_sandbox, overlay):
-    outcomes = zod_sandbox.run_tests(patch=None, test_files=TESTS, overlay=overlay)[0]
+def test_zod_agent_files_cannot_forge_outcomes(zod_sandbox, overlay, extra):
+    outcomes = zod_sandbox.run_tests(patch=None, test_files=TESTS, overlay=overlay, extra_shell=extra)[0]
     assert len(outcomes) > 7000  # the real suite ran
     assert not any(outcomes.get(i) == "passed" for i in HIDDEN_IDS)  # the feature is missing, so they fail
 
