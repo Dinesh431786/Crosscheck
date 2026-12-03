@@ -185,3 +185,20 @@ def test_valid_tasks_beyond_the_target_are_listed(run):
     assert data["spare"] == ["spare-task"]
     assert ("Passed every check but not shipped (the run's target of 1 tasks was reached; ranked by score): "
             "`spare-task`") in results_markdown(data)
+
+
+def test_readme_marker_parameter(run, tmp_path):
+    from crosscheck.report import results_markdown
+
+    readme = tmp_path / "README.md"
+    readme.write_text("<!-- RESULTS:START -->\nclick\n<!-- RESULTS:END -->\n<!-- ZOD:START -->\nold\n<!-- ZOD:END -->\n",
+                      encoding="utf-8")
+    data = collect(run["run_dir"], run["tasks"], repo_label="zod v4.5.4")
+    data["tasks_dir"], data["report"] = "tasks-zod", "reports/zod-report.html"
+    assert update_readme_results(readme, data, marker="ZOD") is True
+    text = readme.read_text(encoding="utf-8")
+    assert "\nclick\n" in text and "\nold\n" not in text
+    zod = text.split("<!-- ZOD:START -->")[1]
+    assert "(tasks-zod/click-intrange-step)" in zod and "reports/zod-report.html" in zod
+    data["dropped"] = [("x", "novelty: exists")]
+    assert "already in zod v4.5.4" in results_markdown(data)

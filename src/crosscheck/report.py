@@ -43,7 +43,7 @@ def _shipped_variation(diversity: dict, shipped: set) -> dict:
 
 
 def collect(run_dir: Path, tasks_dir: Path, validation_dir: Path | None = None, ledger_path: Path | None = None,
-            models_path: Path | None = None) -> dict:
+            models_path: Path | None = None, repo_label: str = "click 8.5.1") -> dict:
     run_dir, tasks_dir = Path(run_dir), Path(tasks_dir)
     state = _load_json(run_dir / "state.json", {})
     summary = _load_json(run_dir / "summary.json", {})
@@ -102,6 +102,9 @@ def collect(run_dir: Path, tasks_dir: Path, validation_dir: Path | None = None, 
     manual = Path("manual_fixes.jsonl")
     return {
         "run_id": run_dir.name,
+        "repo_label": repo_label,
+        "tasks_dir": tasks_dir.name if tasks_dir.is_absolute() else tasks_dir.as_posix(),  # README links are relative
+        "report": "reports/factory-report.html",
         "status": summary.get("status", "not run"),
         "funnel": summary.get("funnel", {}),
         "cost": summary.get("cost", {}),
@@ -166,7 +169,6 @@ def write_dossier(task_dir: Path, task: dict) -> Path:
     return dossier
 
 
-RESULTS_START, RESULTS_END = "<!-- RESULTS:START -->", "<!-- RESULTS:END -->"
 FUNNEL_ORDER = [("seeds", "seeds"), ("novel", "novel"), ("selected", "selected"), ("consensus_agreed", "agreed"),
                 ("gates_passed", "passed the attacks"), ("harbor_validated", "Harbor-validated"),
                 ("quality_passed", "passed the solver panel"), ("shipped", "shipped")]
@@ -209,7 +211,7 @@ def results_markdown(data: dict) -> str:
         sem = _gate(t, "semantic_mutants").get("details", {})
         harbor = t.get("harbor", {})
         lines.append(
-            f"| [`{t['task_name']}`](tasks/{t['task_name']}) | {_source(t.get('seed', ''))} "
+            f"| [`{t['task_name']}`]({data.get('tasks_dir', 'tasks')}/{t['task_name']}) | {_source(t.get('seed', ''))} "
             f"| {t['category'].replace('_', ' ')} | {t['f2p']} "
             f"| {(_gate(t, 'mutation').get('score') or 0) * 100:.0f}% "
             f"| {sem.get('killed', 0)}/{sem.get('valid', 0)} "
@@ -229,24 +231,26 @@ def results_markdown(data: dict) -> str:
     if dropped:
         lines += ["", f"Dropped (every reason is recorded in `runs/{data.get('run_id', 'main')}/summary.json`):", ""]
         if screened:
-            lines.append(f"- {len(screened)} seeds rejected by the novelty and scope judge (already in click 8.5.1 or "
-                         "on main, bug fixes, or out of scope)")
+            lines.append(f"- {len(screened)} seeds rejected by the novelty and scope judge (already in "
+                         f"{data.get('repo_label', 'click 8.5.1')} or on main, bug fixes, or out of scope)")
         lines += [f"- `{cid}`: {reason}" for cid, reason in later]
     if data.get("spare"):
         lines += ["", f"Passed every check but not shipped (the run's target of {len(tasks)} tasks was reached; "
                       f"ranked by score): " + ", ".join(f"`{slug}`" for slug in data["spare"]) + "."]
-    lines += ["", "Full evidence: `reports/factory-report.html` and `tasks/<task>/dossier/`."]
+    lines += ["", f"Full evidence: `{data.get('report', 'reports/factory-report.html')}` and "
+                  f"`{data.get('tasks_dir', 'tasks')}/<task>/dossier/`."]
     return "\n".join(lines)
 
 
-def update_readme_results(readme: Path, data: dict) -> bool:
-    """Replace the text between the RESULTS markers; returns False (and changes nothing) without markers."""
+def update_readme_results(readme: Path, data: dict, marker: str = "RESULTS") -> bool:
+    """Replace the text between the <marker> markers; returns False (and changes nothing) without them."""
+    start, end = f"<!-- {marker}:START -->", f"<!-- {marker}:END -->"
     readme = Path(readme)
     text = readme.read_text(encoding="utf-8")
-    if RESULTS_START not in text or RESULTS_END not in text:
+    if start not in text or end not in text:
         return False
-    head, rest = text.split(RESULTS_START, 1)
-    _, tail = rest.split(RESULTS_END, 1)
-    new = f"{head}{RESULTS_START}\n{results_markdown(data)}\n{RESULTS_END}{tail}"
+    head, rest = text.split(start, 1)
+    _, tail = rest.split(end, 1)
+    new = f"{head}{start}\n{results_markdown(data)}\n{end}{tail}"
     readme.write_bytes(new.encode("utf-8"))
     return True

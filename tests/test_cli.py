@@ -55,3 +55,18 @@ def test_report_defaults_to_the_submitted_run(monkeypatch):
     monkeypatch.setattr(report_mod, "collect", fake_collect)
     CliRunner().invoke(app, ["report"])
     assert seen == {"run_dir": Path("runs") / "clean", "tasks_dir": Path("tasks")}
+
+
+def test_cli_seeds_command(monkeypatch, tmp_path):
+    import crosscheck.stages.seeds as seeds_mod
+
+    seen = {}
+
+    def fake_snapshot(slug, out):
+        seen.update(slug=slug, out=out)
+        return ["a", "b"]
+
+    monkeypatch.setattr(seeds_mod, "snapshot_issues", fake_snapshot)
+    result = CliRunner().invoke(app, ["seeds", "--repo", "colinhacks/zod", "--out", str(tmp_path / "s.json")])
+    assert result.exit_code == 0, result.output
+    assert seen == {"slug": "colinhacks/zod", "out": tmp_path / "s.json"} and "2 open issues" in result.output

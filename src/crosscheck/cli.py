@@ -114,20 +114,27 @@ def report(
     models: Annotated[Path, typer.Option(help="Model settings YAML.")] = Path("profiles/models.yaml"),
     out: Annotated[Path, typer.Option(help="HTML report path.")] = Path("reports/factory-report.html"),
     workdir: Annotated[Path, typer.Option(help="Scratch directory (cost ledger).")] = Path(".work"),
-    readme: Annotated[Path | None, typer.Option(help="Also regenerate this README's RESULTS block.")] = None,
+    readme: Annotated[Path | None, typer.Option(help="Also regenerate a results block in this README.")] = None,
+    marker: Annotated[str, typer.Option(help="README block to regenerate: <!-- MARKER:START/END -->.")] = "RESULTS",
+    profile: Annotated[Path, typer.Option(help="Repository profile YAML (names the repository).")]
+        = Path("profiles/click.yaml"),
 ) -> None:
     """Write per-task evidence dossiers and the factory report (no LLM calls)."""
+    from crosscheck.profile import load_profile
     from crosscheck.report import collect, render_report, update_readme_results, write_dossier
 
+    repo_profile = load_profile(profile)
     data = collect(Path("runs") / run_id, tasks_dir, validation_dir=validation,
-                   ledger_path=workdir / "llm-ledger.jsonl", models_path=models)
+                   ledger_path=workdir / "llm-ledger.jsonl", models_path=models,
+                   repo_label=f"{repo_profile.name} {repo_profile.tag}")
+    data["report"] = Path(out).as_posix()
     for task in data["tasks"]:
         if (tasks_dir / task["task_name"]).exists():
             write_dossier(tasks_dir / task["task_name"], task)
     render_report(data, out)
     typer.echo(f"report: {out} ({len(data['tasks'])} tasks, status {data['status']})")
     if readme is not None:
-        updated = update_readme_results(readme, data)
+        updated = update_readme_results(readme, data, marker=marker)
         typer.echo(f"readme: {readme} {'updated' if updated else 'has no RESULTS markers; unchanged'}")
 
 
@@ -161,6 +168,19 @@ def solve(
         else:
             typer.echo(f"{model}: solved {rate:.0%} of the tasks it attempted, mean reward {mean:.2f}")
     typer.echo(f"results: {out}/solver-experiment.json")
+
+
+@app.command()
+def seeds(
+    repo: Annotated[str, typer.Option(help="GitHub repository, owner/name.")],
+    out: Annotated[Path, typer.Option(help="Where the issue snapshot (JSON) goes.")],
+) -> None:
+    """Snapshot a repository's open issues for seeding, each flagged when a pull request references it
+    (public GitHub API, no LLM calls). Issues with a linked pull request are not used as seeds."""
+    from crosscheck.stages import seeds as seeds_mod
+
+    found = seeds_mod.snapshot_issues(repo, out)
+    typer.echo(f"{out}: {len(found)} open issues without a linked pull request")
 
 
 @app.command()
