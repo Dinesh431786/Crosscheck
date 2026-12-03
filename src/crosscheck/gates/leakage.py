@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 
+from crosscheck.languages import is_js, is_test_path, strip_js
 from crosscheck.models import GateResult, TaskBundle
 
 _TOKEN = re.compile(r"[A-Za-z_][A-Za-z0-9_]*|\d+|[^\s\w]")
@@ -16,15 +17,19 @@ _COMMENT = re.compile(r"#.*$", re.M)
 
 
 def _added_code(patch: str) -> str:
-    keep, current_is_code = [], False
+    """Added non-test source lines of the patch with string literals and comments removed (Python first, then
+    JavaScript/TypeScript, each stripped by its own rules)."""
+    keep, js_keep, current = [], [], None
     for line in patch.splitlines():
         if line.startswith("+++ "):
             path = line[4:].strip()
-            current_is_code = path.endswith(".py") and "/tests/" not in path and not path.startswith(("b/tests/", "b/docs/"))
-        elif current_is_code and line.startswith("+"):
-            keep.append(line[1:])
-    code = "\n".join(keep)
-    return _COMMENT.sub("", _STRING.sub(" ", code))
+            source = "/tests/" not in path and not path.startswith(("b/tests/", "b/docs/"))
+            current = ("py" if path.endswith(".py") and source else
+                       "js" if is_js(path) and source and not is_test_path(path) else None)
+        elif current and line.startswith("+"):
+            (keep if current == "py" else js_keep).append(line[1:])
+    code = _COMMENT.sub("", _STRING.sub(" ", "\n".join(keep)))
+    return code + "\n" + strip_js("\n".join(js_keep)) if js_keep else code
 
 
 def _informative(token: str, allowed: set[str]) -> bool:

@@ -61,21 +61,25 @@ class LiveFactory:
     @property
     def surface(self):
         if self._surface is None:
-            self._surface = build_surface_map(self.base, self.profile.src_roots)
+            self._surface = build_surface_map(self.base, self.profile.src_roots, *self._source_filter())
         return self._surface
 
     @property
     def main_surface(self):
         if self._main_surface is None:
             self._main = ensure_main_checkout(self.profile, self.workdir / "repos")
-            self._main_surface = build_surface_map(self._main, self.profile.src_roots)
+            self._main_surface = build_surface_map(self._main, self.profile.src_roots, *self._source_filter())
         return self._main_surface
 
     @property
     def src_text(self) -> str:
         if self._src is None:
-            self._src = source_text(self.base, self.profile.src_roots)
+            self._src = source_text(self.base, self.profile.src_roots, *self._source_filter())
         return self._src
+
+    def _source_filter(self) -> tuple[tuple[str, ...], list[str]]:
+        """Which files count as product source: the adapter's suffixes minus the profile's excludes."""
+        return self.sandbox.adapter.source_suffixes, self.profile.src_exclude
 
     def _common(self) -> dict:
         return {"repo": self.repo_slug, "tag": self.profile.tag}

@@ -1,4 +1,6 @@
-"""Public API surface map (AST): what exists, so specs are grounded and novelty can be checked."""
+"""Public API surface map: what exists, so specs are grounded and novelty can be checked. Python is read with
+its AST; JavaScript/TypeScript with a scan of `export` declarations and class members (strings, template
+literals, regex literals and comments are masked first, so braces inside them do not count)."""
 
 from __future__ import annotations
 
@@ -6,6 +8,8 @@ import ast
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from crosscheck.languages import PY_SUFFIXES, is_js, source_paths, strip_js
 
 
 @dataclass(frozen=True)
@@ -72,6 +76,8 @@ class SurfaceMap:
             elif e.kind in {"function", "method"}:
                 lines.append(f"  def {e.qualname}({', '.join(e.params)})" if e.kind == "method" else
                              f"def {e.qualname}({', '.join(e.params)})")
+            elif e.kind in {"type", "constant"}:
+                lines.append(f"{e.kind} {e.qualname}")
             else:
                 lines.append(f"  {e.qualname}")
         return "\n".join(lines)[:max_chars]
@@ -85,12 +91,16 @@ def _module_name(path: Path, src_root: Path) -> str:
     return ".".join(parts)
 
 
-def build_surface_map(repo_dir: Path, src_roots: list[str]) -> SurfaceMap:
+def build_surface_map(repo_dir: Path, src_roots: list[str], suffixes: tuple[str, ...] = PY_SUFFIXES,
+                      exclude: list[str] | tuple[str, ...] = ()) -> SurfaceMap:
     entries: list[SurfaceEntry] = []
     for root in src_roots:
         src_root = Path(repo_dir) / root
-        for path in sorted(src_root.rglob("*.py")):
+        for path in source_paths(repo_dir, root, suffixes, exclude):
             module = _module_name(path, src_root)
+            if is_js(path.name):
+                entries.extend(_js_entries(path.read_text(encoding="utf-8"), module))
+                continue
             tree = ast.parse(path.read_text(encoding="utf-8"))
             for node in tree.body:
                 if isinstance(node, ast.ClassDef):
@@ -109,3 +119,94 @@ def build_surface_map(repo_dir: Path, src_roots: list[str]) -> SurfaceMap:
                 elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and not node.name.startswith("_"):
                     entries.append(SurfaceEntry(module, node.name, "function", _params(node)))
     return SurfaceMap(entries)
+
+
+_JS_IDENT = r"[A-Za-z_$][\w$]*"
+_JS_FUNCTION = re.compile(rf"export\s+(?:default\s+)?(?:declare\s+)?(?:async\s+)?function\s*\*?\s*({_JS_IDENT})")
+_JS_CLASS = re.compile(rf"export\s+(?:default\s+)?(?:declare\s+)?(?:abstract\s+)?class\s+({_JS_IDENT})"
+                       rf"(?:\s*<[^{{]*?>)?(?:\s+extends\s+([\w$.]+))?")
+_JS_CONST = re.compile(rf"export\s+(?:declare\s+)?(?:const|let|var)\s+({_JS_IDENT})\s*(?::[^=]*)?=?\s*(.*)")
+_JS_TYPE = re.compile(rf"export\s+(?:declare\s+)?(?:type|interface|enum|namespace)\s+({_JS_IDENT})")
+_JS_MODIFIERS = r"(?:(?:public|protected|private|static|readonly|async|override|abstract|declare|get|set)\s+)*"
+_JS_METHOD = re.compile(rf"\s*({_JS_MODIFIERS})(#?{_JS_IDENT})\s*\??\s*(?:<[^(]*>)?\s*\(")
+_JS_FIELD = re.compile(rf"\s*({_JS_MODIFIERS})(#?{_JS_IDENT})\s*[?!]?\s*[:=;]")
+_JS_NOT_MEMBERS = {"constructor", "if", "for", "while", "switch", "return", "catch", "function"}
+
+
+def _js_params(text: str, start: int) -> tuple[str, ...]:
+    """Parameter names of the parenthesised list that starts at text[start] == "("."""
+    depth, k = 0, start
+    while k < len(text):
+        depth += {"(": 1, "[": 1, "{": 1, "<": 1, ")": -1, "]": -1, "}": -1, ">": -1}.get(text[k], 0)
+        if depth == 0:
+            break
+        k += 1
+    names, depth, current = [], 0, ""
+    for ch in text[start + 1:k]:
+        if ch in "([{<":
+            depth += 1
+        elif ch in ")]}>":
+            depth -= 1
+        if ch == "," and depth == 0:
+            names.append(current)
+            current = ""
+        else:
+            current += ch
+    names.append(current)
+    found = (re.match(rf"\s*(?:\.\.\.)?({_JS_IDENT})", n) for n in names)
+    return tuple(m.group(1) for m in found if m and m.group(1) != "this")
+
+
+def _line_depths(code: str) -> list[tuple[int, int]]:
+    """(offset, brace depth) at the start of every line of masked code."""
+    result, depth, offset = [], 0, 0
+    for line in code.split("\n"):
+        result.append((offset, depth))
+        depth += line.count("{") - line.count("}")
+        offset += len(line) + 1
+    return result
+
+
+def _js_entries(text: str, module: str) -> list[SurfaceEntry]:
+    code = strip_js(text)
+    entries: list[SurfaceEntry] = []
+    lines = _line_depths(code)
+    for index, (offset, depth) in enumerate(lines):
+        if depth != 0:
+            continue
+        end = code.find("\n", offset)
+        line = code[offset:end if end >= 0 else len(code)].strip()
+        if m := _JS_FUNCTION.match(line):
+            paren = line.find("(", m.end())
+            entries.append(SurfaceEntry(module, m.group(1), "function", _js_params(line, paren) if paren >= 0 else ()))
+        elif m := _JS_CLASS.match(line):
+            bases = (m.group(2).split(".")[-1],) if m.group(2) else ()
+            entries.append(SurfaceEntry(module, m.group(1), "class", bases=bases))
+            for member_offset, member_depth in lines[index + 1:]:
+                if member_depth == 0:
+                    break
+                if member_depth != 1:
+                    continue
+                end = code.find("\n", member_offset)
+                member = code[member_offset:end if end >= 0 else len(code)]
+                kind, mm = "method", _JS_METHOD.match(member)
+                if not mm:
+                    kind, mm = "attribute", _JS_FIELD.match(member)
+                if not mm:
+                    continue
+                modifiers, name = mm.group(1).split(), mm.group(2)
+                if name in _JS_NOT_MEMBERS or name.startswith(("#", "_")) or {"private", "protected"} & set(modifiers):
+                    continue
+                params = _js_params(member, member.find("(", mm.start(2))) if kind == "method" else ()
+                entries.append(SurfaceEntry(module, f"{m.group(1)}.{name}", kind, params))
+        elif m := _JS_TYPE.match(line):
+            entries.append(SurfaceEntry(module, m.group(1), "type"))
+        elif m := _JS_CONST.match(line):
+            value = m.group(2)
+            arrow = re.match(r"(?:async\s+)?(?:<[^(]*>)?\s*\(", value)
+            if arrow and "=>" in value:
+                entries.append(SurfaceEntry(module, m.group(1), "function",
+                                            _js_params(value, value.find("(", arrow.start()))))
+            else:
+                entries.append(SurfaceEntry(module, m.group(1), "constant"))
+    return entries

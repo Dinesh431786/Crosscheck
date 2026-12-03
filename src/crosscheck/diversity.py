@@ -8,6 +8,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from crosscheck.languages import is_js, is_test_path
 from crosscheck.models import TaskBundle
 from crosscheck.patching import patched_files
 
@@ -59,12 +60,40 @@ def _enclosing(tree: ast.Module, line: int) -> str | None:
     return best
 
 
+_JS_NAME = r"([A-Za-z_$][\w$]*)"
+_JS_CONTEXT = [re.compile(p) for p in (
+    rf"\bfunction\s*\*?\s*{_JS_NAME}", rf"\bclass\s+{_JS_NAME}", rf"\b(?:interface|type|enum|namespace)\s+{_JS_NAME}",
+    rf"\b(?:const|let|var)\s+{_JS_NAME}",
+    rf"^\s*(?:(?:public|protected|private|static|async|get|set|override|readonly)\s+)*{_JS_NAME}\s*[<(]",
+)]
+
+
+def _js_changed(rel: str, patch: str) -> set[str]:
+    """For JavaScript/TypeScript: the declaration git names in each hunk header of `rel` (its function
+    context), or the module itself for hunks without one (e.g. a new file)."""
+    module = re.sub(r"^src/", "", rel)
+    module = module[: module.rfind(".")].replace("/", ".") if "." in module else module.replace("/", ".")
+    names, current = set(), None
+    for line in patch.splitlines():
+        if line.startswith("+++ "):
+            current = re.sub(r"^b/", "", line[4:].strip())
+        elif current == rel and _HUNK.match(line):
+            context = line.split("@@", 2)[2].strip() if line.count("@@") >= 2 else ""
+            match = next((m for p in _JS_CONTEXT if (m := p.search(context))), None)
+            names.add(f"{module}.{match.group(1)}" if match else module)
+    return names
+
+
 def changed_functions(repo_dir: Path, patch: str) -> set[str]:
-    """Qualified names (module.Class.function) of code a patch touches, measured on the patched files."""
+    """Qualified names (module.Class.function) of code a patch touches, measured on the patched files
+    (Python) or read from the hunk headers' function context (JavaScript/TypeScript)."""
     touched = _touched_lines(patch)
-    files = patched_files(repo_dir, patch)
+    files = patched_files(repo_dir, patch) if any(rel.endswith(".py") for rel in touched) else {}
     names: set[str] = set()
     for rel, lines in touched.items():
+        if is_js(rel) and not is_test_path(rel):
+            names |= _js_changed(rel, patch)
+            continue
         if not rel.endswith(".py") or rel not in files:
             continue
         tree = ast.parse(files[rel])

@@ -4,10 +4,12 @@ A mutant is killed when at least one fail-to-pass test stops passing."""
 from __future__ import annotations
 
 import ast
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
+from crosscheck.languages import is_js, is_test_path, js_code_mask
 from crosscheck.models import GateResult, TaskBundle
 from crosscheck.patching import added_lines, patched_files
 
@@ -71,11 +73,67 @@ def _variants(node: ast.AST, parents: dict, docstrings: set[int]):
         yield "return_none", node.value, "None", "return value replaced by None"
 
 
+# JavaScript/TypeScript: token swaps on code (never inside strings, template literals, regex literals or
+# comments). Comparison operators must have spaces on both sides, which keeps generics (`Array<T>`) and
+# arrows (`=>`) out; no line is ever deleted, so every mutant still parses.
+_JS_SWAP = {"===": "!==", "!==": "===", "==": "!=", "!=": "==", "<": "<=", "<=": "<", ">": ">=", ">=": ">",
+            "&&": "||", "||": "&&"}
+_JS_OP = re.compile(r"(?<=\s)(===|!==|==|!=|<=|>=|&&|\|\||<|>)(?=\s)")
+_JS_BOOL = re.compile(r"(?<![\w$.])(true|false)(?![\w$])")
+_JS_NUMBER = re.compile(r"(?<![\w$.])\d+(?![\w$.])")
+_JS_RETURN = re.compile(r"(?<![\w$.])return\s+(?!undefined\s*;)([^;]+);\s*$")
+
+
+def text_mutants(text: str, lines: set[int]) -> list[tuple[str, int, str, str]]:
+    """(operator, line, mutated text, description) for each single-token mutant on the given lines."""
+    mask = js_code_mask(text)
+    source_lines = text.splitlines(keepends=True)
+    offsets, total = [], 0
+    for line in source_lines:
+        offsets.append(total)
+        total += len(line)
+    result = []
+    for line_no in sorted(lines):
+        if not 1 <= line_no <= len(source_lines):
+            continue
+        line, start = source_lines[line_no - 1], offsets[line_no - 1]
+
+        def code(a: int, b: int) -> bool:
+            return all(mask[start + k] for k in range(a, b))
+
+        def mutant(operator: str, a: int, b: int, replacement: str, description: str) -> None:
+            new_line = line[:a] + replacement + line[b:]
+            result.append((operator, line_no, "".join(source_lines[:line_no - 1] + [new_line] +
+                                                      source_lines[line_no:]), description))
+
+        for m in _JS_OP.finditer(line):
+            if code(m.start(), m.end()):
+                swapped = _JS_SWAP[m.group(1)]
+                mutant("boolop" if m.group(1) in {"&&", "||"} else "compare", m.start(), m.end(), swapped,
+                       f"{m.group(1)} -> {swapped}")
+        for m in _JS_BOOL.finditer(line):
+            if code(m.start(), m.end()):
+                flipped = "false" if m.group(1) == "true" else "true"
+                mutant("constant", m.start(), m.end(), flipped, f"{m.group(1)} -> {flipped}")
+        for m in _JS_NUMBER.finditer(line):
+            if code(m.start(), m.end()):
+                mutant("constant", m.start(), m.end(), str(int(m.group()) + 1), f"{m.group()} -> {int(m.group()) + 1}")
+        if (m := _JS_RETURN.search(line)) and code(m.start(), m.start() + 6):
+            mutant("return_none", m.start(1), m.end(1), "undefined", "return value replaced by undefined")
+    return result
+
+
 def mechanical_mutants(repo_dir: Path, patch: str, limit: int = 40) -> list[Mutant]:
     files = patched_files(repo_dir, patch)
     by_operator: dict[str, list[Mutant]] = defaultdict(list)
     seen: set[str] = set()
     for rel, lines_added in sorted(added_lines(patch).items()):
+        if rel in files and is_js(rel) and not is_test_path(rel):
+            for operator, line_no, new_text, description in text_mutants(files[rel], lines_added):
+                if new_text != files[rel] and new_text not in seen:
+                    seen.add(new_text)
+                    by_operator[operator].append(Mutant(rel, line_no, operator, new_text, description))
+            continue
         if not rel.endswith(".py") or rel not in files:
             continue
         text = files[rel]

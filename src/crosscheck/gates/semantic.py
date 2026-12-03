@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from crosscheck.languages import CODE_SUFFIXES, is_test_path
 from crosscheck.models import GateResult, TaskBundle
 from crosscheck.patching import patched_files
 from crosscheck.prompts import load_prompt
@@ -34,8 +35,9 @@ def apply_edit(text: str, search: str, replace: str) -> str | None:
     return text.replace(search, replace, 1)
 
 
-def source_files(files: dict[str, str]) -> dict[str, str]:
-    return {k: v for k, v in files.items() if k.endswith(".py") and "/tests/" not in f"/{k}"}
+def source_files(files: dict[str, str], suffixes: tuple[str, ...] = CODE_SUFFIXES) -> dict[str, str]:
+    """The product source files among `files` (any supported language by default); test files are left out."""
+    return {k: v for k, v in files.items() if k.endswith(suffixes) and not is_test_path(k)}
 
 
 def render_files(files: dict[str, str]) -> str:

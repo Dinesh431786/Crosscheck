@@ -7,6 +7,7 @@ import re
 from dataclasses import asdict
 from pathlib import Path
 
+from crosscheck.languages import PY_SUFFIXES, source_paths
 from crosscheck.llm.client import LLMOutputError
 from crosscheck.models import FeatureCard, Requirement, Seed, SpecDoc
 from crosscheck.prompts import load_prompt
@@ -37,10 +38,11 @@ SPEC_SCHEMA = {
 _FENCE = re.compile(r"```[a-zA-Z]*\n(.*?)```", re.S)
 
 
-def source_text(repo_dir: Path, src_roots: list[str]) -> str:
+def source_text(repo_dir: Path, src_roots: list[str], suffixes: tuple[str, ...] = PY_SUFFIXES,
+                exclude: list[str] | tuple[str, ...] = ()) -> str:
     parts = []
     for root in src_roots:
-        for path in sorted((Path(repo_dir) / root).rglob("*.py")):
+        for path in source_paths(repo_dir, root, suffixes, exclude):
             rel = path.relative_to(repo_dir).as_posix()
             parts.append(f"# ===== file: {rel} =====\n{path.read_text(encoding='utf-8')}")
     return "\n\n".join(parts)
