@@ -22,6 +22,12 @@ src_roots:
 src_exclude:
   - "*/tests/*"
   - "*.test.ts"
+  # large, specialised modules (AOT compiler, JSON-schema import, memoizer): ~160 KB the spec author does not
+  # need, keeping its source prompt near click's size (~550 KB instead of ~710 KB)
+  - packages/zod/src/v4/core/compile.ts
+  - packages/zod/src/v4/core/json-schema-processors.ts
+  - packages/zod/src/v4/core/memoizer.ts
+  - packages/zod/src/v4/classic/from-json-schema.ts
 adapter: vitest
 # feature-card categories for a schema library (click's default list is about command-line interfaces)
 categories:
