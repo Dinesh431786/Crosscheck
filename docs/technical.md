@@ -44,9 +44,9 @@ CrossCheck treats each of these as something to **measure and gate**, not assume
 ## 4. Reused components
 
 Harbor 0.25 (task format, `nop`/`oracle`/`terminus-2` agents, `lint`, `check`), Docker, pytest 9.0.2,
-LiteLLM (inside Harbor), the Anthropic and OpenAI Python SDKs, Typer, Jinja2. Everything else (planner,
-consensus, gates, packager, reward script, pytest outcome plugin, validator, report) is written for this
-project.
+vitest 4.1.5 and pnpm (zod), LiteLLM (inside Harbor), the Anthropic and OpenAI Python SDKs, Typer, Jinja2.
+Everything else (planner, consensus, gates, packager, reward script, pytest outcome plugin, vitest reporter,
+TypeScript lexer, validator, report) is written for this project.
 
 ## 5. Model choices
 

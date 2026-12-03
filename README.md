@@ -193,7 +193,8 @@ tests/               unit and integration tests (docker / harbor / llm markers);
 - **GPT (`gpt-6.2-sol`)** via Azure OpenAI — blind test author and solver B (`terminus-2`), semantic
   mutants, example-only cheater.
 - **Claude Haiku 5.5** via the Anthropic API — extra solver in the difficulty experiment (`crosscheck solve`).
-- Harbor 0.25, Docker, pytest 9.0.2, LiteLLM (inside Harbor).
+- Harbor 0.25, Docker, pytest 9.0.2, LiteLLM (inside Harbor); for zod: vitest 4.1.5, Node 24, pnpm 10.12.1,
+  TypeScript.
 - Development assistant: **Claude Code** (used to build the factory; not called by the pipeline).
 
 See [`docs/technical.md`](docs/technical.md) for design decisions, assumptions and limitations, and
