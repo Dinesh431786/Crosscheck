@@ -190,6 +190,14 @@ Problems found while porting, and what changed:
   payloads (an exit hook in a setup file or an edited test) were harmless even to a naive grader, because those
   files run in vitest's worker processes; they were replaced by payloads shown to forge 6/6 hidden tests on a
   naive grader (`evidence/attacks/zod/`).
+- **A build-freshness check failed every graded zod run.** zod's `packages/treeshake` tests bundle the built
+  package and refuse a build older than `packages/zod/src`. The hidden test file (and any agent change) lands
+  in `src`, so in every graded run those two pass-to-pass tests failed and consensus blamed the implementer;
+  the first zod candidate that reached consensus was dropped for it. The golden-task test had hidden the
+  problem by taking pass-to-pass from a run that already contained the hidden file. The verifier now rebuilds
+  from the synced source before a full run (`grade_setup_cmds`: zod's build without its formatter, about
+  11 s), the golden test takes pass-to-pass from a run without the hidden file, as the factory does, and that
+  candidate's consensus was re-run on the corrected grader with its blind authors' work kept.
 - **The first generation start was stopped** after the novelty screen ($1.53): zod declares its methods in
   TypeScript interfaces, which the surface scan did not read, so the novelty judge could not see methods such
   as `ZodString.trim`; and `toJSONSchema`'s module had been excluded to save prompt space. The scan now reads
