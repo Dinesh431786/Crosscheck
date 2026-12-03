@@ -37,7 +37,7 @@ class SurfaceMap:
     entries: list[SurfaceEntry] = field(default_factory=list)
 
     def _classes(self) -> dict[str, SurfaceEntry]:
-        return {e.qualname: e for e in self.entries if e.kind == "class"}
+        return {e.qualname: e for e in self.entries if e.kind in {"class", "interface"}}
 
     def _members(self, cls: str) -> set[str]:
         members: set[str] = set()
@@ -71,8 +71,8 @@ class SurfaceMap:
             if e.module != module:
                 module = e.module
                 lines.append(f"\n# module {module}")
-            if e.kind == "class":
-                lines.append(f"class {e.qualname}({', '.join(e.bases)})")
+            if e.kind in {"class", "interface"}:
+                lines.append(f"{e.kind} {e.qualname}({', '.join(e.bases)})")
             elif e.kind in {"function", "method"}:
                 lines.append(f"  def {e.qualname}({', '.join(e.params)})" if e.kind == "method" else
                              f"def {e.qualname}({', '.join(e.params)})")
@@ -123,10 +123,34 @@ def build_surface_map(repo_dir: Path, src_roots: list[str], suffixes: tuple[str,
 
 _JS_IDENT = r"[A-Za-z_$][\w$]*"
 _JS_FUNCTION = re.compile(rf"export\s+(?:default\s+)?(?:declare\s+)?(?:async\s+)?function\s*\*?\s*({_JS_IDENT})")
-_JS_CLASS = re.compile(rf"export\s+(?:default\s+)?(?:declare\s+)?(?:abstract\s+)?class\s+({_JS_IDENT})"
-                       rf"(?:\s*<[^{{]*?>)?(?:\s+extends\s+([\w$.]+))?")
+_JS_CLASS = re.compile(rf"export\s+(?:default\s+)?(?:declare\s+)?(?:abstract\s+)?(class|interface)\s+({_JS_IDENT})")
 _JS_CONST = re.compile(rf"export\s+(?:declare\s+)?(?:const|let|var)\s+({_JS_IDENT})\s*(?::[^=]*)?=?\s*(.*)")
-_JS_TYPE = re.compile(rf"export\s+(?:declare\s+)?(?:type|interface|enum|namespace)\s+({_JS_IDENT})")
+_JS_TYPE = re.compile(rf"export\s+(?:declare\s+)?(?:type|enum|namespace)\s+({_JS_IDENT})")
+
+
+def _body_brace(code: str, start: int) -> int:
+    """Index of the `{` that opens a class/interface body: the first one outside generic `<...>`."""
+    angle = 0
+    for k in range(start, len(code)):
+        c = code[k]
+        if c == "<":
+            angle += 1
+        elif c == ">" and code[k - 1] != "=":
+            angle = max(0, angle - 1)
+        elif c == "{" and angle == 0:
+            return k
+    return -1
+
+
+def _heritage(header: str) -> tuple[str, ...]:
+    """Base names after `extends` in a class/interface header (generic arguments and `implements` dropped)."""
+    h = header.replace("=>", " ")
+    while re.search(r"<[^<>]*>", h):
+        h = re.sub(r"<[^<>]*>", "", h)
+    m = re.search(r"\bextends\s+(.*?)(?:\bimplements\b|$)", h, re.S)
+    if not m:
+        return ()
+    return tuple(b.strip().split(".")[-1] for b in m.group(1).split(",") if b.strip())
 _JS_MODIFIERS = r"(?:(?:public|protected|private|static|readonly|async|override|abstract|declare|get|set)\s+)*"
 _JS_METHOD = re.compile(rf"\s*({_JS_MODIFIERS})(#?{_JS_IDENT})\s*\??\s*(?:<[^(]*>)?\s*\(")
 _JS_FIELD = re.compile(rf"\s*({_JS_MODIFIERS})(#?{_JS_IDENT})\s*[?!]?\s*[:=;]")
@@ -180,9 +204,13 @@ def _js_entries(text: str, module: str) -> list[SurfaceEntry]:
             paren = line.find("(", m.end())
             entries.append(SurfaceEntry(module, m.group(1), "function", _js_params(line, paren) if paren >= 0 else ()))
         elif m := _JS_CLASS.match(line):
-            bases = (m.group(2).split(".")[-1],) if m.group(2) else ()
-            entries.append(SurfaceEntry(module, m.group(1), "class", bases=bases))
-            for member_offset, member_depth in lines[index + 1:]:
+            brace = _body_brace(code, offset + m.end())
+            if brace < 0:
+                continue
+            kind_name, cls = m.group(1), m.group(2)
+            entries.append(SurfaceEntry(module, cls, kind_name, bases=_heritage(code[offset:brace])))
+            brace_line = max(i for i, (start, _) in enumerate(lines) if start <= brace)  # header may span lines
+            for member_offset, member_depth in lines[brace_line + 1:]:
                 if member_depth == 0:
                     break
                 if member_depth != 1:
@@ -198,7 +226,7 @@ def _js_entries(text: str, module: str) -> list[SurfaceEntry]:
                 if name in _JS_NOT_MEMBERS or name.startswith(("#", "_")) or {"private", "protected"} & set(modifiers):
                     continue
                 params = _js_params(member, member.find("(", mm.start(2))) if kind == "method" else ()
-                entries.append(SurfaceEntry(module, f"{m.group(1)}.{name}", kind, params))
+                entries.append(SurfaceEntry(module, f"{cls}.{name}", kind, params))
         elif m := _JS_TYPE.match(line):
             entries.append(SurfaceEntry(module, m.group(1), "type"))
         elif m := _JS_CONST.match(line):

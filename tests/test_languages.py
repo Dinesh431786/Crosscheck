@@ -237,3 +237,38 @@ def test_seed_proposals_spread_over_the_profile_categories():
     assert calls[0]["system"] == snapshot.read_bytes().decode("utf-8")  # click's prompt is unchanged
     propose_seeds(LLM(), Surface(), 6, repo="colinhacks/zod", tag="v4.5.4", categories=["schema_type", "transform"])
     assert "schema type, transform" in calls[1]["system"] and "help/usage output" not in calls[1]["system"]
+
+
+TS_INTERFACES = """\
+export interface _ZodType<T = unknown> {
+  parse(data: unknown): T;
+  readonly description?: string;
+}
+export interface _ZodString<T extends core.$ZodStringInternals<unknown> = core.$ZodStringInternals<unknown>>
+  extends _ZodType<T> {
+  trim(): this;
+  min<N extends number>(minLength: N, params?: string): this;
+  _private(): void;
+}
+export interface ZodString extends _ZodString<core.$ZodStringInternals<string>> {}
+export const ZodString: core.$constructor<ZodString> = core.$constructor("ZodString", (inst, def) => {});
+export class Builder<T>
+  extends Base<T>
+  implements Thing {
+  build(): T { return this.x; }
+}
+export function after() {}
+"""
+
+
+def test_ts_surface_reads_interface_members_and_extends(tmp_path):
+    from crosscheck.stages.surface import build_surface_map
+
+    _write(tmp_path, {"src/core/schemas.ts": TS_INTERFACES})
+    s = build_surface_map(tmp_path, ["src"], suffixes=(".ts",))
+    for name in ("ZodString.trim", "ZodString.min", "ZodString.parse", "ZodString.description", "_ZodType.parse",
+                 "Builder.build", "after"):
+        assert s.has_symbol(name), name
+    for name in ("ZodString._private", "ZodString.after", "Builder.parse"):
+        assert not s.has_symbol(name), name
+    assert "interface _ZodString(_ZodType)" in s.to_prompt() and "class Builder(Base)" in s.to_prompt()
