@@ -145,6 +145,7 @@ def solve(
         "anthropic/claude-sonnet-5-5,anthropic/claude-haiku-5-5",
     out: Annotated[Path, typer.Option(help="Where results and the experiment's own cost ledger go.")] =
         Path("experiments/solvers"),
+    profile: Annotated[Path, typer.Option(help="Repository profile YAML of the tasks.")] = Path("profiles/click.yaml"),
 ) -> None:
     """Experiment: more solver agents attempt every shipped task once (instruction only); each failure is
     judged fair or unfair. Measures difficulty; the tasks are not changed. Spend goes to <out>/llm-ledger.jsonl,
@@ -153,6 +154,7 @@ def solve(
     from crosscheck.factory import track_agent_spend
     from crosscheck.gates.solvers import make_llm_judge
     from crosscheck.llm.client import make_client
+    from crosscheck.profile import load_profile
     from crosscheck.stages.authoring import model_settings
 
     llm = make_client(cache_dir=Path("cache/llm"), ledger_path=Path(out) / "llm-ledger.jsonl")
@@ -160,7 +162,8 @@ def solve(
     tasks = sorted(p.parent for p in Path(tasks_dir).glob("*/task.toml"))
     result = solver_experiment(
         tasks, names, out, judge_factory=lambda bundle: make_llm_judge(llm, bundle), settings_fn=model_settings,
-        on_trials=lambda model, trials: track_agent_spend(llm, "agent:experiment_solver", model, trials))
+        on_trials=lambda model, trials: track_agent_spend(llm, "agent:experiment_solver", model, trials),
+        profile=load_profile(profile))
     for model in names:
         rate, mean = result["solve_rate"][model], result["mean_reward"][model]
         if rate is None:

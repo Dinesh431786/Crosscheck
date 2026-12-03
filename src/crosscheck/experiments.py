@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from typing import Callable
 
+from crosscheck.adapters import get_adapter
 from crosscheck.gates.solvers import solver_gate
 from crosscheck.harbor_runner import HarborRun, run_harbor
 from crosscheck.models import TaskBundle
@@ -19,13 +20,15 @@ def solver_experiment(
     judge_factory: Callable[[TaskBundle], Callable] | None = None,
     settings_fn: Callable[[str], tuple[dict, dict]] | None = None,
     on_trials: Callable[[str, list[str]], None] | None = None,
+    profile=None,
 ) -> dict:
     """Run every model once on every task; write and return per-task rewards and rulings, and per model the
     solve rate (reward 1.0) and the mean reward over the trials that produced one."""
     out_dir = Path(out_dir)
     tasks: dict[str, dict] = {}
     for task_dir in map(Path, task_dirs):
-        bundle = bundle_from_task_dir(task_dir)
+        bundle = (bundle_from_task_dir(task_dir, profile.test_dir, get_adapter(profile.adapter)) if profile
+                  else bundle_from_task_dir(task_dir))
         gate = solver_gate(task_dir, models, out_dir / "jobs" / task_dir.name, bundle=bundle, run_fn=run_fn,
                            judge_fn=judge_factory(bundle) if judge_factory else None, settings_fn=settings_fn)
         for model, trials in gate.details["trial_dirs"].items():
