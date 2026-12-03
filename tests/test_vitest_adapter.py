@@ -59,6 +59,8 @@ def test_environment_installs_as_agent(zod_like, tmp_path):
     env = (task / "environment" / "Dockerfile").read_text(encoding="utf-8")
     assert env.index("npm install -g pnpm@10.12.1") < env.index("USER agent") < env.index("pnpm install --frozen")
     assert env.index("useradd -m -u 1000 agent") < env.index("USER agent")
+    # base images such as node:*-slim already have a user with UID 1000 ("node"); it must not block the agent
+    assert env.index("getent passwd 1000") < env.index("useradd -m -u 1000 agent")
     assert "USER root" in env[env.index("pnpm build"):]
     assert "chown -R agent:agent /app" not in env[env.index("pnpm build"):]  # no copy of node_modules
     verifier = (task / "tests" / "Dockerfile").read_text(encoding="utf-8")
