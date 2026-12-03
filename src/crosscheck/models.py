@@ -45,6 +45,7 @@ class RepoProfile:
     install_user: str | None = None  # user that runs the install commands in the environment image
     setup_cmds: list[str] = field(default_factory=list)  # run as root before install_cmds (with install_user)
     api_hint: str = ""  # appended after "existing public APIs of the library" in the test author's prompt
+    categories: list[str] = field(default_factory=list)  # feature-card categories; empty = click's CATEGORIES
 
 
 @dataclass(frozen=True)

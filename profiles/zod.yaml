@@ -23,6 +23,15 @@ src_exclude:
   - "*/tests/*"
   - "*.test.ts"
 adapter: vitest
+# feature-card categories for a schema library (click's default list is about command-line interfaces)
+categories:
+  - schema_type
+  - schema_method
+  - validation_rule
+  - transform
+  - error_reporting
+  - introspection
+  - interaction
 api_hint: " (for zod: the `z` namespace, imported as `import * as z from \"zod/v4\"` like the existing tests)"
 env:
   CI: "1"

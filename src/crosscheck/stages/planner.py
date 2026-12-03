@@ -20,15 +20,19 @@ CARD_SCHEMA = {
 }
 
 
-def make_card(seed: Seed, surface, llm, *, repo: str, tag: str, model: str = "claude-opus-5-5") -> FeatureCard:
+def make_card(seed: Seed, surface, llm, *, repo: str, tag: str, model: str = "claude-opus-5-5",
+              categories: tuple[str, ...] | list[str] = CATEGORIES) -> FeatureCard:
+    """Classify a seed into a feature card; `categories` comes from the repository profile (click's by default)."""
+    schema = {**CARD_SCHEMA, "properties": {**CARD_SCHEMA["properties"],
+                                            "category": {"type": "string", "enum": list(categories)}}}
     response = llm.complete(
         role="card_classifier",
         provider="anthropic",
         model=model,
-        system=load_prompt("card_classify").format(repo=repo, tag=tag, categories=", ".join(CATEGORIES),
+        system=load_prompt("card_classify").format(repo=repo, tag=tag, categories=", ".join(categories),
                                                     surface=surface.to_prompt()),
         user=f"Feature request: {seed.title}\n\n{seed.body}",
-        schema=CARD_SCHEMA,
+        schema=schema,
         effort="medium",
     )
     d = response.data

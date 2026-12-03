@@ -168,3 +168,27 @@ def test_factory_reads_source_with_the_adapter_suffixes_and_excludes(tmp_path, m
                                       seeds_path=tmp_path / "seeds.json", ship_dir=tmp_path / "tasks", repo_slug="x/y")
     assert factory.surface.has_symbol("keep") and not factory.surface.has_symbol("dropped")
     assert "def keep" in factory.src_text and "dropped" not in factory.src_text
+
+
+def test_card_categories_come_from_the_profile():
+    from crosscheck.llm.client import LLMResponse
+    from crosscheck.models import CATEGORIES, Seed
+    from crosscheck.stages.planner import make_card
+    from crosscheck.stages.surface import SurfaceMap
+
+    calls = []
+
+    class LLM:
+        def complete(self, **kwargs):
+            calls.append(kwargs)
+            data = {"title": "t", "summary": "s", "category": kwargs["schema"]["properties"]["category"]["enum"][0],
+                    "modules": ["m"], "interacts_with": [], "size": "S"}
+            return LLMResponse("{}", data, 1, 1, 0.0, False)
+
+    seed = Seed("issue-1", "issue", "title", "body")
+    make_card(seed, SurfaceMap(), LLM(), repo="pallets/click", tag="8.5.1")
+    assert calls[0]["schema"]["properties"]["category"]["enum"] == list(CATEGORIES)
+    zod = ["schema_type", "validation_rule"]
+    card = make_card(seed, SurfaceMap(), LLM(), repo="colinhacks/zod", tag="v4.5.4", categories=zod)
+    assert calls[1]["schema"]["properties"]["category"]["enum"] == zod and "schema_type, validation_rule" in calls[1]["system"]
+    assert card.category == "schema_type"

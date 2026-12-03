@@ -16,7 +16,7 @@ from crosscheck.gates.overfit import overfit_gate
 from crosscheck.gates.semantic import semantic_gate
 from crosscheck.gates.solvers import make_llm_judge, solver_gate
 from crosscheck.harbor_runner import parse_agent_usage, run_harbor
-from crosscheck.models import GateResult, RepoProfile, TaskBundle
+from crosscheck.models import CATEGORIES, GateResult, RepoProfile, TaskBundle
 from crosscheck.package import write_task
 from crosscheck.repo import ensure_checkout, ensure_main_checkout
 from crosscheck.sandbox import Sandbox
@@ -109,7 +109,8 @@ class LiveFactory:
         return check_novelty(seed, self.surface, self.main_surface, self.llm, **self._common())
 
     def card(self, seed):
-        return make_card(seed, self.surface, self.llm, **self._common())
+        return make_card(seed, self.surface, self.llm, categories=self.profile.categories or CATEGORIES,
+                         **self._common())
 
     def spec(self, card, seed):
         return write_spec(card, seed, self.surface, self.src_text, self.llm, **self._common())
