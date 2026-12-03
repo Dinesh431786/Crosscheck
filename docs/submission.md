@@ -50,4 +50,5 @@ does the same.
    could forge a perfect score, all blocked (`evidence/attacks/` shows them working on the old grader).
 6. **Evidence (30 s).** `reports/factory-report.html`: funnel, gates, diversity, solver panel, cost ($15.54).
    Then the live run's manifest from step 0.
-7. **Close (15 s).** Repository profile + test-runner adapter → the next repository; resumable and recorded.
+7. **Close (15 s).** `profiles/zod.yaml`: the same factory grading a TypeScript repository (vitest adapter,
+   `evidence/attacks/README.md` zod section); resumable and recorded.

@@ -151,10 +151,13 @@ functions.
   tests and pytest config, a grader that does not load files an agent plants, time-limited test runs,
   content-hashed images.
 - **Repeatable**: resumable stage manifest, recorded LLM calls, key-free validation, a factory container.
-- **Built for reuse, not yet proven on a second repository**: repository settings live in a profile
-  (`profiles/click.yaml`) and the test runner sits behind an adapter interface (`src/crosscheck/adapters/`).
-  Only the pytest adapter exists, and the mutation, API-surface and diversity stages still parse Python; a
-  TypeScript/vitest port to zod is designed in `docs/superpowers/specs/2026-12-02-zod-reuse-design.md`.
+- **Reusable across repositories and languages**: repository settings live in a profile and the test runner
+  sits behind an adapter (`src/crosscheck/adapters/`). A second profile, `profiles/zod.yaml` (zod v4.5.4,
+  TypeScript, vitest), runs on the same pipeline: on Docker and Harbor its golden task scores nop 0.0 and
+  oracle 1.0, its 7,847 tests are stable over five runs under the task limits, and planted configs, setup
+  files, `node_modules` and test edits cannot forge a score (two of them forge 6/6 hidden tests on a naive
+  grader; `evidence/attacks/`). Click's packages and prompts are pinned byte for byte, so the generalisation
+  changed nothing for click. How zod is graded: `docs/technical.md` §9.
 
 ## Practical impact
 
@@ -169,7 +172,7 @@ stronger from weaker models yet.
 
 ```
 src/crosscheck/      factory package (stages/, gates/, llm/, adapters/, prompts/, templates/)
-profiles/            repository profile (click) and model settings
+profiles/            repository profiles (click; zod for reuse) and model settings
 seeds/               snapshot of click's open issues (offline replay)
 tasks/               shipped Harbor task packages (+ dossier/ evidence per task), from runs/clean
 runs/clean/          stage manifest, state, summaries and cost ledger of the submitted run

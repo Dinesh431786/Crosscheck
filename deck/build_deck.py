@@ -292,7 +292,8 @@ def slide_opportunity(slide, n):
         ("USP", INK, [
             "A task ships only on cross-family agreement plus surviving attacks on its tests.",
             "Weak tests are repaired automatically; dropped candidates are topped up from spare ideas.",
-            "Point it at a new repository with a profile and a test-runner adapter.",
+            "Not tied to click: the same pipeline grades zod (TypeScript, vitest) through a profile and a "
+            "test-runner adapter.",
         ]),
     ]
     for i, (title, colr, bullets) in enumerate(cols):
@@ -424,7 +425,7 @@ def slide_architecture(slide, n):
         paras=[[("Azure OpenAI", {"bold": True, "size": 10.5})], [("gpt-6.2-sol", {"size": 9, "color": MUTED})]])
     # inputs (left)
     text(slide, 0.4, 1.95, 1.9, 0.25, "Inputs", size=10, bold=True, color=MUTED, name="Inputs label")
-    for i, (t, s) in enumerate([("Repo profile", "profiles/click.yaml"), ("Model roles", "profiles/models.yaml"),
+    for i, (t, s) in enumerate([("Repo profile", "click.yaml · zod.yaml"), ("Model roles", "profiles/models.yaml"),
                                 ("Issue snapshot", "seeds/click-issues.json")]):
         box(slide, 0.4, 2.25 + i * 0.75, 1.9, 0.62, fill=TINT, name=f"Input {t}",
             paras=[[(t, {"bold": True, "size": 10})], [(s, {"size": 8.5, "color": MUTED})]])
@@ -446,7 +447,7 @@ def slide_architecture(slide, n):
     text(slide, 7.35, 1.95, 2.25, 0.25, "Execution (Docker)", size=10, bold=True, color=MUTED, name="Exec label")
     box(slide, 7.35, 2.25, 2.25, 0.95, fill=GREY_T, line=LINE, name="Exec sandbox",
         paras=[[("Sandbox", {"bold": True, "size": 10})],
-               [("click image · pytest 9.0.2 + outcome plugin · no network", {"size": 8.5, "color": MUTED})]])
+               [("pytest (click) · vitest (zod) adapters · pristine grading · no network", {"size": 8.5, "color": MUTED})]])
     box(slide, 7.35, 3.35, 2.25, 1.0, fill=GREY_T, line=LINE, name="Exec harbor",
         paras=[[("Harbor 0.25", {"bold": True, "size": 10})],
                [("terminus-2 agents · nop · oracle · lint", {"size": 8.5, "color": MUTED})]])
