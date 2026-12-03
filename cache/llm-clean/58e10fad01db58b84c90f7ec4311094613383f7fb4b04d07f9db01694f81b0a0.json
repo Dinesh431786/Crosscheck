@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "5850c695e8fdb29aec19ca10f08c06ec38fd6341a9853a519348a4ef9b21881c",
+  "user_chars": 162659
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"Violates R2 by choosing the last two-character-prefix alias instead of the first declared one.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"        def canonical(opts: cabc.Sequence[str]) -> str:\\n            for opt in opts:\\n                if len(_split_opt(opt)[0]) == 2:\\n                    return opt\\n            return opts[0]\",\n      \"replace\": \"        def canonical(opts: cabc.Sequence[str]) -> str:\\n            for opt in reversed(opts):\\n                if len(_split_opt(opt)[0]) == 2:\\n                    return opt\\n            return opts[0]\"\n    },\n    {\n      \"description\": \"Violates R1 by treating DEFAULT_MAP values like command defaults and suppressing them when include_defaults is false.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"            if (\\n                not include_defaults\\n                and self.get_parameter_source(name) is ParameterSource.DEFAULT\\n            ):\\n                continue\",\n      \"replace\": \"            if not include_defaults and self.get_parameter_source(name) in (\\n                ParameterSource.DEFAULT,\\n                ParameterSource.DEFAULT_MAP,\\n            ):\\n                continue\"\n    },\n    {\n      \"description\": \"Violates R6 by checking only the first positional token, so a later dash-prefixed positional token does not trigger the separator.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"        if any(tok.startswith(\\\"-\\\") for tok in argument_tokens):\\n            argument_tokens.insert(0, \\\"--\\\")\",\n      \"replace\": \"        if argument_tokens and argument_tokens[0].startswith(\\\"-\\\"):\\n            argument_tokens.insert(0, \\\"--\\\")\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "Violates R2 by choosing the last two-character-prefix alias instead of the first declared one.",
+    "file": "src/click/core.py",
+    "search": "        def canonical(opts: cabc.Sequence[str]) -> str:\n            for opt in opts:\n                if len(_split_opt(opt)[0]) == 2:\n                    return opt\n            return opts[0]",
+    "replace": "        def canonical(opts: cabc.Sequence[str]) -> str:\n            for opt in reversed(opts):\n                if len(_split_opt(opt)[0]) == 2:\n                    return opt\n            return opts[0]"
+   },
+   {
+    "description": "Violates R1 by treating DEFAULT_MAP values like command defaults and suppressing them when include_defaults is false.",
+    "file": "src/click/core.py",
+    "search": "            if (\n                not include_defaults\n                and self.get_parameter_source(name) is ParameterSource.DEFAULT\n            ):\n                continue",
+    "replace": "            if not include_defaults and self.get_parameter_source(name) in (\n                ParameterSource.DEFAULT,\n                ParameterSource.DEFAULT_MAP,\n            ):\n                continue"
+   },
+   {
+    "description": "Violates R6 by checking only the first positional token, so a later dash-prefixed positional token does not trigger the separator.",
+    "file": "src/click/core.py",
+    "search": "        if any(tok.startswith(\"-\") for tok in argument_tokens):\n            argument_tokens.insert(0, \"--\")",
+    "replace": "        if argument_tokens and argument_tokens[0].startswith(\"-\"):\n            argument_tokens.insert(0, \"--\")"
+   }
+  ]
+ },
+ "input_tokens": 35195,
+ "output_tokens": 432,
+ "cost_usd": 0.07471,
+ "from_cache": false
+}

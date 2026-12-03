@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks-clean/click-wrap-preserved-newline-blocks"
+    },
+    "trial_name": "click-wrap-preserved-newline-blo__fqsPT53",
+    "trials_dir": "validation-clean/harbor/click-wrap-preserved-newline-blocks/click-wrap-preserved-newline-blocks-nop-20261202-210020-887473/2026-12-02__21-00-21",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "37e162d9-9e92-4a4c-ac15-8c3a68a75803"
+}

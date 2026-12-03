@@ -2,21 +2,26 @@
 
 ## Context
 
-Many CLIs accept timeouts, intervals or retention periods such as `--timeout 30s`, `--retain 2w` or `--interval 1h30m`. Today each project writes its own ParamType for this, and they all behave slightly differently. A built-in `click.Duration` type should convert such human-friendly strings into `datetime.timedelta` consistently. It should also integrate with Click's normal error reporting, help metavars and info-dict introspection.
+Many CLIs accept timeouts, intervals or TTLs such as `--timeout 1h30m` or `--retry-after 45s`. Today every application writes its own `FuncParamType` or callback to parse these, so error messages and help metavars are inconsistent. Click should ship a built-in `click.Duration` parameter type that converts human-friendly time spans into `datetime.timedelta`.
 
 ## Requirements
 
-R1. `click.Duration()` converts a string into a `datetime.timedelta`. The string is one or more concatenated components with no whitespace between them. Each component is a non-negative number immediately followed by a unit. A number is one or more ASCII digits, optionally followed by `.` and one or more digits: `5`, `1.5` and `0.25` are valid numbers, while `.5`, `5.`, `-5` and `+5` are not. The units are `ms` (milliseconds), `s` (seconds), `m` (minutes), `h` (hours), `d` (days) and `w` (weeks). Unit letters are case-insensitive, so `1H`, `1MS` and `1Ms` are accepted. Components may appear in any order. The result is the sum of all components, and a unit may repeat (`1h1h` equals two hours).
-R2. A string consisting only of a number with no unit means that many seconds: `"90"` gives `timedelta(seconds=90)` and `"1.5"` gives `timedelta(seconds=1.5)`. A unit-less number mixed with unit components is invalid; for example, `1h30` is rejected. Leading and trailing whitespace around the whole string is ignored, so `"  2m "` gives `timedelta(minutes=2)`. Whitespace inside the string is not allowed, so `"1h 30m"` is invalid.
-R3. Non-string inputs are handled as follows. A `datetime.timedelta` is returned unchanged; the result is the identical object. An `int` or `float` that is not a `bool` is interpreted as seconds: `90` gives `timedelta(seconds=90)`. This lets defaults be written as `default=timedelta(minutes=5)`, `default="30s"` or `default=90`.
-R4. Every other input fails through the type's normal `fail()` path, raising `click.BadParameter` with the message `{value!r} is not a valid duration.`, where `value` is the original input before whitespace stripping. This covers `"abc"`, `"5x"`, `""`, `"   "`, `"h"`, `"1h 30m"`, `"-5s"`, `".5h"`, `"1h30"` and `True`. It also covers any value too large to be represented as a `timedelta`, such as `"9999999999999w"`. For example, `Duration().convert("abc", None, None)` raises `BadParameter` whose `.message` is exactly `'abc' is not a valid duration.`. When used on an option `--timeout` invoked as `--timeout abc`, the command exits with code 2. Its output then contains `Error: Invalid value for '--timeout': 'abc' is not a valid duration.`
-R5. The type's `name` attribute is `"duration"`. The type provides no custom metavar, so an option using it shows the metavar `DURATION` in help output, e.g. `--timeout DURATION`. `Duration().to_info_dict()` returns exactly `{"param_type": "Duration", "name": "duration"}`. `repr(click.Duration())` is `"Duration"`.
-R6. The type works for options and arguments in the usual ways: with `multiple=True`, with `nargs`, and with values taken from environment variables or `default_map`. String defaults are converted like command-line input. When no value is given and there is no default, the parameter value is `None`, as for other types.
+R1. `click.Duration` is a `ParamType` subclass importable from the top-level `click` package and from `click.types`. Its constructor takes no arguments; it is used as `type=click.Duration()`. Its `name` attribute is `"duration"`, so with no explicit `metavar` the help metavar is `DURATION` (e.g. the help line starts with `--timeout DURATION`). `Duration().to_info_dict()` returns exactly `{"param_type": "Duration", "name": "duration"}`.
+R2. String grammar. Leading and trailing whitespace is stripped first. The stripped string must be either (a) a bare number, interpreted as seconds, or (b) one or more `<number><unit>` components concatenated with no separators. A number is one or more ASCII digits optionally followed by `.` and one or more digits (so `1.5` is valid; `.5`, `1.`, `+1`, `-1` are not). Units are `d` (days), `h` (hours), `m` (minutes), `s` (seconds) and `ms` (milliseconds), matched case-insensitively; `ms` always means milliseconds (so `250ms` is 250 milliseconds, not 250 minutes plus something). Components may appear in any order and a unit may repeat; the result is the sum of all components, i.e. equal to the `timedelta` built from those amounts (e.g. `1d2h3m4s` == `timedelta(days=1, hours=2, minutes=3, seconds=4)`, `1.5h` == `timedelta(minutes=90)`, `2.5` == `timedelta(seconds=2.5)`, `0s` == `timedelta(0)`).
+R3. Non-string inputs: a `datetime.timedelta` instance is returned unchanged (the same object). An `int` or `float` (not `bool`) is interpreted as a number of seconds and converted to the equivalent `timedelta`.
+R4. Invalid input fails through the standard `ParamType.fail` / `BadParameter` flow with the message `{value!r} is not a valid duration.`, where `value` is the original value as given (before stripping). Invalid strings include: the empty string, whitespace-only strings, unknown units (`5x`, `5w`), a unit with no number (`h`), a trailing unitless number after a unit component (`1h30`), internal whitespace (`1h 30m`), signs (`-5s`), and any non-numeric text (`abc`). Example: invoking a command with option `--timeout` of type `click.Duration()` as `--timeout abc` exits with code 2 and the output contains `Error: Invalid value for '--timeout': 'abc' is not a valid duration.`
+R5. The type integrates with normal parameter processing: values from the command line, environment variables, `default_map`, and `Option.default` are all converted by the same rules. A string default such as `default="1m"` reaches the callback as `timedelta(minutes=1)`; a `timedelta` default is passed through unchanged; an omitted optional option with no default yields `None`. It also works for `click.Argument` and with `multiple=True` (yielding a tuple of `timedelta`).
 
 ## Interface
 
 ```
-New public class `Duration` in `click.types`, re-exported at top level as `click.Duration`. It is a subclass of `click.ParamType` (generic as `ParamType[datetime.timedelta]`). Constructor: `Duration()` takes no arguments. Class attribute `name = "duration"`. It implements `convert(value, param, ctx) -> datetime.timedelta` per the requirements, and `__repr__` returns `"Duration"`. There are no other new public names.
+New class `click.Duration` (defined in `click.types`, re-exported as `click.Duration`), a subclass of `click.ParamType[datetime.timedelta]`:
+
+- `Duration()` — no constructor parameters.
+- `Duration.name: str = "duration"`
+- `Duration.convert(value, param, ctx) -> datetime.timedelta` — accepts `str`, `int`/`float` (seconds), or `datetime.timedelta`; raises `click.BadParameter` with message `{value!r} is not a valid duration.` otherwise.
+- `Duration.to_info_dict()` returns `{"param_type": "Duration", "name": "duration"}` (inherited behavior is sufficient).
+- `get_metavar` is not overridden, so the default metavar is `DURATION`.
 ```
 
 ## Examples (normative)
@@ -24,50 +29,37 @@ New public class `Duration` in `click.types`, re-exported at top level as `click
 ```
 from datetime import timedelta
 import click
-from click.testing import CliRunner
-
-d = click.Duration()
-d.convert("30s", None, None)    == timedelta(seconds=30)
-d.convert("1h30m", None, None)  == timedelta(hours=1, minutes=30)
-d.convert("30m1h", None, None)  == timedelta(hours=1, minutes=30)
-d.convert("2d12h", None, None)  == timedelta(days=2, hours=12)
-d.convert("1.5h", None, None)   == timedelta(hours=1.5)
-d.convert("250ms", None, None)  == timedelta(milliseconds=250)
-d.convert("2w", None, None)     == timedelta(weeks=2)
-d.convert("1H30M", None, None)  == timedelta(hours=1, minutes=30)
-d.convert("90", None, None)     == timedelta(seconds=90)
-d.convert(" 5m ", None, None)   == timedelta(minutes=5)
-d.convert("0s", None, None)     == timedelta(0)
-td = timedelta(minutes=5); d.convert(td, None, None) is td
-d.convert(90, None, None)       == timedelta(seconds=90)
-d.convert("5x", None, None)  -> raises click.BadParameter, message "'5x' is not a valid duration."
-d.to_info_dict() == {"param_type": "Duration", "name": "duration"}
+D = click.Duration()
+D.convert("2d", None, None) == timedelta(days=2)
+D.convert("1h30m", None, None) == timedelta(hours=1, minutes=30)
+D.convert("90s", None, None) == timedelta(seconds=90)
+D.convert("250ms", None, None) == timedelta(milliseconds=250)
+D.convert("1d2h3m4s", None, None) == timedelta(days=1, hours=2, minutes=3, seconds=4)
+D.convert("1.5h", None, None) == timedelta(minutes=90)
+D.convert("90", None, None) == timedelta(seconds=90)
+D.convert("2.5", None, None) == timedelta(seconds=2.5)
+D.convert("  1H30M ", None, None) == timedelta(hours=1, minutes=30)
+D.convert("250MS", None, None) == timedelta(milliseconds=250)
+D.convert("30m1h", None, None) == timedelta(hours=1, minutes=30)
+D.convert(45, None, None) == timedelta(seconds=45)
+td = timedelta(minutes=5); D.convert(td, None, None) is td
+D.convert("abc", None, None)  -> raises click.BadParameter; str(exc) == "'abc' is not a valid duration."
+D.convert("1h 30m", None, None) -> BadParameter "'1h 30m' is not a valid duration."
+D.convert("", None, None) -> BadParameter "'' is not a valid duration."
+D.to_info_dict() == {"param_type": "Duration", "name": "duration"}
 
 @click.command()
-@click.option("--timeout", type=click.Duration(), default="30s")
+@click.option("--timeout", type=click.Duration(), default="1m")
 def cli(timeout):
-    click.echo(timeout.total_seconds())
+    click.echo(repr(timeout))
 
-CliRunner().invoke(cli, ["--timeout", "1h30m"]).output == "5400.0\n"
-CliRunner().invoke(cli, []).output == "30.0\n"
-r = CliRunner().invoke(cli, ["--timeout", "abc"])
-r.exit_code == 2
+runner.invoke(cli, ["--timeout", "1h30m"]).output == "datetime.timedelta(seconds=5400)\n"
+runner.invoke(cli, []).output == "datetime.timedelta(seconds=60)\n"
+r = runner.invoke(cli, ["--timeout", "abc"]); r.exit_code == 2
 "Error: Invalid value for '--timeout': 'abc' is not a valid duration." in r.output
-"--timeout DURATION" in CliRunner().invoke(cli, ["--help"]).output
+"--timeout DURATION" in runner.invoke(cli, ["--help"]).output
 ```
 
 ## Out of scope
 
-The following are out of scope:
-- ISO 8601 durations (`PT1H`).
-- Long unit spellings (`1 hour`, `5min`, `2days`).
-- Months and years.
-- Microsecond or nanosecond units.
-- Negative or signed durations.
-- Whitespace between components.
-- Min/max range limits or clamping.
-- Custom unit tables or constructor options.
-- Shell completion suggestions.
-- Special formatting of `timedelta` defaults in help text, which keep Click's existing `str()` rendering.
-
-No existing type, decorator, or help-formatting behavior changes.
+No range/min/max/clamping options on Duration, no week/month/year units, no negative durations, no ISO 8601 (`PT1H`) or `HH:MM:SS` syntax, no custom formatting of how defaults are displayed with `show_default`, no shell completion, and no automatic type inference from `timedelta` defaults (users must pass `type=click.Duration()` explicitly; `convert_type` is unchanged). Existing param types and their behavior are not modified.

@@ -1,0 +1,30 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "7127eff314227e4b335d8b87f77cd71675aab7e02d41efe6122d717fd28a2084",
+  "user_chars": 2074
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1 the API surface has no public hook for overriding the default text streams. `echo(message, file, nl, err, color)` only takes a per-call `file`. `Context.__init__` has no stdout/stderr parameters, and `click.utils` exposes no setter. The only way is to monkeypatch the private `_default_text_stdout` and `_default_text_stderr`. `CliRunner.isolation` swaps `sys.stdout` globally for testing, but that is not a public, context-scoped, concurrency-safe override for embedding. The request is for a new public capability: override the streams used by echo, help output, prompts and similar, per context or per contextvar. It can be done in pure Python using contextvars from the standard library. It can be tested offline with pytest by passing StringIO objects and checking that echo and help output land in them.\",\"proposed_names\":[\"Context.stdout\",\"Context.stderr\",\"override_default_streams\",\"get_text_stdout\",\"get_text_stderr\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1 the API surface has no public hook for overriding the default text streams. `echo(message, file, nl, err, color)` only takes a per-call `file`. `Context.__init__` has no stdout/stderr parameters, and `click.utils` exposes no setter. The only way is to monkeypatch the private `_default_text_stdout` and `_default_text_stderr`. `CliRunner.isolation` swaps `sys.stdout` globally for testing, but that is not a public, context-scoped, concurrency-safe override for embedding. The request is for a new public capability: override the streams used by echo, help output, prompts and similar, per context or per contextvar. It can be done in pure Python using contextvars from the standard library. It can be tested offline with pytest by passing StringIO objects and checking that echo and help output land in them.",
+  "proposed_names": [
+   "Context.stdout",
+   "Context.stderr",
+   "override_default_streams",
+   "get_text_stdout",
+   "get_text_stderr"
+  ]
+ },
+ "input_tokens": 751,
+ "output_tokens": 457,
+ "cost_usd": 0.014511399999999999,
+ "from_cache": false
+}

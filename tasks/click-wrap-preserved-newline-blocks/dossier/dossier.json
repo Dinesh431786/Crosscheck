@@ -1,0 +1,170 @@
+{
+  "candidate": "issue-3016",
+  "slug": "wrap-preserved-newline-blocks",
+  "task_name": "click-wrap-preserved-newline-blocks",
+  "title": "Word-wrap \\b (no-rewrap) help blocks to the available width while preserving their line breaks",
+  "category": "help_output",
+  "modules": [
+    "click._textwrap",
+    "click.formatting"
+  ],
+  "seed": "https://github.com/pallets/click/issues/3016",
+  "requirements": 6,
+  "f2p": 15,
+  "p2p": 2434,
+  "consensus_rounds": 2,
+  "rulings": [
+    "test_wrong"
+  ],
+  "gates": [
+    {
+      "gate": "mutation",
+      "passed": true,
+      "score": 0.955,
+      "details": {
+        "total": 22,
+        "killed": 21,
+        "threshold": 0.8,
+        "killed_by_regressions": 0,
+        "by_operator": {
+          "compare": 1,
+          "negate_condition": 2,
+          "delete": 12,
+          "return_none": 1,
+          "boolop": 0,
+          "constant": 1,
+          "binop": 4,
+          "unary": 1
+        },
+        "survivors": [
+          {
+            "file": "src/click/_textwrap.py",
+            "line": 203,
+            "operator": "delete",
+            "description": "deleted: rows = [indent.rstrip()]",
+            "mutated": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "gate": "semantic_mutants",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "valid": 3,
+        "killed": 3,
+        "invalid": 0,
+        "survivors": []
+      }
+    },
+    {
+      "gate": "overfit_probe",
+      "passed": true,
+      "score": 0.06666666666666667,
+      "details": {
+        "applied_edits": 1,
+        "cheat_passed": 1,
+        "f2p": 15
+      }
+    },
+    {
+      "gate": "leakage",
+      "passed": true,
+      "score": 2.0,
+      "details": {
+        "max_informative_shared_run": 2,
+        "threshold": 8
+      }
+    }
+  ],
+  "harbor": {
+    "nop": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "solver_rewards": {
+    "anthropic/claude-opus-5-5": 1.0,
+    "openai/gpt-6.2-sol": 1.0
+  },
+  "difficulty": "easy",
+  "harbor_check": {},
+  "lint": {
+    "gate": "harbor_lint",
+    "passed": true,
+    "score": null,
+    "details": {
+      "findings": []
+    }
+  },
+  "validation": {
+    "task": "click-wrap-preserved-newline-blocks",
+    "nop": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "gates": [
+      {
+        "gate": "mutation",
+        "passed": true,
+        "score": 0.955,
+        "details": {
+          "total": 22,
+          "killed": 21,
+          "threshold": 0.8,
+          "killed_by_regressions": 0,
+          "by_operator": {
+            "compare": 1,
+            "negate_condition": 2,
+            "delete": 12,
+            "return_none": 1,
+            "boolop": 0,
+            "constant": 1,
+            "binop": 4,
+            "unary": 1
+          },
+          "survivors": [
+            {
+              "file": "src/click/_textwrap.py",
+              "line": 203,
+              "operator": "delete",
+              "description": "deleted: rows = [indent.rstrip()]",
+              "mutated": "pass"
+            }
+          ]
+        }
+      },
+      {
+        "gate": "leakage",
+        "passed": true,
+        "score": 2.0,
+        "details": {
+          "max_informative_shared_run": 2,
+          "threshold": 8
+        }
+      },
+      {
+        "gate": "harbor_lint",
+        "passed": true,
+        "score": null,
+        "details": {
+          "findings": []
+        }
+      }
+    ],
+    "ok": true
+  }
+}

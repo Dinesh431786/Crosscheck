@@ -1,0 +1,67 @@
+schema_version = "1.4"
+artifacts = [
+    "/app",
+]
+
+[task]
+name = "crosscheck/click-wrap-preserved-newline-blocks"
+description = "Word-wrap \\b (no-rewrap) help blocks to the available width while preserving their line breaks"
+keywords = [
+    "feature-development",
+    "click",
+    "help_output",
+]
+
+[metadata]
+repo = "https://github.com/pallets/click"
+base_tag = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+language = "python"
+category = "help_output"
+modules = [
+    "click._textwrap",
+    "click.formatting",
+]
+factory = "crosscheck 0.1.0"
+seed_issue = "https://github.com/pallets/click/issues/3016"
+consensus_rounds = 2
+consensus_rulings = 1
+test_repairs = 1
+repair_rulings = 0
+mutation_equivalent = 0
+difficulty = "easy"
+
+[metadata.gates.mutation]
+passed = true
+score = 0.955
+
+[metadata.gates.semantic_mutants]
+passed = true
+score = 1.0
+
+[metadata.gates.overfit_probe]
+passed = true
+score = 0.06666666666666667
+
+[metadata.gates.leakage]
+passed = true
+score = 2.0
+
+[metadata.solver_rewards]
+claude-opus-5-5 = 1.0
+"gpt-6.2-sol" = 1.0
+
+[verifier]
+environment_mode = "separate"
+network_mode = "no-network"
+timeout_sec = 600.0
+
+[agent]
+user = "agent"
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

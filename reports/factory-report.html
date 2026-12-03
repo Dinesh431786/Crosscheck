@@ -29,11 +29,11 @@ pre { background:var(--card); border:1px solid var(--line); border-radius:8px; p
 
 <div class="kpis">
   <div class="kpi"><b>40</b><span>seeds considered</span></div>
-  <div class="kpi"><b>14</b><span>novel feature requests</span></div>
-  <div class="kpi"><b>9</b><span>diverse candidates built</span></div>
+  <div class="kpi"><b>15</b><span>novel feature requests</span></div>
+  <div class="kpi"><b>8</b><span>diverse candidates built</span></div>
   <div class="kpi"><b>5</b><span>tasks shipped</span></div>
   <div class="kpi"><b>2434</b><span>regression tests protected</span></div>
-  <div class="kpi"><b>$17.78</b><span>model spend</span></div>
+  <div class="kpi"><b>$15.54</b><span>model spend</span></div>
 </div>
 
 <h2>1 · Working implementation</h2>
@@ -45,7 +45,7 @@ uv run crosscheck report</pre>
 <div class="scroll"><table>
 <tr><th>task</th><th>nop (×3, expect 0.0)</th><th>oracle (×3, expect 1.0)</th></tr>
 
-<tr><td><code>click-context-normalized-args</code></td>
+<tr><td><code>click-context-to-normalized-args</code></td>
 <td class="ok">[0.0, 0.0, 0.0]</td>
 <td class="ok">[1.0, 1.0, 1.0]</td></tr>
 
@@ -53,15 +53,15 @@ uv run crosscheck report</pre>
 <td class="ok">[0.0, 0.0, 0.0]</td>
 <td class="ok">[1.0, 1.0, 1.0]</td></tr>
 
-<tr><td><code>click-long-option-abbreviations</code></td>
+<tr><td><code>click-dynamic-choice-callable</code></td>
 <td class="ok">[0.0, 0.0, 0.0]</td>
 <td class="ok">[1.0, 1.0, 1.0]</td></tr>
 
-<tr><td><code>click-per-param-envvar-list-splitter</code></td>
+<tr><td><code>click-number-range-show-range</code></td>
 <td class="ok">[0.0, 0.0, 0.0]</td>
 <td class="ok">[1.0, 1.0, 1.0]</td></tr>
 
-<tr><td><code>click-styled-exception-messages</code></td>
+<tr><td><code>click-wrap-preserved-newline-blocks</code></td>
 <td class="ok">[0.0, 0.0, 0.0]</td>
 <td class="ok">[1.0, 1.0, 1.0]</td></tr>
 
@@ -73,17 +73,17 @@ uv run crosscheck report</pre>
 <div class="scroll"><table>
 <tr><th>task</th><th>tests (F2P)</th><th>consensus</th><th>mutation</th><th>semantic_mutants</th><th>overfit_probe</th><th>leakage</th><th>harbor lint</th><th>key-free re-validation</th></tr>
 
-<tr><td><code>context-normalized-args</code></td><td>32</td>
+<tr><td><code>context-to-normalized-args</code></td><td>25</td>
 <td>1 round(s)</td>
 
 
-<td><span class="ok">pass</span> · 0.925<br><span class="muted">37/40 killed</span></td>
+<td><span class="ok">pass</span> · 0.975<br><span class="muted">39/40 killed</span></td>
 
 
 <td><span class="ok">pass</span> · 1.0</td>
 
 
-<td><span class="ok">pass</span> · 0.03125</td>
+<td><span class="ok">pass</span> · 0.0</td>
 
 
 <td><span class="ok">pass</span> · 2.0</td>
@@ -91,17 +91,17 @@ uv run crosscheck report</pre>
 <td><span class="ok">clean</span></td>
 <td><span class="ok">ok</span></td></tr>
 
-<tr><td><code>duration-param-type</code></td><td>125</td>
+<tr><td><code>duration-param-type</code></td><td>142</td>
 <td>1 round(s)</td>
 
 
-<td><span class="ok">pass</span> · 1.0<br><span class="muted">40/40 killed</span></td>
+<td><span class="ok">pass</span> · 0.947<br><span class="muted">36/38 killed</span></td>
 
 
 <td><span class="ok">pass</span> · 1.0</td>
 
 
-<td><span class="ok">pass</span> · 0.448</td>
+<td><span class="ok">pass</span> · 0.45774647887323944</td>
 
 
 <td><span class="ok">pass</span> · 2.0</td>
@@ -109,53 +109,53 @@ uv run crosscheck report</pre>
 <td><span class="ok">clean</span></td>
 <td><span class="ok">ok</span></td></tr>
 
-<tr><td><code>long-option-abbreviations</code></td><td>57</td>
+<tr><td><code>dynamic-choice-callable</code></td><td>26</td>
 <td>1 round(s)</td>
 
 
-<td><span class="ok">pass</span> · 0.857<br><span class="muted">24/28 killed</span></td>
+<td><span class="ok">pass</span> · 1.0<br><span class="muted">22/22 killed</span></td>
 
 
 <td><span class="ok">pass</span> · 1.0</td>
 
 
-<td><span class="ok">pass</span> · 0.19298245614035087</td>
+<td><span class="ok">pass</span> · 0.11538461538461539</td>
 
 
-<td><span class="ok">pass</span> · 1.0</td>
+<td><span class="ok">pass</span> · 2.0</td>
 
 <td><span class="ok">clean</span></td>
 <td><span class="ok">ok</span></td></tr>
 
-<tr><td><code>per-param-envvar-list-splitter</code></td><td>47</td>
+<tr><td><code>number-range-show-range</code></td><td>43</td>
+<td>1 round(s)</td>
+
+
+<td><span class="ok">pass</span> · 1.0<br><span class="muted">9/12 killed</span></td>
+
+
+<td><span class="ok">pass</span> · 1.0</td>
+
+
+<td><span class="ok">pass</span> · 0.3488372093023256</td>
+
+
+<td><span class="ok">pass</span> · 2.0</td>
+
+<td><span class="ok">clean</span></td>
+<td><span class="ok">ok</span></td></tr>
+
+<tr><td><code>wrap-preserved-newline-blocks</code></td><td>15</td>
 <td>2 round(s)<br><span class="muted">test_wrong</span></td>
 
 
-<td><span class="ok">pass</span> · 0.941<br><span class="muted">16/17 killed</span></td>
+<td><span class="ok">pass</span> · 0.955<br><span class="muted">21/22 killed</span></td>
 
 
 <td><span class="ok">pass</span> · 1.0</td>
 
 
-<td><span class="ok">pass</span> · 0.40425531914893614</td>
-
-
-<td><span class="ok">pass</span> · 3.0</td>
-
-<td><span class="ok">clean</span></td>
-<td><span class="ok">ok</span></td></tr>
-
-<tr><td><code>styled-exception-messages</code></td><td>29</td>
-<td>1 round(s)</td>
-
-
-<td><span class="ok">pass</span> · 1.0<br><span class="muted">7/7 killed</span></td>
-
-
-<td><span class="ok">pass</span> · 1.0</td>
-
-
-<td><span class="ok">pass</span> · 0.13793103448275862</td>
+<td><span class="ok">pass</span> · 0.06666666666666667</td>
 
 
 <td><span class="ok">pass</span> · 2.0</td>
@@ -170,14 +170,14 @@ uv run crosscheck report</pre>
 variation is re-measured on the finished patches: overlap of changed functions and of specification text.</p>
 <div class="scroll"><table>
 <tr><th>task</th><th>category</th><th>modules</th><th>requirements</th><th>seed</th></tr>
-<tr><td>Add Context.to_args() to serialize parsed parameters into a normalized argument list</td><td>introspection</td><td>click.core</td><td>7</td><td class="muted">https://github.com/pallets/click/issues/1279</td></tr><tr><td>Add a click.Duration parameter type that parses time spans into timedelta</td><td>param_type</td><td>click, click.types</td><td>6</td><td class="muted">llm-1</td></tr><tr><td>Opt-in prefix matching for long option abbreviations</td><td>parsing_rule</td><td>click.core, click.exceptions, click.parser</td><td>6</td><td class="muted">llm-3</td></tr><tr><td>Add per-parameter envvar_list_splitter for multi-value environment variables</td><td>env_config</td><td>click.core, click.types</td><td>6</td><td class="muted">llm-5</td></tr><tr><td>Configurable styling for Click exception error messages</td><td>error_reporting</td><td>click.core, click.exceptions</td><td>6</td><td class="muted">https://github.com/pallets/click/issues/944</td></tr>
+<tr><td>Serialize a Context&#39;s parsed parameters into a normalized argument list</td><td>introspection</td><td>click.core, click.types</td><td>7</td><td class="muted">https://github.com/pallets/click/issues/1279</td></tr><tr><td>Add a click.Duration parameter type that parses time spans into timedelta</td><td>param_type</td><td>click, click.types</td><td>5</td><td class="muted">llm-1</td></tr><tr><td>Allow click.Choice to compute its choices from the current Context</td><td>param_type</td><td>click.core, click.types</td><td>7</td><td class="muted">https://github.com/pallets/click/issues/928</td></tr><tr><td>Add show_range flag to IntRange and FloatRange to hide the range in option help</td><td>help_output</td><td>click.core, click.types</td><td>6</td><td class="muted">https://github.com/pallets/click/issues/2679</td></tr><tr><td>Word-wrap \b (no-rewrap) help blocks to the available width while preserving their line breaks</td><td>help_output</td><td>click._textwrap, click.formatting</td><td>6</td><td class="muted">https://github.com/pallets/click/issues/3016</td></tr>
 </table></div>
-<p>Categories covered: <b>introspection</b> (1), <b>param_type</b> (1), <b>parsing_rule</b> (1), <b>env_config</b> (1), <b>error_reporting</b> (1).
- Mean changed-function distance <b>1.0</b>,
-mean specification distance <b>0.774</b>, pairs flagged too similar: <b>0</b>.</p>
+<p>Categories covered: <b>introspection</b> (1), <b>param_type</b> (2), <b>help_output</b> (2).
+ Mean changed-function distance <b>0.992</b>,
+mean specification distance <b>0.793</b>, pairs flagged too similar: <b>0</b>.</p>
 
 <div class="scroll"><table><tr><th>pair</th><th>same category</th><th>changed-function overlap</th><th>spec overlap</th></tr>
-<tr><td><code>context-normalized-args|duration-param-type</code></td><td>False</td><td>0.0</td><td>0.211</td></tr><tr><td><code>context-normalized-args|long-option-abbreviations</code></td><td>False</td><td>0.0</td><td>0.259</td></tr><tr><td><code>context-normalized-args|per-param-envvar-list-splitter</code></td><td>False</td><td>0.0</td><td>0.257</td></tr><tr><td><code>context-normalized-args|styled-exception-messages</code></td><td>False</td><td>0.0</td><td>0.172</td></tr><tr><td><code>duration-param-type|long-option-abbreviations</code></td><td>False</td><td>0.0</td><td>0.199</td></tr><tr><td><code>duration-param-type|per-param-envvar-list-splitter</code></td><td>False</td><td>0.0</td><td>0.256</td></tr><tr><td><code>duration-param-type|styled-exception-messages</code></td><td>False</td><td>0.0</td><td>0.197</td></tr><tr><td><code>long-option-abbreviations|per-param-envvar-list-splitter</code></td><td>False</td><td>0.0</td><td>0.247</td></tr><tr><td><code>long-option-abbreviations|styled-exception-messages</code></td><td>False</td><td>0.0</td><td>0.239</td></tr><tr><td><code>per-param-envvar-list-splitter|styled-exception-messages</code></td><td>False</td><td>0.0</td><td>0.222</td></tr>
+<tr><td><code>context-to-normalized-args|duration-param-type</code></td><td>False</td><td>0.0</td><td>0.208</td></tr><tr><td><code>context-to-normalized-args|dynamic-choice-callable</code></td><td>False</td><td>0.0</td><td>0.238</td></tr><tr><td><code>context-to-normalized-args|number-range-show-range</code></td><td>False</td><td>0.0</td><td>0.211</td></tr><tr><td><code>context-to-normalized-args|wrap-preserved-newline-blocks</code></td><td>False</td><td>0.0</td><td>0.191</td></tr><tr><td><code>duration-param-type|dynamic-choice-callable</code></td><td>True</td><td>0.0</td><td>0.255</td></tr><tr><td><code>duration-param-type|number-range-show-range</code></td><td>False</td><td>0.077</td><td>0.257</td></tr><tr><td><code>duration-param-type|wrap-preserved-newline-blocks</code></td><td>False</td><td>0.0</td><td>0.133</td></tr><tr><td><code>dynamic-choice-callable|number-range-show-range</code></td><td>False</td><td>0.0</td><td>0.251</td></tr><tr><td><code>dynamic-choice-callable|wrap-preserved-newline-blocks</code></td><td>False</td><td>0.0</td><td>0.175</td></tr><tr><td><code>number-range-show-range|wrap-preserved-newline-blocks</code></td><td>True</td><td>0.0</td><td>0.154</td></tr>
 </table></div>
 
 <h2>4 · Originality &amp; engineering</h2>
@@ -188,13 +188,13 @@ mean specification distance <b>0.774</b>, pairs flagged too similar: <b>0</b>.</
 <li><b>Hardening.</b> Pristine regression tests restored before grading, no upstream git history in the agent image, separate no-network verifier, pinned images and dependencies.</li>
 </ul>
 <h3>Funnel and drop reasons</h3>
-<p><b>novelty</b>: 26 · <b>gates</b>: 1 · <b>spec</b>: 2 · <b>quality</b>: 1</p>
+<p><b>novelty</b>: 25 · <b>consensus</b>: 1</p>
 <div class="scroll"><table><tr><th>candidate</th><th>reason</th></tr>
-<tr><td><code>issue-1322</code></td><td class="muted">novelty: not a feature request (judged: bug); already exists: This is a regression report: `/other` was handled as an unknown command in Click 5.1, but from 6.0 it shows the group&#39;s help instead. It asks for a fix to parsing behaviour, not a new capability, so it fails the feature-only criterion. In 8.5.1 the parser treats a token as an option only if its prefix is in `_OptionParser`/`Context._opt_prefixes`, which by default contains only &#39;-&#39; and &#39;--&#39;. So `/other` should already resolve as an unknown subcommand and raise `NoSuchCommand`, meaning the expected behaviour very likely already holds. I inferred this from the API surface, not by running the test.</td></tr><tr><td><code>issue-1378</code></td><td class="muted">novelty: symbol open_file already exists at the base commit</td></tr><tr><td><code>issue-1574</code></td><td class="muted">novelty: not a feature request (judged: bug)</td></tr><tr><td><code>issue-2303</code></td><td class="muted">novelty: not a feature request (judged: bug)</td></tr><tr><td><code>issue-2360</code></td><td class="muted">spec: spec examples contains implementation code</td></tr><tr><td><code>issue-2361</code></td><td class="muted">novelty: symbol get_text_stdout already exists at the base commit; symbol get_text_stderr already exists at the base commit</td></tr><tr><td><code>issue-2429</code></td><td class="muted">novelty: not a feature request (judged: bug); already exists: This is a bug report, not a feature request: the File type already has a `lazy` parameter (File.__init__(mode, encoding, errors, lazy, atomic), File.lazy, File.resolve_lazy_flag, _LazyFile). The report says lazy mode behaves differently on Windows, where a missing file raises &#39;No such file or directory&#39;. That is platform-inconsistent behaviour of an existing capability, not a new one. Note that for read mode, click&#39;s lazy file opens the file eagerly to validate it and then closes it, so the Linux behaviour may itself be the anomaly.</td></tr><tr><td><code>issue-2679</code></td><td class="muted">quality: solver_panel failed</td></tr><tr><td><code>issue-2683</code></td><td class="muted">novelty: symbol Command.format_help_text already exists at the base commit; symbol Command.format_epilog already exists at the base commit</td></tr><tr><td><code>issue-2768</code></td><td class="muted">novelty: symbol Option.name already exists at the base commit; symbol Parameter.name already exists at the base commit</td></tr><tr><td><code>issue-2778</code></td><td class="muted">novelty: symbol Option.make_metavar already exists at the base commit</td></tr><tr><td><code>issue-2823</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is a meta/tracking issue that gathers discussion about project design opinions, mostly drawn from documentation rewriting. It links to other issues (#2822, #2824) but proposes no concrete feature, option or behaviour change of its own. It is a discussion and documentation task, so there is nothing implementable or testable here.</td></tr><tr><td><code>issue-2824</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is an opinion/discussion about the documented guidance on variadic arguments (nargs=-1 with required=True), not a request for a new capability. The submitter states &#39;Feature unlocked: N/A&#39;. The behaviour in question already exists: Argument.__init__ accepts required, and Parameter.nargs supports -1, so &#39;at least one&#39; variadic arguments already work via required=True. At most this would be a documentation or wording change, which is out of scope for a feature benchmark.; already exists: This is an opinion/discussion about the documented guidance on variadic arguments (nargs=-1 with required=True), not a request for a new capability. The submitter states &#39;Feature unlocked: N/A&#39;. The behaviour in question already exists: Argument.__init__ accepts required, and Parameter.nargs supports -1, so &#39;at least one&#39; variadic arguments already work via required=True. At most this would be a documentation or wording change, which is out of scope for a feature benchmark.</td></tr><tr><td><code>issue-2834</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is a meta/tracking issue that organizes future parser work. It lists other issues (#2771, #2783, #2676, #2768, #1279, #928) along with their triage status. It does not specify a single concrete feature or behaviour change that could be implemented and tested. It is project-management coordination rather than a feature request, so it fails the &#39;feature or behaviour change&#39; criterion.</td></tr><tr><td><code>issue-2835</code></td><td class="muted">novelty: not a feature request (judged: docs); out of scope: The candidate asks for documentation of existing parser behaviour and parameter/option combinations (possibly a table with correlated tests). It requests no new capability, option, or change in behaviour, so it is a documentation task rather than a feature. It is open-ended and has no concrete testable behavioural change, so it fails the feature criterion and is not a usable benchmark task.</td></tr><tr><td><code>issue-2882</code></td><td class="muted">novelty: symbol wrap_text already exists at the base commit</td></tr><tr><td><code>issue-2917</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This asks for test infrastructure, not a user-facing feature or behaviour change in click. It would add end-to-end tests of shell completion, possibly using the external scrut tool. Exercising completion end to end needs real shells (bash, zsh, fish) installed and an external tool outside the repository&#39;s dependencies, so it is not implementable and testable offline with the repo&#39;s own test runner. No public API names would be added.</td></tr><tr><td><code>issue-3010</code></td><td class="muted">novelty: symbol wrap_text already exists at the base commit; symbol HelpFormatter.write_text already exists at the base commit</td></tr><tr><td><code>issue-3016</code></td><td class="muted">novelty: symbol wrap_text already exists at the base commit; symbol HelpFormatter.write_text already exists at the base commit</td></tr><tr><td><code>issue-3089</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is an open-ended design discussion, not a concrete feature or behaviour change. It proposes two tiers of help generation (Click&#39;s plain built-in help, plus a low-level pluggable hook for libraries like Rich) and invites community input. It has no defined API, behaviour or acceptance criteria, so it cannot be implemented and tested offline as a bounded task. Click 8.5.1 already provides much of the low-level customization it describes: Context.formatter_class, Context.make_formatter, HelpFormatter (write_usage, write_dl, section, write_heading), and the overridable Command.format_help, format_usage, format_help_text, format_options and format_epilog, along with Group.format_commands, Command.get_help and Context.get_help. A dedicated pluggable &#39;help renderer&#39; hook with full invocation info does not exist under that name.</td></tr><tr><td><code>issue-3097</code></td><td class="muted">spec: spec examples contains implementation code</td></tr><tr><td><code>issue-3156</code></td><td class="muted">novelty: not a feature request (judged: refactor)</td></tr><tr><td><code>issue-3406</code></td><td class="muted">novelty: not a feature request (judged: refactor); out of scope: This is an internal refactor. It would swap the existing `Sentinel` enum in `click._utils` (`Sentinel.UNSET`, `Sentinel.FLAG_NEEDS_VALUE`) for PEP 661 `sentinel` objects, with no new user-facing capability or changed output. It is also out of scope: it needs `typing_extensions`, which is not an existing runtime dependency of click 8.5.1, or the Python 3.15 built-in. The feature does not already exist, because the code still uses the Enum-based `Sentinel`, but the candidate fails the feature-type and scope criteria.</td></tr><tr><td><code>issue-3914</code></td><td class="muted">novelty: not a feature request (judged: bug)</td></tr><tr><td><code>issue-3915</code></td><td class="muted">novelty: not a feature request (judged: bug); symbol PowerShellComplete.get_completion_args already exists at the base commit; symbol PowerShellComplete.source_vars already exists at the base commit</td></tr><tr><td><code>issue-473</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is a question about Click 6.0 behaviour, not a feature request. Context.args still exists at 8.5.1 (listed in the Context API surface) and holds leftover arguments when allow_extra_args/ignore_unknown_options are set. It is a support question about an old version, so it is not a feature, and the capability already exists.; already exists: This is a question about Click 6.0 behaviour, not a feature request. Context.args still exists at 8.5.1 (listed in the Context API surface) and holds leftover arguments when allow_extra_args/ignore_unknown_options are set. It is a support question about an old version, so it is not a feature, and the capability already exists.</td></tr><tr><td><code>issue-590</code></td><td class="muted">novelty: not a feature request (judged: refactor); out of scope: This asks for an architectural rewrite of Click&#39;s processing pipeline: parsing, then value callbacks, then command invocation. It is not a defined feature or behaviour change. The author says they are &#39;not yet sure how&#39; to do it. The concrete symptoms cited are bug reports: auto help not invoking callbacks, and chain being broken with a failing test. The request is open-ended with no specified, testable outcome, so it fails both the feature-kind and the scoping criteria.</td></tr><tr><td><code>issue-680</code></td><td class="muted">novelty: not a feature request (judged: other)</td></tr><tr><td><code>issue-928</code></td><td class="muted">gates: semantic_mutants failed</td></tr><tr><td><code>llm-6</code></td><td class="muted">novelty: symbol Choice.get_invalid_choice_message already exists at the base commit</td></tr>
+<tr><td><code>issue-1322</code></td><td class="muted">novelty: not a feature request (judged: bug)</td></tr><tr><td><code>issue-1378</code></td><td class="muted">novelty: symbol open_file already exists at the base commit</td></tr><tr><td><code>issue-1574</code></td><td class="muted">novelty: not a feature request (judged: bug)</td></tr><tr><td><code>issue-2303</code></td><td class="muted">novelty: not a feature request (judged: bug)</td></tr><tr><td><code>issue-2361</code></td><td class="muted">novelty: symbol get_text_stdout already exists at the base commit; symbol get_text_stderr already exists at the base commit</td></tr><tr><td><code>issue-2429</code></td><td class="muted">novelty: not a feature request (judged: bug); out of scope: This is a bug report, not a feature request. It describes `File(lazy=True)` behaving differently on Windows than on Linux. Lazy read-mode files are opened (or existence-checked) eagerly in `File.convert` / `_LazyFile.__init__`, and the reporter sees a platform inconsistency. Reproducing it depends on Windows-specific behaviour and an external CI run, so it is not a new capability. The existing API already covers the relevant parts (`File.lazy`, `File.resolve_lazy_flag`, `_LazyFile`).</td></tr><tr><td><code>issue-2683</code></td><td class="muted">novelty: symbol Command.format_help_text already exists at the base commit; symbol Command.format_epilog already exists at the base commit</td></tr><tr><td><code>issue-2768</code></td><td class="muted">novelty: symbol Option.name already exists at the base commit; symbol Parameter.name already exists at the base commit</td></tr><tr><td><code>issue-2778</code></td><td class="muted">novelty: symbol Option.make_metavar already exists at the base commit</td></tr><tr><td><code>issue-2823</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is a meta/tracking issue for discussing the project&#39;s design opinions (with links to sub-issues), not a concrete feature request. It names no new capability, option or behaviour change that could be implemented and tested in the repository, so it fails the feature criterion and has no well-defined scope.</td></tr><tr><td><code>issue-2824</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is an opinion/discussion about the documented guidance on required=True for variadic (nargs=-1) arguments, not a concrete feature request. It names no new capability (&#39;Feature unlocked: N/A&#39;). Argument(required=...) with nargs=-1 already supports both behaviours at 8.5.1 (Argument.__init__(param_decls, required, ...), Parameter.nargs), so the most it could amount to is a docs wording change or a question. Neither qualifies as a feature or behaviour change.</td></tr><tr><td><code>issue-2834</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is a meta/tracking issue that organizes future parser change requests (#2771, #2783, #2676, #2768, #1279, #928) around the in-progress rewrite #2205. It does not itself request any concrete new capability, option or behaviour change, so there is nothing specific to implement or test. It is project planning, not a feature request.</td></tr><tr><td><code>issue-2835</code></td><td class="muted">novelty: not a feature request (judged: docs); out of scope: The candidate asks only for documentation of existing parser and option/parameter combinations, possibly with a table that cross-references tests. It adds no new capability, option, rule or output change, so it is a documentation task rather than a feature or behaviour change. That fails criterion 1. It is also open-ended and has no concrete testable behaviour. No new public API names would be added.</td></tr><tr><td><code>issue-2917</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This asks for test infrastructure, not a feature or behaviour change in click. It wants end-to-end completion tests run against real installed shells (bash/zsh/fish), possibly using the external tool scrut. That needs external shells and tools beyond the repository&#39;s dependencies. It also adds no public API: shell_complete, ShellComplete and its subclasses already exist and would not change.</td></tr><tr><td><code>issue-3010</code></td><td class="muted">novelty: symbol wrap_text already exists at the base commit</td></tr><tr><td><code>issue-3089</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is an open-ended design discussion, not a concrete, testable feature. It proposes two tiers of help generation (plain built-in help plus a low-level hook for renderers such as Rich) but defines no specific API, option or observable behaviour to test against. It is also too vague to scope. Much of the proposed low-level hook already exists partially at 8.5.1: Context.formatter_class and Context.make_formatter allow a custom HelpFormatter, and Command.format_help, format_usage, format_options, format_epilog and get_help can be overridden. Context.to_info_dict and Command.to_info_dict already expose invocation information. It therefore fails the &#39;concrete feature&#39; requirement.</td></tr><tr><td><code>issue-3156</code></td><td class="muted">novelty: not a feature request (judged: refactor)</td></tr><tr><td><code>issue-3406</code></td><td class="muted">novelty: not a feature request (judged: refactor); out of scope: This changes how the existing sentinels are implemented. click._utils.Sentinel (an Enum with UNSET and FLAG_NEEDS_VALUE) would be replaced by PEP 661 `sentinel` objects. No user-facing capability, option or output changes, so it is a refactor rather than a feature. It is also out of scope: Python 3.15&#39;s built-in `sentinel` is not available at 8.5.1, and the fallback needs typing_extensions.sentinel. typing_extensions is not one of click&#39;s existing runtime dependencies, so this would add a new dependency. The migration has not been done: _utils.Sentinel is still an Enum.</td></tr><tr><td><code>issue-3914</code></td><td class="muted">novelty: not a feature request (judged: bug)</td></tr><tr><td><code>issue-3915</code></td><td class="muted">novelty: not a feature request (judged: bug); symbol PowerShellComplete.get_completion_args already exists at the base commit; symbol PowerShellComplete.source_vars already exists at the base commit</td></tr><tr><td><code>issue-473</code></td><td class="muted">novelty: not a feature request (judged: other); out of scope: This is a question about Click 6.0 behaviour, not a feature request. Context.args still exists at 8.5.1 (listed in the API surface as Context.args) and holds leftover arguments when allow_extra_args/ignore_unknown_options is set. Nothing new to implement.; already exists: This is a question about Click 6.0 behaviour, not a feature request. Context.args still exists at 8.5.1 (listed in the API surface as Context.args) and holds leftover arguments when allow_extra_args/ignore_unknown_options is set. Nothing new to implement.</td></tr><tr><td><code>issue-590</code></td><td class="muted">novelty: not a feature request (judged: refactor); out of scope: This asks for an architectural rewrite of Click&#39;s internal processing pipeline: separating parsing, value callbacks and command invocation. The author says they are &#39;not yet sure how&#39; to do it, so it is an open-ended design discussion, not a concrete feature or behaviour change. The listed symptoms are bugs: auto-help not invoking callbacks, and chaining being broken. None of this defines a testable new capability, so it fails the feature criterion. Its scope is also too vague to implement and verify as a single benchmark task. No specific public API is proposed.</td></tr><tr><td><code>issue-680</code></td><td class="muted">novelty: not a feature request (judged: other)</td></tr><tr><td><code>llm-4</code></td><td class="muted">novelty: symbol Choice.get_invalid_choice_message already exists at the base commit</td></tr><tr><td><code>llm-5</code></td><td class="muted">consensus: no agreement after 3 rounds</td></tr><tr><td><code>llm-6</code></td><td class="muted">novelty: symbol Group.get_command already exists at the base commit; symbol Group.format_commands already exists at the base commit; symbol Command.to_info_dict already exists at the base commit</td></tr>
 </table></div>
 <h3>Spend by provider and role</h3>
 <div class="scroll"><table><tr><th>provider · role</th><th>USD</th></tr>
-<tr><td>anthropic · spec_author</td><td>0.856</td></tr><tr><td>anthropic · novelty_judge</td><td>0.071</td></tr><tr><td>anthropic · card_classifier</td><td>0.066</td></tr>
+<tr><td>anthropic · spec_author</td><td>6.395</td></tr><tr><td>anthropic · agent:implementer</td><td>2.774</td></tr><tr><td>anthropic · agent:solver</td><td>2.096</td></tr><tr><td>azure · agent:test_author</td><td>1.468</td></tr><tr><td>azure · agent:solver</td><td>0.936</td></tr><tr><td>anthropic · novelty_judge</td><td>0.513</td></tr><tr><td>azure · overfit_cheater</td><td>0.468</td></tr><tr><td>azure · semantic_mutants</td><td>0.433</td></tr><tr><td>anthropic · card_classifier</td><td>0.209</td></tr><tr><td>anthropic · seed_proposer</td><td>0.17</td></tr><tr><td>anthropic · arbiter</td><td>0.059</td></tr><tr><td>anthropic · equivalence_judge</td><td>0.023</td></tr>
 </table></div>
 <h3>Manual fixes</h3>
 <p>None — every shipped task was produced by the pipeline without hand edits.</p>
@@ -203,11 +203,11 @@ mean specification distance <b>0.774</b>, pairs flagged too similar: <b>0</b>.</
 <p>Each task is a ready-to-use evaluation and training environment for coding agents. Two agents attempted every
 shipped task from the instruction alone; their results calibrate difficulty and show the tasks separate stronger from weaker runs.</p>
 <div class="scroll"><table><tr><th>task</th><th>difficulty</th><th>anthropic/claude-opus-5-5</th><th>openai/gpt-6.2-sol</th></tr>
-<tr><td>context-normalized-args</td><td><b>easy</b></td><td>1.0</td><td>1.0</td></tr>
+<tr><td>context-to-normalized-args</td><td><b>easy</b></td><td>1.0</td><td>1.0</td></tr>
 <tr><td>duration-param-type</td><td><b>easy</b></td><td>1.0</td><td>1.0</td></tr>
-<tr><td>long-option-abbreviations</td><td><b>easy</b></td><td>1.0</td><td>1.0</td></tr>
-<tr><td>per-param-envvar-list-splitter</td><td><b>easy</b></td><td>1.0</td><td>1.0</td></tr>
-<tr><td>styled-exception-messages</td><td><b>easy</b></td><td>1.0</td><td>1.0</td></tr>
+<tr><td>dynamic-choice-callable</td><td><b>easy</b></td><td>1.0</td><td>1.0</td></tr>
+<tr><td>number-range-show-range</td><td><b>easy</b></td><td>1.0</td><td>1.0</td></tr>
+<tr><td>wrap-preserved-newline-blocks</td><td><b>easy</b></td><td>1.0</td><td>1.0</td></tr>
 
 </table></div>
 

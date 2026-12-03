@@ -9,8 +9,8 @@
     "click.types"
   ],
   "seed": "llm-1",
-  "requirements": 6,
-  "f2p": 125,
+  "requirements": 5,
+  "f2p": 142,
   "p2p": 2434,
   "consensus_rounds": 1,
   "rulings": [],
@@ -18,23 +18,38 @@
     {
       "gate": "mutation",
       "passed": true,
-      "score": 1.0,
+      "score": 0.947,
       "details": {
-        "total": 40,
-        "killed": 40,
+        "total": 38,
+        "killed": 36,
         "threshold": 0.8,
         "killed_by_regressions": 0,
         "by_operator": {
           "compare": 2,
-          "negate_condition": 8,
-          "delete": 11,
-          "return_none": 5,
-          "boolop": 0,
-          "constant": 11,
+          "negate_condition": 5,
+          "delete": 6,
+          "return_none": 6,
+          "boolop": 1,
+          "constant": 16,
           "binop": 1,
-          "unary": 2
+          "unary": 1
         },
-        "survivors": []
+        "survivors": [
+          {
+            "file": "src/click/types.py",
+            "line": 667,
+            "operator": "return_none",
+            "description": "return value replaced by None",
+            "mutated": "return None"
+          },
+          {
+            "file": "src/click/types.py",
+            "line": 667,
+            "operator": "constant",
+            "description": "string constant replaced",
+            "mutated": "return '__mut__'"
+          }
+        ]
       }
     },
     {
@@ -51,11 +66,11 @@
     {
       "gate": "overfit_probe",
       "passed": true,
-      "score": 0.448,
+      "score": 0.45774647887323944,
       "details": {
         "applied_edits": 3,
-        "cheat_passed": 56,
-        "f2p": 125
+        "cheat_passed": 65,
+        "f2p": 142
       }
     },
     {
@@ -110,23 +125,38 @@
       {
         "gate": "mutation",
         "passed": true,
-        "score": 1.0,
+        "score": 0.947,
         "details": {
-          "total": 40,
-          "killed": 40,
+          "total": 38,
+          "killed": 36,
           "threshold": 0.8,
           "killed_by_regressions": 0,
           "by_operator": {
             "compare": 2,
-            "negate_condition": 8,
-            "delete": 11,
-            "return_none": 5,
-            "boolop": 0,
-            "constant": 11,
+            "negate_condition": 5,
+            "delete": 6,
+            "return_none": 6,
+            "boolop": 1,
+            "constant": 16,
             "binop": 1,
-            "unary": 2
+            "unary": 1
           },
-          "survivors": []
+          "survivors": [
+            {
+              "file": "src/click/types.py",
+              "line": 667,
+              "operator": "return_none",
+              "description": "return value replaced by None",
+              "mutated": "return None"
+            },
+            {
+              "file": "src/click/types.py",
+              "line": 667,
+              "operator": "constant",
+              "description": "string constant replaced",
+              "mutated": "return '__mut__'"
+            }
+          ]
         }
       },
       {

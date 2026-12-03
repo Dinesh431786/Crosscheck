@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "fe76f40ce8a60e321d465c913ce0d4a64c9369149ab7e8fa7795634d7f87d86c",
+  "user_chars": 1088
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, `_NumberRangeBase.__init__` takes only `(min, max, min_open, max_open, clamp)`, and `IntRange`/`FloatRange` inherit that. `Option.__init__` has `show_default`, `show_choices` and `show_envvar`, but nothing that controls range display. `OptionHelpExtra.range` is always filled in for range types. The only existing suppression covers count options with `min == 0` and no max, so `IntRange(0, 3, clamp=True)` still shows its range in `--help`. Adding a toggle changes help output, needs no external dependencies, and can be tested offline with `CliRunner`.\",\"proposed_names\":[\"IntRange.show_range\",\"FloatRange.show_range\",\"Option.show_range\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, `_NumberRangeBase.__init__` takes only `(min, max, min_open, max_open, clamp)`, and `IntRange`/`FloatRange` inherit that. `Option.__init__` has `show_default`, `show_choices` and `show_envvar`, but nothing that controls range display. `OptionHelpExtra.range` is always filled in for range types. The only existing suppression covers count options with `min == 0` and no max, so `IntRange(0, 3, clamp=True)` still shows its range in `--help`. Adding a toggle changes help output, needs no external dependencies, and can be tested offline with `CliRunner`.",
+  "proposed_names": [
+   "IntRange.show_range",
+   "FloatRange.show_range",
+   "Option.show_range"
+  ]
+ },
+ "input_tokens": 377,
+ "output_tokens": 550,
+ "cost_usd": 0.0148754,
+ "from_cache": false
+}

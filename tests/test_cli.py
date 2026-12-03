@@ -37,3 +37,21 @@ def test_solve_records_spend_in_its_own_ledger(monkeypatch, tmp_path):
     monkeypatch.setattr(client_mod, "make_client", fake_make_client)
     CliRunner().invoke(app, ["solve", str(tmp_path), "--out", str(tmp_path / "exp")])
     assert seen["ledger"] == tmp_path / "exp" / "llm-ledger.jsonl"
+
+
+def test_report_defaults_to_the_submitted_run(monkeypatch):
+    """tasks/ holds the clean run's packages; a bare `crosscheck report` must not write another run's
+    dossiers into them."""
+    from pathlib import Path
+
+    import crosscheck.report as report_mod
+
+    seen = {}
+
+    def fake_collect(run_dir, tasks_dir, **kwargs):
+        seen["run_dir"], seen["tasks_dir"] = run_dir, tasks_dir
+        raise SystemExit(0)
+
+    monkeypatch.setattr(report_mod, "collect", fake_collect)
+    CliRunner().invoke(app, ["report"])
+    assert seen == {"run_dir": Path("runs") / "clean", "tasks_dir": Path("tasks")}

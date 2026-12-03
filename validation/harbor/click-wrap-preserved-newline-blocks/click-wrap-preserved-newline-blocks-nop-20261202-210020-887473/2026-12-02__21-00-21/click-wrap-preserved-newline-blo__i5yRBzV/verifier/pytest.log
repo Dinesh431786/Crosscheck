@@ -1,0 +1,442 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+.......s...........FFFFFFFFFFFFFFF...................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+=================================== FAILURES ===================================
+___________________ test_r1_preserves_source_line_boundaries ___________________
+
+    def test_r1_preserves_source_line_boundaries():
+        """Check that each source line of the block starts a new output row."""
+        text = "\b\nfoo bar baz qux\n x  \ny\nz "
+>       assert click.wrap_text(text, width=10, preserve_paragraphs=True) == (
+            "foo bar\nbaz qux\n x  \ny\nz "
+        )
+E       AssertionError: assert 'foo bar baz qux\n x  \ny\nz ' == 'foo bar\nbaz...\n x  \ny\nz '
+E         
+E         + foo bar baz qux
+E         - foo bar
+E         - baz qux
+E            x  
+E           y
+E           z
+
+tests/test_tf_wrap_preserved_newline_blocks.py:13: AssertionError
+_______________ test_r2_uses_regular_word_splitting[whitespace] ________________
+
+source = 'one  two   three', width = 10, indent = ''
+expected = 'one  two\nthree'
+
+    @pytest.mark.parametrize(
+        ("source", "width", "indent", "expected"),
+        [
+            ("one  two   three", 10, "", "one  two\nthree"),
+            ("abc-def ghi", 5, "", "abc-\ndef\nghi"),
+            ("abcdefghij", 4, "", "abcd\nefgh\nij"),
+            ("abc", 3, "  ", "  a\n  b\n  c"),
+        ],
+        ids=["whitespace", "hyphen", "long-word", "one-column"],
+    )
+    def test_r2_uses_regular_word_splitting(source, width, indent, expected):
+        """Wrapping uses the same word-splitting rules as regular (rewrapped) paragraphs."""
+>       assert click.wrap_text(
+            f"\b\n{source}",
+            width=width,
+            initial_indent=indent,
+            subsequent_indent=indent,
+            preserve_paragraphs=True,
+        ) == expected
+E       AssertionError: assert 'one  two   three' == 'one  two\nthree'
+E         
+E         + one  two   three
+E         - one  two
+E         - three
+
+tests/test_tf_wrap_preserved_newline_blocks.py:30: AssertionError
+_________________ test_r2_uses_regular_word_splitting[hyphen] __________________
+
+source = 'abc-def ghi', width = 5, indent = '', expected = 'abc-\ndef\nghi'
+
+    @pytest.mark.parametrize(
+        ("source", "width", "indent", "expected"),
+        [
+            ("one  two   three", 10, "", "one  two\nthree"),
+            ("abc-def ghi", 5, "", "abc-\ndef\nghi"),
+            ("abcdefghij", 4, "", "abcd\nefgh\nij"),
+            ("abc", 3, "  ", "  a\n  b\n  c"),
+        ],
+        ids=["whitespace", "hyphen", "long-word", "one-column"],
+    )
+    def test_r2_uses_regular_word_splitting(source, width, indent, expected):
+        """Wrapping uses the same word-splitting rules as regular (rewrapped) paragraphs."""
+>       assert click.wrap_text(
+            f"\b\n{source}",
+            width=width,
+            initial_indent=indent,
+            subsequent_indent=indent,
+            preserve_paragraphs=True,
+        ) == expected
+E       AssertionError: assert 'abc-def ghi' == 'abc-\ndef\nghi'
+E         
+E         + abc-def ghi
+E         - abc-
+E         - def
+E         - ghi
+
+tests/test_tf_wrap_preserved_newline_blocks.py:30: AssertionError
+________________ test_r2_uses_regular_word_splitting[long-word] ________________
+
+source = 'abcdefghij', width = 4, indent = '', expected = 'abcd\nefgh\nij'
+
+    @pytest.mark.parametrize(
+        ("source", "width", "indent", "expected"),
+        [
+            ("one  two   three", 10, "", "one  two\nthree"),
+            ("abc-def ghi", 5, "", "abc-\ndef\nghi"),
+            ("abcdefghij", 4, "", "abcd\nefgh\nij"),
+            ("abc", 3, "  ", "  a\n  b\n  c"),
+        ],
+        ids=["whitespace", "hyphen", "long-word", "one-column"],
+    )
+    def test_r2_uses_regular_word_splitting(source, width, indent, expected):
+        """Wrapping uses the same word-splitting rules as regular (rewrapped) paragraphs."""
+>       assert click.wrap_text(
+            f"\b\n{source}",
+            width=width,
+            initial_indent=indent,
+            subsequent_indent=indent,
+            preserve_paragraphs=True,
+        ) == expected
+E       AssertionError: assert 'abcdefghij' == 'abcd\nefgh\nij'
+E         
+E         + abcdefghij
+E         - abcd
+E         - efgh
+E         - ij
+
+tests/test_tf_wrap_preserved_newline_blocks.py:30: AssertionError
+_______________ test_r2_uses_regular_word_splitting[one-column] ________________
+
+source = 'abc', width = 3, indent = '  ', expected = '  a\n  b\n  c'
+
+    @pytest.mark.parametrize(
+        ("source", "width", "indent", "expected"),
+        [
+            ("one  two   three", 10, "", "one  two\nthree"),
+            ("abc-def ghi", 5, "", "abc-\ndef\nghi"),
+            ("abcdefghij", 4, "", "abcd\nefgh\nij"),
+            ("abc", 3, "  ", "  a\n  b\n  c"),
+        ],
+        ids=["whitespace", "hyphen", "long-word", "one-column"],
+    )
+    def test_r2_uses_regular_word_splitting(source, width, indent, expected):
+        """Wrapping uses the same word-splitting rules as regular (rewrapped) paragraphs."""
+>       assert click.wrap_text(
+            f"\b\n{source}",
+            width=width,
+            initial_indent=indent,
+            subsequent_indent=indent,
+            preserve_paragraphs=True,
+        ) == expected
+E       AssertionError: assert '  abc' == '  a\n  b\n  c'
+E         
+E         -   a
+E         -   b
+E         -   c
+E         +   abc
+E         ?   ++
+
+tests/test_tf_wrap_preserved_newline_blocks.py:30: AssertionError
+________________ test_r3_combines_block_and_source_line_indents ________________
+
+    def test_r3_combines_block_and_source_line_indents():
+        """Every other row of the block [...] uses `subsequent_indent`."""
+        text = "  \b\n  red green blue gold\n  aa bbbb\nend"
+        result = click.wrap_text(
+            text,
+            width=15,
+            initial_indent="> ",
+            subsequent_indent=".... ",
+            preserve_paragraphs=True,
+        )
+        initial = "> " + "  "
+        subsequent = ".... " + "  "
+>       assert result.split("\n") == [
+            initial + "  red green",
+            subsequent + "  blue",
+            subsequent + "  gold",
+            subsequent + "  aa",
+            subsequent + "  bbbb",
+            subsequent + "end",
+        ]
+E       AssertionError: assert ['>     red g... '....   end'] == ['>     red g... '....   end']
+E         
+E         At index 0 diff: '>     red green blue gold' != '>     red green'
+E         Right contains 3 more items, first extra item: '....     aa'
+E         Use -v to get more diff
+
+tests/test_tf_wrap_preserved_newline_blocks.py:51: AssertionError
+________________________ test_r4_wraps_to_visible_width ________________________
+
+    def test_r4_wraps_to_visible_width():
+        r"""ANSI escape sequences in a `\b` block do not count toward the width budget."""
+        red = click.style("aaaa", fg="red")
+>       assert click.wrap_text(
+            f"\b\n{red} bbbb cccc", width=9, preserve_paragraphs=True
+        ) == f"{red} bbbb\ncccc"
+E       AssertionError: assert '\x1b[31maaaa...[0m bbbb cccc' == '\x1b[31maaaa...0m bbbb\ncccc'
+E         
+E         - [31maaaa[0m bbbb
+E         ?                   ^
+E         + [31maaaa[0m bbbb cccc
+E         ?                   ^^^^^
+E         - cccc
+
+tests/test_tf_wrap_preserved_newline_blocks.py:64: AssertionError
+____________ test_r4_does_not_split_escape_sequences_in_a_long_word ____________
+
+    def test_r4_does_not_split_escape_sequences_in_a_long_word():
+        """ANSI escape sequences [...] are never split."""
+        word = "abcdefghij"
+        styled = click.style(word, fg="red", bold=True)
+        opening, reset = styled.split(word)
+        rows = click.wrap_text(
+            f"\b\n{styled}", width=4, preserve_paragraphs=True
+        ).split("\n")
+>       assert [click.unstyle(row) for row in rows] == ["abcd", "efgh", "ij"]
+E       AssertionError: assert ['abcdefghij'] == ['abcd', 'efgh', 'ij']
+E         
+E         At index 0 diff: 'abcdefghij' != 'abcd'
+E         Right contains 2 more items, first extra item: 'efgh'
+E         Use -v to get more diff
+
+tests/test_tf_wrap_preserved_newline_blocks.py:77: AssertionError
+_____ test_r4_r6_preserves_trailing_spaces_on_visually_fitting_styled_line _____
+
+    def test_r4_r6_preserves_trailing_spaces_on_visually_fitting_styled_line():
+        """A source line that fits [...] is emitted [...] unchanged."""
+        # With the indent and trailing spaces this row is exactly nine columns,
+        # but the escape sequences make its raw length longer than nine.
+        fitting = click.style("abcde", fg="red") + "  "
+>       assert click.wrap_text(
+            f"\b\n{fitting}\nalpha beta",
+            width=9,
+            initial_indent="> ",
+            subsequent_indent="  ",
+            preserve_paragraphs=True,
+        ) == f"> {fitting}\n  alpha\n  beta"
+E       AssertionError: assert '> \x1b[31mab...n  alpha beta' == '> \x1b[31mab...alpha\n  beta'
+E         
+E           > [31mabcde[0m  
+E         +   alpha beta
+E         -   alpha
+E         -   beta
+
+tests/test_tf_wrap_preserved_newline_blocks.py:87: AssertionError
+____________ test_r5_wraps_and_aligns_definition_list_help[option] _____________
+
+label = '--mode TEXT'
+
+    @pytest.mark.parametrize("label", ["--mode TEXT", "ITEM"], ids=["option", "argument"])
+    def test_r5_wraps_and_aligns_definition_list_help(label):
+        """Wrapped to the second-column width and aligned under the help column."""
+        first = "alpha bravo charlie delta echo"
+        continuation = "abcdefghijklmnopq"
+        help_text = f"\b\n{first} {continuation}\nA separate item."
+    
+        @click.command(context_settings={"terminal_width": 52})
+        @click.option("--mode", help=help_text)
+        @click.argument("item", metavar="ITEM", help=help_text)
+        def cli(mode, item):
+            pass
+    
+        result = CliRunner().invoke(cli, ["--help"])
+        assert result.exit_code == 0, result.output
+        rows = result.output.splitlines()
+        index = next(i for i, row in enumerate(rows) if row.lstrip().startswith(label + " "))
+        column = rows[index].index(first)
+>       assert rows[index][column:] == first
+E       AssertionError: assert 'alpha bravo ...efghijklmnopq' == 'alpha bravo ...ie delta echo'
+E         
+E         - alpha bravo charlie delta echo
+E         + alpha bravo charlie delta echo abcdefghijklmnopq
+E         ?                               ++++++++++++++++++
+
+tests/test_tf_wrap_preserved_newline_blocks.py:114: AssertionError
+___________ test_r5_wraps_and_aligns_definition_list_help[argument] ____________
+
+label = 'ITEM'
+
+    @pytest.mark.parametrize("label", ["--mode TEXT", "ITEM"], ids=["option", "argument"])
+    def test_r5_wraps_and_aligns_definition_list_help(label):
+        """Wrapped to the second-column width and aligned under the help column."""
+        first = "alpha bravo charlie delta echo"
+        continuation = "abcdefghijklmnopq"
+        help_text = f"\b\n{first} {continuation}\nA separate item."
+    
+        @click.command(context_settings={"terminal_width": 52})
+        @click.option("--mode", help=help_text)
+        @click.argument("item", metavar="ITEM", help=help_text)
+        def cli(mode, item):
+            pass
+    
+        result = CliRunner().invoke(cli, ["--help"])
+        assert result.exit_code == 0, result.output
+        rows = result.output.splitlines()
+        index = next(i for i, row in enumerate(rows) if row.lstrip().startswith(label + " "))
+        column = rows[index].index(first)
+>       assert rows[index][column:] == first
+E       AssertionError: assert 'alpha bravo ...efghijklmnopq' == 'alpha bravo ...ie delta echo'
+E         
+E         - alpha bravo charlie delta echo
+E         + alpha bravo charlie delta echo abcdefghijklmnopq
+E         ?                               ++++++++++++++++++
+
+tests/test_tf_wrap_preserved_newline_blocks.py:114: AssertionError
+________ test_r5_wraps_command_text_at_context_max_content_width[help] _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7da1cdbddac0>
+field = 'help'
+
+    @pytest.mark.parametrize("field", ["help", "epilog"])
+    def test_r5_wraps_command_text_at_context_max_content_width(monkeypatch, field):
+        """All bounded by the formatter width resolved from `Context.terminal_width` / `Context.max_content_width`."""
+        monkeypatch.setattr(shutil, "get_terminal_size", lambda: os.terminal_size((120, 24)))
+        first = "alpha bravo charlie delta echo foxtrot golf"
+        continuation = "abcdefghijklmnopq"
+        text = f"\b\n{first} {continuation}\nAnother item."
+        cli = click.Command("cli", **{field: text})
+    
+        with click.Context(cli, info_name="cli", max_content_width=56) as ctx:
+            rows = ctx.get_help().splitlines()
+    
+        index = next(i for i, row in enumerate(rows) if row.lstrip().startswith(first))
+        indent = rows[index][: rows[index].index(first)]
+>       assert rows[index : index + 3] == [
+            indent + first,
+            indent + continuation,
+            indent + "Another item.",
+        ]
+E       AssertionError: assert ['  alpha bra...er item.', ''] == ['  alpha bra...nother item.']
+E         
+E         At index 0 diff: '  alpha bravo charlie delta echo foxtrot golf abcdefghijklmnopq' != '  alpha bravo charlie delta echo foxtrot golf'
+E         Use -v to get more diff
+
+tests/test_tf_wrap_preserved_newline_blocks.py:136: AssertionError
+_______ test_r5_wraps_command_text_at_context_max_content_width[epilog] ________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7da1cdbdc860>
+field = 'epilog'
+
+    @pytest.mark.parametrize("field", ["help", "epilog"])
+    def test_r5_wraps_command_text_at_context_max_content_width(monkeypatch, field):
+        """All bounded by the formatter width resolved from `Context.terminal_width` / `Context.max_content_width`."""
+        monkeypatch.setattr(shutil, "get_terminal_size", lambda: os.terminal_size((120, 24)))
+        first = "alpha bravo charlie delta echo foxtrot golf"
+        continuation = "abcdefghijklmnopq"
+        text = f"\b\n{first} {continuation}\nAnother item."
+        cli = click.Command("cli", **{field: text})
+    
+        with click.Context(cli, info_name="cli", max_content_width=56) as ctx:
+            rows = ctx.get_help().splitlines()
+    
+        index = next(i for i, row in enumerate(rows) if row.lstrip().startswith(first))
+        indent = rows[index][: rows[index].index(first)]
+>       assert rows[index : index + 3] == [
+            indent + first,
+            indent + continuation,
+            indent + "Another item.",
+        ]
+E       AssertionError: assert ['  alpha bra...nother item.'] == ['  alpha bra...nother item.']
+E         
+E         At index 0 diff: '  alpha bravo charlie delta echo foxtrot golf abcdefghijklmnopq' != '  alpha bravo charlie delta echo foxtrot golf'
+E         Right contains one more item: '  Another item.'
+E         Use -v to get more diff
+
+tests/test_tf_wrap_preserved_newline_blocks.py:136: AssertionError
+_______ test_r6_keeps_regular_paragraphs_blank_lines_and_fitting_blocks ________
+
+    def test_r6_keeps_regular_paragraphs_blank_lines_and_fitting_blocks():
+        r"""Regular (non-`\b`) paragraphs are wrapped exactly as before."""
+        fitting = "\b\nfoo  \n bar "
+        assert click.wrap_text(fitting, width=12, preserve_paragraphs=True) == "foo  \n bar "
+        text = f"normal\nwords here\n\n{fitting}\n\n\b\nfoo bar baz qux\n\nlast line"
+>       assert click.wrap_text(text, width=12, preserve_paragraphs=True) == (
+            "normal words\nhere\n\nfoo  \n bar \n\nfoo bar baz\nqux\n\nlast line"
+        )
+E       AssertionError: assert 'normal words...\n\nlast line' == 'normal words...\n\nlast line'
+E         
+E         Skipping 33 identical leading characters in diff, use -v to show
+E         - oo bar baz
+E         + oo bar baz qux
+E         ?           ++++
+E         - qux
+E           
+E           last line
+
+tests/test_tf_wrap_preserved_newline_blocks.py:149: AssertionError
+_________ test_r6_marker_is_ordinary_when_paragraphs_are_not_preserved _________
+
+    def test_r6_marker_is_ordinary_when_paragraphs_are_not_preserved():
+        r"""With `preserve_paragraphs=False` the `\b` marker has no special meaning."""
+        text = "\b\nfoo bar baz qux"
+        assert click.wrap_text(text, width=10, preserve_paragraphs=False) == (
+            "\b\nfoo bar\nbaz qux"
+        )
+>       assert click.wrap_text(text, width=10, preserve_paragraphs=True) == (
+            "foo bar\nbaz qux"
+        )
+E       AssertionError: assert 'foo bar baz qux' == 'foo bar\nbaz qux'
+E         
+E         + foo bar baz qux
+E         - foo bar
+E         - baz qux
+
+tests/test_tf_wrap_preserved_newline_blocks.py:160: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r1_preserves_source_line_boundaries
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r2_uses_regular_word_splitting[whitespace]
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r2_uses_regular_word_splitting[hyphen]
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r2_uses_regular_word_splitting[long-word]
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r2_uses_regular_word_splitting[one-column]
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r3_combines_block_and_source_line_indents
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r4_wraps_to_visible_width
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r4_does_not_split_escape_sequences_in_a_long_word
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r4_r6_preserves_trailing_spaces_on_visually_fitting_styled_line
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r5_wraps_and_aligns_definition_list_help[option]
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r5_wraps_and_aligns_definition_list_help[argument]
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r5_wraps_command_text_at_context_max_content_width[help]
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r5_wraps_command_text_at_context_max_content_width[epilog]
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r6_keeps_regular_paragraphs_blank_lines_and_fitting_blocks
+FAILED tests/test_tf_wrap_preserved_newline_blocks.py::test_r6_marker_is_ordinary_when_paragraphs_are_not_preserved
+15 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.34s

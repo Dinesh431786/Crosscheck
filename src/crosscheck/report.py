@@ -27,6 +27,21 @@ def _load_json(path: Path, default):
         return default
 
 
+def _shipped_variation(diversity: dict, shipped: set) -> dict:
+    """The pipeline measures every validated candidate; report the pairs whose tasks both shipped."""
+    pairs = {k: v for k, v in (diversity.get("pairs") or {}).items() if set(k.split("|")) <= shipped}
+    values = list(pairs.values())
+    summary = {
+        "pairs": len(values),
+        "mean_function_distance": round(1 - sum(v["function_jaccard"] for v in values) / len(values), 3)
+        if values else None,
+        "mean_spec_distance": round(1 - sum(v["spec_jaccard"] for v in values) / len(values), 3) if values else None,
+        "same_category_pairs": sum(1 for v in values if v["same_category"]),
+        "too_similar": sum(1 for a, b in diversity.get("too_similar", []) if {a, b} <= shipped),
+    }
+    return {**diversity, "pairs": pairs, "summary": summary}
+
+
 def collect(run_dir: Path, tasks_dir: Path, validation_dir: Path | None = None, ledger_path: Path | None = None,
             models_path: Path | None = None) -> dict:
     run_dir, tasks_dir = Path(run_dir), Path(tasks_dir)
@@ -67,6 +82,10 @@ def collect(run_dir: Path, tasks_dir: Path, validation_dir: Path | None = None, 
             "validation": validation,
         })
     tasks.sort(key=lambda t: t["slug"])
+    dropped_ids = set(summary.get("dropped", {}))
+    spare = sorted(record["slug"] for candidate, stages in state.items()
+                   if candidate != "_run" and candidate not in dropped_ids and "dropped" not in stages
+                   and (record := latest_stage(stages, "validated")) and record["slug"] not in shipped)
 
     ledger = defaultdict(float)
     # The run's own ledger (saved by scripts/finish_run.sh) is authoritative; the workdir ledger is shared by
@@ -82,13 +101,15 @@ def collect(run_dir: Path, tasks_dir: Path, validation_dir: Path | None = None, 
     models = yaml.safe_load(Path(models_path).read_text(encoding="utf-8")) if models_path and Path(models_path).exists() else {}
     manual = Path("manual_fixes.jsonl")
     return {
+        "run_id": run_dir.name,
         "status": summary.get("status", "not run"),
         "funnel": summary.get("funnel", {}),
         "cost": summary.get("cost", {}),
         "dropped": sorted(summary.get("dropped", {}).items()),
+        "spare": spare,
         "drop_reasons": Counter(reason.split(":")[0] for reason in summary.get("dropped", {}).values()),
         "baseline_p2p": len(state.get("_run", {}).get("baseline", [])),
-        "diversity": state.get("_run", {}).get("diversity", {}),
+        "diversity": _shipped_variation(state.get("_run", {}).get("diversity", {}), shipped),
         "categories": Counter(t["category"] for t in tasks),
         "tasks": tasks,
         "ledger": sorted(((k, round(v, 3)) for k, v in ledger.items()), key=lambda kv: -kv[1]),
@@ -174,7 +195,8 @@ def results_markdown(data: dict) -> str:
     tasks = data["tasks"]
     steps = " \u2192 ".join(f"{funnel[k]} {label}" for k, label in FUNNEL_ORDER if k in funnel)
     lines = [
-        f"**Main run** (`runs/main`, status `{data.get('status')}`): {steps}. Funnel stages are counted from the "
+        f"**Run `{data.get('run_id', 'main')}`** (`runs/{data.get('run_id', 'main')}`, status "
+        f"`{data.get('status')}`): {steps}. Funnel stages are counted from the "
         "run record under the current gate rules.",
         f"API cost ${total:.2f} (Anthropic ${cost.get('anthropic', 0):.2f}, Azure ${cost.get('azure', 0):.2f})"
         + (f", ${total / len(tasks):.2f} per shipped task including dropped candidates." if tasks else "."),
@@ -205,11 +227,14 @@ def results_markdown(data: dict) -> str:
     screened = [cid for cid, reason in dropped if reason.startswith("novelty")]
     later = [(cid, reason) for cid, reason in dropped if not reason.startswith("novelty")]
     if dropped:
-        lines += ["", "Dropped (every reason is recorded in `runs/main/summary.json`):", ""]
+        lines += ["", f"Dropped (every reason is recorded in `runs/{data.get('run_id', 'main')}/summary.json`):", ""]
         if screened:
             lines.append(f"- {len(screened)} seeds rejected by the novelty and scope judge (already in click 8.5.1 or "
                          "on main, bug fixes, or out of scope)")
         lines += [f"- `{cid}`: {reason}" for cid, reason in later]
+    if data.get("spare"):
+        lines += ["", f"Passed every check but not shipped (the run's target of {len(tasks)} tasks was reached; "
+                      f"ranked by score): " + ", ".join(f"`{slug}`" for slug in data["spare"]) + "."]
     lines += ["", "Full evidence: `reports/factory-report.html` and `tasks/<task>/dossier/`."]
     return "\n".join(lines)
 

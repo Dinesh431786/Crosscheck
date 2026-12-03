@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "998d14f47b9f4c631c5b1182fc3870c8a9f6880ebe4f429cf55f5df0e4e20239",
+  "user_chars": 1481
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"Context.__init__ at 8.5.1 takes allow_extra_args, allow_interspersed_args, ignore_unknown_options, token_normalize_func and similar settings, but has no abbreviation setting. Context has no allow_option_abbreviations attribute. _OptionParser only does exact option lookup and raises NoSuchOption, which may suggest possibilities but never resolves prefixes. The request is a new opt-in parsing behaviour that can be built in click/core.py and click/parser.py and tested offline with CliRunner.\",\"proposed_names\":[\"Context.allow_option_abbreviations\",\"Command.allow_option_abbreviations\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "Context.__init__ at 8.5.1 takes allow_extra_args, allow_interspersed_args, ignore_unknown_options, token_normalize_func and similar settings, but has no abbreviation setting. Context has no allow_option_abbreviations attribute. _OptionParser only does exact option lookup and raises NoSuchOption, which may suggest possibilities but never resolves prefixes. The request is a new opt-in parsing behaviour that can be built in click/core.py and click/parser.py and tested offline with CliRunner.",
+  "proposed_names": [
+   "Context.allow_option_abbreviations",
+   "Command.allow_option_abbreviations"
+  ]
+ },
+ "input_tokens": 514,
+ "output_tokens": 247,
+ "cost_usd": 0.0093634,
+ "from_cache": false
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks-clean/click-context-to-normalized-args"
+    },
+    "trial_name": "click-context-to-normalized-args__qynQNMS",
+    "trials_dir": "validation-clean/harbor/click-context-to-normalized-args/click-context-to-normalized-args-nop-20261202-205140-887473/2026-12-02__20-51-41",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f0cb975f-8c52-4357-8516-2bb0fbf2c71d"
+}

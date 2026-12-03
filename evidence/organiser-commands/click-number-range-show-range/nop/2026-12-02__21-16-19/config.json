@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "evidence/clean-organiser-commands/click-number-range-show-range/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks-clean/click-number-range-show-range"
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "06d396d1e32f7b0ff1046216412244842448e7f6ac9e8599ccf3700a6f0b7f9e",
+  "user_chars": 1806
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, `wrap_text` (used by `HelpFormatter.write_text` and option help rendering) only honours the `\\\\b` no-rewrap marker when it opens a paragraph, meaning it must follow a blank line. A `\\\\b` in the middle of a paragraph is folded into ordinary rewrapping, so a single newline cannot be kept without also producing a blank line. This is documented, intended behaviour, not a malfunction. Supporting a mid-paragraph `\\\\b` (or line-preserving help text) is therefore a change in formatting output, i.e. a new capability. No existing parameter on `Option`, `HelpFormatter` or `wrap_text` provides it. The change is pure text formatting and can be tested offline with `CliRunner`. The listed name is the existing function whose behaviour would change; the feature needs no new public API.\",\"proposed_names\":[\"wrap_text\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, `wrap_text` (used by `HelpFormatter.write_text` and option help rendering) only honours the `\\b` no-rewrap marker when it opens a paragraph, meaning it must follow a blank line. A `\\b` in the middle of a paragraph is folded into ordinary rewrapping, so a single newline cannot be kept without also producing a blank line. This is documented, intended behaviour, not a malfunction. Supporting a mid-paragraph `\\b` (or line-preserving help text) is therefore a change in formatting output, i.e. a new capability. No existing parameter on `Option`, `HelpFormatter` or `wrap_text` provides it. The change is pure text formatting and can be tested offline with `CliRunner`. The listed name is the existing function whose behaviour would change; the feature needs no new public API.",
+  "proposed_names": [
+   "wrap_text"
+  ]
+ },
+ "input_tokens": 592,
+ "output_tokens": 628,
+ "cost_usd": 0.017295400000000002,
+ "from_cache": false
+}

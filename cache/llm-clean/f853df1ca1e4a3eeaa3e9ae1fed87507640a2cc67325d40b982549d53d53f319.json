@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "9f26e183c1831759018c3253587d419286fa613f01e161a3c598a2b3e7350eaf",
+  "user_chars": 1233
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, `Choice.get_invalid_choice_message(value, ctx)` exists but only lists the valid choices. 'Did you mean' hints come from `NoSuchOption.possibilities` and `NoSuchCommand.possibilities`, which build them from difflib in the parser and `Group.resolve_command`. Nothing on `Choice` computes close matches: its members are `choices`, `case_sensitive`, `normalize_choice`, `get_metavar`, `get_missing_message`, `convert`, `shell_complete` and `to_info_dict`. The request is a changed error message for invalid choices, a behaviour change. It needs only the standard-library `difflib` and can be tested offline with `CliRunner`. The change belongs in the existing `Choice.get_invalid_choice_message`; the second name is a suggested optional helper.\",\"proposed_names\":[\"Choice.get_invalid_choice_message\",\"Choice.get_close_match\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, `Choice.get_invalid_choice_message(value, ctx)` exists but only lists the valid choices. 'Did you mean' hints come from `NoSuchOption.possibilities` and `NoSuchCommand.possibilities`, which build them from difflib in the parser and `Group.resolve_command`. Nothing on `Choice` computes close matches: its members are `choices`, `case_sensitive`, `normalize_choice`, `get_metavar`, `get_missing_message`, `convert`, `shell_complete` and `to_info_dict`. The request is a changed error message for invalid choices, a behaviour change. It needs only the standard-library `difflib` and can be tested offline with `CliRunner`. The change belongs in the existing `Choice.get_invalid_choice_message`; the second name is a suggested optional helper.",
+  "proposed_names": [
+   "Choice.get_invalid_choice_message",
+   "Choice.get_close_match"
+  ]
+ },
+ "input_tokens": 443,
+ "output_tokens": 544,
+ "cost_usd": 0.0150194,
+ "from_cache": false
+}

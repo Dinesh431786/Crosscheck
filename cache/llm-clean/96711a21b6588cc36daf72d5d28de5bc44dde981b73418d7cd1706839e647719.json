@@ -1,0 +1,38 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "b60ab8fe7875bd6ef537ddab81ed2249df0989ac8906c48cbbd4afcba83c953d",
+  "user_chars": 2139
+ },
+ "text": "{\"title\":\"Add option to require a separate argument for short options\",\"summary\":\"Add a per-option setting (e.g. a boolean on Option) that, when enabled, makes the parser reject a short option whose value is attached directly to it (e.g. `-hmyhost` or `-vhmyhost`) and require the value as the next separate token instead. The default keeps the current POSIX-style behavior, and violations raise a clear usage error.\",\"category\":\"parsing_rule\",\"modules\":[\"click.parser\",\"click.core\",\"click.decorators\"],\"interacts_with\":[\"_OptionParser._match_short_opt\",\"Option.__init__\",\"Option.add_to_parser\",\"Option.to_info_dict\",\"BadOptionUsage\",\"Context.token_normalize_func\",\"Option.is_flag\",\"Option._flag_needs_value\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add option to require a separate argument for short options",
+  "summary": "Add a per-option setting (e.g. a boolean on Option) that, when enabled, makes the parser reject a short option whose value is attached directly to it (e.g. `-hmyhost` or `-vhmyhost`) and require the value as the next separate token instead. The default keeps the current POSIX-style behavior, and violations raise a clear usage error.",
+  "category": "parsing_rule",
+  "modules": [
+   "click.parser",
+   "click.core",
+   "click.decorators"
+  ],
+  "interacts_with": [
+   "_OptionParser._match_short_opt",
+   "Option.__init__",
+   "Option.add_to_parser",
+   "Option.to_info_dict",
+   "BadOptionUsage",
+   "Context.token_normalize_func",
+   "Option.is_flag",
+   "Option._flag_needs_value"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 756,
+ "output_tokens": 266,
+ "cost_usd": 0.010725,
+ "from_cache": false
+}

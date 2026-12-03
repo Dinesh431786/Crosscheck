@@ -1,0 +1,29 @@
+$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks-clean/click-duration-param-type -a oracle -k 3 -o validation-clean/harbor/click-duration-param-type/click-duration-param-type-oracle-20261202-205444-887473 --no-delete -y
+
+  3/3 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:39 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      3 │          0 │ 1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     3 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 39s
+Results written to 
+validation-clean/harbor/click-duration-param-type/click-duration-param-type-orac
+le-20261202-205444-887473/2026-12-02__20-54-45/result.json
+Inspect results by running `harbor view 
+validation-clean/harbor/click-duration-param-type/click-duration-param-type-orac
+le-20261202-205444-887473`
+Share results by running `harbor upload 
+validation-clean/harbor/click-duration-param-type/click-duration-param-type-orac
+le-20261202-205444-887473/2026-12-02__20-54-45`
+
+

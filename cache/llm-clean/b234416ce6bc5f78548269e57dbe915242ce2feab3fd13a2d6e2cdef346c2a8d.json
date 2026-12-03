@@ -1,0 +1,29 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "f1ff1877bfa2969a7f11495d7e58328d40f96a42ab5e42590aa0d6ab353dd392",
+  "user_chars": 487
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The request asks for a way to turn a parsed Context back into a canonical command-line argument list, so that equivalent invocations produce identical args. At 8.5.1 the Context API only has to_info_dict(), get_parameter_source(), params, args and protected_args. None of these reconstructs a normalized argv; to_info_dict() describes the command structure, not the invocation values. Neither Parameter nor Option has a method that converts a value back into argument tokens. This is a new capability, can be built entirely inside the repo, and can be tested offline with CliRunner and pytest.\",\"proposed_names\":[\"Context.to_args\",\"Parameter.value_to_args\",\"Option.value_to_args\",\"Argument.value_to_args\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The request asks for a way to turn a parsed Context back into a canonical command-line argument list, so that equivalent invocations produce identical args. At 8.5.1 the Context API only has to_info_dict(), get_parameter_source(), params, args and protected_args. None of these reconstructs a normalized argv; to_info_dict() describes the command structure, not the invocation values. Neither Parameter nor Option has a method that converts a value back into argument tokens. This is a new capability, can be built entirely inside the repo, and can be tested offline with CliRunner and pytest.",
+  "proposed_names": [
+   "Context.to_args",
+   "Parameter.value_to_args",
+   "Option.value_to_args",
+   "Argument.value_to_args"
+  ]
+ },
+ "input_tokens": 151,
+ "output_tokens": 264,
+ "cost_usd": 0.008251399999999999,
+ "from_cache": false
+}

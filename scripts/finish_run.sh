@@ -5,7 +5,7 @@
 #
 # Usage (on a Docker host, from the repository root): scripts/finish_run.sh [run_id]
 set -euo pipefail
-RUN_ID=${1:-main}
+RUN_ID=${1:-clean}
 mkdir -p evidence
 echo "$ crosscheck validate tasks/ --repeats 3" > evidence/validate-output.txt
 uv run crosscheck validate tasks/ --repeats 3 --out validation | tee -a evidence/validate-output.txt

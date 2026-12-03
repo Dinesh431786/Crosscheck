@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "7acead8636f79e0bd222d548f7baf9754ffe58bd46dba62bd7f0875249976754",
+  "user_chars": 206878
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"Violates R5: bounded count options still show their range when show_range=False because count options bypass the new flag.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"            and self.type.show_range\\n            # skip count with default range type\",\n      \"replace\": \"            and (self.count or self.type.show_range)\\n            # skip count with default range type\"\n    },\n    {\n      \"description\": \"Violates R1 and R2: FloatRange accepts show_range but does not forward it to the base constructor, so show_range=False still leaves the range visible.\",\n      \"file\": \"src/click/types.py\",\n      \"search\": \"            clamp=clamp,\\n            show_range=show_range,\\n        )\\n\\n        if (min_open or max_open) and clamp:\",\n      \"replace\": \"            clamp=clamp,\\n        )\\n\\n        if (min_open or max_open) and clamp:\"\n    },\n    {\n      \"description\": \"Violates R6: serializing show_range unconditionally adds a show_range key to the default info dict.\",\n      \"file\": \"src/click/types.py\",\n      \"search\": \"        if not self.show_range:\\n            info_dict[\\\"show_range\\\"] = False\\n\\n        return info_dict\",\n      \"replace\": \"        info_dict[\\\"show_range\\\"] = self.show_range\\n\\n        return info_dict\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "Violates R5: bounded count options still show their range when show_range=False because count options bypass the new flag.",
+    "file": "src/click/core.py",
+    "search": "            and self.type.show_range\n            # skip count with default range type",
+    "replace": "            and (self.count or self.type.show_range)\n            # skip count with default range type"
+   },
+   {
+    "description": "Violates R1 and R2: FloatRange accepts show_range but does not forward it to the base constructor, so show_range=False still leaves the range visible.",
+    "file": "src/click/types.py",
+    "search": "            clamp=clamp,\n            show_range=show_range,\n        )\n\n        if (min_open or max_open) and clamp:",
+    "replace": "            clamp=clamp,\n        )\n\n        if (min_open or max_open) and clamp:"
+   },
+   {
+    "description": "Violates R6: serializing show_range unconditionally adds a show_range key to the default info dict.",
+    "file": "src/click/types.py",
+    "search": "        if not self.show_range:\n            info_dict[\"show_range\"] = False\n\n        return info_dict",
+    "replace": "        info_dict[\"show_range\"] = self.show_range\n\n        return info_dict"
+   }
+  ]
+ },
+ "input_tokens": 46068,
+ "output_tokens": 411,
+ "cost_usd": 0.096246,
+ "from_cache": false
+}

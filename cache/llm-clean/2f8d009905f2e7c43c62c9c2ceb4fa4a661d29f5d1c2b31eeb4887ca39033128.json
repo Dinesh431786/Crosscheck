@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "80f6d0f4418db9dc4c4f11168f1ec085a72f2f9e0d4908c1d266d74ddbb3e66c",
+  "user_chars": 861
+ },
+ "text": "{\"title\":\"Allow Choice to accept a callable that computes choices from the context\",\"summary\":\"Let click.Choice accept a callable (taking the current Context) in place of a static iterable, resolving the actual choices lazily at conversion, metavar, help, and shell-completion time. This allows choices to depend on already-parsed parent or sibling parameters such as values in ctx.params or ctx.parent.params.\",\"category\":\"param_type\",\"modules\":[\"click.types\",\"click.core\"],\"interacts_with\":[\"Choice.convert\",\"Choice.get_metavar\",\"Choice.shell_complete\",\"Choice.to_info_dict\",\"Choice.normalize_choice\",\"Choice.get_invalid_choice_message\",\"Option.show_choices\",\"Context.params\",\"Context.parent\",\"Parameter.is_eager\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Allow Choice to accept a callable that computes choices from the context",
+  "summary": "Let click.Choice accept a callable (taking the current Context) in place of a static iterable, resolving the actual choices lazily at conversion, metavar, help, and shell-completion time. This allows choices to depend on already-parsed parent or sibling parameters such as values in ctx.params or ctx.parent.params.",
+  "category": "param_type",
+  "modules": [
+   "click.types",
+   "click.core"
+  ],
+  "interacts_with": [
+   "Choice.convert",
+   "Choice.get_metavar",
+   "Choice.shell_complete",
+   "Choice.to_info_dict",
+   "Choice.normalize_choice",
+   "Choice.get_invalid_choice_message",
+   "Option.show_choices",
+   "Context.params",
+   "Context.parent",
+   "Parameter.is_eager"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 339,
+ "output_tokens": 263,
+ "cost_usd": 0.008997,
+ "from_cache": false
+}

@@ -1,0 +1,35 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "bef13393b656fe3b64a1ccf19343ec6c89c5b5a4a4b3661d91d5ebd72f4782cc",
+  "user_chars": 2501
+ },
+ "text": "{\"title\":\"Wrap preserved-newline help blocks to terminal width\",\"summary\":\"Paragraphs marked with the \\\\b no-rewrap escape currently keep their line breaks but are emitted verbatim, so long lines overflow the console width. Change wrap_text so such blocks preserve explicit newlines while still word-wrapping each individual line to the available width with the correct indentation.\",\"category\":\"help_output\",\"modules\":[\"click.formatting\",\"click._textwrap\"],\"interacts_with\":[\"wrap_text.preserve_paragraphs\",\"TextWrapper.indent_only\",\"HelpFormatter.write_dl\",\"HelpFormatter.write_text\",\"Context.max_content_width\",\"Context.terminal_width\"],\"size\":\"S\"}",
+ "data": {
+  "title": "Wrap preserved-newline help blocks to terminal width",
+  "summary": "Paragraphs marked with the \\b no-rewrap escape currently keep their line breaks but are emitted verbatim, so long lines overflow the console width. Change wrap_text so such blocks preserve explicit newlines while still word-wrapping each individual line to the available width with the correct indentation.",
+  "category": "help_output",
+  "modules": [
+   "click.formatting",
+   "click._textwrap"
+  ],
+  "interacts_with": [
+   "wrap_text.preserve_paragraphs",
+   "TextWrapper.indent_only",
+   "HelpFormatter.write_dl",
+   "HelpFormatter.write_text",
+   "Context.max_content_width",
+   "Context.terminal_width"
+  ],
+  "size": "S"
+ },
+ "input_tokens": 719,
+ "output_tokens": 240,
+ "cost_usd": 0.010057,
+ "from_cache": false
+}

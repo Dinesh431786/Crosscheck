@@ -1,0 +1,24 @@
+{
+  "reward": 0.0,
+  "f2p_passed": 0,
+  "f2p_total": 15,
+  "f2p_failed": [
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r1_preserves_source_line_boundaries",
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r2_uses_regular_word_splitting[hyphen]",
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r2_uses_regular_word_splitting[long-word]",
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r2_uses_regular_word_splitting[one-column]",
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r2_uses_regular_word_splitting[whitespace]",
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r3_combines_block_and_source_line_indents",
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r4_does_not_split_escape_sequences_in_a_long_word",
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r4_r6_preserves_trailing_spaces_on_visually_fitting_styled_line",
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r4_wraps_to_visible_width",
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r5_wraps_and_aligns_definition_list_help[argument]",
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r5_wraps_and_aligns_definition_list_help[option]",
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r5_wraps_command_text_at_context_max_content_width[epilog]",
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r5_wraps_command_text_at_context_max_content_width[help]",
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r6_keeps_regular_paragraphs_blank_lines_and_fitting_blocks",
+    "tests/test_tf_wrap_preserved_newline_blocks.py::test_r6_marker_is_ordinary_when_paragraphs_are_not_preserved"
+  ],
+  "p2p_total": 2434,
+  "p2p_failed": []
+}

@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "ba16057b6890e9056c3910356e49ccf26fd5e224377671565429fda3601484df",
+  "user_chars": 2495
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, `wrap_text(text, width, initial_indent, subsequent_indent, preserve_paragraphs)` with `preserve_paragraphs` either re-flows each paragraph, collapsing single newlines, or, for paragraphs marked with `\\\\b`, uses `TextWrapper.indent_only`, which keeps line breaks but does not wrap. There is no mode that keeps the author's line breaks while still wrapping long lines to the terminal width. The request asks for a new help-text formatting behaviour (preserve newlines and wrap), which changes output. It can be implemented in `click.formatting` / `click._textwrap` and tested offline with `CliRunner` and the formatter tests.\",\"proposed_names\":[\"TextWrapper.wrap_preserving_newlines\",\"HelpFormatter.preserve_newlines\",\"Context.preserve_newlines\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, `wrap_text(text, width, initial_indent, subsequent_indent, preserve_paragraphs)` with `preserve_paragraphs` either re-flows each paragraph, collapsing single newlines, or, for paragraphs marked with `\\b`, uses `TextWrapper.indent_only`, which keeps line breaks but does not wrap. There is no mode that keeps the author's line breaks while still wrapping long lines to the terminal width. The request asks for a new help-text formatting behaviour (preserve newlines and wrap), which changes output. It can be implemented in `click.formatting` / `click._textwrap` and tested offline with `CliRunner` and the formatter tests.",
+  "proposed_names": [
+   "TextWrapper.wrap_preserving_newlines",
+   "HelpFormatter.preserve_newlines",
+   "Context.preserve_newlines"
+  ]
+ },
+ "input_tokens": 719,
+ "output_tokens": 564,
+ "cost_usd": 0.0165234,
+ "from_cache": false
+}

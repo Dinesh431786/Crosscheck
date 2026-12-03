@@ -1,0 +1,66 @@
+diff --git a/src/click/_textwrap.py b/src/click/_textwrap.py
+index 82840f2..eebef63 100644
+--- a/src/click/_textwrap.py
++++ b/src/click/_textwrap.py
+@@ -174,6 +174,38 @@ class TextWrapper(textwrap.TextWrapper):
+             self.initial_indent = old_initial_indent
+             self.subsequent_indent = old_subsequent_indent
+ 
++    def wrap_preserving_lines(self, text: str) -> str:
++        """Like :meth:`indent_only`, but word-wrap each source line that
++        does not fit into :attr:`width` visible characters. Explicit line
++        breaks are preserved. The first output row uses ``initial_indent``,
++        all other rows use ``subsequent_indent``. A line's own leading
++        whitespace is repeated on its continuation rows.
++        """
++        import copy
++
++        rv: list[str] = []
++
++        for line in text.splitlines():
++            indent = self.subsequent_indent if rv else self.initial_indent
++
++            if term_len(indent) + term_len(line) <= self.width:
++                rv.append(f"{indent}{line}")
++                continue
++
++            content = line.lstrip()
++            lead = line[: len(line) - len(content)]
++            sub = copy.copy(self)
++            sub.initial_indent = indent + lead
++            sub.subsequent_indent = self.subsequent_indent + lead
++            rows = sub.wrap(content)
++
++            if not rows:
++                rows = [indent.rstrip()]
++
++            rv.extend(rows)
++
++        return "\n".join(rv)
++
+     def indent_only(self, text: str) -> str:
+         rv = []
+ 
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..a50062f 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -42,7 +42,8 @@ def wrap_text(
+ 
+     If paragraphs are handled, a paragraph can be prefixed with an empty
+     line containing the ``\\b`` character (``\\x08``) to indicate that
+-    no rewrapping should happen in that block.
++    no rewrapping should happen in that block: line breaks are preserved,
++    but lines too long for ``width`` are word-wrapped.
+ 
+     :param text: the text that should be rewrapped.
+     :param width: the maximum width for the text.
+@@ -100,7 +101,7 @@ def wrap_text(
+     for indent, raw, text in p:
+         with wrapper.extra_indent(" " * indent):
+             if raw:
+-                rv.append(wrapper.indent_only(text))
++                rv.append(wrapper.wrap_preserving_lines(text))
+             else:
+                 rv.append(wrapper.fill(text))
+ 

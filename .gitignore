@@ -39,3 +39,5 @@ validation-container/
 !runs/e2e/
 runs/e2e/tasks/
 evidence/e2e-organiser-commands/**/artifacts/
+!runs/clean/
+runs/clean/tasks/

@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "c36f18b0534322636f0d009af545ad110f57d1f21295a4bc379a0cd0f5605c89",
+  "user_chars": 2301
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The candidate is written as a bug report about existing behaviour, so it fails the 'feature or behaviour change' criterion. It describes `PowerShellComplete.get_completion_args()` dropping backslashes because it reuses the POSIX `shlex`-based `split_arg_string`, and `source_vars()` leaving `prog_name` unquoted. The fix is to make existing PowerShell completion behave correctly; it adds no new user-facing capability. `PowerShellComplete` (with `get_completion_args`, `source_template` and `format_completion`) and `split_arg_string` are already in the 8.5.1 API surface. No PowerShell-specific splitter exists, so the fix itself is not already present. It would be in scope: pure string handling, testable offline with pytest.\",\"proposed_names\":[\"split_powershell_arg_string\",\"PowerShellComplete.get_completion_args\",\"PowerShellComplete.source_vars\"]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The candidate is written as a bug report about existing behaviour, so it fails the 'feature or behaviour change' criterion. It describes `PowerShellComplete.get_completion_args()` dropping backslashes because it reuses the POSIX `shlex`-based `split_arg_string`, and `source_vars()` leaving `prog_name` unquoted. The fix is to make existing PowerShell completion behave correctly; it adds no new user-facing capability. `PowerShellComplete` (with `get_completion_args`, `source_template` and `format_completion`) and `split_arg_string` are already in the 8.5.1 API surface. No PowerShell-specific splitter exists, so the fix itself is not already present. It would be in scope: pure string handling, testable offline with pytest.",
+  "proposed_names": [
+   "split_powershell_arg_string",
+   "PowerShellComplete.get_completion_args",
+   "PowerShellComplete.source_vars"
+  ]
+ },
+ "input_tokens": 909,
+ "output_tokens": 531,
+ "cost_usd": 0.0166234,
+ "from_cache": false
+}

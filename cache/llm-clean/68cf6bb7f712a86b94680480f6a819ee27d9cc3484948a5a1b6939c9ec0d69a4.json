@@ -1,0 +1,36 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "a4cb4563cc447b0437e33e0d58e749a78db51fd8677a5daca5cd658c7abeee8b",
+  "user_chars": 1385
+ },
+ "text": "{\"title\":\"Add extensions restriction to click.Path\",\"summary\":\"Add an `extensions` keyword to `click.Path` that rejects file values whose names do not end (case-insensitively, via endswith so multi-part suffixes work) with one of the configured suffixes, skipping existing directories and `-` when `allow_dash` is set, regardless of `exists`. Failures use the standard Path-style message \\\"{Name} '<filename>' does not have an allowed extension: ...\\\" with exit code 2, and `to_info_dict()` gains an `extensions` key.\",\"category\":\"param_type\",\"modules\":[\"click.types\"],\"interacts_with\":[\"Path.convert\",\"Path.dir_okay\",\"Path.allow_dash\",\"Path.exists\",\"Path.to_info_dict\",\"PathInfoDict\",\"ParamType.fail\",\"format_filename\"],\"size\":\"S\"}",
+ "data": {
+  "title": "Add extensions restriction to click.Path",
+  "summary": "Add an `extensions` keyword to `click.Path` that rejects file values whose names do not end (case-insensitively, via endswith so multi-part suffixes work) with one of the configured suffixes, skipping existing directories and `-` when `allow_dash` is set, regardless of `exists`. Failures use the standard Path-style message \"{Name} '<filename>' does not have an allowed extension: ...\" with exit code 2, and `to_info_dict()` gains an `extensions` key.",
+  "category": "param_type",
+  "modules": [
+   "click.types"
+  ],
+  "interacts_with": [
+   "Path.convert",
+   "Path.dir_okay",
+   "Path.allow_dash",
+   "Path.exists",
+   "Path.to_info_dict",
+   "PathInfoDict",
+   "ParamType.fail",
+   "format_filename"
+  ],
+  "size": "S"
+ },
+ "input_tokens": 514,
+ "output_tokens": 279,
+ "cost_usd": 0.010017,
+ "from_cache": false
+}

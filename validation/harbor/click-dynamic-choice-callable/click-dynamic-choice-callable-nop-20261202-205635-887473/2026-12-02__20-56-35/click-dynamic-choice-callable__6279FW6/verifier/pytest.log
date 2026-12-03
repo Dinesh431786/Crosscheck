@@ -1,0 +1,844 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+....................................sssssssssssssssssssss............... [ 63%]
+...ss................................................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+.......s...........FFFFFFFFFFFFFFFFFFFFFFFFFF........................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+.....................................                                    [100%]
+=================================== FAILURES ===================================
+_______ test_r1_iterables_remain_static_and_dynamic_construction_is_lazy _______
+
+    def test_r1_iterables_remain_static_and_dynamic_construction_is_lazy():
+        """Anything iterable keeps the existing static behaviour, including an `enum.Enum` subclass, which is both iterable and callable."""
+    
+        class Color(enum.Enum):
+            RED = 1
+            BLUE = 2
+    
+        class IterableCallable:
+            def __iter__(self):
+                return iter(("first", "second"))
+    
+            def __call__(self, ctx):
+                pytest.fail("an iterable must be treated as static")
+    
+        assert click.Choice(Color).choices == (Color.RED, Color.BLUE)
+        assert click.Choice(IterableCallable()).choices == ("first", "second")
+        assert click.Choice(iter(("a", "b"))).choices == ("a", "b")
+    
+        def resolve(ctx):
+            pytest.fail("Constructing the type never calls the callable.")
+    
+>       assert click.Choice(resolve).choices is resolve
+               ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8daacbc0>
+choices = <function test_r1_iterables_remain_static_and_dynamic_construction_is_lazy.<locals>.resolve at 0x7dda8dc68fe0>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_________ test_r2_get_choices_passes_explicit_context_and_never_caches _________
+
+    def test_r2_get_choices_passes_explicit_context_and_never_caches():
+        """Results are never cached: each resolution calls the callable again and reflects the context at that moment."""
+        seen = []
+    
+        def resolve(ctx):
+            seen.append(ctx)
+            return iter((ctx.params["kind"],))
+    
+>       choice = click.Choice(resolve)
+                 ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8e523cb0>
+choices = <function test_r2_get_choices_passes_explicit_context_and_never_caches.<locals>.resolve at 0x7dda8dc6b740>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+___________ test_r2_conversion_resolves_again_after_context_changes ____________
+
+    def test_r2_conversion_resolves_again_after_context_changes():
+        """Results are never cached: each resolution calls the callable again and reflects the context at that moment."""
+>       choice = click.Choice(lambda ctx: (ctx.params["zone"],))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8daaeba0>
+choices = <function test_r2_conversion_resolves_again_after_context_changes.<locals>.<lambda> at 0x7dda8dc6b4c0>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_______________ test_r2_get_choices_uses_active_context_or_none ________________
+
+    def test_r2_get_choices_uses_active_context_or_none():
+        """If `ctx` is `None`, the currently active context (`click.get_current_context(silent=True)`) is passed instead, which may itself be `None`."""
+        seen = []
+    
+        def resolve(ctx):
+            seen.append(ctx)
+            return ["standalone" if ctx is None else ctx.info_name]
+    
+>       choice = click.Choice(resolve)
+                 ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8daaf680>
+choices = <function test_r2_get_choices_uses_active_context_or_none.<locals>.resolve at 0x7dda8dc6b7e0>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_______ test_r2_callable_exception_propagates_during_resolution_and_help _______
+
+runner = <click.testing.CliRunner object at 0x7dda8e520470>
+
+    def test_r2_callable_exception_propagates_during_resolution_and_help(runner):
+        """Exceptions raised by the callable are not caught by Click."""
+        error = RuntimeError("choice provider failed")
+    
+        def resolve(ctx):
+            raise error
+    
+>       choice = click.Choice(resolve)
+                 ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8e523800>
+choices = <function test_r2_callable_exception_propagates_during_resolution_and_help.<locals>.resolve at 0x7dda8dc6aac0>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+__________ test_r3_conversion_normalizes_and_returns_original_objects __________
+
+    def test_r3_conversion_normalizes_and_returns_original_objects():
+        """This covers matching through `normalize_choice` (including `case_sensitive=False` and `Context.token_normalize_func`) and the returned value, which is the original resolved choice object."""
+    
+        class Zone(enum.Enum):
+            NORTH_WEST = 1
+            SOUTH_EAST = 2
+    
+        ctx = click.Context(
+            click.Command("deploy"), token_normalize_func=lambda token: token.replace("_", "-")
+        )
+        ctx.params["zones"] = list(Zone)
+>       choice = click.Choice(lambda ctx: ctx.params["zones"], case_sensitive=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8daaf1d0>
+choices = <function test_r3_conversion_normalizes_and_returns_original_objects.<locals>.<lambda> at 0x7dda8dc6a160>
+case_sensitive = False
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_____________ test_r3_conversion_uses_overridden_normalize_choice ______________
+
+    def test_r3_conversion_uses_overridden_normalize_choice():
+        """This covers matching through `normalize_choice`."""
+    
+        class AliasChoice(click.Choice):
+            def normalize_choice(self, choice, ctx):
+                return super().normalize_choice(choice, ctx).removeprefix("alias:")
+    
+>       choice = AliasChoice(lambda ctx: ["alias:paris"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'AliasChoice' object has no attribute 'choices'") raised in repr()] AliasChoice object at 0x7dda8daae2d0>
+choices = <function test_r3_conversion_uses_overridden_normalize_choice.<locals>.<lambda> at 0x7dda8dc69f80>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_ test_r3_invalid_choice_message_matches_static_choice[choices0-x-'x' is not 'only'.] _
+
+choices = ['only'], value = 'x', message = "'x' is not 'only'."
+
+    @pytest.mark.parametrize(
+        ("choices", "value", "message"),
+        [
+            (["only"], "x", "'x' is not 'only'."),
+            (["paris", "berlin"], "ohio", "'ohio' is not one of 'paris', 'berlin'."),
+            ([], "x", None),
+        ],
+    )
+    def test_r3_invalid_choice_message_matches_static_choice(choices, value, message):
+        """An invalid value fails with the same message a static Choice of the resolved choices would produce, singular or plural by the number of resolved choices."""
+>       choice = click.Choice(lambda ctx: iter(choices))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8daaee70>
+choices = <function test_r3_invalid_choice_message_matches_static_choice.<locals>.<lambda> at 0x7dda8dc691c0>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_ test_r3_invalid_choice_message_matches_static_choice[choices1-ohio-'ohio' is not one of 'paris', 'berlin'.] _
+
+choices = ['paris', 'berlin'], value = 'ohio'
+message = "'ohio' is not one of 'paris', 'berlin'."
+
+    @pytest.mark.parametrize(
+        ("choices", "value", "message"),
+        [
+            (["only"], "x", "'x' is not 'only'."),
+            (["paris", "berlin"], "ohio", "'ohio' is not one of 'paris', 'berlin'."),
+            ([], "x", None),
+        ],
+    )
+    def test_r3_invalid_choice_message_matches_static_choice(choices, value, message):
+        """An invalid value fails with the same message a static Choice of the resolved choices would produce, singular or plural by the number of resolved choices."""
+>       choice = click.Choice(lambda ctx: iter(choices))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8dad4890>
+choices = <function test_r3_invalid_choice_message_matches_static_choice.<locals>.<lambda> at 0x7dda8dc6bce0>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+____ test_r3_invalid_choice_message_matches_static_choice[choices2-x-None] _____
+
+choices = [], value = 'x', message = None
+
+    @pytest.mark.parametrize(
+        ("choices", "value", "message"),
+        [
+            (["only"], "x", "'x' is not 'only'."),
+            (["paris", "berlin"], "ohio", "'ohio' is not one of 'paris', 'berlin'."),
+            ([], "x", None),
+        ],
+    )
+    def test_r3_invalid_choice_message_matches_static_choice(choices, value, message):
+        """An invalid value fails with the same message a static Choice of the resolved choices would produce, singular or plural by the number of resolved choices."""
+>       choice = click.Choice(lambda ctx: iter(choices))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8dad5340>
+choices = <function test_r3_invalid_choice_message_matches_static_choice.<locals>.<lambda> at 0x7dda8db64220>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_______________ test_r4_help_and_usage_show_normalized_metavars ________________
+
+runner = <click.testing.CliRunner object at 0x7dda8daaecf0>
+
+    def test_r4_help_and_usage_show_normalized_metavars(runner):
+        """Help and usage use the resolved choices of the context being rendered."""
+    
+        default_choices = ("A_ONE", "B_TWO", "C_THREE")
+    
+        def resolve(ctx):
+            return ctx.params.get("choices", default_choices)
+    
+>       choice = click.Choice(resolve, case_sensitive=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8daaf590>
+choices = <function test_r4_help_and_usage_show_normalized_metavars.<locals>.resolve at 0x7dda8dc68ea0>
+case_sensitive = False
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_______ test_r4_hidden_choices_metavar_deduplicates_resolved_type_names ________
+
+runner = <click.testing.CliRunner object at 0x7dda8daae660>
+
+    def test_r4_hidden_choices_metavar_deduplicates_resolved_type_names(runner):
+        """With `show_choices=False` on the option, the metavar lists the deduplicated type names of the resolved choices, e.g. `[TEXT]`."""
+>       choice = click.Choice(lambda ctx: ctx.obj)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:183: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8daaebd0>
+choices = <function test_r4_hidden_choices_metavar_deduplicates_resolved_type_names.<locals>.<lambda> at 0x7dda8dc69e40>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+___________ test_r4_missing_required_argument_lists_resolved_choices ___________
+
+runner = <click.testing.CliRunner object at 0x7dda8e5238f0>
+
+    def test_r4_missing_required_argument_lists_resolved_choices(runner):
+        """The missing-value message for a required dynamic-choice argument lists the resolved choices, as the static one does."""
+        zones = ("north", "south")
+>       dynamic = click.Choice(lambda ctx: ctx.obj)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8e520710>
+choices = <function test_r4_missing_required_argument_lists_resolved_choices.<locals>.<lambda> at 0x7dda8dc6aac0>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_____ test_r5_shell_completion_uses_context_and_static_prefix_rules[True] ______
+
+case_sensitive = True
+
+    @pytest.mark.parametrize("case_sensitive", [True, False])
+    def test_r5_shell_completion_uses_context_and_static_prefix_rules(case_sensitive):
+        """`Choice.shell_complete(ctx, param, incomplete)` completes from the resolved choices of `ctx`, with the same prefix and case-sensitivity rules as a static Choice."""
+>       choice = click.Choice(lambda ctx: ctx.obj, case_sensitive=case_sensitive)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:223: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8dad41a0>
+choices = <function test_r5_shell_completion_uses_context_and_static_prefix_rules.<locals>.<lambda> at 0x7dda8db64400>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_____ test_r5_shell_completion_uses_context_and_static_prefix_rules[False] _____
+
+case_sensitive = False
+
+    @pytest.mark.parametrize("case_sensitive", [True, False])
+    def test_r5_shell_completion_uses_context_and_static_prefix_rules(case_sensitive):
+        """`Choice.shell_complete(ctx, param, incomplete)` completes from the resolved choices of `ctx`, with the same prefix and case-sensitivity rules as a static Choice."""
+>       choice = click.Choice(lambda ctx: ctx.obj, case_sensitive=case_sensitive)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:223: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8dad5040>
+choices = <function test_r5_shell_completion_uses_context_and_static_prefix_rules.<locals>.<lambda> at 0x7dda8db64540>
+case_sensitive = False
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_______________ test_r5_prompt_lists_choices_and_validates_input _______________
+
+runner = <click.testing.CliRunner object at 0x7dda8dad6a80>
+
+    def test_r5_prompt_lists_choices_and_validates_input(runner):
+        """Prompt input is validated against the resolved choices."""
+>       choice = click.Choice(lambda ctx: ctx.obj)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:238: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8dad66f0>
+choices = <function test_r5_prompt_lists_choices_and_validates_input.<locals>.<lambda> at 0x7dda8db64ea0>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_________ test_r6_introspection_and_repr_do_not_resolve_choices[True] __________
+
+case_sensitive = True
+
+    @pytest.mark.parametrize("case_sensitive", [True, False])
+    def test_r6_introspection_and_repr_do_not_resolve_choices(case_sensitive):
+        """It does not call the callable, so `Context.to_info_dict()` works even if the callable would fail."""
+    
+        def resolve(ctx):
+            pytest.fail("introspection must not resolve choices")
+    
+>       choice = click.Choice(resolve, case_sensitive=case_sensitive)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8e51f320>
+choices = <function test_r6_introspection_and_repr_do_not_resolve_choices.<locals>.resolve at 0x7dda8dc68ea0>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_________ test_r6_introspection_and_repr_do_not_resolve_choices[False] _________
+
+case_sensitive = False
+
+    @pytest.mark.parametrize("case_sensitive", [True, False])
+    def test_r6_introspection_and_repr_do_not_resolve_choices(case_sensitive):
+        """It does not call the callable, so `Context.to_info_dict()` works even if the callable would fail."""
+    
+        def resolve(ctx):
+            pytest.fail("introspection must not resolve choices")
+    
+>       choice = click.Choice(resolve, case_sensitive=case_sensitive)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8daaf1d0>
+choices = <function test_r6_introspection_and_repr_do_not_resolve_choices.<locals>.resolve at 0x7dda8db65800>
+case_sensitive = False
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_______ test_r7_invocation_order_and_eager_siblings[False-args0-0-leek] ________
+
+runner = <click.testing.CliRunner object at 0x7dda8dad41a0>, eager = False
+args = ['--kind', 'veg', '--item', 'leek'], status = 0, output = 'leek'
+
+    @pytest.mark.parametrize(
+        ("eager", "args", "status", "output"),
+        [
+            (False, ["--kind", "veg", "--item", "leek"], 0, "leek"),
+            (False, ["--item", "leek", "--kind", "veg"], 2, "'leek' is not one of 'apple', 'pear'."),
+            (True, ["--item", "LEEK", "--kind", "veg"], 0, "leek"),
+            (True, ["--item", "apple"], 0, "apple"),
+            (True, ["--item", "leek"], 2, "'leek' is not one of 'apple', 'pear'."),
+        ],
+    )
+    def test_r7_invocation_order_and_eager_siblings(runner, eager, args, status, output):
+        """A callable that reads a sibling via `ctx.params` therefore sees that sibling's value only if it was processed first."""
+        items = {"fruit": ["apple", "pear"], "veg": ["leek"]}
+>       choice = click.Choice(lambda ctx: items[ctx.params.get("kind", "fruit")], case_sensitive=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:288: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8dad4530>
+choices = <function test_r7_invocation_order_and_eager_siblings.<locals>.<lambda> at 0x7dda8db651c0>
+case_sensitive = False
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_ test_r7_invocation_order_and_eager_siblings[False-args1-2-'leek' is not one of 'apple', 'pear'.] _
+
+runner = <click.testing.CliRunner object at 0x7dda8dad6750>, eager = False
+args = ['--item', 'leek', '--kind', 'veg'], status = 2
+output = "'leek' is not one of 'apple', 'pear'."
+
+    @pytest.mark.parametrize(
+        ("eager", "args", "status", "output"),
+        [
+            (False, ["--kind", "veg", "--item", "leek"], 0, "leek"),
+            (False, ["--item", "leek", "--kind", "veg"], 2, "'leek' is not one of 'apple', 'pear'."),
+            (True, ["--item", "LEEK", "--kind", "veg"], 0, "leek"),
+            (True, ["--item", "apple"], 0, "apple"),
+            (True, ["--item", "leek"], 2, "'leek' is not one of 'apple', 'pear'."),
+        ],
+    )
+    def test_r7_invocation_order_and_eager_siblings(runner, eager, args, status, output):
+        """A callable that reads a sibling via `ctx.params` therefore sees that sibling's value only if it was processed first."""
+        items = {"fruit": ["apple", "pear"], "veg": ["leek"]}
+>       choice = click.Choice(lambda ctx: items[ctx.params.get("kind", "fruit")], case_sensitive=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:288: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8dad7800>
+choices = <function test_r7_invocation_order_and_eager_siblings.<locals>.<lambda> at 0x7dda8db64400>
+case_sensitive = False
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+________ test_r7_invocation_order_and_eager_siblings[True-args2-0-leek] ________
+
+runner = <click.testing.CliRunner object at 0x7dda8dad5f70>, eager = True
+args = ['--item', 'LEEK', '--kind', 'veg'], status = 0, output = 'leek'
+
+    @pytest.mark.parametrize(
+        ("eager", "args", "status", "output"),
+        [
+            (False, ["--kind", "veg", "--item", "leek"], 0, "leek"),
+            (False, ["--item", "leek", "--kind", "veg"], 2, "'leek' is not one of 'apple', 'pear'."),
+            (True, ["--item", "LEEK", "--kind", "veg"], 0, "leek"),
+            (True, ["--item", "apple"], 0, "apple"),
+            (True, ["--item", "leek"], 2, "'leek' is not one of 'apple', 'pear'."),
+        ],
+    )
+    def test_r7_invocation_order_and_eager_siblings(runner, eager, args, status, output):
+        """A callable that reads a sibling via `ctx.params` therefore sees that sibling's value only if it was processed first."""
+        items = {"fruit": ["apple", "pear"], "veg": ["leek"]}
+>       choice = click.Choice(lambda ctx: items[ctx.params.get("kind", "fruit")], case_sensitive=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:288: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8dad5040>
+choices = <function test_r7_invocation_order_and_eager_siblings.<locals>.<lambda> at 0x7dda8db65760>
+case_sensitive = False
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_______ test_r7_invocation_order_and_eager_siblings[True-args3-0-apple] ________
+
+runner = <click.testing.CliRunner object at 0x7dda8dad6090>, eager = True
+args = ['--item', 'apple'], status = 0, output = 'apple'
+
+    @pytest.mark.parametrize(
+        ("eager", "args", "status", "output"),
+        [
+            (False, ["--kind", "veg", "--item", "leek"], 0, "leek"),
+            (False, ["--item", "leek", "--kind", "veg"], 2, "'leek' is not one of 'apple', 'pear'."),
+            (True, ["--item", "LEEK", "--kind", "veg"], 0, "leek"),
+            (True, ["--item", "apple"], 0, "apple"),
+            (True, ["--item", "leek"], 2, "'leek' is not one of 'apple', 'pear'."),
+        ],
+    )
+    def test_r7_invocation_order_and_eager_siblings(runner, eager, args, status, output):
+        """A callable that reads a sibling via `ctx.params` therefore sees that sibling's value only if it was processed first."""
+        items = {"fruit": ["apple", "pear"], "veg": ["leek"]}
+>       choice = click.Choice(lambda ctx: items[ctx.params.get("kind", "fruit")], case_sensitive=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:288: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8dad67e0>
+choices = <function test_r7_invocation_order_and_eager_siblings.<locals>.<lambda> at 0x7dda8db65940>
+case_sensitive = False
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+_ test_r7_invocation_order_and_eager_siblings[True-args4-2-'leek' is not one of 'apple', 'pear'.] _
+
+runner = <click.testing.CliRunner object at 0x7dda8dad6ba0>, eager = True
+args = ['--item', 'leek'], status = 2
+output = "'leek' is not one of 'apple', 'pear'."
+
+    @pytest.mark.parametrize(
+        ("eager", "args", "status", "output"),
+        [
+            (False, ["--kind", "veg", "--item", "leek"], 0, "leek"),
+            (False, ["--item", "leek", "--kind", "veg"], 2, "'leek' is not one of 'apple', 'pear'."),
+            (True, ["--item", "LEEK", "--kind", "veg"], 0, "leek"),
+            (True, ["--item", "apple"], 0, "apple"),
+            (True, ["--item", "leek"], 2, "'leek' is not one of 'apple', 'pear'."),
+        ],
+    )
+    def test_r7_invocation_order_and_eager_siblings(runner, eager, args, status, output):
+        """A callable that reads a sibling via `ctx.params` therefore sees that sibling's value only if it was processed first."""
+        items = {"fruit": ["apple", "pear"], "veg": ["leek"]}
+>       choice = click.Choice(lambda ctx: items[ctx.params.get("kind", "fruit")], case_sensitive=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:288: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8dad7590>
+choices = <function test_r7_invocation_order_and_eager_siblings.<locals>.<lambda> at 0x7dda8db65b20>
+case_sensitive = False
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+__________ test_r7_omitted_parameters_follow_declaration_order[True] ___________
+
+runner = <click.testing.CliRunner object at 0x7dda8dad4e00>
+kind_declared_first = True
+
+    @pytest.mark.parametrize("kind_declared_first", [True, False])
+    def test_r7_omitted_parameters_follow_declaration_order(runner, kind_declared_first):
+        """Parameters are processed in their normal order: invocation order with eager parameters first, then declaration order for parameters not given on the command line."""
+>       choice = click.Choice(lambda ctx: ["leek"] if "kind" in ctx.params else ["apple"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8dad7890>
+choices = <function test_r7_omitted_parameters_follow_declaration_order.<locals>.<lambda> at 0x7dda8db66520>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+__________ test_r7_omitted_parameters_follow_declaration_order[False] __________
+
+runner = <click.testing.CliRunner object at 0x7dda8daaec90>
+kind_declared_first = False
+
+    @pytest.mark.parametrize("kind_declared_first", [True, False])
+    def test_r7_omitted_parameters_follow_declaration_order(runner, kind_declared_first):
+        """Parameters are processed in their normal order: invocation order with eager parameters first, then declaration order for parameters not given on the command line."""
+>       choice = click.Choice(lambda ctx: ["leek"] if "kind" in ctx.params else ["apple"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8daae6c0>
+choices = <function test_r7_omitted_parameters_follow_declaration_order.<locals>.<lambda> at 0x7dda8db65ee0>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+______________ test_r7_parent_values_are_available_in_subcommand _______________
+
+runner = <click.testing.CliRunner object at 0x7dda8db0e990>
+
+    def test_r7_parent_values_are_available_in_subcommand(runner):
+        """Values from parent groups, read via `ctx.parent.params`, are always available in a subcommand."""
+        zones = {"eu": ["paris", "berlin"], "us": ["ohio", "oregon"]}
+    
+        @click.group()
+        @click.option("--region", default="eu")
+        def cli(region):
+            pass
+    
+        @cli.command()
+>       @click.option("--zone", type=click.Choice(lambda ctx: zones[ctx.parent.params["region"]]))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_dynamic_choice_callable.py:328: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Choice' object has no attribute 'choices'") raised in repr()] Choice object at 0x7dda8db0c2f0>
+choices = <function test_r7_parent_values_are_available_in_subcommand.<locals>.<lambda> at 0x7dda8db660c0>
+case_sensitive = True
+
+    def __init__(
+        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+    ) -> None:
+>       self.choices = tuple(choices)
+                       ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not iterable
+
+src/click/types.py:378: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r1_iterables_remain_static_and_dynamic_construction_is_lazy
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r2_get_choices_passes_explicit_context_and_never_caches
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r2_conversion_resolves_again_after_context_changes
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r2_get_choices_uses_active_context_or_none
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r2_callable_exception_propagates_during_resolution_and_help
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r3_conversion_normalizes_and_returns_original_objects
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r3_conversion_uses_overridden_normalize_choice
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r3_invalid_choice_message_matches_static_choice[choices0-x-'x' is not 'only'.]
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r3_invalid_choice_message_matches_static_choice[choices1-ohio-'ohio' is not one of 'paris', 'berlin'.]
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r3_invalid_choice_message_matches_static_choice[choices2-x-None]
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r4_help_and_usage_show_normalized_metavars
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r4_hidden_choices_metavar_deduplicates_resolved_type_names
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r4_missing_required_argument_lists_resolved_choices
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r5_shell_completion_uses_context_and_static_prefix_rules[True]
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r5_shell_completion_uses_context_and_static_prefix_rules[False]
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r5_prompt_lists_choices_and_validates_input
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r6_introspection_and_repr_do_not_resolve_choices[True]
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r6_introspection_and_repr_do_not_resolve_choices[False]
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r7_invocation_order_and_eager_siblings[False-args0-0-leek]
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r7_invocation_order_and_eager_siblings[False-args1-2-'leek' is not one of 'apple', 'pear'.]
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r7_invocation_order_and_eager_siblings[True-args2-0-leek]
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r7_invocation_order_and_eager_siblings[True-args3-0-apple]
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r7_invocation_order_and_eager_siblings[True-args4-2-'leek' is not one of 'apple', 'pear'.]
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r7_omitted_parameters_follow_declaration_order[True]
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r7_omitted_parameters_follow_declaration_order[False]
+FAILED tests/test_tf_dynamic_choice_callable.py::test_r7_parent_values_are_available_in_subcommand
+26 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.95s

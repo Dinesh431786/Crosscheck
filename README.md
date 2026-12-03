@@ -18,24 +18,25 @@ Target repository: **pallets/click 8.5.1** (`cf19179e8e2fd54c601378cec9e0d21bb12
 ## Results
 
 <!-- RESULTS:START -->
-**Main run** (`runs/main`, status `complete`): 40 seeds → 14 novel → 9 selected → 7 agreed → 5 passed the attacks → 5 Harbor-validated → 5 passed the solver panel → 5 shipped.
-API cost $17.78 (Anthropic $14.37, Azure $3.41), $3.56 per shipped task including dropped candidates.
+**Run `clean`** (`runs/clean`, status `complete`): 40 seeds → 15 novel → 8 selected → 7 agreed → 7 passed the attacks → 7 Harbor-validated → 7 passed the solver panel → 5 shipped. Funnel stages are counted from the run record under the current gate rules.
+API cost $15.54 (Anthropic $12.24, Azure $3.30), $3.11 per shipped task including dropped candidates.
 
-| Task | Category | Feature tests | Mutant kill | Wrong variants caught | nop ×3 | oracle ×3 | Solvers | Difficulty |
-|---|---|---|---|---|---|---|---|---|
-| [`click-context-normalized-args`](tasks/click-context-normalized-args) | introspection | 32 | 92% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
-| [`click-duration-param-type`](tasks/click-duration-param-type) | param type | 125 | 100% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
-| [`click-long-option-abbreviations`](tasks/click-long-option-abbreviations) | parsing rule | 57 | 86% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
-| [`click-per-param-envvar-list-splitter`](tasks/click-per-param-envvar-list-splitter) | env config | 47 | 94% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
-| [`click-styled-exception-messages`](tasks/click-styled-exception-messages) | error reporting | 29 | 100% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
+| Task | Source | Category | Feature tests | Mutant kill | Wrong variants caught | nop ×3 | oracle ×3 | Solvers | Difficulty |
+|---|---|---|---|---|---|---|---|---|---|
+| [`click-context-to-normalized-args`](tasks/click-context-to-normalized-args) | [issue #1279](https://github.com/pallets/click/issues/1279) | introspection | 25 | 98% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
+| [`click-duration-param-type`](tasks/click-duration-param-type) | model idea | param type | 142 | 95% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
+| [`click-dynamic-choice-callable`](tasks/click-dynamic-choice-callable) | [issue #928](https://github.com/pallets/click/issues/928) | param type | 26 | 100% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
+| [`click-number-range-show-range`](tasks/click-number-range-show-range) | [issue #2679](https://github.com/pallets/click/issues/2679) | help output | 43 | 100% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
+| [`click-wrap-preserved-newline-blocks`](tasks/click-wrap-preserved-newline-blocks) | [issue #3016](https://github.com/pallets/click/issues/3016) | help output | 15 | 96% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
 
-Dropped (every reason is recorded in `runs/main/summary.json`):
+Variation, measured on the reference patches over 10 task pairs: mean changed-function distance 0.99; mean specification distance 0.79; 2 pairs share a category.
 
-- 26 seeds rejected by the novelty and scope judge (already in click 8.5.1 or on main, bug fixes, or out of scope)
-- `issue-2360`: spec: spec examples contains implementation code
-- `issue-2679`: quality: solver_panel failed
-- `issue-3097`: spec: spec examples contains implementation code
-- `issue-928`: gates: semantic_mutants failed
+Dropped (every reason is recorded in `runs/clean/summary.json`):
+
+- 25 seeds rejected by the novelty and scope judge (already in click 8.5.1 or on main, bug fixes, or out of scope)
+- `llm-5`: consensus: no agreement after 3 rounds
+
+Passed every check but not shipped (the run's target of 5 tasks was reached; ranked by score): `command-error-handlers`, `short-option-separate-value`.
 
 Full evidence: `reports/factory-report.html` and `tasks/<task>/dossier/`.
 <!-- RESULTS:END -->
@@ -77,7 +78,8 @@ uv sync
 uv run crosscheck validate tasks/       # re-check every shipped task — no API keys needed
 uv run crosscheck report                # rebuild dossiers + reports/factory-report.html — no API keys
 cp .env.example .env                    # ANTHROPIC_API_KEY, AZURE_OPENAI_* for live generation
-uv run crosscheck generate --n 8 --ship 5 --run-id main   # resumable; re-run to continue
+uv run crosscheck generate --n 8 --ship 5 --run-id mine --cache .work/cache-mine --ship-dir tasks-mine
+                                        # empty cache: every model call is live; resumable
 uv run crosscheck baseline              # S0 only: click's suite must pass 100%, 3 runs
 ```
 
@@ -91,11 +93,14 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:$PWD" -w "
 
 Every stage result is persisted in `runs/<id>/state.json`, so an interrupted run resumes where it stopped.
 
-**Reproduced from scratch.** A second run with an empty LLM cache (`runs/e2e/`: 60 live model calls, $2.75)
-went seed → spec → blind authors → consensus → attacks → Harbor → solver panel and shipped a valid task
-(`tasks-e2e/`; the organisers' commands give nop 0.0 and oracle 1.0, `evidence/e2e-organiser-commands/`).
-The full test suite, the live API tests and the factory container were also run on the final code
-(`evidence/test-runs/`).
+**Reproduced from scratch.** The shipped tasks come from one unattended overnight run on the final pipeline
+code with an empty LLM cache (`runs/clean/`): generate, then key-free validation ×3
+(`evidence/validate-output.txt`), then the organisers' exact commands (`evidence/organiser-commands/`), with
+no manual step in between. Two earlier runs are kept as further evidence: `runs/main/` shipped five other
+tasks for $17.78 (`tasks-main/`, re-validated on the hardened grader in `validation-main/` and
+`evidence/main-organiser-commands/`), and `runs/e2e/` shipped one task from 60 live model calls for $2.75
+(`tasks-e2e/`). The full test suite, the live API tests and the factory container were also run on the final
+code (`evidence/test-runs/`).
 Every direct LLM call is recorded in `cache/llm/` and every run's costs in a ledger with a hard stop of
 $300 per provider.
 
@@ -140,7 +145,7 @@ functions.
   the diversity selection.
 - **Grounded realism**: seeds are real open click issues with no linked pull request (74 open, 40 dropped
   for an existing PR), plus model proposals, all checked against 8.5.1 *and* upstream `main`. Of the five
-  shipped tasks, two come from real issues and three from model ideas (Source column above).
+  shipped tasks, four come from real issues and one from a model idea (Source column above).
 - **Hardened packages**: the real base commit as `HEAD` with no other history (shallow fetch), non-root
   agent, separate no-network verifier image with exactly pinned test dependencies, pristine regression
   tests and pytest config, a grader that does not load files an agent plants, time-limited test runs,
@@ -165,13 +170,14 @@ valid and fair but do not yet separate stronger from weaker models.
 src/crosscheck/      factory package (stages/, gates/, llm/, adapters/, prompts/, templates/)
 profiles/            repository profile (click) and model settings
 seeds/               snapshot of click's open issues (offline replay)
-tasks/               shipped Harbor task packages (+ dossier/ evidence per task)
-runs/main/           stage manifest, state, summaries and cost ledger of the main run
-runs/e2e/, tasks-e2e/  a fresh end-to-end run with an empty LLM cache and the task it shipped
+tasks/               shipped Harbor task packages (+ dossier/ evidence per task), from runs/clean
+runs/clean/          stage manifest, state, summaries and cost ledger of the submitted run
 validation/          key-free re-validation of every shipped task (Harbor trial logs included)
+runs/main/, tasks-main/, validation-main/  an earlier full run, its five tasks and their re-validation
+runs/e2e/, tasks-e2e/  a one-task end-to-end run with an empty LLM cache
 experiments/         solver experiment (crosscheck solve)
 evidence/            organisers' commands, grader attacks, test runs, golden task, blind-role smoke
-reports/             factory-report.html
+reports/             factory-report.html (runs/clean) and main-report.html (runs/main)
 docs/                design spec, implementation plan, technical explanation, model findings
 tests/               unit and integration tests (docker / harbor / llm markers); latest run in evidence/test-runs/
 ```

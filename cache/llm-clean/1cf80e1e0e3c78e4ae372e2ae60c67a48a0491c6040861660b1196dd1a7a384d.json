@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "2ae709f2a47c9b2ef40cd914f166a2c4e7579a398167743617780bd2ce136cba",
+  "user_chars": 65577
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"Violates R2 by overwriting repeated units instead of summing them: `1h2h` becomes two hours rather than three.\",\n      \"file\": \"src/click/types.py\",\n      \"search\": \"                        amounts[key] = amounts.get(key, 0) + self._number(number)\",\n      \"replace\": \"                        amounts[key] = self._number(number)\"\n    },\n    {\n      \"description\": \"Violates R3 by accepting booleans as numeric seconds: `True` becomes a one-second timedelta.\",\n      \"file\": \"src/click/types.py\",\n      \"search\": \"            if isinstance(value, (int, float)) and not isinstance(value, bool):\\n                return timedelta(seconds=value)\",\n      \"replace\": \"            if isinstance(value, (int, float)):\\n                return timedelta(seconds=value)\"\n    },\n    {\n      \"description\": \"Violates R4 by stripping invalid strings before formatting the error, losing whitespace from the original input.\",\n      \"file\": \"src/click/types.py\",\n      \"search\": \"        self.fail(\\n            _(\\\"{value!r} is not a valid duration.\\\").format(value=value), param, ctx\\n        )\",\n      \"replace\": \"        if isinstance(value, str):\\n            value = value.strip()\\n\\n        self.fail(\\n            _(\\\"{value!r} is not a valid duration.\\\").format(value=value), param, ctx\\n        )\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "Violates R2 by overwriting repeated units instead of summing them: `1h2h` becomes two hours rather than three.",
+    "file": "src/click/types.py",
+    "search": "                        amounts[key] = amounts.get(key, 0) + self._number(number)",
+    "replace": "                        amounts[key] = self._number(number)"
+   },
+   {
+    "description": "Violates R3 by accepting booleans as numeric seconds: `True` becomes a one-second timedelta.",
+    "file": "src/click/types.py",
+    "search": "            if isinstance(value, (int, float)) and not isinstance(value, bool):\n                return timedelta(seconds=value)",
+    "replace": "            if isinstance(value, (int, float)):\n                return timedelta(seconds=value)"
+   },
+   {
+    "description": "Violates R4 by stripping invalid strings before formatting the error, losing whitespace from the original input.",
+    "file": "src/click/types.py",
+    "search": "        self.fail(\n            _(\"{value!r} is not a valid duration.\").format(value=value), param, ctx\n        )",
+    "replace": "        if isinstance(value, str):\n            value = value.strip()\n\n        self.fail(\n            _(\"{value!r} is not a valid duration.\").format(value=value), param, ctx\n        )"
+   }
+  ]
+ },
+ "input_tokens": 16074,
+ "output_tokens": 326,
+ "cost_usd": 0.035408,
+ "from_cache": false
+}

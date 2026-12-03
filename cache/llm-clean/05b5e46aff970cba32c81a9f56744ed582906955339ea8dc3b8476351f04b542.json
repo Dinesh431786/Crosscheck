@@ -1,0 +1,29 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "ebc2ad476159f7fe79907119016138df8a2bc4212f73c83e6eee345bb7944ac9",
+  "user_chars": 1462
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, Command.__init__ accepts name, context_settings, callback, params, help, epilog, short_help, options_metavar, add_help_option, no_args_is_help, hidden and deprecated, but has no aliases parameter, and there is no Command.aliases attribute. Group.get_command only looks commands up by name, which is why the docs suggest subclassing it for aliases. Group.format_commands lists names only, and NoSuchCommand possibilities are computed from command names. This is a new capability that can be built entirely within core.py and decorators.py and tested offline with CliRunner.\",\"proposed_names\":[\"Command.aliases\",\"Group.get_command\",\"Group.format_commands\",\"Command.to_info_dict\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, Command.__init__ accepts name, context_settings, callback, params, help, epilog, short_help, options_metavar, add_help_option, no_args_is_help, hidden and deprecated, but has no aliases parameter, and there is no Command.aliases attribute. Group.get_command only looks commands up by name, which is why the docs suggest subclassing it for aliases. Group.format_commands lists names only, and NoSuchCommand possibilities are computed from command names. This is a new capability that can be built entirely within core.py and decorators.py and tested offline with CliRunner.",
+  "proposed_names": [
+   "Command.aliases",
+   "Group.get_command",
+   "Group.format_commands",
+   "Command.to_info_dict"
+  ]
+ },
+ "input_tokens": 526,
+ "output_tokens": 269,
+ "cost_usd": 0.0098514,
+ "from_cache": false
+}

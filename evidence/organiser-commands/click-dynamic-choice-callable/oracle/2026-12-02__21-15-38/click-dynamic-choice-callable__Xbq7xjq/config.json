@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks-clean/click-dynamic-choice-callable"
+    },
+    "trial_name": "click-dynamic-choice-callable__Xbq7xjq",
+    "trials_dir": "evidence/clean-organiser-commands/click-dynamic-choice-callable/oracle/2026-12-02__21-15-38",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "096130f9-7030-42fd-89c7-8683d4de5aa8"
+}

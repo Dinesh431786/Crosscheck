@@ -2,7 +2,7 @@
 
 - Task: `click-duration-param-type` · category **param_type** · modules click, click.types
 - Seed: llm-1
-- 6 requirements · 125 fail-to-pass tests · 2434 pass-to-pass tests
+- 5 requirements · 142 fail-to-pass tests · 2434 pass-to-pass tests
 - Blind consensus: 1 round(s); arbiter rulings: none
 - Harbor: nop [0.0, 0.0, 0.0] · oracle [1.0, 1.0, 1.0]
 - Difficulty (solver panel): **easy**
@@ -11,9 +11,9 @@
 
 | gate | result | score |
 |---|---|---|
-| mutation | pass | 1.0 |
+| mutation | pass | 0.947 |
 | semantic_mutants | pass | 1.0 |
-| overfit_probe | pass | 0.448 |
+| overfit_probe | pass | 0.45774647887323944 |
 | leakage | pass | 2.0 |
 
 ## Solver panel (instruction-only attempts)

@@ -1,0 +1,11 @@
+task	agent	reward	expected	ok
+click-context-normalized-args	nop	0.0	0.0	yes
+click-context-normalized-args	oracle	1.0	1.0	yes
+click-duration-param-type	nop	0.0	0.0	yes
+click-duration-param-type	oracle	1.0	1.0	yes
+click-long-option-abbreviations	nop	0.0	0.0	yes
+click-long-option-abbreviations	oracle	1.0	1.0	yes
+click-per-param-envvar-list-splitter	nop	0.0	0.0	yes
+click-per-param-envvar-list-splitter	oracle	1.0	1.0	yes
+click-styled-exception-messages	nop	0.0	0.0	yes
+click-styled-exception-messages	oracle	1.0	1.0	yes

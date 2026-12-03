@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "1f200dd03dbbdbb6d76323812536fce840800496e0290cdd6f0b69cebec31c9d",
+  "user_chars": 868
+ },
+ "text": "{\"title\":\"Add customizable error handler hook for command exceptions\",\"summary\":\"Allow users to register an error handler (e.g. via a Command/Group parameter, context setting, or decorator like `@cli.errorhandler(ExcType)`) that is invoked when an exception is raised inside a command callback, replacing or extending the default behaviour of `augment_usage_errors` and `Command.main`'s exception handling. The handler receives the exception and context so it can, for example, print a full traceback in debug mode or a styled one-line message otherwise, and handlers should be inherited by subcommands.\",\"category\":\"error_reporting\",\"modules\":[\"click.core\",\"click.decorators\",\"click.exceptions\"],\"interacts_with\":[\"augment_usage_errors\",\"Context.invoke\",\"Command.main\",\"Command.context_settings\",\"ClickException.show\",\"UsageError.show\",\"Group.invoke\",\"Abort\",\"Exit\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add customizable error handler hook for command exceptions",
+  "summary": "Allow users to register an error handler (e.g. via a Command/Group parameter, context setting, or decorator like `@cli.errorhandler(ExcType)`) that is invoked when an exception is raised inside a command callback, replacing or extending the default behaviour of `augment_usage_errors` and `Command.main`'s exception handling. The handler receives the exception and context so it can, for example, print a full traceback in debug mode or a styled one-line message otherwise, and handlers should be inherited by subcommands.",
+  "category": "error_reporting",
+  "modules": [
+   "click.core",
+   "click.decorators",
+   "click.exceptions"
+  ],
+  "interacts_with": [
+   "augment_usage_errors",
+   "Context.invoke",
+   "Command.main",
+   "Command.context_settings",
+   "ClickException.show",
+   "UsageError.show",
+   "Group.invoke",
+   "Abort",
+   "Exit"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 290,
+ "output_tokens": 299,
+ "cost_usd": 0.066665,
+ "from_cache": false
+}

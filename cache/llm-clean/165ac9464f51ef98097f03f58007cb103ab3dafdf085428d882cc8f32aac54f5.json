@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "a75be141dfc5b55f63f48e5fe6f688a32c3e0d5c9dd9d70f720d783eae89f3c0",
+  "user_chars": 405
+ },
+ "text": "{\"kind\":\"docs\",\"scope_ok\":false,\"already_exists\":false,\"evidence\":\"The candidate asks only for documentation of existing parser and option/parameter combinations, possibly with a table that cross-references tests. It adds no new capability, option, rule or output change, so it is a documentation task rather than a feature or behaviour change. That fails criterion 1. It is also open-ended and has no concrete testable behaviour. No new public API names would be added.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "docs",
+  "scope_ok": false,
+  "already_exists": false,
+  "evidence": "The candidate asks only for documentation of existing parser and option/parameter combinations, possibly with a table that cross-references tests. It adds no new capability, option, rule or output change, so it is a documentation task rather than a feature or behaviour change. That fails criterion 1. It is also open-ended and has no concrete testable behaviour. No new public API names would be added.",
+  "proposed_names": []
+ },
+ "input_tokens": 121,
+ "output_tokens": 158,
+ "cost_usd": 0.006011399999999999,
+ "from_cache": false
+}

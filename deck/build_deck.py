@@ -2,7 +2,7 @@
 
     uv run --with python-pptx python deck/build_deck.py --leader "<name>"
 
-Reads runs/main (state + summary), tasks/, validation/ and the cost ledger through crosscheck.report.collect,
+Reads runs/clean (state + summary), tasks/, validation/ and the cost ledger through crosscheck.report.collect,
 so every number on the slides comes from the run. The template's slides, headings, header and footer bars are
 kept; only its sample text is replaced.
 """
@@ -451,7 +451,7 @@ def slide_architecture(slide, n):
         paras=[[("Harbor 0.25", {"bold": True, "size": 10})],
                [("terminus-2 agents · nop · oracle · lint", {"size": 8.5, "color": MUTED})]])
     # outputs (bottom)
-    outs = [("tasks/", "Harbor packages + dossier"), ("runs/main/", "manifest + summary"),
+    outs = [("tasks/", "Harbor packages + dossier"), ("runs/clean/", "manifest + summary"),
             ("cache/llm/", "recorded calls"), ("reports/", "factory-report.html")]
     for i, (t, s) in enumerate(outs):
         box(slide, 2.65 + i * 1.1, 4.62, 1.02, 0.7, fill=INK, name=f"Output {t}",
@@ -631,7 +631,7 @@ def slide_requirements(slide, n):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--template", default=str(ROOT / "deck/template/organiser-template.pptx"))
-    ap.add_argument("--run", default=str(ROOT / "runs/main"))
+    ap.add_argument("--run", default=str(ROOT / "runs/clean"))
     ap.add_argument("--tasks", default=str(ROOT / "tasks"))
     ap.add_argument("--validation", default=str(ROOT / "validation"))
     ap.add_argument("--ledger", default=None)

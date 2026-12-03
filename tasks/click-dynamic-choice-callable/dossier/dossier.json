@@ -1,0 +1,152 @@
+{
+  "candidate": "issue-928",
+  "slug": "dynamic-choice-callable",
+  "task_name": "click-dynamic-choice-callable",
+  "title": "Allow click.Choice to compute its choices from the current Context",
+  "category": "param_type",
+  "modules": [
+    "click.core",
+    "click.types"
+  ],
+  "seed": "https://github.com/pallets/click/issues/928",
+  "requirements": 7,
+  "f2p": 26,
+  "p2p": 2434,
+  "consensus_rounds": 1,
+  "rulings": [],
+  "gates": [
+    {
+      "gate": "mutation",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "total": 22,
+        "killed": 22,
+        "threshold": 0.8,
+        "killed_by_regressions": 0,
+        "by_operator": {
+          "compare": 1,
+          "negate_condition": 4,
+          "delete": 7,
+          "return_none": 3,
+          "boolop": 1,
+          "constant": 4,
+          "binop": 0,
+          "unary": 2
+        },
+        "survivors": []
+      }
+    },
+    {
+      "gate": "semantic_mutants",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "valid": 3,
+        "killed": 3,
+        "invalid": 0,
+        "survivors": []
+      }
+    },
+    {
+      "gate": "overfit_probe",
+      "passed": true,
+      "score": 0.11538461538461539,
+      "details": {
+        "applied_edits": 8,
+        "cheat_passed": 3,
+        "f2p": 26
+      }
+    },
+    {
+      "gate": "leakage",
+      "passed": true,
+      "score": 2.0,
+      "details": {
+        "max_informative_shared_run": 2,
+        "threshold": 8
+      }
+    }
+  ],
+  "harbor": {
+    "nop": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "solver_rewards": {
+    "anthropic/claude-opus-5-5": 1.0,
+    "openai/gpt-6.2-sol": 1.0
+  },
+  "difficulty": "easy",
+  "harbor_check": {},
+  "lint": {
+    "gate": "harbor_lint",
+    "passed": true,
+    "score": null,
+    "details": {
+      "findings": []
+    }
+  },
+  "validation": {
+    "task": "click-dynamic-choice-callable",
+    "nop": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "gates": [
+      {
+        "gate": "mutation",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "total": 22,
+          "killed": 22,
+          "threshold": 0.8,
+          "killed_by_regressions": 0,
+          "by_operator": {
+            "compare": 1,
+            "negate_condition": 4,
+            "delete": 7,
+            "return_none": 3,
+            "boolop": 1,
+            "constant": 4,
+            "binop": 0,
+            "unary": 2
+          },
+          "survivors": []
+        }
+      },
+      {
+        "gate": "leakage",
+        "passed": true,
+        "score": 2.0,
+        "details": {
+          "max_informative_shared_run": 2,
+          "threshold": 8
+        }
+      },
+      {
+        "gate": "harbor_lint",
+        "passed": true,
+        "score": null,
+        "details": {
+          "findings": []
+        }
+      }
+    ],
+    "ok": true
+  }
+}

@@ -81,10 +81,15 @@ See the README table. All numbers per task are in `tasks/<task>/dossier/` and in
 
 ## 8. Failure cases and manual fixes
 
-Every dropped candidate and its reason is in `runs/main/summary.json` and in the report's funnel; when a
-repair gives up, the reason is appended to `runs/<id>/notes.jsonl` (no repair gave up in the final pass, so
-the main run has none). Manual edits to generated tasks are forbidden by
-design; any that became necessary are listed in `manual_fixes.jsonl` (none at the time of writing).
+Every dropped candidate and its reason is in `runs/<id>/summary.json` (the submitted run is `runs/clean`) and
+in the report's funnel; when a repair gives up, the reason is appended to `runs/<id>/notes.jsonl` (no repair
+gave up in either run, so neither has one). Manual edits to generated tasks are forbidden by design; any that
+became necessary are listed in `manual_fixes.jsonl` (none at the time of writing).
+
+The submitted run (`runs/clean`) ran unattended on the final pipeline code and needed no fix. It dropped one
+candidate, `llm-5`, whose specification required a change that breaks click's existing tests (see
+`docs/findings.md` and the limitations below), and it validated two tasks more than its target of five; those
+two are listed in the README but not shipped.
 
 Failures found during the main run, and what changed in the factory as a result (the run was stopped, the
 factory fixed with tests, and the run resumed from its manifest):
@@ -138,6 +143,9 @@ The project was renamed from TriadForge to CrossCheck on 2026-12-01, during the 
 
 - Agent runs are not replayable call-by-call; `--replay` re-uses recorded stage outputs and LLM responses.
 - The solver panel uses one attempt per model, so difficulty labels are coarse.
+- Any regression in consensus is ruled `impl_wrong` without asking the arbiter. A specification that forces
+  a regression (`llm-5` in the clean run: a new `to_info_dict()` key) therefore costs three implementation
+  rounds and is dropped, instead of going back to the spec author.
 - The grader's `python -P` needs Python 3.11 or newer in the verifier image (click's image uses 3.12).
 - `harbor check` is not part of the pipeline. In Harbor 0.25 its evaluator trial (terminus-2 agent) finishes
   but then fails with `DownloadVerifierDirError` on every task, also with a pre-created `/logs`; its default

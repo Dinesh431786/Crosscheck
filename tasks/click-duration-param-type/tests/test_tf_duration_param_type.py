@@ -1,260 +1,267 @@
 from datetime import timedelta
 
-import click
-import click.types
 import pytest
+
+import click
+from click import types
 from click.testing import CliRunner
 
 
+def test_r1_public_type_and_metadata():
+    """“click.Duration is a ParamType subclass importable from the top-level click package and from click.types.”"""
+    assert click.Duration is types.Duration
+    assert issubclass(click.Duration, click.ParamType)
+    duration = click.Duration()
+    assert duration.name == "duration"
+    assert duration.to_info_dict() == {"param_type": "Duration", "name": "duration"}
+
+
+def test_r1_implicit_option_metavar():
+    """“with no explicit metavar the help metavar is DURATION”"""
+    @click.command()
+    @click.option("--timeout", type=click.Duration())
+    def cli(timeout):
+        pass
+
+    result = CliRunner().invoke(cli, ["--help"])
+    assert result.exit_code == 0, result.output
+    assert any(line.lstrip().startswith("--timeout DURATION") for line in result.output.splitlines())
+
+
 @pytest.mark.parametrize(
-    ('unit', 'timedelta_kwarg'),
+    ("value", "seconds"),
     [
-        ('mS', 'milliseconds'),
-        ('S', 'seconds'),
-        ('m', 'minutes'),
-        ('h', 'hours'),
-        ('D', 'days'),
-        ('W', 'weeks'),
+        ("2.5", 2.5),
+        ("0", 0),
+        ("17", 17),
+        ("0074", 74),
+        ("0008.2500", 8.25),
+        ("12.0625", 12.0625),
+        ("0.125", 0.125),
+        ("0.000001", 0.000001),
+        ("5401.875", 5401.875),
+        ("005.000", 5),
+        ("\t 61.25\r\n", 61.25),
+        ("\u20039.625\u00a0", 9.625),
     ],
 )
-@pytest.mark.parametrize(
-    ('number', 'amount'),
-    [('37', 37), ('003', 3), ('0.125', 0.125), ('12.75', 12.75),
-     ('0012.50', 12.5), ('2048', 2048), ('0.000', 0)],
-)
-def test_r1_each_unit_accepts_integers_and_decimals(unit, timedelta_kwarg, number, amount):
-    """Check “Each component is a non-negative number immediately followed by a unit.”"""
-    result = click.Duration().convert(number + unit, None, None)
-    assert isinstance(result, timedelta)
-    assert result == timedelta(**{timedelta_kwarg: amount})
-
-
-@pytest.mark.parametrize(
-    ('value', 'expected'),
-    [
-        ('1h30m', timedelta(hours=1, minutes=30)),
-        ('0s', timedelta(0)),
-        ('1MS', timedelta(milliseconds=1)),
-        ('3s2H7m', timedelta(seconds=3, hours=2, minutes=7)),
-        ('7m3s2H', timedelta(seconds=3, hours=2, minutes=7)),
-        ('4ms6m9MS2s', timedelta(milliseconds=13, minutes=6, seconds=2)),
-        ('0.25w3.5D0.125h', timedelta(weeks=0.25, days=3.5, hours=0.125)),
-        ('2.75H0m1.25h', timedelta(hours=4)),
-        ('8D2w7d', timedelta(days=15, weeks=2)),
-        ('2W0.25s4m3D5mS6H', timedelta(weeks=2, days=3, hours=6, minutes=4,
-                                        milliseconds=255)),
-    ],
-)
-def test_r1_components_sum_in_any_order(value, expected):
-    """Check “The result is the sum of all components, and a unit may repeat”."""
-    result = click.Duration().convert(value, None, None)
-    assert isinstance(result, timedelta)
-    assert result == expected
-
-
-@pytest.mark.parametrize(
-    ('value', 'seconds'),
-    [('90', 90), ('1.5', 1.5), ('0073', 73), ('0.0625', 0.0625), ('\t012.375\n', 12.375)],
-)
-def test_r2_unitless_strings_mean_seconds(value, seconds):
-    """Check “A string consisting only of a number with no unit means that many seconds”."""
+def test_r2_bare_numbers_are_seconds(value, seconds):
+    """“The stripped string must be either (a) a bare number, interpreted as seconds, or (b) one or more <number><unit> components concatenated with no separators.”"""
     assert click.Duration().convert(value, None, None) == timedelta(seconds=seconds)
 
 
 @pytest.mark.parametrize(
-    ('value', 'expected'),
+    ("value", "expected"),
     [
-        ('  2m ', timedelta(minutes=2)),
-        ('\t 4m8.25s\n', timedelta(minutes=4, seconds=8.25)),
-        ('\n7D25Ms\t', timedelta(days=7, milliseconds=25)),
+        ("250ms", timedelta(milliseconds=250)),
+        ("0s", timedelta(0)),
+        ("3D", timedelta(days=3)),
+        ("0.25d", timedelta(hours=6)),
+        ("2.125D", timedelta(days=2, hours=3)),
+        ("07h", timedelta(hours=7)),
+        ("3.25H", timedelta(hours=3, minutes=15)),
+        ("0.125h", timedelta(minutes=7, seconds=30)),
+        ("073M", timedelta(minutes=73)),
+        ("2.75m", timedelta(minutes=2, seconds=45)),
+        ("0.025M", timedelta(seconds=1, milliseconds=500)),
+        ("013S", timedelta(seconds=13)),
+        ("6.125s", timedelta(seconds=6, milliseconds=125)),
+        ("0.001S", timedelta(milliseconds=1)),
+        ("0035mS", timedelta(milliseconds=35)),
+        ("1250Ms", timedelta(seconds=1, milliseconds=250)),
+        ("0.125MS", timedelta(microseconds=125)),
+        ("  \t002.50mS\n", timedelta(microseconds=2500)),
     ],
 )
-def test_r2_ignores_only_surrounding_whitespace(value, expected):
-    """Check “Leading and trailing whitespace around the whole string is ignored”."""
+def test_r2_single_component_units(value, expected):
+    """“Units are d (days), h (hours), m (minutes), s (seconds) and ms (milliseconds), matched case-insensitively”"""
     assert click.Duration().convert(value, None, None) == expected
 
 
-@pytest.mark.parametrize('value', ['1h30', '1h 30m', '3ms7.25', '2W15d04', '1\ts', '4m\n8s'])
-def test_r2_rejects_unitless_parts_and_internal_whitespace(value):
-    """Check “A unit-less number mixed with unit components is invalid” and “Whitespace inside the string is not allowed”."""
-    duration = click.Duration()
-    with pytest.raises(click.BadParameter) as error:
-        duration.convert(value, None, None)
-    assert error.value.message == f'{value!r} is not a valid duration.'
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("1d2h3m4s", timedelta(days=1, hours=2, minutes=3, seconds=4)),
+        ("7s3m2d4h125ms", timedelta(days=2, hours=4, minutes=3, seconds=7, milliseconds=125)),
+        ("13m2H6m", timedelta(hours=2, minutes=19)),
+        ("4h2H0.5h", timedelta(hours=6, minutes=30)),
+        ("2d8s0.5D", timedelta(days=2, hours=12, seconds=8)),
+        ("3s125mS4S375MS", timedelta(seconds=7, milliseconds=500)),
+        ("3m4ms5M6Ms", timedelta(minutes=8, milliseconds=10)),
+        ("800ms750ms", timedelta(seconds=1, milliseconds=550)),
+        ("0.25s1.25m0.5h0.125d2.5ms", timedelta(hours=3, minutes=31, seconds=15, microseconds=252500)),
+        ("0d0h0m0s0ms", timedelta(0)),
+        ("0003m0004S0005ms", timedelta(minutes=3, seconds=4, milliseconds=5)),
+        ("\n\t64S01m2.25MS\u00a0", timedelta(minutes=2, seconds=4, microseconds=2250)),
+        ("0.5Ms0.25mS0.125MS", timedelta(microseconds=875)),
+        ("95m2s1h", timedelta(hours=2, minutes=35, seconds=2)),
+        ("6ms5s4m3h2d1ms", timedelta(days=2, hours=3, minutes=4, seconds=5, milliseconds=7)),
+        ("0.000001s0.001MS", timedelta(microseconds=2)),
+    ],
+)
+def test_r2_components_sum_in_any_order_and_may_repeat(value, expected):
+    """“Components may appear in any order and a unit may repeat; the result is the sum of all components”"""
+    assert click.Duration().convert(value, None, None) == expected
 
 
-def test_r3_preserves_timedelta_identity():
-    """Check “A `datetime.timedelta` is returned unchanged; the result is the identical object.”"""
-    value = timedelta(days=2, microseconds=17)
-    assert click.Duration().convert(value, None, None) is value
-
-
-@pytest.mark.parametrize('value', [90, 43, 0, 12.375, 0.03125])
-def test_r3_numeric_inputs_mean_seconds(value):
-    """Check “An `int` or `float` that is not a `bool` is interpreted as seconds”."""
+@pytest.mark.parametrize("value", [0, 37, 86405, 0.0, 0.125, 7.875, 1234.625, 0.000001])
+def test_r3_numeric_values_are_seconds(value):
+    """“An int or float (not bool) is interpreted as a number of seconds and converted to the equivalent timedelta.”"""
     assert click.Duration().convert(value, None, None) == timedelta(seconds=value)
 
 
+def test_r3_timedelta_preserves_identity():
+    """“a datetime.timedelta instance is returned unchanged (the same object)”"""
+    value = timedelta(days=1, seconds=73, microseconds=456)
+    assert click.Duration().convert(value, None, None) is value
+
+
 @pytest.mark.parametrize(
-    'value',
+    "value",
     [
-        'abc', '5x', '', '   ', 'h', '-5s', '.5h', True,
-        ' 7q\t', '\t\n', '2dhrs', '4m-3s', '+6w', '8.s', '.25', '3.',
-        '-4', '+9.5', '3e2', '2e3s', '1.2.3s', '1_2m', '٢m', '1.５s',
-        '2m,4s', '2m4sm', False, b'17s', None, [8],
+        "", " \t\r\n", "5x", "5w", "h", "1h30", "1h 30m", "-5s", "abc",
+        " \t7qq\n", "2h15min", "3H2M7q", "2ns", "4MSs", "s3m",
+        "14m25", "1ms2.5", "2 h", "5m\t2s", "3h\n4m", "6s,2ms", "1h:3m",
+        ".5", "1.", "+1", "-1", ".75h", "8.s", "+7ms", "2h-3m", "2h+3m",
+        "3e2", "2e1s", "1_000", "2.3.4s", "1,5s", "８", "٣m", "1.٢s",
+        "PT1H", "01:02:03", "4y", "6mo", "\t+x\n",
     ],
 )
-def test_r4_invalid_input_preserves_original_repr(value):
-    """Check “raising `click.BadParameter` with the message `{value!r} is not a valid duration.`”."""
+def test_r4_invalid_strings_report_original_value(value):
+    """“Invalid input fails through the standard ParamType.fail / BadParameter flow with the message {value!r} is not a valid duration.”"""
     duration = click.Duration()
-    with pytest.raises(click.BadParameter) as error:
+    with pytest.raises(click.BadParameter) as exc_info:
         duration.convert(value, None, None)
-    assert error.value.message == f'{value!r} is not a valid duration.'
+    assert str(exc_info.value) == f"{value!r} is not a valid duration."
 
 
-@pytest.mark.parametrize(
-    'value',
-    ['9999999999999w', '1000000000d', '800000000d300000000d', '86400000000000',
-     86_400_000_000_000, 1e100],
-)
-def test_r4_overflow_is_a_bad_parameter(value):
-    """Check “It also covers any value too large to be represented as a `timedelta`”."""
+@pytest.mark.parametrize("value", [True, False, None, b"12s", ["2s"], {"s": 2}])
+def test_r4_unsupported_types_raise_bad_parameter(value):
+    """“raises click.BadParameter with message {value!r} is not a valid duration. otherwise.”"""
     duration = click.Duration()
-    with pytest.raises(click.BadParameter) as error:
+    with pytest.raises(click.BadParameter) as exc_info:
         duration.convert(value, None, None)
-    assert error.value.message == f'{value!r} is not a valid duration.'
+    assert str(exc_info.value) == f"{value!r} is not a valid duration."
 
 
-@pytest.mark.parametrize('value', ['abc', ' 6sXYZ ', '3m 5s'])
-def test_r4_cli_error_reports_the_option(value):
-    """Check “the command exits with code 2” and “Error: Invalid value for '--timeout'”."""
+@pytest.mark.parametrize("value", ["abc", " 4s3. ", "7h 8m", "2h19"])
+def test_r4_cli_reports_invalid_option(value):
+    """“invoking a command with option --timeout of type click.Duration() as --timeout abc exits with code 2”"""
     @click.command()
-    @click.option('--timeout', type=click.Duration())
+    @click.option("--timeout", type=click.Duration())
     def cli(timeout):
-        pytest.fail('The command callback should not run for an invalid timeout.')
+        pass
 
-    result = CliRunner().invoke(cli, ['--timeout', value])
+    result = CliRunner().invoke(cli, ["--timeout", value])
     assert result.exit_code == 2, result.output
     assert f"Error: Invalid value for '--timeout': {value!r} is not a valid duration." in result.output
 
 
-def test_r5_public_class_metadata():
-    """Check “The type's `name` attribute is `"duration"`”, its info dict, and its repr."""
-    duration = click.Duration()
-    assert click.types.Duration is click.Duration
-    assert isinstance(duration, click.ParamType)
-    assert click.Duration.name == 'duration'
-    assert duration.name == 'duration'
-    assert duration.to_info_dict() == {'param_type': 'Duration', 'name': 'duration'}
-    assert repr(duration) == 'Duration'
-
-
-def test_r5_help_shows_duration_metavar():
-    """Check “an option using it shows the metavar `DURATION` in help output”."""
-    @click.command()
-    @click.option('--timeout', type=click.Duration())
-    def cli(timeout):
-        pass
-
-    result = CliRunner().invoke(cli, ['--help'])
-    assert result.exit_code == 0, result.output
-    assert '--timeout DURATION' in result.output
-
-
+@pytest.mark.parametrize("source", ["cli", "env", "default_map", "default"])
 @pytest.mark.parametrize(
-    ('default', 'expected_seconds'),
-    [('4m125MS', 240.125), (' 9.75 ', 9.75), (timedelta(minutes=8, seconds=7), 487.0),
-     (137, 137.0), (2.625, 2.625)],
+    ("value", "expected"),
+    [
+        ("1m", timedelta(minutes=1)),
+        (" 2m7.25S12mS2m ", timedelta(minutes=4, seconds=7, milliseconds=262)),
+        ("009.375", timedelta(seconds=9, milliseconds=375)),
+        ("0.25D7H", timedelta(hours=13)),
+        ("7mS15MS", timedelta(milliseconds=22)),
+    ],
 )
-def test_r3_r6_converts_option_defaults(default, expected_seconds):
-    """Check “This lets defaults be written” and “String defaults are converted like command-line input.”"""
+def test_r5_strings_convert_from_each_option_source(source, value, expected):
+    """“values from the command line, environment variables, default_map, and Option.default are all converted by the same rules.”"""
+    received = []
+    envvar = "CLICK_TF_DURATION_TEST_TIMEOUT"
+
     @click.command()
-    @click.option('--timeout', type=click.Duration(), default=default)
+    @click.option(
+        "--timeout", type=click.Duration(), envvar=envvar,
+        default=value if source == "default" else None,
+    )
     def cli(timeout):
-        click.echo(timeout.total_seconds())
+        received.append(timeout)
+
+    result = CliRunner().invoke(
+        cli,
+        ["--timeout", value] if source == "cli" else [],
+        env={envvar: value if source == "env" else None},
+        default_map={"timeout": value} if source == "default_map" else None,
+    )
+    assert result.exit_code == 0, result.output
+    assert received == [expected]
+
+
+@pytest.mark.parametrize("value", [timedelta(seconds=73, microseconds=42), 118, 4.625])
+@pytest.mark.parametrize("source", ["default_map", "default"])
+def test_r5_non_string_defaults_use_conversion_rules(source, value):
+    """“values from the command line, environment variables, default_map, and Option.default are all converted by the same rules.”"""
+    received = []
+
+    @click.command()
+    @click.option("--timeout", type=click.Duration(), default=value if source == "default" else None)
+    def cli(timeout):
+        received.append(timeout)
+
+    result = CliRunner().invoke(
+        cli, [], default_map={"timeout": value} if source == "default_map" else None
+    )
+    assert result.exit_code == 0, result.output
+    if isinstance(value, timedelta):
+        assert len(received) == 1
+        assert received[0] is value
+    else:
+        assert received == [timedelta(seconds=value)]
+
+
+def test_r5_optional_option_without_default_yields_none():
+    """“an omitted optional option with no default yields None.”"""
+    received = []
+
+    @click.command()
+    @click.option("--timeout", type=click.Duration())
+    def cli(timeout):
+        received.append(timeout)
 
     result = CliRunner().invoke(cli, [])
     assert result.exit_code == 0, result.output
-    assert result.output == f'{expected_seconds}\n'
-
-
-def test_r6_multiple_option_converts_every_occurrence():
-    """Check “The type works for options and arguments in the usual ways: with `multiple=True`”."""
-    @click.command()
-    @click.option('--retain', type=click.Duration(), multiple=True)
-    def cli(retain):
-        for interval in retain:
-            click.echo(interval.total_seconds())
-
-    result = CliRunner().invoke(cli, ['--retain', '11m7s', '--retain', '2.125', '--retain', '500Ms'])
-    assert result.exit_code == 0, result.output
-    assert result.output == '667.0\n2.125\n0.5\n'
-
-
-def test_r6_nargs_argument_converts_every_value():
-    """Check “The type works for options and arguments in the usual ways” with `nargs`."""
-    @click.command()
-    @click.argument('intervals', type=click.Duration(), nargs=3)
-    def cli(intervals):
-        for interval in intervals:
-            click.echo(interval.total_seconds())
-
-    result = CliRunner().invoke(cli, ['5m2.5s', '7.125', '2H3h'])
-    assert result.exit_code == 0, result.output
-    assert result.output == '302.5\n7.125\n18000.0\n'
-
-
-def test_r6_envvar_value_is_converted():
-    """Check “with values taken from environment variables or `default_map`”."""
-    @click.command()
-    @click.option('--interval', type=click.Duration(), envvar='CLICK_TEST_DURATION_INTERVAL')
-    def cli(interval):
-        click.echo(interval.total_seconds())
-
-    result = CliRunner().invoke(cli, [], env={'CLICK_TEST_DURATION_INTERVAL': ' 3M750mS '})
-    assert result.exit_code == 0, result.output
-    assert result.output == '180.75\n'
-
-
-def test_r6_default_map_value_is_converted():
-    """Check “with values taken from environment variables or `default_map`”."""
-    @click.command()
-    @click.option('--interval', type=click.Duration())
-    def cli(interval):
-        click.echo(interval.total_seconds())
-
-    result = CliRunner().invoke(cli, [], default_map={'interval': '9s2m9s'})
-    assert result.exit_code == 0, result.output
-    assert result.output == '138.0\n'
-
-
-def test_r6_absent_option_and_optional_argument_are_none():
-    """Check “When no value is given and there is no default, the parameter value is `None`”."""
-    @click.command()
-    @click.option('--timeout', type=click.Duration())
-    @click.argument('interval', type=click.Duration(), required=False)
-    def cli(timeout, interval):
-        assert timeout is None
-        assert interval is None
-        click.echo('called')
-
-    result = CliRunner().invoke(cli, [])
-    assert result.exit_code == 0, result.output
-    assert result.output == 'called\n'
+    assert received == [None]
 
 
 @pytest.mark.parametrize(
-    ('value', 'expected_seconds'),
-    [('30s', 30.0), (' 8m3.25S500ms ', 483.75)],
+    ("value", "expected"),
+    [("11s4m", timedelta(minutes=4, seconds=11)), ("5.125MS", timedelta(microseconds=5125))],
 )
-def test_r6_cli_option_converts_explicit_value(value, expected_seconds):
-    """Check “The type works for options and arguments in the usual ways”."""
-    @click.command()
-    @click.option('--timeout', type=click.Duration())
-    def cli(timeout):
-        assert isinstance(timeout, timedelta)
-        click.echo(timeout.total_seconds())
+def test_r5_argument_conversion(value, expected):
+    """“It also works for click.Argument”"""
+    received = []
 
-    result = CliRunner().invoke(cli, ['--timeout', value])
+    @click.command()
+    @click.argument("interval", type=click.Duration())
+    def cli(interval):
+        received.append(interval)
+
+    result = CliRunner().invoke(cli, [value])
     assert result.exit_code == 0, result.output
-    assert result.output == f'{expected_seconds}\n'
+    assert received == [expected]
+
+
+@pytest.mark.parametrize(
+    ("values", "expected"),
+    [
+        (("9.25", "2MS3mS", "10s4m"), (timedelta(seconds=9.25), timedelta(milliseconds=5), timedelta(minutes=4, seconds=10))),
+        (("3H", "0.0625m"), (timedelta(hours=3), timedelta(seconds=3.75))),
+    ],
+)
+def test_r5_multiple_option_produces_tuple(values, expected):
+    """“with multiple=True (yielding a tuple of timedelta).”"""
+    received = []
+
+    @click.command()
+    @click.option("--retry-after", type=click.Duration(), multiple=True)
+    def cli(retry_after):
+        received.append(retry_after)
+
+    args = [part for value in values for part in ("--retry-after", value)]
+    result = CliRunner().invoke(cli, args)
+    assert result.exit_code == 0, result.output
+    assert received == [expected]

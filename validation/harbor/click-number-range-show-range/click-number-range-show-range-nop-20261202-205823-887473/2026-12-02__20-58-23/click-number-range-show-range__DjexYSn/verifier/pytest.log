@@ -1,0 +1,1260 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+....................................sssssssssssssssssssss............... [ 63%]
+...ss................................................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+.......s...........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......... [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+......................................................                   [100%]
+=================================== FAILURES ===================================
+___________ test_r1_show_range_attribute_and_repr[IntRange-bounds0] ____________
+
+range_type = <class 'click.types.IntRange'>
+bounds = {'max': -5, 'max_open': True, 'min': -13}
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds"),
+        [
+            (click.IntRange, {"min": -13, "max": -5, "max_open": True}),
+            (click.IntRange, {"max": 28, "clamp": True}),
+            (click.FloatRange, {"min": -8.75, "min_open": True}),
+            (click.FloatRange, {"min": 4.125, "max": 9.5, "clamp": True}),
+        ],
+    )
+    def test_r1_show_range_attribute_and_repr(range_type, bounds):
+        """`show_range` defaults to `True` and `repr()` of range types is not changed."""
+        default = range_type(**bounds)
+>       assert default.show_range is True
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'IntRange' object has no attribute 'show_range'
+
+tests/test_tf_number_range_show_range.py:30: AttributeError
+___________ test_r1_show_range_attribute_and_repr[IntRange-bounds1] ____________
+
+range_type = <class 'click.types.IntRange'>, bounds = {'clamp': True, 'max': 28}
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds"),
+        [
+            (click.IntRange, {"min": -13, "max": -5, "max_open": True}),
+            (click.IntRange, {"max": 28, "clamp": True}),
+            (click.FloatRange, {"min": -8.75, "min_open": True}),
+            (click.FloatRange, {"min": 4.125, "max": 9.5, "clamp": True}),
+        ],
+    )
+    def test_r1_show_range_attribute_and_repr(range_type, bounds):
+        """`show_range` defaults to `True` and `repr()` of range types is not changed."""
+        default = range_type(**bounds)
+>       assert default.show_range is True
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'IntRange' object has no attribute 'show_range'
+
+tests/test_tf_number_range_show_range.py:30: AttributeError
+__________ test_r1_show_range_attribute_and_repr[FloatRange-bounds2] ___________
+
+range_type = <class 'click.types.FloatRange'>
+bounds = {'min': -8.75, 'min_open': True}
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds"),
+        [
+            (click.IntRange, {"min": -13, "max": -5, "max_open": True}),
+            (click.IntRange, {"max": 28, "clamp": True}),
+            (click.FloatRange, {"min": -8.75, "min_open": True}),
+            (click.FloatRange, {"min": 4.125, "max": 9.5, "clamp": True}),
+        ],
+    )
+    def test_r1_show_range_attribute_and_repr(range_type, bounds):
+        """`show_range` defaults to `True` and `repr()` of range types is not changed."""
+        default = range_type(**bounds)
+>       assert default.show_range is True
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'FloatRange' object has no attribute 'show_range'
+
+tests/test_tf_number_range_show_range.py:30: AttributeError
+__________ test_r1_show_range_attribute_and_repr[FloatRange-bounds3] ___________
+
+range_type = <class 'click.types.FloatRange'>
+bounds = {'clamp': True, 'max': 9.5, 'min': 4.125}
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds"),
+        [
+            (click.IntRange, {"min": -13, "max": -5, "max_open": True}),
+            (click.IntRange, {"max": 28, "clamp": True}),
+            (click.FloatRange, {"min": -8.75, "min_open": True}),
+            (click.FloatRange, {"min": 4.125, "max": 9.5, "clamp": True}),
+        ],
+    )
+    def test_r1_show_range_attribute_and_repr(range_type, bounds):
+        """`show_range` defaults to `True` and `repr()` of range types is not changed."""
+        default = range_type(**bounds)
+>       assert default.show_range is True
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'FloatRange' object has no attribute 'show_range'
+
+tests/test_tf_number_range_show_range.py:30: AttributeError
+______ test_r2_help_extra_omits_only_the_range[IntRange-bounds0--8<x<=12] ______
+
+range_type = <class 'click.types.IntRange'>
+bounds = {'max': 12, 'min': -8, 'min_open': True}, range_text = '-8<x<=12'
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "range_text"),
+        [
+            (click.IntRange, {"min": -8, "max": 12, "min_open": True}, "-8<x<=12"),
+            (click.IntRange, {"max": -4, "max_open": True}, "x<-4"),
+            (click.IntRange, {"min": 9}, "x>=9"),
+            (
+                click.FloatRange,
+                {"min": -2.5, "max": 7.25, "min_open": True, "max_open": True},
+                "-2.5<x<7.25",
+            ),
+            (click.FloatRange, {"min": -1.75, "min_open": True}, "x>-1.75"),
+            (click.FloatRange, {"max": 2.75}, "x<=2.75"),
+        ],
+    )
+    def test_r2_help_extra_omits_only_the_range(range_type, bounds, range_text):
+        """Other keys are computed exactly as before: `"default"`, `"envvars"`, and `"required"`."""
+        kwargs = {
+            "default": 11,
+            "show_default": True,
+            "envvar": "TF_MEASURE",
+            "show_envvar": True,
+            "required": True,
+        }
+        other_extras = {"default": "11", "envvars": ("TF_MEASURE",), "required": "required"}
+        expected_shown = dict(other_extras, range=range_text)
+        for flag in ({}, {"show_range": True}):
+>           option = click.Option(["--measure"], type=range_type(**bounds, **flag), **kwargs)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:65: TypeError
+________ test_r2_help_extra_omits_only_the_range[IntRange-bounds1-x<-4] ________
+
+range_type = <class 'click.types.IntRange'>
+bounds = {'max': -4, 'max_open': True}, range_text = 'x<-4'
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "range_text"),
+        [
+            (click.IntRange, {"min": -8, "max": 12, "min_open": True}, "-8<x<=12"),
+            (click.IntRange, {"max": -4, "max_open": True}, "x<-4"),
+            (click.IntRange, {"min": 9}, "x>=9"),
+            (
+                click.FloatRange,
+                {"min": -2.5, "max": 7.25, "min_open": True, "max_open": True},
+                "-2.5<x<7.25",
+            ),
+            (click.FloatRange, {"min": -1.75, "min_open": True}, "x>-1.75"),
+            (click.FloatRange, {"max": 2.75}, "x<=2.75"),
+        ],
+    )
+    def test_r2_help_extra_omits_only_the_range(range_type, bounds, range_text):
+        """Other keys are computed exactly as before: `"default"`, `"envvars"`, and `"required"`."""
+        kwargs = {
+            "default": 11,
+            "show_default": True,
+            "envvar": "TF_MEASURE",
+            "show_envvar": True,
+            "required": True,
+        }
+        other_extras = {"default": "11", "envvars": ("TF_MEASURE",), "required": "required"}
+        expected_shown = dict(other_extras, range=range_text)
+        for flag in ({}, {"show_range": True}):
+>           option = click.Option(["--measure"], type=range_type(**bounds, **flag), **kwargs)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:65: TypeError
+________ test_r2_help_extra_omits_only_the_range[IntRange-bounds2-x>=9] ________
+
+range_type = <class 'click.types.IntRange'>, bounds = {'min': 9}
+range_text = 'x>=9'
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "range_text"),
+        [
+            (click.IntRange, {"min": -8, "max": 12, "min_open": True}, "-8<x<=12"),
+            (click.IntRange, {"max": -4, "max_open": True}, "x<-4"),
+            (click.IntRange, {"min": 9}, "x>=9"),
+            (
+                click.FloatRange,
+                {"min": -2.5, "max": 7.25, "min_open": True, "max_open": True},
+                "-2.5<x<7.25",
+            ),
+            (click.FloatRange, {"min": -1.75, "min_open": True}, "x>-1.75"),
+            (click.FloatRange, {"max": 2.75}, "x<=2.75"),
+        ],
+    )
+    def test_r2_help_extra_omits_only_the_range(range_type, bounds, range_text):
+        """Other keys are computed exactly as before: `"default"`, `"envvars"`, and `"required"`."""
+        kwargs = {
+            "default": 11,
+            "show_default": True,
+            "envvar": "TF_MEASURE",
+            "show_envvar": True,
+            "required": True,
+        }
+        other_extras = {"default": "11", "envvars": ("TF_MEASURE",), "required": "required"}
+        expected_shown = dict(other_extras, range=range_text)
+        for flag in ({}, {"show_range": True}):
+>           option = click.Option(["--measure"], type=range_type(**bounds, **flag), **kwargs)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:65: TypeError
+___ test_r2_help_extra_omits_only_the_range[FloatRange-bounds3--2.5<x<7.25] ____
+
+range_type = <class 'click.types.FloatRange'>
+bounds = {'max': 7.25, 'max_open': True, 'min': -2.5, 'min_open': True}
+range_text = '-2.5<x<7.25'
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "range_text"),
+        [
+            (click.IntRange, {"min": -8, "max": 12, "min_open": True}, "-8<x<=12"),
+            (click.IntRange, {"max": -4, "max_open": True}, "x<-4"),
+            (click.IntRange, {"min": 9}, "x>=9"),
+            (
+                click.FloatRange,
+                {"min": -2.5, "max": 7.25, "min_open": True, "max_open": True},
+                "-2.5<x<7.25",
+            ),
+            (click.FloatRange, {"min": -1.75, "min_open": True}, "x>-1.75"),
+            (click.FloatRange, {"max": 2.75}, "x<=2.75"),
+        ],
+    )
+    def test_r2_help_extra_omits_only_the_range(range_type, bounds, range_text):
+        """Other keys are computed exactly as before: `"default"`, `"envvars"`, and `"required"`."""
+        kwargs = {
+            "default": 11,
+            "show_default": True,
+            "envvar": "TF_MEASURE",
+            "show_envvar": True,
+            "required": True,
+        }
+        other_extras = {"default": "11", "envvars": ("TF_MEASURE",), "required": "required"}
+        expected_shown = dict(other_extras, range=range_text)
+        for flag in ({}, {"show_range": True}):
+>           option = click.Option(["--measure"], type=range_type(**bounds, **flag), **kwargs)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:65: TypeError
+_____ test_r2_help_extra_omits_only_the_range[FloatRange-bounds4-x>-1.75] ______
+
+range_type = <class 'click.types.FloatRange'>
+bounds = {'min': -1.75, 'min_open': True}, range_text = 'x>-1.75'
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "range_text"),
+        [
+            (click.IntRange, {"min": -8, "max": 12, "min_open": True}, "-8<x<=12"),
+            (click.IntRange, {"max": -4, "max_open": True}, "x<-4"),
+            (click.IntRange, {"min": 9}, "x>=9"),
+            (
+                click.FloatRange,
+                {"min": -2.5, "max": 7.25, "min_open": True, "max_open": True},
+                "-2.5<x<7.25",
+            ),
+            (click.FloatRange, {"min": -1.75, "min_open": True}, "x>-1.75"),
+            (click.FloatRange, {"max": 2.75}, "x<=2.75"),
+        ],
+    )
+    def test_r2_help_extra_omits_only_the_range(range_type, bounds, range_text):
+        """Other keys are computed exactly as before: `"default"`, `"envvars"`, and `"required"`."""
+        kwargs = {
+            "default": 11,
+            "show_default": True,
+            "envvar": "TF_MEASURE",
+            "show_envvar": True,
+            "required": True,
+        }
+        other_extras = {"default": "11", "envvars": ("TF_MEASURE",), "required": "required"}
+        expected_shown = dict(other_extras, range=range_text)
+        for flag in ({}, {"show_range": True}):
+>           option = click.Option(["--measure"], type=range_type(**bounds, **flag), **kwargs)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:65: TypeError
+_____ test_r2_help_extra_omits_only_the_range[FloatRange-bounds5-x<=2.75] ______
+
+range_type = <class 'click.types.FloatRange'>, bounds = {'max': 2.75}
+range_text = 'x<=2.75'
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "range_text"),
+        [
+            (click.IntRange, {"min": -8, "max": 12, "min_open": True}, "-8<x<=12"),
+            (click.IntRange, {"max": -4, "max_open": True}, "x<-4"),
+            (click.IntRange, {"min": 9}, "x>=9"),
+            (
+                click.FloatRange,
+                {"min": -2.5, "max": 7.25, "min_open": True, "max_open": True},
+                "-2.5<x<7.25",
+            ),
+            (click.FloatRange, {"min": -1.75, "min_open": True}, "x>-1.75"),
+            (click.FloatRange, {"max": 2.75}, "x<=2.75"),
+        ],
+    )
+    def test_r2_help_extra_omits_only_the_range(range_type, bounds, range_text):
+        """Other keys are computed exactly as before: `"default"`, `"envvars"`, and `"required"`."""
+        kwargs = {
+            "default": 11,
+            "show_default": True,
+            "envvar": "TF_MEASURE",
+            "show_envvar": True,
+            "required": True,
+        }
+        other_extras = {"default": "11", "envvars": ("TF_MEASURE",), "required": "required"}
+        expected_shown = dict(other_extras, range=range_text)
+        for flag in ({}, {"show_range": True}):
+>           option = click.Option(["--measure"], type=range_type(**bounds, **flag), **kwargs)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:65: TypeError
+_ test_r3_help_record_and_output[range-only-IntRange-bounds0-INTEGER RANGE--17<=x<=25] _
+
+range_type = <class 'click.types.IntRange'>, bounds = {'max': 25, 'min': -17}
+label = 'INTEGER RANGE', range_text = '-17<=x<=25', with_extras = False
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "label", "range_text"),
+        [
+            (click.IntRange, {"min": -17, "max": 25}, "INTEGER RANGE", "-17<=x<=25"),
+            (click.FloatRange, {"max": 8.25, "max_open": True}, "FLOAT RANGE", "x<8.25"),
+        ],
+    )
+    @pytest.mark.parametrize("with_extras", [False, True], ids=["range-only", "all-extras"])
+    def test_r3_help_record_and_output(range_type, bounds, label, range_text, with_extras):
+        """The help column of `Option.get_help_record(ctx)` and the --help output omit the range text."""
+        kwargs = {}
+        hidden_help = "Threshold."
+        shown_help = f"Threshold.  [{range_text}]"
+        if with_extras:
+            kwargs = dict(
+                default=2,
+                show_default=True,
+                envvar="TF_THRESHOLD",
+                show_envvar=True,
+                required=True,
+            )
+            hidden_help = "Threshold.  [env var: TF_THRESHOLD; default: 2; required]"
+            shown_help = (
+                f"Threshold.  [env var: TF_THRESHOLD; default: 2; {range_text}; required]"
+            )
+    
+        for flag, expected in [({}, shown_help), ({"show_range": False}, hidden_help)]:
+            option = click.Option(
+>               ["--threshold"], type=range_type(**bounds, **flag), help="Threshold.", **kwargs
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            )
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:102: TypeError
+_ test_r3_help_record_and_output[range-only-FloatRange-bounds1-FLOAT RANGE-x<8.25] _
+
+range_type = <class 'click.types.FloatRange'>
+bounds = {'max': 8.25, 'max_open': True}, label = 'FLOAT RANGE'
+range_text = 'x<8.25', with_extras = False
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "label", "range_text"),
+        [
+            (click.IntRange, {"min": -17, "max": 25}, "INTEGER RANGE", "-17<=x<=25"),
+            (click.FloatRange, {"max": 8.25, "max_open": True}, "FLOAT RANGE", "x<8.25"),
+        ],
+    )
+    @pytest.mark.parametrize("with_extras", [False, True], ids=["range-only", "all-extras"])
+    def test_r3_help_record_and_output(range_type, bounds, label, range_text, with_extras):
+        """The help column of `Option.get_help_record(ctx)` and the --help output omit the range text."""
+        kwargs = {}
+        hidden_help = "Threshold."
+        shown_help = f"Threshold.  [{range_text}]"
+        if with_extras:
+            kwargs = dict(
+                default=2,
+                show_default=True,
+                envvar="TF_THRESHOLD",
+                show_envvar=True,
+                required=True,
+            )
+            hidden_help = "Threshold.  [env var: TF_THRESHOLD; default: 2; required]"
+            shown_help = (
+                f"Threshold.  [env var: TF_THRESHOLD; default: 2; {range_text}; required]"
+            )
+    
+        for flag, expected in [({}, shown_help), ({"show_range": False}, hidden_help)]:
+            option = click.Option(
+>               ["--threshold"], type=range_type(**bounds, **flag), help="Threshold.", **kwargs
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            )
+E           TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:102: TypeError
+_ test_r3_help_record_and_output[all-extras-IntRange-bounds0-INTEGER RANGE--17<=x<=25] _
+
+range_type = <class 'click.types.IntRange'>, bounds = {'max': 25, 'min': -17}
+label = 'INTEGER RANGE', range_text = '-17<=x<=25', with_extras = True
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "label", "range_text"),
+        [
+            (click.IntRange, {"min": -17, "max": 25}, "INTEGER RANGE", "-17<=x<=25"),
+            (click.FloatRange, {"max": 8.25, "max_open": True}, "FLOAT RANGE", "x<8.25"),
+        ],
+    )
+    @pytest.mark.parametrize("with_extras", [False, True], ids=["range-only", "all-extras"])
+    def test_r3_help_record_and_output(range_type, bounds, label, range_text, with_extras):
+        """The help column of `Option.get_help_record(ctx)` and the --help output omit the range text."""
+        kwargs = {}
+        hidden_help = "Threshold."
+        shown_help = f"Threshold.  [{range_text}]"
+        if with_extras:
+            kwargs = dict(
+                default=2,
+                show_default=True,
+                envvar="TF_THRESHOLD",
+                show_envvar=True,
+                required=True,
+            )
+            hidden_help = "Threshold.  [env var: TF_THRESHOLD; default: 2; required]"
+            shown_help = (
+                f"Threshold.  [env var: TF_THRESHOLD; default: 2; {range_text}; required]"
+            )
+    
+        for flag, expected in [({}, shown_help), ({"show_range": False}, hidden_help)]:
+            option = click.Option(
+>               ["--threshold"], type=range_type(**bounds, **flag), help="Threshold.", **kwargs
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            )
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:102: TypeError
+_ test_r3_help_record_and_output[all-extras-FloatRange-bounds1-FLOAT RANGE-x<8.25] _
+
+range_type = <class 'click.types.FloatRange'>
+bounds = {'max': 8.25, 'max_open': True}, label = 'FLOAT RANGE'
+range_text = 'x<8.25', with_extras = True
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "label", "range_text"),
+        [
+            (click.IntRange, {"min": -17, "max": 25}, "INTEGER RANGE", "-17<=x<=25"),
+            (click.FloatRange, {"max": 8.25, "max_open": True}, "FLOAT RANGE", "x<8.25"),
+        ],
+    )
+    @pytest.mark.parametrize("with_extras", [False, True], ids=["range-only", "all-extras"])
+    def test_r3_help_record_and_output(range_type, bounds, label, range_text, with_extras):
+        """The help column of `Option.get_help_record(ctx)` and the --help output omit the range text."""
+        kwargs = {}
+        hidden_help = "Threshold."
+        shown_help = f"Threshold.  [{range_text}]"
+        if with_extras:
+            kwargs = dict(
+                default=2,
+                show_default=True,
+                envvar="TF_THRESHOLD",
+                show_envvar=True,
+                required=True,
+            )
+            hidden_help = "Threshold.  [env var: TF_THRESHOLD; default: 2; required]"
+            shown_help = (
+                f"Threshold.  [env var: TF_THRESHOLD; default: 2; {range_text}; required]"
+            )
+    
+        for flag, expected in [({}, shown_help), ({"show_range": False}, hidden_help)]:
+            option = click.Option(
+>               ["--threshold"], type=range_type(**bounds, **flag), help="Threshold.", **kwargs
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            )
+E           TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:102: TypeError
+___________________ test_r3_level_example_keeps_default_help ___________________
+
+    def test_r3_level_example_keeps_default_help():
+        """`get_help_record(ctx)` returns `("--level INTEGER RANGE", "Level.  [default: 1]")`."""
+        option = click.Option(
+            ["--level"],
+>           type=click.IntRange(0, 3, show_range=False),
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            default=1,
+            show_default=True,
+            help="Level.",
+        )
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:115: TypeError
+___ test_r4_hidden_range_still_validates[IntRange-bounds0--10--9--9<=x<=-2] ____
+
+range_type = <class 'click.types.IntRange'>, bounds = {'max': -2, 'min': -9}
+invalid = '-10', valid = '-9', range_text = '-9<=x<=-2'
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "invalid", "valid", "range_text"),
+        [
+            (click.IntRange, {"min": -9, "max": -2}, "-10", "-9", "-9<=x<=-2"),
+            (click.IntRange, {"min": 14, "min_open": True}, "14", "15", "x>14"),
+            (click.FloatRange, {"max": 6.125}, "6.25", "6.125", "x<=6.125"),
+            (
+                click.FloatRange,
+                {"min": -3.25, "max": 3.75, "max_open": True},
+                "3.75",
+                "-3.25",
+                "-3.25<=x<3.75",
+            ),
+        ],
+    )
+    def test_r4_hidden_range_still_validates(range_type, bounds, invalid, valid, range_text):
+        """An out-of-range value still fails with the existing message `{value} is not in the range {range}.`."""
+>       cli = _reading_command(range_type(**bounds, show_range=False))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:157: TypeError
+______ test_r4_hidden_range_still_validates[IntRange-bounds1-14-15-x>14] _______
+
+range_type = <class 'click.types.IntRange'>
+bounds = {'min': 14, 'min_open': True}, invalid = '14', valid = '15'
+range_text = 'x>14'
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "invalid", "valid", "range_text"),
+        [
+            (click.IntRange, {"min": -9, "max": -2}, "-10", "-9", "-9<=x<=-2"),
+            (click.IntRange, {"min": 14, "min_open": True}, "14", "15", "x>14"),
+            (click.FloatRange, {"max": 6.125}, "6.25", "6.125", "x<=6.125"),
+            (
+                click.FloatRange,
+                {"min": -3.25, "max": 3.75, "max_open": True},
+                "3.75",
+                "-3.25",
+                "-3.25<=x<3.75",
+            ),
+        ],
+    )
+    def test_r4_hidden_range_still_validates(range_type, bounds, invalid, valid, range_text):
+        """An out-of-range value still fails with the existing message `{value} is not in the range {range}.`."""
+>       cli = _reading_command(range_type(**bounds, show_range=False))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:157: TypeError
+_ test_r4_hidden_range_still_validates[FloatRange-bounds2-6.25-6.125-x<=6.125] _
+
+range_type = <class 'click.types.FloatRange'>, bounds = {'max': 6.125}
+invalid = '6.25', valid = '6.125', range_text = 'x<=6.125'
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "invalid", "valid", "range_text"),
+        [
+            (click.IntRange, {"min": -9, "max": -2}, "-10", "-9", "-9<=x<=-2"),
+            (click.IntRange, {"min": 14, "min_open": True}, "14", "15", "x>14"),
+            (click.FloatRange, {"max": 6.125}, "6.25", "6.125", "x<=6.125"),
+            (
+                click.FloatRange,
+                {"min": -3.25, "max": 3.75, "max_open": True},
+                "3.75",
+                "-3.25",
+                "-3.25<=x<3.75",
+            ),
+        ],
+    )
+    def test_r4_hidden_range_still_validates(range_type, bounds, invalid, valid, range_text):
+        """An out-of-range value still fails with the existing message `{value} is not in the range {range}.`."""
+>       cli = _reading_command(range_type(**bounds, show_range=False))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:157: TypeError
+_ test_r4_hidden_range_still_validates[FloatRange-bounds3-3.75--3.25--3.25<=x<3.75] _
+
+range_type = <class 'click.types.FloatRange'>
+bounds = {'max': 3.75, 'max_open': True, 'min': -3.25}, invalid = '3.75'
+valid = '-3.25', range_text = '-3.25<=x<3.75'
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "invalid", "valid", "range_text"),
+        [
+            (click.IntRange, {"min": -9, "max": -2}, "-10", "-9", "-9<=x<=-2"),
+            (click.IntRange, {"min": 14, "min_open": True}, "14", "15", "x>14"),
+            (click.FloatRange, {"max": 6.125}, "6.25", "6.125", "x<=6.125"),
+            (
+                click.FloatRange,
+                {"min": -3.25, "max": 3.75, "max_open": True},
+                "3.75",
+                "-3.25",
+                "-3.25<=x<3.75",
+            ),
+        ],
+    )
+    def test_r4_hidden_range_still_validates(range_type, bounds, invalid, valid, range_text):
+        """An out-of-range value still fails with the existing message `{value} is not in the range {range}.`."""
+>       cli = _reading_command(range_type(**bounds, show_range=False))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:157: TypeError
+_________ test_r4_hidden_range_still_clamps[IntRange-bounds0--20--16] __________
+
+range_type = <class 'click.types.IntRange'>, bounds = {'max': -7, 'min': -16}
+supplied = '-20', expected = '-16'
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "supplied", "expected"),
+        [
+            (click.IntRange, {"min": -16, "max": -7}, "-20", "-16"),
+            (click.IntRange, {"max": 19}, "23", "19"),
+            (click.FloatRange, {"min": 1.625}, "1.5", "1.625"),
+            (click.FloatRange, {"min": -11.5, "max": -3.375}, "-2.25", "-3.375"),
+        ],
+    )
+    def test_r4_hidden_range_still_clamps(range_type, bounds, supplied, expected):
+        """With `clamp=True` it is still clamped to the boundary."""
+>       cli = _reading_command(range_type(**bounds, clamp=True, show_range=False))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:179: TypeError
+__________ test_r4_hidden_range_still_clamps[IntRange-bounds1-23-19] ___________
+
+range_type = <class 'click.types.IntRange'>, bounds = {'max': 19}
+supplied = '23', expected = '19'
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "supplied", "expected"),
+        [
+            (click.IntRange, {"min": -16, "max": -7}, "-20", "-16"),
+            (click.IntRange, {"max": 19}, "23", "19"),
+            (click.FloatRange, {"min": 1.625}, "1.5", "1.625"),
+            (click.FloatRange, {"min": -11.5, "max": -3.375}, "-2.25", "-3.375"),
+        ],
+    )
+    def test_r4_hidden_range_still_clamps(range_type, bounds, supplied, expected):
+        """With `clamp=True` it is still clamped to the boundary."""
+>       cli = _reading_command(range_type(**bounds, clamp=True, show_range=False))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:179: TypeError
+_______ test_r4_hidden_range_still_clamps[FloatRange-bounds2-1.5-1.625] ________
+
+range_type = <class 'click.types.FloatRange'>, bounds = {'min': 1.625}
+supplied = '1.5', expected = '1.625'
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "supplied", "expected"),
+        [
+            (click.IntRange, {"min": -16, "max": -7}, "-20", "-16"),
+            (click.IntRange, {"max": 19}, "23", "19"),
+            (click.FloatRange, {"min": 1.625}, "1.5", "1.625"),
+            (click.FloatRange, {"min": -11.5, "max": -3.375}, "-2.25", "-3.375"),
+        ],
+    )
+    def test_r4_hidden_range_still_clamps(range_type, bounds, supplied, expected):
+        """With `clamp=True` it is still clamped to the boundary."""
+>       cli = _reading_command(range_type(**bounds, clamp=True, show_range=False))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:179: TypeError
+______ test_r4_hidden_range_still_clamps[FloatRange-bounds3--2.25--3.375] ______
+
+range_type = <class 'click.types.FloatRange'>
+bounds = {'max': -3.375, 'min': -11.5}, supplied = '-2.25', expected = '-3.375'
+
+    @pytest.mark.parametrize(
+        ("range_type", "bounds", "supplied", "expected"),
+        [
+            (click.IntRange, {"min": -16, "max": -7}, "-20", "-16"),
+            (click.IntRange, {"max": 19}, "23", "19"),
+            (click.FloatRange, {"min": 1.625}, "1.5", "1.625"),
+            (click.FloatRange, {"min": -11.5, "max": -3.375}, "-2.25", "-3.375"),
+        ],
+    )
+    def test_r4_hidden_range_still_clamps(range_type, bounds, supplied, expected):
+        """With `clamp=True` it is still clamped to the boundary."""
+>       cli = _reading_command(range_type(**bounds, clamp=True, show_range=False))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:179: TypeError
+__________ test_r4_float_range_rejects_open_clamp[False-open_bounds0] __________
+
+open_bounds = {'min_open': True}, show_range = False
+
+    @pytest.mark.parametrize("open_bounds", [{"min_open": True}, {"max_open": True}])
+    @pytest.mark.parametrize("show_range", [False, True])
+    def test_r4_float_range_rejects_open_clamp(open_bounds, show_range):
+        """`FloatRange` still raises `TypeError` for clamp combined with open bounds."""
+        # Establish that the new keyword itself is accepted before expecting a TypeError.
+>       click.FloatRange(-6.5, 2.25, clamp=True, show_range=show_range)
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:190: TypeError
+__________ test_r4_float_range_rejects_open_clamp[False-open_bounds1] __________
+
+open_bounds = {'max_open': True}, show_range = False
+
+    @pytest.mark.parametrize("open_bounds", [{"min_open": True}, {"max_open": True}])
+    @pytest.mark.parametrize("show_range", [False, True])
+    def test_r4_float_range_rejects_open_clamp(open_bounds, show_range):
+        """`FloatRange` still raises `TypeError` for clamp combined with open bounds."""
+        # Establish that the new keyword itself is accepted before expecting a TypeError.
+>       click.FloatRange(-6.5, 2.25, clamp=True, show_range=show_range)
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:190: TypeError
+__________ test_r4_float_range_rejects_open_clamp[True-open_bounds0] ___________
+
+open_bounds = {'min_open': True}, show_range = True
+
+    @pytest.mark.parametrize("open_bounds", [{"min_open": True}, {"max_open": True}])
+    @pytest.mark.parametrize("show_range", [False, True])
+    def test_r4_float_range_rejects_open_clamp(open_bounds, show_range):
+        """`FloatRange` still raises `TypeError` for clamp combined with open bounds."""
+        # Establish that the new keyword itself is accepted before expecting a TypeError.
+>       click.FloatRange(-6.5, 2.25, clamp=True, show_range=show_range)
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:190: TypeError
+__________ test_r4_float_range_rejects_open_clamp[True-open_bounds1] ___________
+
+open_bounds = {'max_open': True}, show_range = True
+
+    @pytest.mark.parametrize("open_bounds", [{"min_open": True}, {"max_open": True}])
+    @pytest.mark.parametrize("show_range", [False, True])
+    def test_r4_float_range_rejects_open_clamp(open_bounds, show_range):
+        """`FloatRange` still raises `TypeError` for clamp combined with open bounds."""
+        # Establish that the new keyword itself is accepted before expecting a TypeError.
+>       click.FloatRange(-6.5, 2.25, clamp=True, show_range=show_range)
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:190: TypeError
+_________________ test_r5_implicit_count_range_is_still_hidden _________________
+
+    def test_r5_implicit_count_range_is_still_hidden():
+        """A count option with the implicit `IntRange(min=0)` type shows no range."""
+        cli = _count_command()
+        (option,) = cli.params
+        ctx = click.Context(cli)
+        assert "range" not in option.get_help_extra(ctx)
+        assert option.get_help_record(ctx) == ("-v, --verbose", "Increase log level.")
+        result = CliRunner().invoke(cli, ["--help"])
+        _assert_help_row(result, "-v, --verbose", "Increase log level.")
+>       assert option.type.show_range is True
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'IntRange' object has no attribute 'show_range'
+
+tests/test_tf_number_range_show_range.py:214: AttributeError
+___________ test_r5_explicit_count_range_help_and_clamping[3--vvvvv] ___________
+
+upper = 3, flags = '-vvvvv'
+
+    @pytest.mark.parametrize(("upper", "flags"), [(3, "-vvvvv"), (2, "-vvvvvv"), (6, "-vvvvvvvv")])
+    def test_r5_explicit_count_range_help_and_clamping(upper, flags):
+        """Repeated flags beyond the max are still clamped, so `-vvvvv` yields 3."""
+        runner = CliRunner()
+        for setting, display in [({}, True), ({"show_range": False}, False)]:
+>           cli = _count_command(type=click.IntRange(0, upper, clamp=True, **setting))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:222: TypeError
+__________ test_r5_explicit_count_range_help_and_clamping[2--vvvvvv] ___________
+
+upper = 2, flags = '-vvvvvv'
+
+    @pytest.mark.parametrize(("upper", "flags"), [(3, "-vvvvv"), (2, "-vvvvvv"), (6, "-vvvvvvvv")])
+    def test_r5_explicit_count_range_help_and_clamping(upper, flags):
+        """Repeated flags beyond the max are still clamped, so `-vvvvv` yields 3."""
+        runner = CliRunner()
+        for setting, display in [({}, True), ({"show_range": False}, False)]:
+>           cli = _count_command(type=click.IntRange(0, upper, clamp=True, **setting))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:222: TypeError
+_________ test_r5_explicit_count_range_help_and_clamping[6--vvvvvvvv] __________
+
+upper = 6, flags = '-vvvvvvvv'
+
+    @pytest.mark.parametrize(("upper", "flags"), [(3, "-vvvvv"), (2, "-vvvvvv"), (6, "-vvvvvvvv")])
+    def test_r5_explicit_count_range_help_and_clamping(upper, flags):
+        """Repeated flags beyond the max are still clamped, so `-vvvvv` yields 3."""
+        runner = CliRunner()
+        for setting, display in [({}, True), ({"show_range": False}, False)]:
+>           cli = _count_command(type=click.IntRange(0, upper, clamp=True, **setting))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:222: TypeError
+_ test_r6_type_option_and_context_info_dict[setting0-IntRange-integer range--31--12-False-False-True] _
+
+range_type = <class 'click.types.IntRange'>, name = 'integer range'
+minimum = -31, maximum = -12, min_open = False, max_open = False, clamp = True
+setting = {}
+
+    @pytest.mark.parametrize(
+        ("range_type", "name", "minimum", "maximum", "min_open", "max_open", "clamp"),
+        [
+            (click.IntRange, "integer range", -31, -12, False, False, True),
+            (click.IntRange, "integer range", None, 32, False, True, False),
+            (click.FloatRange, "float range", -4.625, None, True, False, False),
+            (click.FloatRange, "float range", 2.125, 3.875, False, False, True),
+        ],
+    )
+    @pytest.mark.parametrize("setting", [{}, {"show_range": True}, {"show_range": False}])
+    def test_r6_type_option_and_context_info_dict(
+        range_type, name, minimum, maximum, min_open, max_open, clamp, setting
+    ):
+        """This also appears in the `type` entry of `Option.to_info_dict()` and `Context.to_info_dict()`."""
+        numeric = range_type(
+            minimum, maximum, min_open=min_open, max_open=max_open, clamp=clamp, **setting
+        )
+        expected = {
+            "param_type": range_type.__name__,
+            "name": name,
+            "min": minimum,
+            "max": maximum,
+            "min_open": min_open,
+            "max_open": max_open,
+            "clamp": clamp,
+        }
+        if setting.get("show_range") is False:
+            expected["show_range"] = False
+    
+        option = click.Option(["--limit"], type=numeric)
+        assert numeric.to_info_dict() == expected
+        assert option.to_info_dict()["type"] == expected
+        params = _context(option).to_info_dict()["command"]["params"]
+        (option_info,) = [param for param in params if param["name"] == "limit"]
+        assert option_info["type"] == expected
+>       assert numeric.show_range is setting.get("show_range", True)
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'IntRange' object has no attribute 'show_range'
+
+tests/test_tf_number_range_show_range.py:272: AttributeError
+_ test_r6_type_option_and_context_info_dict[setting0-IntRange-integer range-None-32-False-True-False] _
+
+range_type = <class 'click.types.IntRange'>, name = 'integer range'
+minimum = None, maximum = 32, min_open = False, max_open = True, clamp = False
+setting = {}
+
+    @pytest.mark.parametrize(
+        ("range_type", "name", "minimum", "maximum", "min_open", "max_open", "clamp"),
+        [
+            (click.IntRange, "integer range", -31, -12, False, False, True),
+            (click.IntRange, "integer range", None, 32, False, True, False),
+            (click.FloatRange, "float range", -4.625, None, True, False, False),
+            (click.FloatRange, "float range", 2.125, 3.875, False, False, True),
+        ],
+    )
+    @pytest.mark.parametrize("setting", [{}, {"show_range": True}, {"show_range": False}])
+    def test_r6_type_option_and_context_info_dict(
+        range_type, name, minimum, maximum, min_open, max_open, clamp, setting
+    ):
+        """This also appears in the `type` entry of `Option.to_info_dict()` and `Context.to_info_dict()`."""
+        numeric = range_type(
+            minimum, maximum, min_open=min_open, max_open=max_open, clamp=clamp, **setting
+        )
+        expected = {
+            "param_type": range_type.__name__,
+            "name": name,
+            "min": minimum,
+            "max": maximum,
+            "min_open": min_open,
+            "max_open": max_open,
+            "clamp": clamp,
+        }
+        if setting.get("show_range") is False:
+            expected["show_range"] = False
+    
+        option = click.Option(["--limit"], type=numeric)
+        assert numeric.to_info_dict() == expected
+        assert option.to_info_dict()["type"] == expected
+        params = _context(option).to_info_dict()["command"]["params"]
+        (option_info,) = [param for param in params if param["name"] == "limit"]
+        assert option_info["type"] == expected
+>       assert numeric.show_range is setting.get("show_range", True)
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'IntRange' object has no attribute 'show_range'
+
+tests/test_tf_number_range_show_range.py:272: AttributeError
+_ test_r6_type_option_and_context_info_dict[setting0-FloatRange-float range--4.625-None-True-False-False] _
+
+range_type = <class 'click.types.FloatRange'>, name = 'float range'
+minimum = -4.625, maximum = None, min_open = True, max_open = False
+clamp = False, setting = {}
+
+    @pytest.mark.parametrize(
+        ("range_type", "name", "minimum", "maximum", "min_open", "max_open", "clamp"),
+        [
+            (click.IntRange, "integer range", -31, -12, False, False, True),
+            (click.IntRange, "integer range", None, 32, False, True, False),
+            (click.FloatRange, "float range", -4.625, None, True, False, False),
+            (click.FloatRange, "float range", 2.125, 3.875, False, False, True),
+        ],
+    )
+    @pytest.mark.parametrize("setting", [{}, {"show_range": True}, {"show_range": False}])
+    def test_r6_type_option_and_context_info_dict(
+        range_type, name, minimum, maximum, min_open, max_open, clamp, setting
+    ):
+        """This also appears in the `type` entry of `Option.to_info_dict()` and `Context.to_info_dict()`."""
+        numeric = range_type(
+            minimum, maximum, min_open=min_open, max_open=max_open, clamp=clamp, **setting
+        )
+        expected = {
+            "param_type": range_type.__name__,
+            "name": name,
+            "min": minimum,
+            "max": maximum,
+            "min_open": min_open,
+            "max_open": max_open,
+            "clamp": clamp,
+        }
+        if setting.get("show_range") is False:
+            expected["show_range"] = False
+    
+        option = click.Option(["--limit"], type=numeric)
+        assert numeric.to_info_dict() == expected
+        assert option.to_info_dict()["type"] == expected
+        params = _context(option).to_info_dict()["command"]["params"]
+        (option_info,) = [param for param in params if param["name"] == "limit"]
+        assert option_info["type"] == expected
+>       assert numeric.show_range is setting.get("show_range", True)
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'FloatRange' object has no attribute 'show_range'
+
+tests/test_tf_number_range_show_range.py:272: AttributeError
+_ test_r6_type_option_and_context_info_dict[setting0-FloatRange-float range-2.125-3.875-False-False-True] _
+
+range_type = <class 'click.types.FloatRange'>, name = 'float range'
+minimum = 2.125, maximum = 3.875, min_open = False, max_open = False
+clamp = True, setting = {}
+
+    @pytest.mark.parametrize(
+        ("range_type", "name", "minimum", "maximum", "min_open", "max_open", "clamp"),
+        [
+            (click.IntRange, "integer range", -31, -12, False, False, True),
+            (click.IntRange, "integer range", None, 32, False, True, False),
+            (click.FloatRange, "float range", -4.625, None, True, False, False),
+            (click.FloatRange, "float range", 2.125, 3.875, False, False, True),
+        ],
+    )
+    @pytest.mark.parametrize("setting", [{}, {"show_range": True}, {"show_range": False}])
+    def test_r6_type_option_and_context_info_dict(
+        range_type, name, minimum, maximum, min_open, max_open, clamp, setting
+    ):
+        """This also appears in the `type` entry of `Option.to_info_dict()` and `Context.to_info_dict()`."""
+        numeric = range_type(
+            minimum, maximum, min_open=min_open, max_open=max_open, clamp=clamp, **setting
+        )
+        expected = {
+            "param_type": range_type.__name__,
+            "name": name,
+            "min": minimum,
+            "max": maximum,
+            "min_open": min_open,
+            "max_open": max_open,
+            "clamp": clamp,
+        }
+        if setting.get("show_range") is False:
+            expected["show_range"] = False
+    
+        option = click.Option(["--limit"], type=numeric)
+        assert numeric.to_info_dict() == expected
+        assert option.to_info_dict()["type"] == expected
+        params = _context(option).to_info_dict()["command"]["params"]
+        (option_info,) = [param for param in params if param["name"] == "limit"]
+        assert option_info["type"] == expected
+>       assert numeric.show_range is setting.get("show_range", True)
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'FloatRange' object has no attribute 'show_range'
+
+tests/test_tf_number_range_show_range.py:272: AttributeError
+_ test_r6_type_option_and_context_info_dict[setting1-IntRange-integer range--31--12-False-False-True] _
+
+range_type = <class 'click.types.IntRange'>, name = 'integer range'
+minimum = -31, maximum = -12, min_open = False, max_open = False, clamp = True
+setting = {'show_range': True}
+
+    @pytest.mark.parametrize(
+        ("range_type", "name", "minimum", "maximum", "min_open", "max_open", "clamp"),
+        [
+            (click.IntRange, "integer range", -31, -12, False, False, True),
+            (click.IntRange, "integer range", None, 32, False, True, False),
+            (click.FloatRange, "float range", -4.625, None, True, False, False),
+            (click.FloatRange, "float range", 2.125, 3.875, False, False, True),
+        ],
+    )
+    @pytest.mark.parametrize("setting", [{}, {"show_range": True}, {"show_range": False}])
+    def test_r6_type_option_and_context_info_dict(
+        range_type, name, minimum, maximum, min_open, max_open, clamp, setting
+    ):
+        """This also appears in the `type` entry of `Option.to_info_dict()` and `Context.to_info_dict()`."""
+>       numeric = range_type(
+            minimum, maximum, min_open=min_open, max_open=max_open, clamp=clamp, **setting
+        )
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:251: TypeError
+_ test_r6_type_option_and_context_info_dict[setting1-IntRange-integer range-None-32-False-True-False] _
+
+range_type = <class 'click.types.IntRange'>, name = 'integer range'
+minimum = None, maximum = 32, min_open = False, max_open = True, clamp = False
+setting = {'show_range': True}
+
+    @pytest.mark.parametrize(
+        ("range_type", "name", "minimum", "maximum", "min_open", "max_open", "clamp"),
+        [
+            (click.IntRange, "integer range", -31, -12, False, False, True),
+            (click.IntRange, "integer range", None, 32, False, True, False),
+            (click.FloatRange, "float range", -4.625, None, True, False, False),
+            (click.FloatRange, "float range", 2.125, 3.875, False, False, True),
+        ],
+    )
+    @pytest.mark.parametrize("setting", [{}, {"show_range": True}, {"show_range": False}])
+    def test_r6_type_option_and_context_info_dict(
+        range_type, name, minimum, maximum, min_open, max_open, clamp, setting
+    ):
+        """This also appears in the `type` entry of `Option.to_info_dict()` and `Context.to_info_dict()`."""
+>       numeric = range_type(
+            minimum, maximum, min_open=min_open, max_open=max_open, clamp=clamp, **setting
+        )
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:251: TypeError
+_ test_r6_type_option_and_context_info_dict[setting1-FloatRange-float range--4.625-None-True-False-False] _
+
+range_type = <class 'click.types.FloatRange'>, name = 'float range'
+minimum = -4.625, maximum = None, min_open = True, max_open = False
+clamp = False, setting = {'show_range': True}
+
+    @pytest.mark.parametrize(
+        ("range_type", "name", "minimum", "maximum", "min_open", "max_open", "clamp"),
+        [
+            (click.IntRange, "integer range", -31, -12, False, False, True),
+            (click.IntRange, "integer range", None, 32, False, True, False),
+            (click.FloatRange, "float range", -4.625, None, True, False, False),
+            (click.FloatRange, "float range", 2.125, 3.875, False, False, True),
+        ],
+    )
+    @pytest.mark.parametrize("setting", [{}, {"show_range": True}, {"show_range": False}])
+    def test_r6_type_option_and_context_info_dict(
+        range_type, name, minimum, maximum, min_open, max_open, clamp, setting
+    ):
+        """This also appears in the `type` entry of `Option.to_info_dict()` and `Context.to_info_dict()`."""
+>       numeric = range_type(
+            minimum, maximum, min_open=min_open, max_open=max_open, clamp=clamp, **setting
+        )
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:251: TypeError
+_ test_r6_type_option_and_context_info_dict[setting1-FloatRange-float range-2.125-3.875-False-False-True] _
+
+range_type = <class 'click.types.FloatRange'>, name = 'float range'
+minimum = 2.125, maximum = 3.875, min_open = False, max_open = False
+clamp = True, setting = {'show_range': True}
+
+    @pytest.mark.parametrize(
+        ("range_type", "name", "minimum", "maximum", "min_open", "max_open", "clamp"),
+        [
+            (click.IntRange, "integer range", -31, -12, False, False, True),
+            (click.IntRange, "integer range", None, 32, False, True, False),
+            (click.FloatRange, "float range", -4.625, None, True, False, False),
+            (click.FloatRange, "float range", 2.125, 3.875, False, False, True),
+        ],
+    )
+    @pytest.mark.parametrize("setting", [{}, {"show_range": True}, {"show_range": False}])
+    def test_r6_type_option_and_context_info_dict(
+        range_type, name, minimum, maximum, min_open, max_open, clamp, setting
+    ):
+        """This also appears in the `type` entry of `Option.to_info_dict()` and `Context.to_info_dict()`."""
+>       numeric = range_type(
+            minimum, maximum, min_open=min_open, max_open=max_open, clamp=clamp, **setting
+        )
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:251: TypeError
+_ test_r6_type_option_and_context_info_dict[setting2-IntRange-integer range--31--12-False-False-True] _
+
+range_type = <class 'click.types.IntRange'>, name = 'integer range'
+minimum = -31, maximum = -12, min_open = False, max_open = False, clamp = True
+setting = {'show_range': False}
+
+    @pytest.mark.parametrize(
+        ("range_type", "name", "minimum", "maximum", "min_open", "max_open", "clamp"),
+        [
+            (click.IntRange, "integer range", -31, -12, False, False, True),
+            (click.IntRange, "integer range", None, 32, False, True, False),
+            (click.FloatRange, "float range", -4.625, None, True, False, False),
+            (click.FloatRange, "float range", 2.125, 3.875, False, False, True),
+        ],
+    )
+    @pytest.mark.parametrize("setting", [{}, {"show_range": True}, {"show_range": False}])
+    def test_r6_type_option_and_context_info_dict(
+        range_type, name, minimum, maximum, min_open, max_open, clamp, setting
+    ):
+        """This also appears in the `type` entry of `Option.to_info_dict()` and `Context.to_info_dict()`."""
+>       numeric = range_type(
+            minimum, maximum, min_open=min_open, max_open=max_open, clamp=clamp, **setting
+        )
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:251: TypeError
+_ test_r6_type_option_and_context_info_dict[setting2-IntRange-integer range-None-32-False-True-False] _
+
+range_type = <class 'click.types.IntRange'>, name = 'integer range'
+minimum = None, maximum = 32, min_open = False, max_open = True, clamp = False
+setting = {'show_range': False}
+
+    @pytest.mark.parametrize(
+        ("range_type", "name", "minimum", "maximum", "min_open", "max_open", "clamp"),
+        [
+            (click.IntRange, "integer range", -31, -12, False, False, True),
+            (click.IntRange, "integer range", None, 32, False, True, False),
+            (click.FloatRange, "float range", -4.625, None, True, False, False),
+            (click.FloatRange, "float range", 2.125, 3.875, False, False, True),
+        ],
+    )
+    @pytest.mark.parametrize("setting", [{}, {"show_range": True}, {"show_range": False}])
+    def test_r6_type_option_and_context_info_dict(
+        range_type, name, minimum, maximum, min_open, max_open, clamp, setting
+    ):
+        """This also appears in the `type` entry of `Option.to_info_dict()` and `Context.to_info_dict()`."""
+>       numeric = range_type(
+            minimum, maximum, min_open=min_open, max_open=max_open, clamp=clamp, **setting
+        )
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:251: TypeError
+_ test_r6_type_option_and_context_info_dict[setting2-FloatRange-float range--4.625-None-True-False-False] _
+
+range_type = <class 'click.types.FloatRange'>, name = 'float range'
+minimum = -4.625, maximum = None, min_open = True, max_open = False
+clamp = False, setting = {'show_range': False}
+
+    @pytest.mark.parametrize(
+        ("range_type", "name", "minimum", "maximum", "min_open", "max_open", "clamp"),
+        [
+            (click.IntRange, "integer range", -31, -12, False, False, True),
+            (click.IntRange, "integer range", None, 32, False, True, False),
+            (click.FloatRange, "float range", -4.625, None, True, False, False),
+            (click.FloatRange, "float range", 2.125, 3.875, False, False, True),
+        ],
+    )
+    @pytest.mark.parametrize("setting", [{}, {"show_range": True}, {"show_range": False}])
+    def test_r6_type_option_and_context_info_dict(
+        range_type, name, minimum, maximum, min_open, max_open, clamp, setting
+    ):
+        """This also appears in the `type` entry of `Option.to_info_dict()` and `Context.to_info_dict()`."""
+>       numeric = range_type(
+            minimum, maximum, min_open=min_open, max_open=max_open, clamp=clamp, **setting
+        )
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:251: TypeError
+_ test_r6_type_option_and_context_info_dict[setting2-FloatRange-float range-2.125-3.875-False-False-True] _
+
+range_type = <class 'click.types.FloatRange'>, name = 'float range'
+minimum = 2.125, maximum = 3.875, min_open = False, max_open = False
+clamp = True, setting = {'show_range': False}
+
+    @pytest.mark.parametrize(
+        ("range_type", "name", "minimum", "maximum", "min_open", "max_open", "clamp"),
+        [
+            (click.IntRange, "integer range", -31, -12, False, False, True),
+            (click.IntRange, "integer range", None, 32, False, True, False),
+            (click.FloatRange, "float range", -4.625, None, True, False, False),
+            (click.FloatRange, "float range", 2.125, 3.875, False, False, True),
+        ],
+    )
+    @pytest.mark.parametrize("setting", [{}, {"show_range": True}, {"show_range": False}])
+    def test_r6_type_option_and_context_info_dict(
+        range_type, name, minimum, maximum, min_open, max_open, clamp, setting
+    ):
+        """This also appears in the `type` entry of `Option.to_info_dict()` and `Context.to_info_dict()`."""
+>       numeric = range_type(
+            minimum, maximum, min_open=min_open, max_open=max_open, clamp=clamp, **setting
+        )
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'show_range'
+
+tests/test_tf_number_range_show_range.py:251: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_tf_number_range_show_range.py::test_r1_show_range_attribute_and_repr[IntRange-bounds0]
+FAILED tests/test_tf_number_range_show_range.py::test_r1_show_range_attribute_and_repr[IntRange-bounds1]
+FAILED tests/test_tf_number_range_show_range.py::test_r1_show_range_attribute_and_repr[FloatRange-bounds2]
+FAILED tests/test_tf_number_range_show_range.py::test_r1_show_range_attribute_and_repr[FloatRange-bounds3]
+FAILED tests/test_tf_number_range_show_range.py::test_r2_help_extra_omits_only_the_range[IntRange-bounds0--8<x<=12]
+FAILED tests/test_tf_number_range_show_range.py::test_r2_help_extra_omits_only_the_range[IntRange-bounds1-x<-4]
+FAILED tests/test_tf_number_range_show_range.py::test_r2_help_extra_omits_only_the_range[IntRange-bounds2-x>=9]
+FAILED tests/test_tf_number_range_show_range.py::test_r2_help_extra_omits_only_the_range[FloatRange-bounds3--2.5<x<7.25]
+FAILED tests/test_tf_number_range_show_range.py::test_r2_help_extra_omits_only_the_range[FloatRange-bounds4-x>-1.75]
+FAILED tests/test_tf_number_range_show_range.py::test_r2_help_extra_omits_only_the_range[FloatRange-bounds5-x<=2.75]
+FAILED tests/test_tf_number_range_show_range.py::test_r3_help_record_and_output[range-only-IntRange-bounds0-INTEGER RANGE--17<=x<=25]
+FAILED tests/test_tf_number_range_show_range.py::test_r3_help_record_and_output[range-only-FloatRange-bounds1-FLOAT RANGE-x<8.25]
+FAILED tests/test_tf_number_range_show_range.py::test_r3_help_record_and_output[all-extras-IntRange-bounds0-INTEGER RANGE--17<=x<=25]
+FAILED tests/test_tf_number_range_show_range.py::test_r3_help_record_and_output[all-extras-FloatRange-bounds1-FLOAT RANGE-x<8.25]
+FAILED tests/test_tf_number_range_show_range.py::test_r3_level_example_keeps_default_help
+FAILED tests/test_tf_number_range_show_range.py::test_r4_hidden_range_still_validates[IntRange-bounds0--10--9--9<=x<=-2]
+FAILED tests/test_tf_number_range_show_range.py::test_r4_hidden_range_still_validates[IntRange-bounds1-14-15-x>14]
+FAILED tests/test_tf_number_range_show_range.py::test_r4_hidden_range_still_validates[FloatRange-bounds2-6.25-6.125-x<=6.125]
+FAILED tests/test_tf_number_range_show_range.py::test_r4_hidden_range_still_validates[FloatRange-bounds3-3.75--3.25--3.25<=x<3.75]
+FAILED tests/test_tf_number_range_show_range.py::test_r4_hidden_range_still_clamps[IntRange-bounds0--20--16]
+FAILED tests/test_tf_number_range_show_range.py::test_r4_hidden_range_still_clamps[IntRange-bounds1-23-19]
+FAILED tests/test_tf_number_range_show_range.py::test_r4_hidden_range_still_clamps[FloatRange-bounds2-1.5-1.625]
+FAILED tests/test_tf_number_range_show_range.py::test_r4_hidden_range_still_clamps[FloatRange-bounds3--2.25--3.375]
+FAILED tests/test_tf_number_range_show_range.py::test_r4_float_range_rejects_open_clamp[False-open_bounds0]
+FAILED tests/test_tf_number_range_show_range.py::test_r4_float_range_rejects_open_clamp[False-open_bounds1]
+FAILED tests/test_tf_number_range_show_range.py::test_r4_float_range_rejects_open_clamp[True-open_bounds0]
+FAILED tests/test_tf_number_range_show_range.py::test_r4_float_range_rejects_open_clamp[True-open_bounds1]
+FAILED tests/test_tf_number_range_show_range.py::test_r5_implicit_count_range_is_still_hidden
+FAILED tests/test_tf_number_range_show_range.py::test_r5_explicit_count_range_help_and_clamping[3--vvvvv]
+FAILED tests/test_tf_number_range_show_range.py::test_r5_explicit_count_range_help_and_clamping[2--vvvvvv]
+FAILED tests/test_tf_number_range_show_range.py::test_r5_explicit_count_range_help_and_clamping[6--vvvvvvvv]
+FAILED tests/test_tf_number_range_show_range.py::test_r6_type_option_and_context_info_dict[setting0-IntRange-integer range--31--12-False-False-True]
+FAILED tests/test_tf_number_range_show_range.py::test_r6_type_option_and_context_info_dict[setting0-IntRange-integer range-None-32-False-True-False]
+FAILED tests/test_tf_number_range_show_range.py::test_r6_type_option_and_context_info_dict[setting0-FloatRange-float range--4.625-None-True-False-False]
+FAILED tests/test_tf_number_range_show_range.py::test_r6_type_option_and_context_info_dict[setting0-FloatRange-float range-2.125-3.875-False-False-True]
+FAILED tests/test_tf_number_range_show_range.py::test_r6_type_option_and_context_info_dict[setting1-IntRange-integer range--31--12-False-False-True]
+FAILED tests/test_tf_number_range_show_range.py::test_r6_type_option_and_context_info_dict[setting1-IntRange-integer range-None-32-False-True-False]
+FAILED tests/test_tf_number_range_show_range.py::test_r6_type_option_and_context_info_dict[setting1-FloatRange-float range--4.625-None-True-False-False]
+FAILED tests/test_tf_number_range_show_range.py::test_r6_type_option_and_context_info_dict[setting1-FloatRange-float range-2.125-3.875-False-False-True]
+FAILED tests/test_tf_number_range_show_range.py::test_r6_type_option_and_context_info_dict[setting2-IntRange-integer range--31--12-False-False-True]
+FAILED tests/test_tf_number_range_show_range.py::test_r6_type_option_and_context_info_dict[setting2-IntRange-integer range-None-32-False-True-False]
+FAILED tests/test_tf_number_range_show_range.py::test_r6_type_option_and_context_info_dict[setting2-FloatRange-float range--4.625-None-True-False-False]
+FAILED tests/test_tf_number_range_show_range.py::test_r6_type_option_and_context_info_dict[setting2-FloatRange-float range-2.125-3.875-False-False-True]
+43 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.68s

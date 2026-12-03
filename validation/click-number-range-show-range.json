@@ -1,0 +1,79 @@
+{
+  "task": "click-number-range-show-range",
+  "nop": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "oracle": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "gates": [
+    {
+      "gate": "mutation",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "total": 12,
+        "killed": 9,
+        "threshold": 0.8,
+        "killed_by_regressions": 0,
+        "by_operator": {
+          "compare": 0,
+          "negate_condition": 1,
+          "delete": 5,
+          "return_none": 1,
+          "boolop": 0,
+          "constant": 4,
+          "binop": 0,
+          "unary": 1
+        },
+        "survivors": [
+          {
+            "file": "src/click/types.py",
+            "line": 622,
+            "operator": "delete",
+            "description": "deleted: show_range: te.NotRequired[bool]",
+            "mutated": "pass"
+          },
+          {
+            "file": "src/click/types.py",
+            "line": 631,
+            "operator": "delete",
+            "description": "deleted: show_range: bool",
+            "mutated": "pass"
+          },
+          {
+            "file": "src/click/types.py",
+            "line": 643,
+            "operator": "delete",
+            "description": "deleted: show_range: bool",
+            "mutated": "pass"
+          }
+        ],
+        "equivalent": 3,
+        "raw_score": 0.75
+      }
+    },
+    {
+      "gate": "leakage",
+      "passed": true,
+      "score": 2.0,
+      "details": {
+        "max_informative_shared_run": 2,
+        "threshold": 8
+      }
+    },
+    {
+      "gate": "harbor_lint",
+      "passed": true,
+      "score": null,
+      "details": {
+        "findings": []
+      }
+    }
+  ],
+  "ok": true
+}

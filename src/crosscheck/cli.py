@@ -45,7 +45,7 @@ def generate(
     seeds: Annotated[Path, typer.Option(help="Issue snapshot JSON.")] = Path("seeds/click-issues.json"),
     n: Annotated[int, typer.Option("--n", help="Candidates to build.")] = 8,
     ship: Annotated[int, typer.Option(help="Tasks to ship.")] = 5,
-    run_id: Annotated[str, typer.Option(help="Run id (resumes if it exists).")] = "main",
+    run_id: Annotated[str, typer.Option(help="Run id (resumes if it exists).")] = "clean",
     workers: Annotated[int, typer.Option(help="Candidates processed in parallel.")] = 2,
     llm_seeds: Annotated[int, typer.Option(help="Extra LLM-proposed seeds.")] = 6,
     replay: Annotated[bool, typer.Option(help="Serve every LLM call from the recorded cache; no live calls.")] = False,
@@ -108,7 +108,7 @@ def validate(
 
 @app.command()
 def report(
-    run_id: Annotated[str, typer.Option(help="Run id under runs/.")] = "main",
+    run_id: Annotated[str, typer.Option(help="Run id under runs/.")] = "clean",
     tasks_dir: Annotated[Path, typer.Option("--tasks", help="Shipped task packages.")] = Path("tasks"),
     validation: Annotated[Path, typer.Option(help="Validation reports directory.")] = Path("validation"),
     models: Annotated[Path, typer.Option(help="Model settings YAML.")] = Path("profiles/models.yaml"),

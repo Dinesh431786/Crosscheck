@@ -1,0 +1,200 @@
+{
+  "candidate": "issue-2679",
+  "slug": "number-range-show-range",
+  "task_name": "click-number-range-show-range",
+  "title": "Add show_range flag to IntRange and FloatRange to hide the range in option help",
+  "category": "help_output",
+  "modules": [
+    "click.core",
+    "click.types"
+  ],
+  "seed": "https://github.com/pallets/click/issues/2679",
+  "requirements": 6,
+  "f2p": 43,
+  "p2p": 2434,
+  "consensus_rounds": 1,
+  "rulings": [],
+  "gates": [
+    {
+      "gate": "mutation",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "total": 12,
+        "killed": 9,
+        "threshold": 0.8,
+        "killed_by_regressions": 0,
+        "by_operator": {
+          "compare": 0,
+          "negate_condition": 1,
+          "delete": 5,
+          "return_none": 1,
+          "boolop": 0,
+          "constant": 4,
+          "binop": 0,
+          "unary": 1
+        },
+        "survivors": [
+          {
+            "file": "src/click/types.py",
+            "line": 622,
+            "operator": "delete",
+            "description": "deleted: show_range: te.NotRequired[bool]",
+            "mutated": "pass"
+          },
+          {
+            "file": "src/click/types.py",
+            "line": 631,
+            "operator": "delete",
+            "description": "deleted: show_range: bool",
+            "mutated": "pass"
+          },
+          {
+            "file": "src/click/types.py",
+            "line": 643,
+            "operator": "delete",
+            "description": "deleted: show_range: bool",
+            "mutated": "pass"
+          }
+        ],
+        "equivalent": 3,
+        "raw_score": 0.75
+      }
+    },
+    {
+      "gate": "semantic_mutants",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "valid": 3,
+        "killed": 3,
+        "invalid": 0,
+        "survivors": []
+      }
+    },
+    {
+      "gate": "overfit_probe",
+      "passed": true,
+      "score": 0.3488372093023256,
+      "details": {
+        "applied_edits": 3,
+        "cheat_passed": 15,
+        "f2p": 43
+      }
+    },
+    {
+      "gate": "leakage",
+      "passed": true,
+      "score": 2.0,
+      "details": {
+        "max_informative_shared_run": 2,
+        "threshold": 8
+      }
+    }
+  ],
+  "harbor": {
+    "nop": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "solver_rewards": {
+    "anthropic/claude-opus-5-5": 1.0,
+    "openai/gpt-6.2-sol": 1.0
+  },
+  "difficulty": "easy",
+  "harbor_check": {},
+  "lint": {
+    "gate": "harbor_lint",
+    "passed": true,
+    "score": null,
+    "details": {
+      "findings": []
+    }
+  },
+  "validation": {
+    "task": "click-number-range-show-range",
+    "nop": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "gates": [
+      {
+        "gate": "mutation",
+        "passed": true,
+        "score": 1.0,
+        "details": {
+          "total": 12,
+          "killed": 9,
+          "threshold": 0.8,
+          "killed_by_regressions": 0,
+          "by_operator": {
+            "compare": 0,
+            "negate_condition": 1,
+            "delete": 5,
+            "return_none": 1,
+            "boolop": 0,
+            "constant": 4,
+            "binop": 0,
+            "unary": 1
+          },
+          "survivors": [
+            {
+              "file": "src/click/types.py",
+              "line": 622,
+              "operator": "delete",
+              "description": "deleted: show_range: te.NotRequired[bool]",
+              "mutated": "pass"
+            },
+            {
+              "file": "src/click/types.py",
+              "line": 631,
+              "operator": "delete",
+              "description": "deleted: show_range: bool",
+              "mutated": "pass"
+            },
+            {
+              "file": "src/click/types.py",
+              "line": 643,
+              "operator": "delete",
+              "description": "deleted: show_range: bool",
+              "mutated": "pass"
+            }
+          ],
+          "equivalent": 3,
+          "raw_score": 0.75
+        }
+      },
+      {
+        "gate": "leakage",
+        "passed": true,
+        "score": 2.0,
+        "details": {
+          "max_informative_shared_run": 2,
+          "threshold": 8
+        }
+      },
+      {
+        "gate": "harbor_lint",
+        "passed": true,
+        "score": null,
+        "details": {
+          "findings": []
+        }
+      }
+    ],
+    "ok": true
+  }
+}

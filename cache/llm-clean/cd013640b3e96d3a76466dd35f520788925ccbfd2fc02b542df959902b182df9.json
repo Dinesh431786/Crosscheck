@@ -1,0 +1,38 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "987fce117a1424a9fc305cae1ad20757ceaa92c893dea3c22bf961aa380d4fa9",
+  "user_chars": 374
+ },
+ "text": "{\"title\":\"Add color styling options for exception messages\",\"summary\":\"Allow ClickException and UsageError subclasses to render their error output with configurable styles (e.g. red 'Error:' prefix) by using styled output instead of plain echo in their show methods. Styling should respect the color/TTY detection already used by echo and the existing show_color/Context.color settings, so output is unstyled when color is disabled.\",\"category\":\"error_reporting\",\"modules\":[\"click.exceptions\",\"click.core\",\"click.termui\"],\"interacts_with\":[\"ClickException.show\",\"UsageError.show\",\"ClickException.show_color\",\"Context.color\",\"click.secho\",\"click.style\",\"resolve_color_default\",\"NoArgsIsHelpError.show\"],\"size\":\"S\"}",
+ "data": {
+  "title": "Add color styling options for exception messages",
+  "summary": "Allow ClickException and UsageError subclasses to render their error output with configurable styles (e.g. red 'Error:' prefix) by using styled output instead of plain echo in their show methods. Styling should respect the color/TTY detection already used by echo and the existing show_color/Context.color settings, so output is unstyled when color is disabled.",
+  "category": "error_reporting",
+  "modules": [
+   "click.exceptions",
+   "click.core",
+   "click.termui"
+  ],
+  "interacts_with": [
+   "ClickException.show",
+   "UsageError.show",
+   "ClickException.show_color",
+   "Context.color",
+   "click.secho",
+   "click.style",
+   "resolve_color_default",
+   "NoArgsIsHelpError.show"
+  ],
+  "size": "S"
+ },
+ "input_tokens": 114,
+ "output_tokens": 238,
+ "cost_usd": 0.007597,
+ "from_cache": false
+}

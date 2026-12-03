@@ -1,0 +1,29 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "cf8438193c9679f211b7cfbb607fcbafad78ac243fde371d8bd916617e81bc01",
+  "user_chars": 862
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The request is for a Flask-style hook that lets users register handlers for exceptions raised in command callbacks. That is a new capability, not a bug fix. At 8.5.1, augment_usage_errors(ctx, param) only attaches ctx/param to UsageError and BadParameter. Exception handling is hard-coded in Command.main: it catches ClickException, Abort, Exit and EOFError. There is no public registration API: no errorhandler or handle_exception on Command, Group or Context, and no related Context or context_settings parameter. Today users must subclass Command and override main or invoke. The feature can be built inside click and tested offline with CliRunner by registering a handler, raising inside a callback, and asserting on the output and exit code.\",\"proposed_names\":[\"Command.errorhandler\",\"Command.handle_exception\",\"Command.error_handlers\",\"Context.handle_exception\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The request is for a Flask-style hook that lets users register handlers for exceptions raised in command callbacks. That is a new capability, not a bug fix. At 8.5.1, augment_usage_errors(ctx, param) only attaches ctx/param to UsageError and BadParameter. Exception handling is hard-coded in Command.main: it catches ClickException, Abort, Exit and EOFError. There is no public registration API: no errorhandler or handle_exception on Command, Group or Context, and no related Context or context_settings parameter. Today users must subclass Command and override main or invoke. The feature can be built inside click and tested offline with CliRunner by registering a handler, raising inside a callback, and asserting on the output and exit code.",
+  "proposed_names": [
+   "Command.errorhandler",
+   "Command.handle_exception",
+   "Command.error_handlers",
+   "Context.handle_exception"
+  ]
+ },
+ "input_tokens": 290,
+ "output_tokens": 437,
+ "cost_usd": 0.0122674,
+ "from_cache": false
+}

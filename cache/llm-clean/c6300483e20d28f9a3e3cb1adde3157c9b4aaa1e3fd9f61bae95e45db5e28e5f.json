@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "ce425e49e650826d9dcc963c4126e9f39907c34b9df80fa340bb90f05e6e75bf",
+  "user_chars": 97469
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"Violates R1 by checking for Iterator rather than Iterable. Enum classes and other callable iterables that are not themselves iterators are incorrectly treated as dynamic providers.\",\n      \"file\": \"src/click/types.py\",\n      \"search\": \"        if callable(choices) and not isinstance(choices, cabc.Iterable):\",\n      \"replace\": \"        if callable(choices) and not isinstance(choices, cabc.Iterator):\"\n    },\n    {\n      \"description\": \"Violates R2 by passing None directly to the provider instead of looking up the active context. This also breaks R5 for prompts whose displayed choices depend on that context.\",\n      \"file\": \"src/click/types.py\",\n      \"search\": \"        if ctx is None:\\n            from .globals import get_current_context\\n\\n            ctx = get_current_context(silent=True)\\n\\n        return tuple(self.choices(ctx))\",\n      \"replace\": \"        return tuple(self.choices(ctx))\"\n    },\n    {\n      \"description\": \"Violates R4 by rendering visible help and usage metavars from the raw resolved choices. The metavar no longer reflects case folding or the context's token normalizer.\",\n      \"file\": \"src/click/types.py\",\n      \"search\": \"        else:\\n            choices_str = \\\"|\\\".join(\\n                [str(i) for i in self._normalized_mapping(ctx=ctx).values()]\\n            )\",\n      \"replace\": \"        else:\\n            choices_str = \\\"|\\\".join(map(str, self.get_choices(ctx)))\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "Violates R1 by checking for Iterator rather than Iterable. Enum classes and other callable iterables that are not themselves iterators are incorrectly treated as dynamic providers.",
+    "file": "src/click/types.py",
+    "search": "        if callable(choices) and not isinstance(choices, cabc.Iterable):",
+    "replace": "        if callable(choices) and not isinstance(choices, cabc.Iterator):"
+   },
+   {
+    "description": "Violates R2 by passing None directly to the provider instead of looking up the active context. This also breaks R5 for prompts whose displayed choices depend on that context.",
+    "file": "src/click/types.py",
+    "search": "        if ctx is None:\n            from .globals import get_current_context\n\n            ctx = get_current_context(silent=True)\n\n        return tuple(self.choices(ctx))",
+    "replace": "        return tuple(self.choices(ctx))"
+   },
+   {
+    "description": "Violates R4 by rendering visible help and usage metavars from the raw resolved choices. The metavar no longer reflects case folding or the context's token normalizer.",
+    "file": "src/click/types.py",
+    "search": "        else:\n            choices_str = \"|\".join(\n                [str(i) for i in self._normalized_mapping(ctx=ctx).values()]\n            )",
+    "replace": "        else:\n            choices_str = \"|\".join(map(str, self.get_choices(ctx)))"
+   }
+  ]
+ },
+ "input_tokens": 23482,
+ "output_tokens": 572,
+ "cost_usd": 0.052684,
+ "from_cache": false
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks-clean/click-context-to-normalized-args"
+    },
+    "trial_name": "click-context-to-normalized-args__vPfurMC",
+    "trials_dir": "evidence/clean-organiser-commands/click-context-to-normalized-args/nop/2026-12-02__21-12-13",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7ac289b5-422e-4ad0-ad89-922c90f64933"
+}

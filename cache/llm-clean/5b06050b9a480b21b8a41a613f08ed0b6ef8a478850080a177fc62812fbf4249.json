@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "6dc5de671c944e93b20016614106529b4a60ee504551f720f8f39486f45ffb76",
+  "user_chars": 685
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":false,\"already_exists\":false,\"evidence\":\"This is a bug report, not a feature request. It describes `File(lazy=True)` behaving differently on Windows than on Linux. Lazy read-mode files are opened (or existence-checked) eagerly in `File.convert` / `_LazyFile.__init__`, and the reporter sees a platform inconsistency. Reproducing it depends on Windows-specific behaviour and an external CI run, so it is not a new capability. The existing API already covers the relevant parts (`File.lazy`, `File.resolve_lazy_flag`, `_LazyFile`).\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": false,
+  "already_exists": false,
+  "evidence": "This is a bug report, not a feature request. It describes `File(lazy=True)` behaving differently on Windows than on Linux. Lazy read-mode files are opened (or existence-checked) eagerly in `File.convert` / `_LazyFile.__init__`, and the reporter sees a platform inconsistency. Reproducing it depends on Windows-specific behaviour and an external CI run, so it is not a new capability. The existing API already covers the relevant parts (`File.lazy`, `File.resolve_lazy_flag`, `_LazyFile`).",
+  "proposed_names": []
+ },
+ "input_tokens": 283,
+ "output_tokens": 226,
+ "cost_usd": 0.0080194,
+ "from_cache": false
+}

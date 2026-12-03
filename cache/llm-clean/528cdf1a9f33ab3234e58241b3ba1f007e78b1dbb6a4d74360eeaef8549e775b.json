@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "e3dd3d31652da6f09e162acc9880c17532bf8d010a435d8d23d37d63fca26220",
+  "user_chars": 1420
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, `Option.__init__` takes no `envvar_separator` argument, and neither does `Parameter.__init__`. Env var values are split only via `ParamType.split_envvar_value` using the type's `envvar_list_splitter`, and `Parameter.resolve_envvar_value` / `Option.resolve_envvar_value` expose no per-option separator. The request adds a new keyword, new splitting and validation rules, and a new `to_info_dict` key, all testable offline with `CliRunner`.\",\"proposed_names\":[\"Option.envvar_separator\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, `Option.__init__` takes no `envvar_separator` argument, and neither does `Parameter.__init__`. Env var values are split only via `ParamType.split_envvar_value` using the type's `envvar_list_splitter`, and `Parameter.resolve_envvar_value` / `Option.resolve_envvar_value` expose no per-option separator. The request adds a new keyword, new splitting and validation rules, and a new `to_info_dict` key, all testable offline with `CliRunner`.",
+  "proposed_names": [
+   "Option.envvar_separator"
+  ]
+ },
+ "input_tokens": 527,
+ "output_tokens": 224,
+ "cost_usd": 0.008955399999999999,
+ "from_cache": false
+}

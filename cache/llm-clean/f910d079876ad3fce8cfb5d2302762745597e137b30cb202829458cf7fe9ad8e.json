@@ -1,0 +1,36 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "f22f041a540cfe494b36e7626ea62e76dd399f285e045eeeb6de8e2de35553cd",
+  "user_chars": 615
+ },
+ "text": "{\"title\":\"Add option to process parameters in declaration order\",\"summary\":\"Add a supported setting (e.g. a Command or context_settings flag) that makes Click process parameters in their declaration order instead of the order they were invoked on the command line. Eager parameters should still be handled first, and the default invocation-order behaviour must stay unchanged when the flag is not set.\",\"category\":\"parsing_rule\",\"modules\":[\"click.core\",\"click.decorators\"],\"interacts_with\":[\"iter_params_for_processing\",\"Command.parse_args\",\"Parameter.is_eager\",\"Parameter.handle_parse_result\",\"Context.__init__\",\"Command.context_settings\",\"Parameter.callback\"],\"size\":\"S\"}",
+ "data": {
+  "title": "Add option to process parameters in declaration order",
+  "summary": "Add a supported setting (e.g. a Command or context_settings flag) that makes Click process parameters in their declaration order instead of the order they were invoked on the command line. Eager parameters should still be handled first, and the default invocation-order behaviour must stay unchanged when the flag is not set.",
+  "category": "parsing_rule",
+  "modules": [
+   "click.core",
+   "click.decorators"
+  ],
+  "interacts_with": [
+   "iter_params_for_processing",
+   "Command.parse_args",
+   "Parameter.is_eager",
+   "Parameter.handle_parse_result",
+   "Context.__init__",
+   "Command.context_settings",
+   "Parameter.callback"
+  ],
+  "size": "S"
+ },
+ "input_tokens": 191,
+ "output_tokens": 224,
+ "cost_usd": 0.007625,
+ "from_cache": false
+}

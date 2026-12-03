@@ -137,3 +137,51 @@ def test_readme_block_shows_source_and_measured_variation(run):
     assert "counted from the run record under the current gate rules" in md
     data["tasks"][0]["seed"] = "llm-3"
     assert "| model idea |" in results_markdown(data)
+
+
+def test_results_block_names_the_run_it_reports(run, tmp_path):
+    import shutil
+
+    from crosscheck.report import results_markdown
+
+    clean = tmp_path / "runs" / "clean"
+    shutil.copytree(run["run_dir"], clean)
+    md = results_markdown(collect(clean, run["tasks"]))
+    assert md.startswith("**Run `clean`** (`runs/clean`") and "Main run" not in md
+
+
+def test_variation_is_measured_over_shipped_tasks_only(run):
+    """The pipeline measures every validated candidate; the README table lists only the shipped ones, so the
+    variation line must use the same set."""
+    state_path, summary_path = run["run_dir"] / "state.json", run["run_dir"] / "summary.json"
+    state, summary = json.loads(state_path.read_text()), json.loads(summary_path.read_text())
+    state["_run"]["diversity"] = {
+        "pairs": {"intrange-step|other": {"same_category": True, "function_jaccard": 0.2, "spec_jaccard": 0.5},
+                  "intrange-step|unshipped": {"same_category": False, "function_jaccard": 0.0, "spec_jaccard": 0.1},
+                  "other|unshipped": {"same_category": True, "function_jaccard": 0.9, "spec_jaccard": 0.9}},
+        "too_similar": [["other", "unshipped"]],
+        "summary": {"pairs": 3, "mean_function_distance": 0.633, "mean_spec_distance": 0.5,
+                    "same_category_pairs": 2, "too_similar": 1}}
+    summary["shipped"] = ["intrange-step", "other"]
+    state_path.write_text(json.dumps(state))
+    summary_path.write_text(json.dumps(summary))
+    assert collect(run["run_dir"], run["tasks"])["diversity"]["summary"] == {
+        "pairs": 1, "mean_function_distance": 0.8, "mean_spec_distance": 0.5, "same_category_pairs": 1,
+        "too_similar": 0}
+
+
+def test_valid_tasks_beyond_the_target_are_listed(run):
+    """A candidate that passed every gate but was not shipped (the run's target was reached) is not a drop;
+    the README must still say where it went."""
+    from crosscheck.report import results_markdown
+
+    state_path = run["run_dir"] / "state.json"
+    state = json.loads(state_path.read_text())
+    spare = json.loads(json.dumps(state["s1"]))
+    spare["validated"]["slug"] = "spare-task"
+    state["s3"] = spare
+    state_path.write_text(json.dumps(state))
+    data = collect(run["run_dir"], run["tasks"])
+    assert data["spare"] == ["spare-task"]
+    assert ("Passed every check but not shipped (the run's target of 1 tasks was reached; ranked by score): "
+            "`spare-task`") in results_markdown(data)

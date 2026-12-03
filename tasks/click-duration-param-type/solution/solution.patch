@@ -1,3 +1,49 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..dabc051 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add the {class}`Duration` parameter type, which converts time spans such as
++  `1h30m`, `250ms` or `90` (seconds) into {class}`datetime.timedelta`.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..23c0d94 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -256,6 +256,10 @@ classes and functions.
+ .. autoclass:: DateTime
+ ```
+ 
++```{eval-rst}
++.. autoclass:: Duration
++```
++
+ ```{eval-rst}
+ .. autoclass:: Tuple
+ ```
+diff --git a/docs/parameter-types.md b/docs/parameter-types.md
+index 470eb07..8a92b06 100644
+--- a/docs/parameter-types.md
++++ b/docs/parameter-types.md
+@@ -133,6 +133,11 @@ The supported parameter {ref}`click-api-types` are
+        :noindex:
+ ```
+ 
++```{eval-rst}
++*   .. autoclass:: Duration
++       :noindex:
++```
++
+ ```{eval-rst}
+ *   .. autoclass:: File
+        :noindex:
 diff --git a/src/click/__init__.py b/src/click/__init__.py
 index a34ab02..61f8c42 100644
 --- a/src/click/__init__.py
@@ -11,7 +57,7 @@ index a34ab02..61f8c42 100644
  from .types import FLOAT as FLOAT
  from .types import FloatRange as FloatRange
 diff --git a/src/click/types.py b/src/click/types.py
-index b6e98a9..c26227e 100644
+index b6e98a9..216a32e 100644
 --- a/src/click/types.py
 +++ b/src/click/types.py
 @@ -4,11 +4,13 @@ import abc
@@ -28,35 +74,42 @@ index b6e98a9..c26227e 100644
  from gettext import gettext as _
  from gettext import ngettext
  
-@@ -1435,3 +1437,72 @@ class OptionHelpExtra(t.TypedDict, total=False):
-     default: str
-     range: str
-     required: str
-+
-+
+@@ -590,6 +592,81 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++_DURATION_NUMBER = r"[0-9]+(?:\.[0-9]+)?"
 +_DURATION_COMPONENT_RE = re.compile(
-+    r"([0-9]+(?:\.[0-9]+)?)(ms|s|m|h|d|w)", re.IGNORECASE
++    rf"({_DURATION_NUMBER})(ms|d|h|m|s)", re.IGNORECASE | re.ASCII
 +)
-+_DURATION_NUMBER_RE = re.compile(r"[0-9]+(?:\.[0-9]+)?")
-+_DURATION_UNITS: dict[str, str] = {
-+    "ms": "milliseconds",
-+    "s": "seconds",
-+    "m": "minutes",
-+    "h": "hours",
++_DURATION_FULL_RE = re.compile(
++    rf"{_DURATION_NUMBER}|(?:{_DURATION_NUMBER}(?:ms|d|h|m|s))+",
++    re.IGNORECASE | re.ASCII,
++)
++_DURATION_UNITS = {
 +    "d": "days",
-+    "w": "weeks",
++    "h": "hours",
++    "m": "minutes",
++    "s": "seconds",
++    "ms": "milliseconds",
 +}
 +
 +
 +class Duration(ParamType[timedelta]):
-+    """Converts a human-friendly time span such as ``30s``, ``1h30m`` or
-+    ``250ms`` into a :class:`datetime.timedelta`.
++    """The Duration type converts time spans into
++    :class:`datetime.timedelta` objects.
 +
-+    Supported units (case-insensitive) are ``ms``, ``s``, ``m``, ``h``,
-+    ``d`` and ``w``. Components are concatenated without whitespace and
-+    summed. A bare number is interpreted as seconds. A
-+    :class:`~datetime.timedelta` is returned unchanged, and ``int`` or
-+    ``float`` values are interpreted as seconds.
++    A value is either a bare number of seconds, such as ``90`` or
++    ``2.5``, or one or more ``<number><unit>`` components with no
++    separators, such as ``1h30m`` or ``250ms``. Supported units are
++    ``d`` (days), ``h`` (hours), ``m`` (minutes), ``s`` (seconds) and
++    ``ms`` (milliseconds), matched case-insensitively. Components may
++    appear in any order and are summed.
++
++    ``int`` and ``float`` values are treated as seconds, and
++    :class:`~datetime.timedelta` values are passed through unchanged.
++
++    .. versionadded:: 8.6
 +    """
 +
 +    name = "duration"
@@ -68,36 +121,38 @@ index b6e98a9..c26227e 100644
 +            return value
 +
 +        try:
-+            if isinstance(value, bool):
-+                raise ValueError
-+            if isinstance(value, (int, float)):
++            if isinstance(value, (int, float)) and not isinstance(value, bool):
 +                return timedelta(seconds=value)
-+            if not isinstance(value, str):
-+                raise ValueError
 +
-+            text = value.strip()
-+            if _DURATION_NUMBER_RE.fullmatch(text):
-+                return timedelta(seconds=float(text))
-+            if not text:
-+                raise ValueError
++            if isinstance(value, str):
++                text = value.strip()
 +
-+            kwargs: dict[str, float] = {}
-+            pos = 0
-+            while pos < len(text):
-+                m = _DURATION_COMPONENT_RE.match(text, pos)
-+                if m is None:
-+                    raise ValueError
-+                key = _DURATION_UNITS[m.group(2).lower()]
-+                kwargs[key] = kwargs.get(key, 0.0) + float(m.group(1))
-+                pos = m.end()
++                if _DURATION_FULL_RE.fullmatch(text):
++                    if _DURATION_COMPONENT_RE.match(text) is None:
++                        return timedelta(seconds=self._number(text))
 +
-+            return timedelta(**kwargs)
-+        except (ValueError, OverflowError, TypeError):
-+            self.fail(
-+                _("{value!r} is not a valid duration.").format(value=value),
-+                param,
-+                ctx,
-+            )
++                    amounts: dict[str, float] = {}
++
++                    for number, unit in _DURATION_COMPONENT_RE.findall(text):
++                        key = _DURATION_UNITS[unit.lower()]
++                        amounts[key] = amounts.get(key, 0) + self._number(number)
++
++                    return timedelta(**amounts)
++        except (OverflowError, ValueError):
++            pass
++
++        self.fail(
++            _("{value!r} is not a valid duration.").format(value=value), param, ctx
++        )
++
++    @staticmethod
++    def _number(text: str) -> float:
++        return float(text) if "." in text else int(text)
 +
 +    def __repr__(self) -> str:
 +        return "Duration"
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):

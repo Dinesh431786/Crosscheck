@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "17ac8b854aa5ec427bfaed0531aafa35f697f1c6080a2134a4c6d4e67dc0aa17",
+  "user_chars": 3562
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is framed as a bug report: the 'Steps to reproduce', stack trace and 'Expected Result' describe completion crashing because ctx.obj is None. The cause is intentional design. During shell completion, ShellComplete.get_completions builds contexts with Command.make_context using resilient_parsing and never invokes group callbacks, so state set in a callback (ctx.obj = Repo()) is never created. Nothing in the 8.5.1 API runs callbacks or initialises obj during completion; Context.ensure_object and find_object only look up existing objects. However, the candidate does not specify a new capability, option or changed output. It only reports the mismatch and asks for the completion to work, so it is a bug report or question rather than a defined feature. A feature version (for example a completion-time setup hook) would be in scope and testable offline.\",\"proposed_names\":[\"Command.shell_complete_setup\",\"Context.invoke_callbacks_on_complete\"]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is framed as a bug report: the 'Steps to reproduce', stack trace and 'Expected Result' describe completion crashing because ctx.obj is None. The cause is intentional design. During shell completion, ShellComplete.get_completions builds contexts with Command.make_context using resilient_parsing and never invokes group callbacks, so state set in a callback (ctx.obj = Repo()) is never created. Nothing in the 8.5.1 API runs callbacks or initialises obj during completion; Context.ensure_object and find_object only look up existing objects. However, the candidate does not specify a new capability, option or changed output. It only reports the mismatch and asks for the completion to work, so it is a bug report or question rather than a defined feature. A feature version (for example a completion-time setup hook) would be in scope and testable offline.",
+  "proposed_names": [
+   "Command.shell_complete_setup",
+   "Context.invoke_callbacks_on_complete"
+  ]
+ },
+ "input_tokens": 1412,
+ "output_tokens": 564,
+ "cost_usd": 0.0192954,
+ "from_cache": false
+}

@@ -1,0 +1,21 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "arbiter",
+  "effort": "high",
+  "system_sha256": "e20854c3315d47ab1d1af62ef82bca195d694459a8af20d6aa890ffc2d9d5d14",
+  "system_chars": 1034,
+  "user_sha256": "c9d9563e0f3c3da6c4add7fa05163c8756434b9486a03fa66c954eea15c754e9",
+  "user_chars": 19653
+ },
+ "text": "{\"verdict\":\"test_wrong\",\"explanation\":\"The `option` case of `test_r5_parameter_help_wraps_and_aligns_under_second_column` miscalculates the second-column width, so it expects output that R2 and R5 actually forbid.\\n\\n**Why the expected line cannot appear.**\\n- `click.option(\\\"--test\\\", help=block)` has no type, so it renders as `--test TEXT`, which is 11 characters.\\n- `write_dl` therefore uses a first column of 11 + 2 = 13.\\n- With `terminal_width` 60, the help-text width is 60 \u2212 13 \u2212 2 = 45 columns.\\n- The test's `first_row` (`\\\"alpha \\\" * 7 + \\\"alpha\\\"`) is 47 visible characters.\\n- R2 requires a non-fitting line to be word-wrapped so no row exceeds the available width. R5 requires parameter help to be wrapped to the second-column width.\\n- So the implementation correctly breaks this line (e.g. `alpha \u2026 alpha` plus a continuation starting with `alpha beta \u2026`). The full 47-character `first_row` never appears on one line, and `next(...)` raises `StopIteration`.\\n\\n**Why the argument case passes.** The `TARGET` metavar gives a first column of 8 and a text width of 50, so `first_row` fits there.\\n\\n**Implementation is fine.** It follows R1\u2013R5: fitting lines are emitted verbatim, long lines are wrapped with `subsequent_indent` on continuation rows, and the result is aligned under the help column by `write_dl`.\\n\\n**Fix the test.** Size `first_row` to fit the actual second-column width of the option case, at most 45 characters. Alternatives:\\n- compute the expected text width from the rendered first column instead of assuming it;\\n- or give the option a metavar/label that yields the intended column width.\\n\\nThe assertion that `first_row` stays on one row only holds when its length is \u2264 `formatter.width - first_col - 2`.\"}",
+ "data": {
+  "verdict": "test_wrong",
+  "explanation": "The `option` case of `test_r5_parameter_help_wraps_and_aligns_under_second_column` miscalculates the second-column width, so it expects output that R2 and R5 actually forbid.\n\n**Why the expected line cannot appear.**\n- `click.option(\"--test\", help=block)` has no type, so it renders as `--test TEXT`, which is 11 characters.\n- `write_dl` therefore uses a first column of 11 + 2 = 13.\n- With `terminal_width` 60, the help-text width is 60 \u2212 13 \u2212 2 = 45 columns.\n- The test's `first_row` (`\"alpha \" * 7 + \"alpha\"`) is 47 visible characters.\n- R2 requires a non-fitting line to be word-wrapped so no row exceeds the available width. R5 requires parameter help to be wrapped to the second-column width.\n- So the implementation correctly breaks this line (e.g. `alpha \u2026 alpha` plus a continuation starting with `alpha beta \u2026`). The full 47-character `first_row` never appears on one line, and `next(...)` raises `StopIteration`.\n\n**Why the argument case passes.** The `TARGET` metavar gives a first column of 8 and a text width of 50, so `first_row` fits there.\n\n**Implementation is fine.** It follows R1\u2013R5: fitting lines are emitted verbatim, long lines are wrapped with `subsequent_indent` on continuation rows, and the result is aligned under the help column by `write_dl`.\n\n**Fix the test.** Size `first_row` to fit the actual second-column width of the option case, at most 45 characters. Alternatives:\n- compute the expected text width from the rendered first column instead of assuming it;\n- or give the option a metavar/label that yields the intended column width.\n\nThe assertion that `first_row` stays on one row only holds when its length is \u2264 `formatter.width - first_col - 2`."
+ },
+ "input_tokens": 7162,
+ "output_tokens": 1347,
+ "cost_usd": 0.058533,
+ "from_cache": false
+}

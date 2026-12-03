@@ -1,0 +1,29 @@
+$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks-clean/click-dynamic-choice-callable -a oracle -k 3 -o validation-clean/harbor/click-dynamic-choice-callable/click-dynamic-choice-callable-oracle-20261202-205718-887473 --no-delete -y
+
+  3/3 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:39 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      3 │          0 │ 1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     3 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 39s
+Results written to 
+validation-clean/harbor/click-dynamic-choice-callable/click-dynamic-choice-calla
+ble-oracle-20261202-205718-887473/2026-12-02__20-57-19/result.json
+Inspect results by running `harbor view 
+validation-clean/harbor/click-dynamic-choice-callable/click-dynamic-choice-calla
+ble-oracle-20261202-205718-887473`
+Share results by running `harbor upload 
+validation-clean/harbor/click-dynamic-choice-callable/click-dynamic-choice-calla
+ble-oracle-20261202-205718-887473/2026-12-02__20-57-19`
+
+

@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "b0e8c4af3e3ffdeb2d164a5247cfea297985f8e7cd7ea4eb09e2636070b02273",
+  "user_chars": 609
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, parameter processing order is fixed. `iter_params_for_processing(invocation_order, declaration_order)` in click.core always sorts eager parameters first and then the rest by the order they appear on the command line. The only knob is `Parameter.is_eager`, which is a binary flag. Neither `Context.__init__` nor `Command.__init__` has a parameter or attribute that forces declaration-order processing. Adding a supported setting for this is a new behaviour, it can be implemented entirely in core.py, and it can be tested offline with CliRunner and callbacks that record the order they run in.\",\"proposed_names\":[\"Context.param_processing_order\",\"Command.param_processing_order\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, parameter processing order is fixed. `iter_params_for_processing(invocation_order, declaration_order)` in click.core always sorts eager parameters first and then the rest by the order they appear on the command line. The only knob is `Parameter.is_eager`, which is a binary flag. Neither `Context.__init__` nor `Command.__init__` has a parameter or attribute that forces declaration-order processing. Adding a supported setting for this is a new behaviour, it can be implemented entirely in core.py, and it can be tested offline with CliRunner and callbacks that record the order they run in.",
+  "proposed_names": [
+   "Context.param_processing_order",
+   "Command.param_processing_order"
+  ]
+ },
+ "input_tokens": 191,
+ "output_tokens": 451,
+ "cost_usd": 0.0121514,
+ "from_cache": false
+}

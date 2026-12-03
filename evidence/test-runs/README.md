@@ -11,5 +11,6 @@ Anthropic and Azure APIs. Nothing here is mocked.
 
 The 16 skipped tests need a local clone of click under `research/repos/` (absent on the VM); they ran and
 passed on the development machine. Unit tests use small fakes for speed (an LLM that returns a fixed answer,
-a pipeline factory with scripted stage results); each of those stages also ran for real in the main run
-(`runs/main/`) and in the fresh end-to-end run with an empty LLM cache (`runs/e2e/`).
+a pipeline factory with scripted stage results); each of those stages also ran for real in the submitted run
+(`runs/clean/`, unattended, empty LLM cache), in the earlier main run (`runs/main/`) and in the one-task
+end-to-end run (`runs/e2e/`).

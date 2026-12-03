@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "e03ce1b915309a3a32b39aaaf9f084d12681ef4da8788aab19a5cca5829e164e",
+  "user_chars": 195
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, `Parameter.make_metavar` appends '...' only when `nargs != 1`, which covers arguments with `nargs=-1`. An option with `multiple=True` keeps `nargs=1`, so its help text shows `-H TEXT` with no '...' suffix. `Option` does not override `make_metavar` in the API surface, and nothing marks `multiple` options in `get_help_record`. The request changes help output, can be implemented in `click.core`, and can be tested offline with `CliRunner` help output.\",\"proposed_names\":[\"Option.make_metavar\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, `Parameter.make_metavar` appends '...' only when `nargs != 1`, which covers arguments with `nargs=-1`. An option with `multiple=True` keeps `nargs=1`, so its help text shows `-H TEXT` with no '...' suffix. `Option` does not override `make_metavar` in the API surface, and nothing marks `multiple` options in `get_help_record`. The request changes help output, can be implemented in `click.core`, and can be tested offline with `CliRunner` help output.",
+  "proposed_names": [
+   "Option.make_metavar"
+  ]
+ },
+ "input_tokens": 78,
+ "output_tokens": 433,
+ "cost_usd": 0.0113394,
+ "from_cache": false
+}

@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "e9eaa41ed8bce7b842293cb1a38113ad3e263cbf76020a59a6aad1f13074103d",
+  "user_chars": 855
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, `Choice.__init__(choices, case_sensitive)` takes a static sequence of choices. Nothing in the API surface shows choices being resolved from a callable or from the `Context` at parse time. Supporting a callable `choices(ctx)` that can depend on already-parsed parent or sibling parameters would be new behaviour. It could be implemented inside `click/types.py` (convert, metavar, shell_complete and `to_info_dict` would need to resolve the choices) and tested offline with `CliRunner`.\",\"proposed_names\":[\"Choice.get_choices\",\"Choice.resolve_choices\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, `Choice.__init__(choices, case_sensitive)` takes a static sequence of choices. Nothing in the API surface shows choices being resolved from a callable or from the `Context` at parse time. Supporting a callable `choices(ctx)` that can depend on already-parsed parent or sibling parameters would be new behaviour. It could be implemented inside `click/types.py` (convert, metavar, shell_complete and `to_info_dict` would need to resolve the choices) and tested offline with `CliRunner`.",
+  "proposed_names": [
+   "Choice.get_choices",
+   "Choice.resolve_choices"
+  ]
+ },
+ "input_tokens": 339,
+ "output_tokens": 363,
+ "cost_usd": 0.010983399999999999,
+ "from_cache": false
+}

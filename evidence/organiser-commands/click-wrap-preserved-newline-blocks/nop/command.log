@@ -1,0 +1,26 @@
+$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks-clean/click-wrap-preserved-newline-blocks -a nop -k 1 -o evidence/clean-organiser-commands/click-wrap-preserved-newline-blocks/nop --no-delete -y
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:36 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 36s
+Results written to 
+evidence/clean-organiser-commands/click-wrap-preserved-newline-blocks/nop/2026-1
+2-02__21-17-41/result.json
+Inspect results by running `harbor view 
+evidence/clean-organiser-commands/click-wrap-preserved-newline-blocks/nop`
+Share results by running `harbor upload 
+evidence/clean-organiser-commands/click-wrap-preserved-newline-blocks/nop/2026-1
+2-02__21-17-41`
+

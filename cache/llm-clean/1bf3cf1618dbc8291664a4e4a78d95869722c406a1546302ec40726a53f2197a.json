@@ -1,0 +1,38 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "a13ca59c1f4d7941fe2bbe3a00196853a182ca4ac2fb1e54c3b02c852bf0dee1",
+  "user_chars": 1487
+ },
+ "text": "{\"title\":\"Add opt-in unambiguous prefix matching for long options\",\"summary\":\"Add a new `allow_option_abbreviations` context setting (default False, inherited from the parent context) that lets the parser resolve a non-exact `--xyz` or `--xyz=value` token to the single long option it prefixes, including secondary opts. An exact match always takes priority, multiple matches raise a UsageError listing the sorted candidates, and short or non-`--` options are never abbreviated.\",\"category\":\"parsing_rule\",\"modules\":[\"click.core\",\"click.parser\",\"click.exceptions\"],\"interacts_with\":[\"Context.__init__\",\"Command.context_settings\",\"Context.ignore_unknown_options\",\"Parameter.secondary_opts\",\"_OptionParser.parse_args\",\"Context.token_normalize_func\",\"NoSuchOption\",\"UsageError\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add opt-in unambiguous prefix matching for long options",
+  "summary": "Add a new `allow_option_abbreviations` context setting (default False, inherited from the parent context) that lets the parser resolve a non-exact `--xyz` or `--xyz=value` token to the single long option it prefixes, including secondary opts. An exact match always takes priority, multiple matches raise a UsageError listing the sorted candidates, and short or non-`--` options are never abbreviated.",
+  "category": "parsing_rule",
+  "modules": [
+   "click.core",
+   "click.parser",
+   "click.exceptions"
+  ],
+  "interacts_with": [
+   "Context.__init__",
+   "Command.context_settings",
+   "Context.ignore_unknown_options",
+   "Parameter.secondary_opts",
+   "_OptionParser.parse_args",
+   "Context.token_normalize_func",
+   "NoSuchOption",
+   "UsageError"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 514,
+ "output_tokens": 284,
+ "cost_usd": 0.010117,
+ "from_cache": false
+}

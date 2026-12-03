@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "validation-clean/harbor/click-context-to-normalized-args/click-context-to-normalized-args-oracle-20261202-205223-887473",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks-clean/click-context-to-normalized-args"
+        }
+    ]
+}

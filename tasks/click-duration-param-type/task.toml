@@ -34,7 +34,7 @@ difficulty = "easy"
 
 [metadata.gates.mutation]
 passed = true
-score = 1.0
+score = 0.947
 
 [metadata.gates.semantic_mutants]
 passed = true
@@ -42,7 +42,7 @@ score = 1.0
 
 [metadata.gates.overfit_probe]
 passed = true
-score = 0.448
+score = 0.45774647887323944
 
 [metadata.gates.leakage]
 passed = true

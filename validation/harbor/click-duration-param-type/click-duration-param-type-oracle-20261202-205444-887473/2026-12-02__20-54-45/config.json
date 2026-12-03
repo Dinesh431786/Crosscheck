@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "validation-clean/harbor/click-duration-param-type/click-duration-param-type-oracle-20261202-205444-887473",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks-clean/click-duration-param-type"
+        }
+    ]
+}

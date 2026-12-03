@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "validation-clean/harbor/click-dynamic-choice-callable/click-dynamic-choice-callable-nop-20261202-205635-887473",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks-clean/click-dynamic-choice-callable"
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "c9a98914dca8a9430bbf3f3b583579a814664b397743eea4e712f789e6aab6f1",
+  "user_chars": 26083
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"Violates R2: treats the final column as reserved when wrapping overlong lines, so words that would fit exactly move to the next row.\",\n      \"file\": \"src/click/_textwrap.py\",\n      \"search\": \"            sub = copy.copy(self)\\n            sub.initial_indent = indent + lead\\n\",\n      \"replace\": \"            sub = copy.copy(self)\\n            sub.width = max(self.width - 1, 1)\\n            sub.initial_indent = indent + lead\\n\"\n    },\n    {\n      \"description\": \"Violates R3: continuation rows reuse the current source line's indent, so wrapping the first source line repeats initial_indent instead of switching to subsequent_indent.\",\n      \"file\": \"src/click/_textwrap.py\",\n      \"search\": \"            sub.subsequent_indent = self.subsequent_indent + lead\\n\",\n      \"replace\": \"            sub.subsequent_indent = indent + lead\\n\"\n    },\n    {\n      \"description\": \"Violates R4 and R6: counts ANSI escape bytes during the fit check, so a styled line that fits visually can be unnecessarily rewrapped and lose trailing whitespace.\",\n      \"file\": \"src/click/_textwrap.py\",\n      \"search\": \"            if term_len(indent) + term_len(line) <= self.width:\\n\",\n      \"replace\": \"            if len(indent) + len(line) <= self.width:\\n\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "Violates R2: treats the final column as reserved when wrapping overlong lines, so words that would fit exactly move to the next row.",
+    "file": "src/click/_textwrap.py",
+    "search": "            sub = copy.copy(self)\n            sub.initial_indent = indent + lead\n",
+    "replace": "            sub = copy.copy(self)\n            sub.width = max(self.width - 1, 1)\n            sub.initial_indent = indent + lead\n"
+   },
+   {
+    "description": "Violates R3: continuation rows reuse the current source line's indent, so wrapping the first source line repeats initial_indent instead of switching to subsequent_indent.",
+    "file": "src/click/_textwrap.py",
+    "search": "            sub.subsequent_indent = self.subsequent_indent + lead\n",
+    "replace": "            sub.subsequent_indent = indent + lead\n"
+   },
+   {
+    "description": "Violates R4 and R6: counts ANSI escape bytes during the fit check, so a styled line that fits visually can be unnecessarily rewrapped and lose trailing whitespace.",
+    "file": "src/click/_textwrap.py",
+    "search": "            if term_len(indent) + term_len(line) <= self.width:\n",
+    "replace": "            if len(indent) + len(line) <= self.width:\n"
+   }
+  ]
+ },
+ "input_tokens": 6031,
+ "output_tokens": 317,
+ "cost_usd": 0.015232,
+ "from_cache": false
+}

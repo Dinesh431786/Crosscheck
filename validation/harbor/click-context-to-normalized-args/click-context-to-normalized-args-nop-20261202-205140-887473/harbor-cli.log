@@ -1,0 +1,29 @@
+$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks-clean/click-context-to-normalized-args -a nop -k 3 -o validation-clean/harbor/click-context-to-normalized-args/click-context-to-normalized-args-nop-20261202-205140-887473 --no-delete -y
+
+  3/3 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:39 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      3 │          0 │ 0.000 │  0.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     3 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 39s
+Results written to 
+validation-clean/harbor/click-context-to-normalized-args/click-context-to-normal
+ized-args-nop-20261202-205140-887473/2026-12-02__20-51-41/result.json
+Inspect results by running `harbor view 
+validation-clean/harbor/click-context-to-normalized-args/click-context-to-normal
+ized-args-nop-20261202-205140-887473`
+Share results by running `harbor upload 
+validation-clean/harbor/click-context-to-normalized-args/click-context-to-normal
+ized-args-nop-20261202-205140-887473/2026-12-02__20-51-41`
+
+

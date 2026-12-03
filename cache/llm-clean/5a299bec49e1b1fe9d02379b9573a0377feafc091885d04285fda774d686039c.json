@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "f7e203b25b72012bd069fcdce2dfa885c139a7ca8d8fd39071f496ac0b82c148",
+  "user_chars": 162750
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"Violates R1: reuses a caller-provided dict after validating it, so changes to that dict affect the command and decorator registration mutates the caller's dict.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"        if error_handlers is not None:\\n            for exc_type, handler in error_handlers.items():\\n                _check_exc_type(exc_type)\\n                self.error_handlers[exc_type] = handler\\n\",\n      \"replace\": \"        if error_handlers is not None:\\n            for exc_type in error_handlers:\\n                _check_exc_type(exc_type)\\n\\n            self.error_handlers = (\\n                error_handlers if isinstance(error_handlers, dict) else dict(error_handlers)\\n            )\\n\"\n    },\n    {\n      \"description\": \"Violates R3: searches for the most specific exception class across all contexts before considering base classes, allowing an outer handler to beat a nearer one.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"    mro = type(exc).__mro__\\n    current: Context | None = ctx\\n\\n    while current is not None:\\n        handlers = getattr(current.command, \\\"error_handlers\\\", None)\\n\\n        if handlers:\\n            for cls in mro:\\n                if cls in handlers:\\n                    return handlers[cls]\\n\\n        current = current.parent\\n\\n    return None\\n\",\n      \"replace\": \"    for cls in type(exc).__mro__:\\n        current: Context | None = ctx\\n\\n        while current is not None:\\n            handlers = getattr(current.command, \\\"error_handlers\\\", None)\\n\\n            if handlers and cls in handlers:\\n                return handlers[cls]\\n\\n            current = current.parent\\n\\n    return None\\n\"\n    },\n    {\n      \"description\": \"Violates R2: lets Abort reach registered handlers, so a broad Exception handler can swallow an explicit abort instead of preserving the default behavior.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"            except (Exit, Abort):\\n                raise\\n            except Exception as e:\\n                handler = _find_error_handler(ctx, e)\\n\",\n      \"replace\": \"            except Exit:\\n                raise\\n            except Exception as e:\\n                handler = _find_error_handler(ctx, e)\\n\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "Violates R1: reuses a caller-provided dict after validating it, so changes to that dict affect the command and decorator registration mutates the caller's dict.",
+    "file": "src/click/core.py",
+    "search": "        if error_handlers is not None:\n            for exc_type, handler in error_handlers.items():\n                _check_exc_type(exc_type)\n                self.error_handlers[exc_type] = handler\n",
+    "replace": "        if error_handlers is not None:\n            for exc_type in error_handlers:\n                _check_exc_type(exc_type)\n\n            self.error_handlers = (\n                error_handlers if isinstance(error_handlers, dict) else dict(error_handlers)\n            )\n"
+   },
+   {
+    "description": "Violates R3: searches for the most specific exception class across all contexts before considering base classes, allowing an outer handler to beat a nearer one.",
+    "file": "src/click/core.py",
+    "search": "    mro = type(exc).__mro__\n    current: Context | None = ctx\n\n    while current is not None:\n        handlers = getattr(current.command, \"error_handlers\", None)\n\n        if handlers:\n            for cls in mro:\n                if cls in handlers:\n                    return handlers[cls]\n\n        current = current.parent\n\n    return None\n",
+    "replace": "    for cls in type(exc).__mro__:\n        current: Context | None = ctx\n\n        while current is not None:\n            handlers = getattr(current.command, \"error_handlers\", None)\n\n            if handlers and cls in handlers:\n                return handlers[cls]\n\n            current = current.parent\n\n    return None\n"
+   },
+   {
+    "description": "Violates R2: lets Abort reach registered handlers, so a broad Exception handler can swallow an explicit abort instead of preserving the default behavior.",
+    "file": "src/click/core.py",
+    "search": "            except (Exit, Abort):\n                raise\n            except Exception as e:\n                handler = _find_error_handler(ctx, e)\n",
+    "replace": "            except Exit:\n                raise\n            except Exception as e:\n                handler = _find_error_handler(ctx, e)\n"
+   }
+  ]
+ },
+ "input_tokens": 35243,
+ "output_tokens": 516,
+ "cost_usd": 0.075646,
+ "from_cache": false
+}

@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "98fda47b66d1cef4754810c633d7124d0811b343bfcd46e7b7e961d20cfacbb7",
+  "user_chars": 1192
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report and question, not a feature request. The reporter asks whether it is intended that `ctx.params` is empty inside `Group.list_commands` when `--help` is passed. The empty dict follows from eager parameter processing in 8.5.1. The help option is eager, so its callback renders help, which calls `list_commands`, before non-eager options such as `-f` are processed. Users can already make their own option eager (`is_eager=True`) so it is processed before help. No new capability, option or output change is requested, so the candidate fails the feature criterion.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report and question, not a feature request. The reporter asks whether it is intended that `ctx.params` is empty inside `Group.list_commands` when `--help` is passed. The empty dict follows from eager parameter processing in 8.5.1. The help option is eager, so its callback renders help, which calls `list_commands`, before non-eager options such as `-f` are processed. Users can already make their own option eager (`is_eager=True`) so it is processed before help. No new capability, option or output change is requested, so the candidate fails the feature criterion.",
+  "proposed_names": []
+ },
+ "input_tokens": 447,
+ "output_tokens": 378,
+ "cost_usd": 0.011715399999999999,
+ "from_cache": false
+}

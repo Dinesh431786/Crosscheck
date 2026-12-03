@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "bc8e9ac1d7eea2d6b3d2ae74ea0ec3ffb3a4e887fd32ea1e3ec0fdac18ea298c",
+  "user_chars": 177292
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"Violates R2 by treating an explicit '=' as a separator for short options, so '-h=myhost' is accepted instead of raising BadOptionUsage.\",\n      \"file\": \"src/click/parser.py\",\n      \"search\": \"                    if getattr(option.obj, \\\"require_separate_value\\\", False):\\n                        raise BadOptionUsage(\",\n      \"replace\": \"                    if getattr(option.obj, \\\"require_separate_value\\\", False) and arg[i] != \\\"=\\\":\\n                        raise BadOptionUsage(\"\n    },\n    {\n      \"description\": \"Violates R5 by using the spelling from the command line in the error rather than the normalized spelling. Matching still succeeds, but '-Hmyhost' reports '-H' instead of '-h'.\",\n      \"file\": \"src/click/parser.py\",\n      \"search\": \"                    if getattr(option.obj, \\\"require_separate_value\\\", False):\\n                        raise BadOptionUsage(\\n                            opt,\\n                            _(\\n                                \\\"Option {name!r} requires its value as a\\\"\\n                                \\\" separate argument.\\\"\\n                            ).format(name=opt),\\n                            ctx=self.ctx,\\n                        )\",\n      \"replace\": \"                    if getattr(option.obj, \\\"require_separate_value\\\", False):\\n                        short_opt = f\\\"{prefix}{ch}\\\"\\n                        raise BadOptionUsage(\\n                            short_opt,\\n                            _(\\n                                \\\"Option {name!r} requires its value as a\\\"\\n                                \\\" separate argument.\\\"\\n                            ).format(name=short_opt),\\n                            ctx=self.ctx,\\n                        )\"\n    },\n    {\n      \"description\": \"Violates R7 by serializing the setting even when it is False, changing the info dictionary for options that use the default.\",\n      \"file\": \"src/click/core.py\",\n      \"search\": \"        if self.require_separate_value:\\n            info_dict[\\\"require_separate_value\\\"] = True\\n        return info_dict\",\n      \"replace\": \"        info_dict[\\\"require_separate_value\\\"] = self.require_separate_value\\n        return info_dict\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "Violates R2 by treating an explicit '=' as a separator for short options, so '-h=myhost' is accepted instead of raising BadOptionUsage.",
+    "file": "src/click/parser.py",
+    "search": "                    if getattr(option.obj, \"require_separate_value\", False):\n                        raise BadOptionUsage(",
+    "replace": "                    if getattr(option.obj, \"require_separate_value\", False) and arg[i] != \"=\":\n                        raise BadOptionUsage("
+   },
+   {
+    "description": "Violates R5 by using the spelling from the command line in the error rather than the normalized spelling. Matching still succeeds, but '-Hmyhost' reports '-H' instead of '-h'.",
+    "file": "src/click/parser.py",
+    "search": "                    if getattr(option.obj, \"require_separate_value\", False):\n                        raise BadOptionUsage(\n                            opt,\n                            _(\n                                \"Option {name!r} requires its value as a\"\n                                \" separate argument.\"\n                            ).format(name=opt),\n                            ctx=self.ctx,\n                        )",
+    "replace": "                    if getattr(option.obj, \"require_separate_value\", False):\n                        short_opt = f\"{prefix}{ch}\"\n                        raise BadOptionUsage(\n                            short_opt,\n                            _(\n                                \"Option {name!r} requires its value as a\"\n                                \" separate argument.\"\n                            ).format(name=short_opt),\n                            ctx=self.ctx,\n                        )"
+   },
+   {
+    "description": "Violates R7 by serializing the setting even when it is False, changing the info dictionary for options that use the default.",
+    "file": "src/click/core.py",
+    "search": "        if self.require_separate_value:\n            info_dict[\"require_separate_value\"] = True\n        return info_dict",
+    "replace": "        info_dict[\"require_separate_value\"] = self.require_separate_value\n        return info_dict"
+   }
+  ]
+ },
+ "input_tokens": 38731,
+ "output_tokens": 523,
+ "cost_usd": 0.082692,
+ "from_cache": false
+}

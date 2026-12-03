@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "85c37744f37511ba571daea98cd59cd0b8b2e9fb630f6edaf51d10b66d31ecc4",
+  "user_chars": 1376
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, `_AtomicFile.close(delete)` always replaces the real file with the temp file. Neither `File.__init__(mode, encoding, errors, lazy, atomic)` nor `open_file(filename, mode, encoding, errors, lazy, atomic)` has any option to skip the replace when the content is unchanged. The change is a new option that compares the temp file to the existing target before `os.replace`. It is implementable in `_compat.py`, `utils.py` and `types.py`, and can be tested offline by checking mtime or inode preservation.\",\"proposed_names\":[\"File.only_if_changed\",\"open_file\",\"_AtomicFile.only_if_changed\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, `_AtomicFile.close(delete)` always replaces the real file with the temp file. Neither `File.__init__(mode, encoding, errors, lazy, atomic)` nor `open_file(filename, mode, encoding, errors, lazy, atomic)` has any option to skip the replace when the content is unchanged. The change is a new option that compares the temp file to the existing target before `os.replace`. It is implementable in `_compat.py`, `utils.py` and `types.py`, and can be tested offline by checking mtime or inode preservation.",
+  "proposed_names": [
+   "File.only_if_changed",
+   "open_file",
+   "_AtomicFile.only_if_changed"
+  ]
+ },
+ "input_tokens": 437,
+ "output_tokens": 256,
+ "cost_usd": 0.0092354,
+ "from_cache": false
+}

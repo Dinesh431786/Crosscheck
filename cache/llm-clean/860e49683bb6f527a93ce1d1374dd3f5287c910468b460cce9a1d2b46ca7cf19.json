@@ -1,0 +1,30 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "2663725df4ec54bd8269eccde41a27e80012d3756ab7e3f5ac43d88e3f1c5895",
+  "user_chars": 1307
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The 8.5.1 API surface in click.types has no Duration or timedelta-producing param type. The built-in types are BoolParamType, Choice, DateTime, File, FloatParamType, FloatRange, FuncParamType, IntParamType, IntRange, Path, StringParamType, Tuple, UUIDParameterType and UnprocessedParamType. DateTime converts to datetime objects, not time spans. The request adds a new capability: a new param type with defined parsing, error message, metavar and info dict. It is pure-Python, uses only the standard library's datetime.timedelta, and can be tested offline with pytest and CliRunner.\",\"proposed_names\":[\"Duration\",\"Duration.convert\",\"Duration.name\",\"Duration.to_info_dict\",\"Duration.get_metavar\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The 8.5.1 API surface in click.types has no Duration or timedelta-producing param type. The built-in types are BoolParamType, Choice, DateTime, File, FloatParamType, FloatRange, FuncParamType, IntParamType, IntRange, Path, StringParamType, Tuple, UUIDParameterType and UnprocessedParamType. DateTime converts to datetime objects, not time spans. The request adds a new capability: a new param type with defined parsing, error message, metavar and info dict. It is pure-Python, uses only the standard library's datetime.timedelta, and can be tested offline with pytest and CliRunner.",
+  "proposed_names": [
+   "Duration",
+   "Duration.convert",
+   "Duration.name",
+   "Duration.to_info_dict",
+   "Duration.get_metavar"
+  ]
+ },
+ "input_tokens": 533,
+ "output_tokens": 292,
+ "cost_usd": 0.0103394,
+ "from_cache": false
+}

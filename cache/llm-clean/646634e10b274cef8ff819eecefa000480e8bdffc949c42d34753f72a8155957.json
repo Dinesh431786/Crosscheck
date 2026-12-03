@@ -1,0 +1,37 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "919d13ccc1df376fdffa154c577d9bd9f66c0fa123654ebde33f887322e9f6ba",
+  "user_chars": 1313
+ },
+ "text": "{\"title\":\"Add a click.Duration parameter type that parses time spans into timedelta\",\"summary\":\"Add a built-in `click.Duration` ParamType, exported from the top-level package, that converts strings such as `1h30m`, `1.5h`, `250ms` or a bare number of seconds into `datetime.timedelta`. Unit letters are case-insensitive and surrounding whitespace is ignored. Existing timedelta values pass through unchanged, and invalid input fails through `BadParameter` with \\\"'<value>' is not a valid duration.\\\". The type's name is \\\"duration\\\" and `to_info_dict()` returns the expected dict.\",\"category\":\"param_type\",\"modules\":[\"click.types\",\"click\"],\"interacts_with\":[\"ParamType.convert\",\"ParamType.fail\",\"ParamType.to_info_dict\",\"ParamType.get_metavar\",\"Parameter.make_metavar\",\"BadParameter\",\"Option.default\",\"FuncParamType\"],\"size\":\"S\"}",
+ "data": {
+  "title": "Add a click.Duration parameter type that parses time spans into timedelta",
+  "summary": "Add a built-in `click.Duration` ParamType, exported from the top-level package, that converts strings such as `1h30m`, `1.5h`, `250ms` or a bare number of seconds into `datetime.timedelta`. Unit letters are case-insensitive and surrounding whitespace is ignored. Existing timedelta values pass through unchanged, and invalid input fails through `BadParameter` with \"'<value>' is not a valid duration.\". The type's name is \"duration\" and `to_info_dict()` returns the expected dict.",
+  "category": "param_type",
+  "modules": [
+   "click.types",
+   "click"
+  ],
+  "interacts_with": [
+   "ParamType.convert",
+   "ParamType.fail",
+   "ParamType.to_info_dict",
+   "ParamType.get_metavar",
+   "Parameter.make_metavar",
+   "BadParameter",
+   "Option.default",
+   "FuncParamType"
+  ],
+  "size": "S"
+ },
+ "input_tokens": 533,
+ "output_tokens": 316,
+ "cost_usd": 0.010833,
+ "from_cache": false
+}

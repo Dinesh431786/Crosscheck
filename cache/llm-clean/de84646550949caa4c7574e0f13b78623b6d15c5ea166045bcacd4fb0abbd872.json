@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "4ed875e89faa97d065db9b83ed57f37c0a2b185de67d0c8b68704757bb7bd8db",
+  "user_chars": 2133
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At 8.5.1, _OptionParser handles short options and their values internally. When a short option that takes a value is followed by more characters in the same token (e.g. -hmyhost, or -vhmyhost after a flag), the rest of the token is consumed as the value. Option.__init__ takes show_default, prompt, confirmation_prompt, prompt_required, hide_input, is_flag, flag_value, multiple, count, allow_from_autoenv, type, help, hidden, show_choices, show_envvar and deprecated. Parameter.__init__ and the Context settings (allow_extra_args, allow_interspersed_args, ignore_unknown_options, token_normalize_func, etc.) offer nothing that forbids attached short-option values either. The change would be a new opt-in parsing rule with the current behaviour kept as the default. It fits inside click.parser and click.core and can be tested offline with CliRunner.\",\"proposed_names\":[\"Option.allow_attached_value\",\"Context.allow_attached_short_values\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At 8.5.1, _OptionParser handles short options and their values internally. When a short option that takes a value is followed by more characters in the same token (e.g. -hmyhost, or -vhmyhost after a flag), the rest of the token is consumed as the value. Option.__init__ takes show_default, prompt, confirmation_prompt, prompt_required, hide_input, is_flag, flag_value, multiple, count, allow_from_autoenv, type, help, hidden, show_choices, show_envvar and deprecated. Parameter.__init__ and the Context settings (allow_extra_args, allow_interspersed_args, ignore_unknown_options, token_normalize_func, etc.) offer nothing that forbids attached short-option values either. The change would be a new opt-in parsing rule with the current behaviour kept as the default. It fits inside click.parser and click.core and can be tested offline with CliRunner.",
+  "proposed_names": [
+   "Option.allow_attached_value",
+   "Context.allow_attached_short_values"
+  ]
+ },
+ "input_tokens": 756,
+ "output_tokens": 462,
+ "cost_usd": 0.0146314,
+ "from_cache": false
+}

@@ -1,0 +1,29 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "bbfafdadeaa97c0815e84d233d3ebf62f6bacb515328537997d49497ad3b1de2",
+  "user_chars": 1447
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This asks for new behaviour: plain-text help markers, such as `<<click-preserve-whitespace>>` and `<<click-end-help>>`, that work as alternatives to the `\\\\b` (no-rewrap) and `\\\\f` (truncate help) escape characters. At 8.5.1 only the escape characters are recognised. `formatting.wrap_text` checks for `\\\\b` to preserve a paragraph, and command help text is cut at `\\\\f`. No API exists to configure alternative markers. The change can be implemented inside the help text processing and formatting code, and it can be tested offline with `CliRunner`.\",\"proposed_names\":[\"Context.help_no_rewrap_marker\",\"Context.help_truncate_marker\",\"HelpFormatter.no_rewrap_marker\",\"Command.help_markers\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This asks for new behaviour: plain-text help markers, such as `<<click-preserve-whitespace>>` and `<<click-end-help>>`, that work as alternatives to the `\\b` (no-rewrap) and `\\f` (truncate help) escape characters. At 8.5.1 only the escape characters are recognised. `formatting.wrap_text` checks for `\\b` to preserve a paragraph, and command help text is cut at `\\f`. No API exists to configure alternative markers. The change can be implemented inside the help text processing and formatting code, and it can be tested offline with `CliRunner`.",
+  "proposed_names": [
+   "Context.help_no_rewrap_marker",
+   "Context.help_truncate_marker",
+   "HelpFormatter.no_rewrap_marker",
+   "Command.help_markers"
+  ]
+ },
+ "input_tokens": 542,
+ "output_tokens": 296,
+ "cost_usd": 0.0104554,
+ "from_cache": false
+}

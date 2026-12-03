@@ -1,0 +1,94 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..e6e368e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -550,6 +550,89 @@ class Context:
+             "auto_envvar_prefix": self.auto_envvar_prefix,
+         }
+ 
++    def to_args(self, include_defaults: bool = False) -> list[str]:
++        """Rebuild a normalized list of command line arguments from the
++        parsed :attr:`params` of this context's command.
++
++        Options come first, in declaration order, followed by arguments in
++        declaration order. Each option uses its canonical (preferably long)
++        name, and values are always emitted as separate tokens. Equivalent
++        invocations therefore produce identical lists.
++
++        Parameters that are not exposed, whose value is ``None``, or (unless
++        ``include_defaults`` is ``True``) whose value came from the default
++        are skipped. If any argument token starts with ``-``, a ``"--"``
++        separator is inserted before the arguments.
++
++        Subcommand contexts and unparsed :attr:`args` are not included.
++
++        :param include_defaults: Also emit parameters whose value was taken
++            from their default.
++
++        .. versionadded:: 8.5
++        """
++        from .parser import _split_opt
++
++        def canonical(opts: cabc.Sequence[str]) -> str:
++            for opt in opts:
++                if len(_split_opt(opt)[0]) == 2:
++                    return opt
++            return opts[0]
++
++        def to_str(value: t.Any) -> str:
++            if isinstance(value, enum.Enum):
++                return value.name
++            return str(value)
++
++        def values(param: Parameter, value: t.Any) -> list[str]:
++            if param.nargs == 1:
++                return [to_str(value)]
++            return [to_str(v) for v in value]
++
++        option_tokens: list[str] = []
++        argument_tokens: list[str] = []
++
++        for param in self.command.get_params(self):
++            name = param.name
++            if name is None or name not in self.params:
++                continue
++            value = self.params[name]
++            if value is None or value is UNSET:
++                continue
++            if (
++                not include_defaults
++                and self.get_parameter_source(name) is ParameterSource.DEFAULT
++            ):
++                continue
++
++            if isinstance(param, Option):
++                if not param.opts and not param.secondary_opts:
++                    continue
++                if param.is_flag:
++                    if param.is_bool_flag:
++                        if value:
++                            if param.opts:
++                                option_tokens.append(canonical(param.opts))
++                        elif param.secondary_opts:
++                            option_tokens.append(canonical(param.secondary_opts))
++                    elif param.opts and value == param.flag_activation_value:
++                        option_tokens.append(canonical(param.opts))
++                elif param.count:
++                    option_tokens.extend([canonical(param.opts)] * int(value))
++                else:
++                    opt_name = canonical(param.opts)
++                    items = value if param.multiple else [value]
++                    for item in items:
++                        option_tokens.append(opt_name)
++                        option_tokens.extend(values(param, item))
++            elif isinstance(param, Argument):
++                argument_tokens.extend(values(param, value))
++
++        if any(tok.startswith("-") for tok in argument_tokens):
++            argument_tokens.insert(0, "--")
++
++        return option_tokens + argument_tokens
++
+     def __enter__(self) -> Self:
+         self._depth += 1
+         push_context(self)

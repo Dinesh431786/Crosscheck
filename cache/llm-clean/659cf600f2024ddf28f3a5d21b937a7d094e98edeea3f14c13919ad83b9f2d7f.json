@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "64ce32ddf1de94f7aed00ab122e02d47206b65c7c95abe8d0f15ca796e62d8cf",
+  "user_chars": 979
+ },
+ "text": "{\"kind\":\"other\",\"scope_ok\":false,\"already_exists\":false,\"evidence\":\"This is a meta/tracking issue for discussing the project's design opinions (with links to sub-issues), not a concrete feature request. It names no new capability, option or behaviour change that could be implemented and tested in the repository, so it fails the feature criterion and has no well-defined scope.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "other",
+  "scope_ok": false,
+  "already_exists": false,
+  "evidence": "This is a meta/tracking issue for discussing the project's design opinions (with links to sub-issues), not a concrete feature request. It names no new capability, option or behaviour change that could be implemented and tested in the repository, so it fails the feature criterion and has no well-defined scope.",
+  "proposed_names": []
+ },
+ "input_tokens": 327,
+ "output_tokens": 131,
+ "cost_usd": 0.0062954,
+ "from_cache": false
+}

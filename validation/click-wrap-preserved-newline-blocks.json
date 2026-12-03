@@ -1,0 +1,63 @@
+{
+  "task": "click-wrap-preserved-newline-blocks",
+  "nop": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "oracle": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "gates": [
+    {
+      "gate": "mutation",
+      "passed": true,
+      "score": 0.955,
+      "details": {
+        "total": 22,
+        "killed": 21,
+        "threshold": 0.8,
+        "killed_by_regressions": 0,
+        "by_operator": {
+          "compare": 1,
+          "negate_condition": 2,
+          "delete": 12,
+          "return_none": 1,
+          "boolop": 0,
+          "constant": 1,
+          "binop": 4,
+          "unary": 1
+        },
+        "survivors": [
+          {
+            "file": "src/click/_textwrap.py",
+            "line": 203,
+            "operator": "delete",
+            "description": "deleted: rows = [indent.rstrip()]",
+            "mutated": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "gate": "leakage",
+      "passed": true,
+      "score": 2.0,
+      "details": {
+        "max_informative_shared_run": 2,
+        "threshold": 8
+      }
+    },
+    {
+      "gate": "harbor_lint",
+      "passed": true,
+      "score": null,
+      "details": {
+        "findings": []
+      }
+    }
+  ],
+  "ok": true
+}

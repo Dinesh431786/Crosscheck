@@ -1,0 +1,55 @@
+{
+  "task": "click-dynamic-choice-callable",
+  "nop": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "oracle": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "gates": [
+    {
+      "gate": "mutation",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "total": 22,
+        "killed": 22,
+        "threshold": 0.8,
+        "killed_by_regressions": 0,
+        "by_operator": {
+          "compare": 1,
+          "negate_condition": 4,
+          "delete": 7,
+          "return_none": 3,
+          "boolop": 1,
+          "constant": 4,
+          "binop": 0,
+          "unary": 2
+        },
+        "survivors": []
+      }
+    },
+    {
+      "gate": "leakage",
+      "passed": true,
+      "score": 2.0,
+      "details": {
+        "max_informative_shared_run": 2,
+        "threshold": 8
+      }
+    },
+    {
+      "gate": "harbor_lint",
+      "passed": true,
+      "score": null,
+      "details": {
+        "findings": []
+      }
+    }
+  ],
+  "ok": true
+}

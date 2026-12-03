@@ -1,0 +1,38 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "4ae270621a02e0d181b7877c1437647849bf20c627941f4260ae6b9dab730f43",
+  "system_chars": 25613,
+  "user_sha256": "c83dc46124ba0bf8bd87e35258b3b66be6af24706387691fa7aac27b655e1a74",
+  "user_chars": 1426
+ },
+ "text": "{\"title\":\"Add Option envvar_separator for splitting multi-value env vars\",\"summary\":\"Adds an `envvar_separator` keyword to `click.Option` that, when set, splits environment-variable values (explicit or auto-prefixed) on that exact string, strips whitespace and drops empty items, instead of using the type's `envvar_list_splitter`. It applies only to `multiple` or `nargs>1` options, raises `TypeError` otherwise, leaves command-line and `default_map` values untouched, and is reported in `to_info_dict()`.\",\"category\":\"env_config\",\"modules\":[\"click.core\"],\"interacts_with\":[\"Option.multiple\",\"Parameter.nargs\",\"ParamType.envvar_list_splitter\",\"ParamType.split_envvar_value\",\"Option.resolve_envvar_value\",\"Option.value_from_envvar\",\"Context.auto_envvar_prefix\",\"Option.to_info_dict\",\"Path.envvar_list_splitter\",\"File.envvar_list_splitter\"],\"size\":\"S\"}",
+ "data": {
+  "title": "Add Option envvar_separator for splitting multi-value env vars",
+  "summary": "Adds an `envvar_separator` keyword to `click.Option` that, when set, splits environment-variable values (explicit or auto-prefixed) on that exact string, strips whitespace and drops empty items, instead of using the type's `envvar_list_splitter`. It applies only to `multiple` or `nargs>1` options, raises `TypeError` otherwise, leaves command-line and `default_map` values untouched, and is reported in `to_info_dict()`.",
+  "category": "env_config",
+  "modules": [
+   "click.core"
+  ],
+  "interacts_with": [
+   "Option.multiple",
+   "Parameter.nargs",
+   "ParamType.envvar_list_splitter",
+   "ParamType.split_envvar_value",
+   "Option.resolve_envvar_value",
+   "Option.value_from_envvar",
+   "Context.auto_envvar_prefix",
+   "Option.to_info_dict",
+   "Path.envvar_list_splitter",
+   "File.envvar_list_splitter"
+  ],
+  "size": "S"
+ },
+ "input_tokens": 527,
+ "output_tokens": 334,
+ "cost_usd": 0.011169,
+ "from_cache": false
+}

@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "c877c5e3728bc1d919b55990e7ce7e9a005a339bfed39103195ec1079b110973",
+  "user_chars": 1870
+ },
+ "text": "{\"kind\":\"other\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The issue is mainly a support question. The author asks how to learn the full subcommand path, or the final subcommand context, from the root group's callback, and lists workarounds such as parsing sys.argv or writing a custom Command class. It never specifies a concrete new API or behaviour. At 8.5.1, Context.invoked_subcommand (immediate child name only), Context.args, Context.protected_args and Group.resolve_command exist. There is nothing that exposes the full nested path or the deepest context from the root before or after dispatch. So the underlying need is not met, but the candidate is a question rather than a defined feature request and fails criterion 1.\",\"proposed_names\":[\"Context.invoked_subcommand_path\",\"Context.find_leaf\",\"Group.resolve_command_path\"]}",
+ "data": {
+  "kind": "other",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The issue is mainly a support question. The author asks how to learn the full subcommand path, or the final subcommand context, from the root group's callback, and lists workarounds such as parsing sys.argv or writing a custom Command class. It never specifies a concrete new API or behaviour. At 8.5.1, Context.invoked_subcommand (immediate child name only), Context.args, Context.protected_args and Group.resolve_command exist. There is nothing that exposes the full nested path or the deepest context from the root before or after dispatch. So the underlying need is not met, but the candidate is a question rather than a defined feature request and fails criterion 1.",
+  "proposed_names": [
+   "Context.invoked_subcommand_path",
+   "Context.find_leaf",
+   "Group.resolve_command_path"
+  ]
+ },
+ "input_tokens": 660,
+ "output_tokens": 503,
+ "cost_usd": 0.0150674,
+ "from_cache": false
+}

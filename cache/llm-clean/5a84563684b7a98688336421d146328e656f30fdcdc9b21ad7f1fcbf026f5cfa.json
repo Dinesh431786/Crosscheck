@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "c93a8e36d945c34b6f780786c4ab73d14e4c5c55070a1aa8b70dfb5a03da92db",
+  "system_chars": 25740,
+  "user_sha256": "84b61858e93aa898bca3350a481320990cb23b8f1433525221d5a738fb0c4860",
+  "user_chars": 241
+ },
+ "text": "{\"kind\":\"other\",\"scope_ok\":false,\"already_exists\":true,\"evidence\":\"This is a question about Click 6.0 behaviour, not a feature request. Context.args still exists at 8.5.1 (listed in the API surface as Context.args) and holds leftover arguments when allow_extra_args/ignore_unknown_options is set. Nothing new to implement.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "other",
+  "scope_ok": false,
+  "already_exists": true,
+  "evidence": "This is a question about Click 6.0 behaviour, not a feature request. Context.args still exists at 8.5.1 (listed in the API surface as Context.args) and holds leftover arguments when allow_extra_args/ignore_unknown_options is set. Nothing new to implement.",
+  "proposed_names": []
+ },
+ "input_tokens": 98,
+ "output_tokens": 133,
+ "cost_usd": 0.062237,
+ "from_cache": false
+}
