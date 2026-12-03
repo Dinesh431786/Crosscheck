@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import shutil
+from dataclasses import replace
 from pathlib import Path
 
 import yaml
@@ -113,7 +114,21 @@ class LiveFactory:
                          **self._common())
 
     def spec(self, card, seed):
-        return write_spec(card, seed, self.surface, self.src_text, self.llm, **self._common())
+        return self._graded(write_spec(card, seed, self.surface, self.src_text, self.llm, **self._common()))
+
+    def revise(self, spec, ruling):
+        return self._graded(revise_spec(spec, ruling, self.llm, src_text=self.src_text, **self._common()))
+
+    def _graded(self, spec):
+        """State the graded paths in the instruction when the profile grades only some paths (the verifier
+        ignores changes anywhere else, so every reader -- authors, solvers, agents -- must know)."""
+        if not self.profile.graded_paths:
+            return spec
+        paths = ", ".join(f"`{p}`" for p in self.profile.graded_paths)
+        return replace(spec, grading=(
+            f"Only your changes to non-test files under {paths} are graded. Changes anywhere else (configuration, "
+            "dependencies, build files, existing tests) are not graded, so the feature must not rely on them and "
+            "must not add dependencies."))
 
     def author(self, role, spec, feedback: str = ""):
         self.llm.check_budget("anthropic")
@@ -128,7 +143,7 @@ class LiveFactory:
         ctx = Ctx(sandbox=self.sandbox, llm=self.llm, p2p=self.p2p, test_dir=self.profile.test_dir,
                   f2p_filter=self.sandbox.adapter.f2p_filter,
                   run_role=lambda role, s, feedback="": self.author(role, s, feedback),
-                  revise=lambda s, ruling: revise_spec(s, ruling, self.llm, src_text=self.src_text, **self._common()),
+                  revise=self.revise,
                   **self._common())
         return run_consensus(spec, impl, tests, ctx)
 

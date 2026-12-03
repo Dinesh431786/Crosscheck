@@ -85,6 +85,7 @@ class SpecDoc:
     interface: str
     examples: str
     out_of_scope: str
+    grading: str = ""  # set by the factory when the profile grades only some paths (stated to every reader)
 
     def render(self) -> str:
         """Render the agent-facing instruction.md."""
@@ -96,6 +97,7 @@ class SpecDoc:
             f"## Interface\n\n{_fenced(self.interface)}\n\n"
             f"## Examples (normative)\n\n{_fenced(self.examples)}\n\n"
             f"## Out of scope\n\n{self.out_of_scope.strip()}\n"
+            + (f"\n## Graded files\n\n{self.grading.strip()}\n" if self.grading else "")
         )
 
 

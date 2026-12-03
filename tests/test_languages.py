@@ -192,3 +192,24 @@ def test_card_categories_come_from_the_profile():
     card = make_card(seed, SurfaceMap(), LLM(), repo="colinhacks/zod", tag="v4.5.4", categories=zod)
     assert calls[1]["schema"]["properties"]["category"]["enum"] == zod and "schema_type, validation_rule" in calls[1]["system"]
     assert card.category == "schema_type"
+
+
+def test_factory_states_the_graded_paths_in_every_spec(tmp_path, monkeypatch, click_profile):
+    from dataclasses import replace
+
+    import crosscheck.factory as factory_mod
+    from tests.conftest import make_golden_bundle
+
+    spec = make_golden_bundle(p2p=[]).spec
+    monkeypatch.setattr(factory_mod, "ensure_checkout", lambda profile, root: tmp_path)
+    monkeypatch.setattr(factory_mod, "write_spec", lambda *a, **k: spec)
+    monkeypatch.setattr(factory_mod, "revise_spec", lambda s, ruling, llm, **k: replace(s, title="revised"))
+    kwargs = dict(models={}, seeds_path=tmp_path / "s.json", ship_dir=tmp_path / "t", repo_slug="x/y")
+    click = factory_mod.LiveFactory(click_profile, tmp_path / "w1", tmp_path / "r1", None, **kwargs)
+    monkeypatch.setattr(factory_mod.LiveFactory, "src_text", "")
+    assert click.spec(None, None).grading == ""
+    zod = factory_mod.LiveFactory(replace(click_profile, graded_paths=["packages/zod/src"]), tmp_path / "w2",
+                                  tmp_path / "r2", None, **kwargs)
+    note = zod.spec(None, None).grading
+    assert "`packages/zod/src`" in note and "not graded" in note
+    assert zod.revise(spec, {"verdict": "spec_ambiguous"}).grading == note  # a rewritten spec keeps the note

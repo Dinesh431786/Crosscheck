@@ -18,7 +18,7 @@ from crosscheck.models import FeatureCard, GateResult, RepoProfile, Requirement,
 from crosscheck.repo import ensure_checkout
 
 _SECTIONS = {"Context": "context", "Requirements": "requirements", "Interface": "interface",
-             "Examples (normative)": "examples", "Out of scope": "out_of_scope"}
+             "Examples (normative)": "examples", "Out of scope": "out_of_scope", "Graded files": "grading"}
 
 
 def parse_instruction(markdown: str, slug: str) -> SpecDoc:
@@ -43,7 +43,7 @@ def parse_instruction(markdown: str, slug: str) -> SpecDoc:
             requirements[-1] = Requirement(requirements[-1].rid, requirements[-1].text + "\n" + line)
     text = {k: "\n".join(v).strip() for k, v in sections.items()}
     return SpecDoc(slug, title, text.get("context", ""), requirements, text.get("interface", ""),
-                   text.get("examples", ""), text.get("out_of_scope", ""))
+                   text.get("examples", ""), text.get("out_of_scope", ""), text.get("grading", ""))
 
 
 def bundle_from_task_dir(task_dir: Path, test_dir: str = "tests", adapter=None) -> TaskBundle:

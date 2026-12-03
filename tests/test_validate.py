@@ -65,3 +65,15 @@ def test_bundle_feature_files_come_from_the_adapter(tmp_path, click_profile):
     bundle = bundle_from_task_dir(task_dir, "src/tests", adapter=Vitest())
     assert bundle.test_files == {"src/tests/tf-x.test.ts": "test('x', () => {});\n"}
     assert list(bundle_from_task_dir(task_dir, "tests").test_files) == ["tests/test_tf_intrange_step.py"]
+
+
+def test_graded_files_section_round_trips():
+    from dataclasses import replace
+
+    spec = make_golden_bundle(p2p=[]).spec
+    assert "Graded files" not in spec.render()  # click instructions are unchanged
+    graded = replace(spec, grading="Only changes under `packages/zod/src` are graded.")
+    text = graded.render()
+    assert text.endswith("## Graded files\n\nOnly changes under `packages/zod/src` are graded.\n")
+    parsed = parse_instruction(text, spec.slug)
+    assert parsed.grading == graded.grading and parsed.render() == text
