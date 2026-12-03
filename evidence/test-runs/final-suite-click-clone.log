@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/ubuntu/tf-final/.venv/bin/python
+rootdir: /home/ubuntu/tf-final
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 30 items
+
+tests/test_seeds.py::test_surface_has_intrange PASSED                    [  3%]
+tests/test_seeds.py::test_surface_option_params PASSED                   [  6%]
+tests/test_seeds.py::test_has_symbol_follows_bases PASSED                [ 10%]
+tests/test_seeds.py::test_seeds_offline PASSED                           [ 13%]
+tests/test_seeds.py::test_issue_with_pr_dropped PASSED                   [ 16%]
+tests/test_seeds.py::test_novelty_rejects_existing_symbol PASSED         [ 20%]
+tests/test_seeds.py::test_novelty_accepts_new_symbol PASSED              [ 23%]
+tests/test_seeds.py::test_rejects_out_of_scope_seed PASSED               [ 26%]
+tests/test_seeds.py::test_rejects_bug_reports PASSED                     [ 30%]
+tests/test_seeds.py::test_ensure_checkout_from_local_clone PASSED        [ 33%]
+tests/test_diversity.py::test_select_prefers_different_category PASSED   [ 36%]
+tests/test_diversity.py::test_select_returns_all_when_n_large PASSED     [ 40%]
+tests/test_diversity.py::test_select_extends_existing_selection_away_from_chosen PASSED [ 43%]
+tests/test_diversity.py::test_changed_functions_golden PASSED            [ 46%]
+tests/test_diversity.py::test_too_similar_flagged PASSED                 [ 50%]
+tests/test_diversity.py::test_distinct_not_flagged PASSED                [ 53%]
+tests/test_llm_gates.py::test_apply_edit_requires_unique_match PASSED    [ 56%]
+tests/test_llm_gates.py::test_semantic_all_killed_passes PASSED          [ 60%]
+tests/test_llm_gates.py::test_semantic_survivor_fails PASSED             [ 63%]
+tests/test_llm_gates.py::test_semantic_invalid_edits_are_skipped PASSED  [ 66%]
+tests/test_llm_gates.py::test_overfit_detected_fails_gate PASSED         [ 70%]
+tests/test_llm_gates.py::test_overfit_rejected_passes PASSED             [ 73%]
+tests/test_llm_gates.py::test_partial_cheat_above_half_fails_gate PASSED [ 76%]
+tests/test_llm_gates.py::test_partial_cheat_at_half_passes_gate PASSED   [ 80%]
+tests/test_llm_gates.py::test_difficulty_labels PASSED                   [ 83%]
+tests/test_llm_gates.py::test_overspecified_ruling_fails_gate PASSED     [ 86%]
+tests/test_llm_gates.py::test_solver_wrong_ruling_passes PASSED          [ 90%]
+tests/test_llm_gates.py::test_equivalent_mutants_excluded_from_score PASSED [ 93%]
+tests/test_llm_gates.py::test_parse_harbor_check_output PASSED           [ 96%]
+tests/test_llm_gates.py::test_lint_gate_golden PASSED                    [100%]
+
+============================== 30 passed in 0.41s ==============================

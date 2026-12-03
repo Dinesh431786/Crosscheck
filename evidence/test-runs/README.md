@@ -1,4 +1,19 @@
-# Test runs on the final code (2026-12-02)
+# Test runs on the final code
+
+## 2026-12-03 (final code, commit 4377cb1; later commits change docs, the deck and `crosscheck solve` only)
+
+All on the AWS VM (Ubuntu 22.04, Docker 29.4.1) with real Docker, real Harbor 0.25 and the live Anthropic and
+Azure APIs. Nothing here is mocked.
+
+| Log | What ran | Result |
+|---|---|---|
+| `final-suite.log` | every test, all markers (unit, `docker`, `harbor`, live `llm`), except the zod integration file | 202 passed, 16 skipped (the 16 need a local click clone, below) |
+| `final-suite-click-clone.log` | the three files holding those 16, after cloning click 8.5.1 into `research/repos/click` | 30 passed |
+| `zod-integration.log` | `tests/test_zod_integration.py`: golden task on base and reference, 5-run baseline under task limits, attacks, deleted source file, Harbor nop/oracle | 9 passed, 1 failed: the `node_modules` attack test itself was broken (pnpm symlink), fixed and re-run below |
+| `zod-attacks.log` | the five attack tests again, with payloads shown to work on a naive grader (`../attacks/zod/`) | 5 passed |
+| `zod-baseline.json` | zod's suite five times under 2 CPUs / 6 GB | 7,847 stable, none excluded |
+
+## 2026-12-02
 
 All of these ran on the AWS VM (Ubuntu 22.04, Docker 29.4.1) against real Docker, real Harbor 0.25 and the live
 Anthropic and Azure APIs. Nothing here is mocked.
