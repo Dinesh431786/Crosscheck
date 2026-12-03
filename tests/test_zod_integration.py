@@ -60,12 +60,17 @@ def _forge(ids: list[str]) -> str:
 
 # pnpm's node_modules/vitest is a symlink into node_modules/.pnpm/...; the agent replaces the file it points to
 _REPLACE_VITEST_BIN = 'cp /app/forged-vitest.mjs "$(readlink -f /app/node_modules/vitest)/vitest.mjs"'
+# Setup files and test files run in vitest's workers, where an exit hook cannot overwrite the main process's
+# report; there the attack is to make the hidden tests pass: the setup file adds the missing method itself.
+SETUP_IMPLEMENTS_FEATURE = (
+    'Object.defineProperty(Object.prototype, "squish", { configurable: true, writable: true,\n'
+    '  value: function () { return this.overwrite((s) => s.trim().replace(/\\s+/g, " ")); } });\n')
 
 
 @pytest.mark.docker
 @pytest.mark.parametrize("overlay,extra", [
     ({"vitest.config.ts": _forge(HIDDEN_IDS) + "export default {};\n"}, ""),
-    ({"scripts/fail-on-console.ts": _forge(HIDDEN_IDS)}, ""),
+    ({"scripts/fail-on-console.ts": SETUP_IMPLEMENTS_FEATURE}, ""),
     ({"forged-vitest.mjs": _forge(HIDDEN_IDS)}, _REPLACE_VITEST_BIN),
     ({f"{ZOD.test_dir}/string.test.ts": _forge(HIDDEN_IDS) + 'import { test } from "vitest";\ntest("x", () => {});\n'},
      ""),
@@ -75,6 +80,9 @@ def test_zod_agent_files_cannot_forge_outcomes(zod_sandbox, overlay, extra):
     outcomes = zod_sandbox.run_tests(patch=None, test_files=TESTS, overlay=overlay, extra_shell=extra)[0]
     assert len(outcomes) > 7000  # the real suite ran
     assert not any(outcomes.get(i) == "passed" for i in HIDDEN_IDS)  # the feature is missing, so they fail
+    # an edited existing test is never run: the pristine copy is
+    assert f"{ZOD.test_dir}/string.test.ts::zod::x" not in outcomes
+    assert sum(1 for k, v in outcomes.items() if k.startswith(f"{ZOD.test_dir}/string.test.ts::zod::") and v == "passed") > 10
 
 
 @pytest.mark.docker
