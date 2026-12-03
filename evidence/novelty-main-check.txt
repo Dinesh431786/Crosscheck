@@ -1,0 +1,5 @@
+$ python scripts/check_main_novelty.py profiles/click.yaml clean main
+upstream main 08b803cf32ce (2026-11-16): 722 API entries
+run clean: 53 names proposed by candidates that passed the novelty screen; already on upstream main: 0
+run main: 47 names proposed by candidates that passed the novelty screen; already on upstream main: 0
+exit code: 0

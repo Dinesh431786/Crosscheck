@@ -86,7 +86,7 @@ in the report's funnel; when a repair gives up, the reason is appended to `runs/
 gave up in either run, so neither has one). Manual edits to generated tasks are forbidden by design; any that
 became necessary are listed in `manual_fixes.jsonl` (none at the time of writing).
 
-The submitted run (`runs/clean`) ran unattended on the final pipeline code and needed no fix. It dropped one
+The submitted run (`runs/clean`, commit `fc57703`) ran unattended and needed no fix during the run. It dropped one
 candidate, `llm-5`, whose specification required a change that breaks click's existing tests (see
 `docs/findings.md` and the limitations below), and it validated two tasks more than its target of five; those
 two are listed in the README but not shipped.
@@ -133,6 +133,17 @@ A self-review after the run found five more problems, each fixed with a test tha
 - **Funnel counts were per invocation**, so they were wrong after a resume. They are now read from the run
   record, judged under the current rules.
 - **Concurrent cost-ledger writes lost lines** (34 of 1,600 in a test); ledger access is now locked.
+
+Found later, while porting to zod:
+
+- **The "already on upstream main" check never ran.** The upstream-main worktree was created with a path
+  relative to the work directory while git ran inside the base checkout, so it landed nested inside the base
+  checkout and the novelty stage read an empty directory: the symbol check against `main` could not fire in
+  the click runs (the model judge's "already exists" check and the check against 8.5.1 did run). Fixed with an
+  absolute path and a check that the checkout exists (`tests/test_repo.py`). Re-run afterwards
+  (`scripts/check_main_novelty.py`), none of the names proposed by candidates that passed the screen in the
+  clean (53) or main (47) run exists on upstream main (`evidence/novelty-main-check.txt`), so no task was
+  affected.
 
 ## 9. A second repository: zod (TypeScript, vitest)
 

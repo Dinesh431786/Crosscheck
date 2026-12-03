@@ -33,7 +33,7 @@ Variation, measured on the reference patches over 10 task pairs: mean changed-fu
 
 Dropped (every reason is recorded in `runs/clean/summary.json`):
 
-- 25 seeds rejected by the novelty and scope judge (already in click 8.5.1 or on main, bug fixes, or out of scope)
+- 25 seeds rejected by the novelty and scope judge (already in click 8.5.1, not a feature request, or out of scope)
 - `llm-5`: consensus: no agreement after 3 rounds
 
 Passed every check but not shipped (the run's target of 5 tasks was reached; ranked by score): `command-error-handlers`, `short-option-separate-value`.
@@ -93,10 +93,11 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:$PWD" -w "
 
 Every stage result is persisted in `runs/<id>/state.json`, so an interrupted run resumes where it stopped.
 
-**Reproduced from scratch.** The shipped tasks come from one unattended overnight run on the final pipeline
-code with an empty LLM cache (`runs/clean/`): generate, then key-free validation ×3
-(`evidence/validate-output.txt`), then the organisers' exact commands (`evidence/organiser-commands/`), with
-no manual step in between. Two earlier runs are kept as further evidence: `runs/main/` shipped five other
+**Reproduced from scratch.** The shipped tasks come from one unattended overnight run (commit `fc57703`) with
+an empty LLM cache (`runs/clean/`): generate, then key-free validation ×3, then the organisers' exact
+commands, with no manual step in between. Both checks were re-run on the committed `tasks/` folder after it
+was renamed from the run's `tasks-clean/` (`evidence/validate-output.txt`, `evidence/organiser-commands/`):
+5/5 valid, 10/10 as expected. Two earlier runs are kept as further evidence: `runs/main/` shipped five other
 tasks for $17.78 (`tasks-main/`, re-validated on the hardened grader in `validation-main/` and
 `evidence/main-organiser-commands/`), and `runs/e2e/` shipped one task from 60 live model calls for $2.75
 (`tasks-e2e/`). The full test suite, the live API tests and the factory container were also run on the final
@@ -144,7 +145,9 @@ functions.
 - **Delivers its target**: when candidates drop, the factory tops up from unused feature ideas, continuing
   the diversity selection.
 - **Grounded realism**: seeds are real open click issues with no linked pull request (74 open, 40 dropped
-  for an existing PR), plus model proposals, all checked against 8.5.1 *and* upstream `main`. Of the five
+  for an existing PR), plus model proposals, judged new at 8.5.1. The check that a proposed name is not on upstream
+  `main` did not run in these runs (a path bug, fixed in `src/crosscheck/repo.py`); re-run afterwards, none of
+  the 100 names proposed by candidates that passed the screen is on main (`evidence/novelty-main-check.txt`). Of the five
   shipped tasks, four come from real issues and one from a model idea (Source column above).
 - **Hardened packages**: the real base commit as `HEAD` with no other history (shallow fetch), non-root
   agent, separate no-network verifier image with exactly pinned test dependencies, pristine regression

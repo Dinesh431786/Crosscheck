@@ -232,7 +232,7 @@ def results_markdown(data: dict) -> str:
         lines += ["", f"Dropped (every reason is recorded in `runs/{data.get('run_id', 'main')}/summary.json`):", ""]
         if screened:
             lines.append(f"- {len(screened)} seeds rejected by the novelty and scope judge (already in "
-                         f"{data.get('repo_label', 'click 8.5.1')} or on main, bug fixes, or out of scope)")
+                         f"{data.get('repo_label', 'click 8.5.1')}, not a feature request, or out of scope)")
         lines += [f"- `{cid}`: {reason}" for cid, reason in later]
     if data.get("spare"):
         lines += ["", f"Passed every check but not shipped (the run's target of {len(tasks)} tasks was reached; "

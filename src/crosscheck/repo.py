@@ -32,11 +32,16 @@ def ensure_checkout(profile: RepoProfile, root: Path) -> Path:
 def ensure_main_checkout(profile: RepoProfile, root: Path, branch: str = "main") -> Path:
     """Latest upstream `branch`, used to prove a feature does not exist upstream after the tag."""
     base = ensure_checkout(profile, root)
-    dest = Path(root) / f"{profile.name}-{branch}"
+    # absolute: git runs inside the base checkout and would resolve a relative path against it (the worktree
+    # then lands nested inside the base checkout and the returned path does not exist)
+    dest = (Path(root) / f"{profile.name}-{branch}").resolve()
     _git("fetch", "-q", "origin", branch, cwd=base)
     head = _git("rev-parse", "FETCH_HEAD", cwd=base)
     if dest.exists():
         _git("checkout", "-q", "--detach", head, cwd=dest)
     else:
+        _git("worktree", "prune", cwd=base)
         _git("worktree", "add", "-q", "--detach", str(dest), head, cwd=base)
+    if not (dest / ".git").exists():
+        raise RuntimeError(f"upstream {branch} checkout missing at {dest}")
     return dest

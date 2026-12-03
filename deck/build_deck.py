@@ -242,8 +242,8 @@ def slide_brief(slide, n):
           "code and GPT writes the tests ", {}), ("blind", {"bold": True}),
          (", in separate sandboxes, from the instruction alone. A task ships only when two model families "
           "agree and the tests survive deliberate attacks.", {})],
-        [("Seeds are real open click issues with no linked pull request, plus model ideas, all checked against "
-          "8.5.1 and upstream main.", {"color": MUTED})],
+        [("Seeds are real open click issues with no linked pull request, plus model ideas, checked to be new at "
+          "8.5.1 and not on upstream main.", {"color": MUTED})],
     ], size=13, space_after=8, name="Pitch")
 
     # triad diagram
@@ -285,7 +285,7 @@ def slide_opportunity(slide, n):
             "Variation is measured on the real patches, not asserted.",
         ]),
         ("How it solves the problem", ORANGE, [
-            "Seeds from real open issues with no linked PR, plus model ideas, all checked against 8.5.1 and main.",
+            "Seeds from real open issues with no linked PR, plus model ideas, new at 8.5.1 and not on main.",
             "When authors disagree, an arbiter sharpens the instruction and the ruling is logged.",
             f"Every task keeps all {n['baseline']:,} existing click tests green and re-validates without API keys.",
         ]),

@@ -3,7 +3,8 @@
 Two full factory runs on click 8.5.1 are recorded in this repository, and everything below is read from their
 records (`runs/<id>/state.json`, `runs/<id>/manifest.jsonl`) and cost ledgers:
 
-- **`runs/clean`**: the submitted run. Unattended, on the final pipeline code, with an empty LLM cache.
+- **`runs/clean`**: the submitted run. Unattended, with an empty LLM cache, on commit `fc57703` (later commits add the zod support, which leaves
+  click's packages and prompts byte-identical, and fix the upstream-main check; `docs/technical.md` §8).
   40 seeds → 8 candidates → 7 validated → 5 shipped (`tasks/`).
 - **`runs/main`**: the earlier run, during which several factory fixes were made (`docs/technical.md`).
   It shipped five other tasks (`tasks-main/`).

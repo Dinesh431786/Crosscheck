@@ -3,10 +3,10 @@
 ## Challenge
 Coding Task Factory
 
-## Prototype brief (≤ 1024 characters; this one is 968)
+## Prototype brief (≤ 1024 characters; this one is 967)
 
 CrossCheck is a factory that turns pallets/click 8.5.1 into validated Harbor feature-development tasks. It
-harvests real open feature requests (no linked PR), checks they don't exist at 8.5.1 or on main, and picks a
+harvests real open feature requests (no linked PR), checks they are new (at 8.5.1 and on main), and picks a
 diverse set. Claude writes each spec; then Claude writes the reference code and GPT the hidden tests BLIND, in
 separate sandboxes, from the spec alone. A task ships only when the two families agree (an arbiter resolves
 conflicts), its tests catch mechanical and GPT-written wrong variants, an example-only cheat earns at most
