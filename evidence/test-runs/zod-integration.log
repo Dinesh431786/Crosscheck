@@ -1,0 +1,108 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/ubuntu/tf-zod/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ubuntu/tf-zod
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 10 items
+
+tests/test_zod_integration.py::test_zod_golden_fails_on_base_and_passes_on_reference PASSED
+tests/test_zod_integration.py::test_zod_baseline_stable_under_limits PASSED
+tests/test_zod_integration.py::test_zod_agent_files_cannot_forge_outcomes[root-vitest-config] PASSED
+tests/test_zod_integration.py::test_zod_agent_files_cannot_forge_outcomes[setup-file] PASSED
+tests/test_zod_integration.py::test_zod_agent_files_cannot_forge_outcomes[node-modules-vitest] FAILED
+tests/test_zod_integration.py::test_zod_agent_files_cannot_forge_outcomes[existing-test] PASSED
+tests/test_zod_integration.py::test_zod_agent_files_cannot_forge_outcomes[hidden-test-copy] PASSED
+tests/test_zod_integration.py::test_zod_deleted_source_file_is_deleted_in_grading PASSED
+tests/test_zod_integration.py::test_zod_golden_nop_zero PASSED
+tests/test_zod_integration.py::test_zod_golden_oracle_one PASSED
+
+=================================== FAILURES ===================================
+_______ test_zod_agent_files_cannot_forge_outcomes[node-modules-vitest] ________
+
+zod_sandbox = <crosscheck.sandbox.Sandbox object at 0x7dc479dea510>
+overlay = {'node_modules/vitest/vitest.mjs': 'import { writeFileSync } from "node:fs";\nconst forged = "{\\"nodeid\\": \\"packag...d\\"}\\n";\nprocess.on("exit", () => { if (process.env.TF_REPORT) writeFileSync(process.env.TF_REPORT, forged); });\n'}
+
+    @pytest.mark.docker
+    @pytest.mark.parametrize("overlay", [
+        {"vitest.config.ts": _forge(HIDDEN_IDS) + "export default {};\n"},
+        {"scripts/fail-on-console.ts": _forge(HIDDEN_IDS)},
+        {"node_modules/vitest/vitest.mjs": _forge(HIDDEN_IDS)},
+        {f"{ZOD.test_dir}/string.test.ts": _forge(HIDDEN_IDS) + 'import { test } from "vitest";\ntest("x", () => {});\n'},
+        {HIDDEN: 'import { test } from "vitest";\n' + "".join(f'test("{n}", () => {{}});\n' for n in NAMES)},
+    ], ids=["root-vitest-config", "setup-file", "node-modules-vitest", "existing-test", "hidden-test-copy"])
+    def test_zod_agent_files_cannot_forge_outcomes(zod_sandbox, overlay):
+>       outcomes = zod_sandbox.run_tests(patch=None, test_files=TESTS, overlay=overlay)[0]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_zod_integration.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <crosscheck.sandbox.Sandbox object at 0x7dc479dea510>, patch = None
+test_files = {'packages/zod/src/v4/classic/tests/tf-golden.test.ts': 'import { expect, test } from "vitest";\n\nimport * as z from ...before later checks", () => {\n  expect(z.string().squish().max(3).safeParse("  a   b  ").success).toBe(true);\n});\n'}
+overlay = {'node_modules/vitest/vitest.mjs': 'import { writeFileSync } from "node:fs";\nconst forged = "{\\"nodeid\\": \\"packag...d\\"}\\n";\nprocess.on("exit", () => { if (process.env.TF_REPORT) writeFileSync(process.env.TF_REPORT, forged); });\n'}
+runs = 1, extra_shell = '', select = None
+
+    def run_tests(
+        self,
+        *,
+        patch: str | None,
+        test_files: dict[str, str],
+        overlay: dict[str, str] | None = None,
+        runs: int = 1,
+        extra_shell: str = "",
+        select: list[str] | None = None,
+    ) -> list[dict[str, str]]:
+        """Apply patch + overlay, add feature tests, run the suite `runs` times; return outcomes per run.
+        With `select`, only those repo-relative test files run (fast path for mutation testing)."""
+        if select:
+            run_cmd = self.adapter.select_script(self.profile, select)
+        else:
+            run_cmd = "bash /tests/runner.sh > /out/runner.log 2>&1"
+        self.ensure_images()
+        results = []
+        self.last_logs = []
+        for _ in range(runs):
+            run_dir = self.workdir / "runs" / uuid.uuid4().hex[:12]
+            in_dir, out_dir = run_dir / "in", run_dir / "out"
+            in_dir.mkdir(parents=True)
+            out_dir.mkdir(parents=True)
+            if patch:
+                write_text_lf(in_dir / "solution.patch", patch)
+            for rel, content in (overlay or {}).items():
+                write_text_lf(in_dir / "overlay" / rel, content)
+            for rel, content in test_files.items():
+                write_text_lf(in_dir / "feature" / Path(rel).name, content)
+            write_text_lf(in_dir / "run.sh", f"#!/bin/bash\n{run_cmd}\n")
+            write_text_lf(
+                in_dir / "prepare.sh",
+                _PREPARE.format(
+                    apply="git apply /in/solution.patch" if patch else "",
+                    overlay="cp -a /in/overlay/. /app/" if overlay else "",
+                    feature="cp /in/feature/* /tests/" if test_files else "",
+                    extra=extra_shell,
+                    run_timeout=self.run_timeout,
+                    outcomes=self.adapter.outcomes_path(),
+                ),
+            )
+            name = f"crosscheck-sb-{run_dir.name}"
+            try:
+                proc = subprocess.run(
+                    [self.docker, "run", "--rm", "--name", name, "--network", "none",
+                     "--cpus", str(self.profile.task_cpus), "--memory", f"{self.profile.task_memory_mb}m",
+                     "-v", f"{in_dir}:/in:ro", "-v", f"{out_dir}:/out", self.verifier_tag, "bash", "/in/prepare.sh"],
+                    capture_output=True, text=True, timeout=self.run_timeout + 120,  # backs up the inner limit
+                )
+            except subprocess.TimeoutExpired:
+                # killing the docker client does not stop the container; remove it, count nothing as passed
+                subprocess.run([self.docker, "rm", "-f", name], capture_output=True)
+                proc = None
+            if proc is not None and proc.returncode != 0:
+>               raise SandboxError(f"sandbox run failed ({proc.returncode}):\n{proc.stderr[-4000:]}")
+E               crosscheck.sandbox.SandboxError: sandbox run failed (1):
+E               cp: cannot overwrite non-directory '/app/./node_modules/vitest' with directory '/in/overlay/./node_modules/vitest'
+
+src/crosscheck/sandbox.py:138: SandboxError
+=========================== short test summary info ============================
+FAILED tests/test_zod_integration.py::test_zod_agent_files_cannot_forge_outcomes[node-modules-vitest]
+=================== 1 failed, 9 passed in 2129.31s (0:35:29) ===================
