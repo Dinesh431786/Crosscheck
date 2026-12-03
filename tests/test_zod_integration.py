@@ -33,12 +33,13 @@ def zod_sandbox(tmp_path_factory):
 
 @pytest.mark.docker
 def test_zod_golden_fails_on_base_and_passes_on_reference(zod_sandbox):
+    baseline = zod_sandbox.run_tests(patch=None, test_files={})[0]  # pass-to-pass comes from here, as in the factory
     base = zod_sandbox.run_tests(patch=None, test_files=TESTS)[0]
     ref = zod_sandbox.run_tests(patch=PATCH, test_files=TESTS)[0]
     assert all(ref.get(i) == "passed" for i in HIDDEN_IDS), {i: ref.get(i) for i in HIDDEN_IDS}
     assert not any(base.get(i) == "passed" for i in HIDDEN_IDS)
-    regressions = [k for k, v in base.items() if v == "passed" and ref.get(k) != "passed"]
-    assert len(base) > 7000 and regressions == []
+    regressions = [k for k, v in baseline.items() if v == "passed" and ref.get(k) != "passed"]
+    assert len(baseline) > 7000 and regressions == []
 
 
 @pytest.mark.docker
@@ -97,8 +98,8 @@ def test_zod_deleted_source_file_is_deleted_in_grading(zod_sandbox):
 
 @pytest.fixture(scope="module")
 def zod_task(zod_sandbox, tmp_path_factory):
-    base = zod_sandbox.run_tests(patch=None, test_files=TESTS)[0]
-    p2p = sorted(k for k, v in base.items() if v == "passed" and not k.startswith(f"{HIDDEN}::"))
+    base = zod_sandbox.run_tests(patch=None, test_files={})[0]  # as the factory's baseline: no hidden file
+    p2p = sorted(k for k, v in base.items() if v == "passed")
     bundle = replace(make_golden_bundle(p2p=p2p, patch=PATCH), slug="golden-squish", test_files=TESTS,
                      f2p=list(HIDDEN_IDS))
     root = tmp_path_factory.mktemp("zod-task")

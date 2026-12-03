@@ -46,6 +46,7 @@ class VitestAdapter:
 
         ctx = image_context(profile, task_name="sandbox", score=False)
         ctx["test_command"] = self.select_command(paths)
+        ctx["full_run"] = False  # the selected feature tests read src directly; no rebuild needed
         return render_template(self.verifier_template, ctx)
 
     def support_files(self) -> dict[str, str]:

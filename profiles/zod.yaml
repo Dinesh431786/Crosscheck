@@ -49,6 +49,11 @@ graded_paths:
   - packages/zod/src
 artifact_exclude:
   - node_modules
+# packages/treeshake bundles the BUILT package and refuses a build older than packages/zod/src, so a full grading
+# run rebuilds from the synced source first (zod's build without its formatter: biome would rewrite src)
+grade_setup_cmds:
+  - pnpm --dir packages/zod exec zshy --project tsconfig.build.json
+  - pnpm --dir packages/zod exec tsx ../../scripts/write-stub-package-jsons.ts
 task_cpus: 2
 task_memory_mb: 6144
 # zod has wall-clock assertions: the baseline runs 5 times under the task limits, and tests that are not

@@ -48,6 +48,8 @@ def image_context(profile: RepoProfile, task_name: str, score: bool = True) -> d
         "graded_paths": profile.graded_paths,
         "install_user": profile.install_user,
         "setup_cmds": profile.setup_cmds,
+        "grade_setup_cmds": profile.grade_setup_cmds,
+        "full_run": True,
         "score": score,
     }
 

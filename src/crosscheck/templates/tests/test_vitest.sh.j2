@@ -14,6 +14,9 @@ if compgen -G "/tests/tf-*.test.ts" > /dev/null; then
   cp /tests/tf-*.test.ts "/opt/pristine/app/{{ test_dir }}/"
 fi
 cd /opt/pristine/app
+{%- if full_run %}{% for cmd in grade_setup_cmds %}
+{{ cmd }} >> /logs/verifier/setup.log 2>&1
+{%- endfor %}{% endif %}
 
 export TF_REPORT={{ outcomes_path }}{% for key, value in env.items() %} {{ key }}={{ value }}{% endfor %}
 

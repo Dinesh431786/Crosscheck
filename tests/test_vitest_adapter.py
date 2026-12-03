@@ -86,3 +86,16 @@ def test_vitest_adapter_paths_and_commands(zod_like):
     assert "rsync" in script and (f"pnpm vitest run --reporter=default --reporter=/tests/tf-vitest-reporter.mjs "
                                   f"{ZOD_TESTS}/tf-a-b.test.ts") in script
     assert "compute_reward" not in script  # the sandbox reads outcomes itself
+
+
+def test_full_grading_rebuilds_after_syncing_but_selected_runs_do_not(zod_like, tmp_path):
+    """Some zod tests bundle the built package and refuse a build older than src; the grader must rebuild from
+    the synced source before the full suite (selected feature-test runs read src directly)."""
+    from dataclasses import replace as rep
+
+    build = ["pnpm --dir packages/zod exec zshy --project tsconfig.build.json"]
+    profile = rep(zod_like, grade_setup_cmds=build)
+    script = (_zod_task(profile, tmp_path) / "tests" / "test.sh").read_text(encoding="utf-8")
+    assert script.index("cd /opt/pristine/app") < script.index(build[0]) < script.index("pnpm vitest run")
+    selected = get_adapter("vitest").select_script(profile, [f"{ZOD_TESTS}/tf-a.test.ts"])
+    assert build[0] not in selected and "rsync" in selected
