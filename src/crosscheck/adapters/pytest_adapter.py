@@ -38,6 +38,7 @@ class PytestAdapter:
     runner = "pytest"
     source_suffixes = (".py",)
     verifier_template = "tests/test.sh.j2"
+    pristine_readonly = ("/opt/pristine",)
 
     def feature_test_path(self, test_dir: str, slug: str) -> str:
         return f"{test_dir}/test_tf_{slug.replace('-', '_')}.py"

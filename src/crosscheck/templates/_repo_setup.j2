@@ -16,5 +16,16 @@ RUN git init -q . \
  && git checkout -q -b main FETCH_HEAD \
  && git tag base \
  && test "$(git rev-parse HEAD)" = "{{ commit }}"
-
+{% if install_user %}
+# The install runs as the unprivileged user the agent works as, so the installed files (node_modules,
+# caches) belong to that user without a recursive chown afterwards (which would copy them into a new layer).
+RUN useradd -m -u 1000 {{ install_user }} && chown -R {{ install_user }}:{{ install_user }} /app
+{%- for cmd in setup_cmds %}
+RUN {{ cmd }}
+{%- endfor %}
+USER {{ install_user }}
 RUN {{ install_cmds | join(" && ") }}
+USER root
+{%- else %}
+RUN {{ install_cmds | join(" && ") }}
+{%- endif %}

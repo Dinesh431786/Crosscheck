@@ -1,8 +1,10 @@
 FROM {{ base_image }}
 
 {% include "_repo_setup.j2" %}
+{%- if test_deps %}
 # Verifier-only test dependencies (pinned; never present in the agent image).
 RUN pip install {{ test_deps | join(" ") }}
+{%- endif %}
 {%- for line in verifier_setup %}
 {{ line }}
 {%- endfor %}
@@ -14,6 +16,6 @@ RUN mkdir -p /opt/pristine \
 {%- if test_config %}
  && cp /app/{{ test_config }} /opt/pristine/{{ test_config }} \
 {%- endif %}
- && chmod -R a-w /opt/pristine
+ && chmod -R a-w {{ pristine_readonly | join(" ") }}
 
 COPY . /tests/

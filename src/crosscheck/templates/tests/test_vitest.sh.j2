@@ -1,0 +1,25 @@
+#!/bin/bash
+# CrossCheck verifier for {{ task_name }} (vitest).
+# The agent's /app is never run directly. A pristine checkout baked into this image (/opt/pristine/app: the
+# repository's configs, setup files, tests and node_modules) receives only the agent's non-test source files
+# under the graded paths (deletions included), plus the hidden feature tests; vitest runs there. So nothing
+# else the agent changed (configs, setup files, existing tests, dependencies) is ever loaded.
+# Score: any regression failure -> 0.0, otherwise passing feature tests / all feature tests.
+set -uo pipefail
+mkdir -p /logs/verifier
+{% for path in graded_paths %}
+rsync -a --delete --exclude '*.test.ts' --exclude '*.test-d.ts' --exclude 'tests/' --exclude '__tests__/' "/app/{{ path }}/" "/opt/pristine/app/{{ path }}/"
+{%- endfor %}
+if compgen -G "/tests/tf-*.test.ts" > /dev/null; then
+  cp /tests/tf-*.test.ts "/opt/pristine/app/{{ test_dir }}/"
+fi
+cd /opt/pristine/app
+
+export TF_REPORT={{ outcomes_path }}{% for key, value in env.items() %} {{ key }}={{ value }}{% endfor %}
+
+{{ test_command }} > /logs/verifier/pytest.log 2>&1
+echo "test run exit code: $?"
+{% if score %}
+python3 -I -S /tests/compute_reward.py \
+  {{ outcomes_path }} /tests/fail_to_pass.json /tests/pass_to_pass.json /logs/verifier
+{% endif %}

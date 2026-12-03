@@ -44,6 +44,10 @@ def image_context(profile: RepoProfile, task_name: str, score: bool = True) -> d
         "test_command": adapter.test_command(profile.test_dir, profile.test_config),
         "outcomes_path": adapter.outcomes_path(),
         "verifier_setup": adapter.verifier_setup(),
+        "pristine_readonly": list(adapter.pristine_readonly),
+        "graded_paths": profile.graded_paths,
+        "install_user": profile.install_user,
+        "setup_cmds": profile.setup_cmds,
         "score": score,
     }
 
@@ -115,7 +119,7 @@ def write_task(bundle: TaskBundle, profile: RepoProfile, out_root: Path) -> Path
 
     tests = task_dir / "tests"
     _write(tests / "Dockerfile", render_template("tests/Dockerfile.j2", ctx))
-    _write(tests / "test.sh", render_template("tests/test.sh.j2", ctx))
+    _write(tests / "test.sh", render_template(get_adapter(profile.adapter).verifier_template, ctx))
     for name, content in get_adapter(profile.adapter).support_files().items():
         _write(tests / name, content)
     _write(tests / "fail_to_pass.json", json.dumps(bundle.f2p, indent=2) + "\n")

@@ -60,7 +60,7 @@ class Sandbox:
         env_files = {"Dockerfile": render_template("environment/Dockerfile.j2", ctx)}
         verifier_files = {
             "Dockerfile": render_template("tests/Dockerfile.j2", ctx),
-            "runner.sh": render_template("tests/test.sh.j2", ctx),
+            "runner.sh": render_template(self.adapter.verifier_template, ctx),
             **self.adapter.support_files(),
         }
         self.env_tag = self._tagged(f"crosscheck/{self.profile.name}-env", env_files)
@@ -116,7 +116,7 @@ class Sandbox:
                 _PREPARE.format(
                     apply="git apply /in/solution.patch" if patch else "",
                     overlay="cp -a /in/overlay/. /app/" if overlay else "",
-                    feature="cp /in/feature/*.py /tests/" if test_files else "",
+                    feature="cp /in/feature/* /tests/" if test_files else "",
                     extra=extra_shell,
                     run_timeout=self.run_timeout,
                     outcomes=self.adapter.outcomes_path(),

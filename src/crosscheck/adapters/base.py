@@ -11,6 +11,7 @@ class Adapter(Protocol):
     runner: str  # test runner named in prompts ("pytest", "vitest")
     source_suffixes: tuple[str, ...]  # product source files the mutation and API-surface stages read
     verifier_template: str  # template (under templates/) rendered as the verifier's runner.sh
+    pristine_readonly: tuple[str, ...]  # pristine paths in the verifier image made read-only
 
     def feature_test_path(self, test_dir: str, slug: str) -> str:
         """Repo-relative path of the hidden feature-test file for a task."""
