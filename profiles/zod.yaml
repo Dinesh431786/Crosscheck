@@ -1,0 +1,42 @@
+# Repository profile: colinhacks/zod at release v4.5.4 (TypeScript, vitest) -- reuse evidence for the factory;
+# the submitted task set is click's.
+name: zod
+url: https://github.com/colinhacks/zod
+tag: "v4.5.4"
+commit: e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+license: MIT
+language: typescript
+base_image: node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+# pnpm is installed globally as root; the workspace install and build run as the agent user
+setup_cmds:
+  - npm install -g pnpm@10.12.1
+install_user: agent
+install_cmds:
+  - pnpm install --frozen-lockfile
+  - pnpm build
+test_dir: packages/zod/src/v4/classic/tests
+# the v4 core and classic API (the v3 copy and the locale files would only bloat prompts)
+src_roots:
+  - packages/zod/src/v4/core
+  - packages/zod/src/v4/classic
+src_exclude:
+  - "*/tests/*"
+  - "*.test.ts"
+adapter: vitest
+api_hint: " (for zod: the `z` namespace, imported as `import * as z from \"zod/v4\"` like the existing tests)"
+env:
+  CI: "1"
+system_packages:
+  - python3
+  - rsync
+# grading syncs only the agent's non-test files under these paths into a pristine checkout
+graded_paths:
+  - packages/zod/src
+artifact_exclude:
+  - node_modules
+task_cpus: 2
+task_memory_mb: 6144
+# zod has wall-clock assertions: the baseline runs 5 times under the task limits, and tests that are not
+# stable there are excluded from pass-to-pass (listed in the run's baseline.json)
+baseline_runs: 5
+exclude_unstable: true

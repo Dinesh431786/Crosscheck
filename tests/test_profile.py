@@ -95,3 +95,10 @@ def test_pytest_adapter_hooks(click_profile):
     assert a.verifier_template == "tests/test.sh.j2"
     script = a.select_script(click_profile, ["tests/test_tf_x.py"])
     assert 'cp /tests/test_tf_*.py "/app/tests/"' in script and '"/app/tests/test_tf_x.py"' in script
+
+
+def test_load_zod_profile():
+    p = load_profile(Path(__file__).resolve().parent.parent / "profiles" / "zod.yaml")
+    assert (p.adapter, p.install_user, p.graded_paths, p.artifact_exclude) == ("vitest", "agent", ["packages/zod/src"],
+                                                                               ["node_modules"])
+    assert p.baseline_runs == 5 and p.exclude_unstable is True and p.test_deps == []

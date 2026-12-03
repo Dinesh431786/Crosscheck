@@ -1,0 +1,49 @@
+diff --git a/packages/zod/src/v4/classic/checks.ts b/packages/zod/src/v4/classic/checks.ts
+index fdc7c6b..a3d7e4c 100644
+--- a/packages/zod/src/v4/classic/checks.ts
++++ b/packages/zod/src/v4/classic/checks.ts
+@@ -29,5 +29,6 @@ export {
+   _toLowerCase as toLowerCase,
+   _toUpperCase as toUpperCase,
+   _slugify as slugify,
++  _squish as squish,
+   type $RefinementCtx as RefinementCtx,
+ } from "../core/index.js";
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df..8681614 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -373,6 +373,7 @@ export interface _ZodString<T extends core.$ZodStringInternals<unknown> = core.$
+   toLowerCase(): this;
+   toUpperCase(): this;
+   slugify(): this;
++  squish(): this;
+ }
+ 
+ /** @internal */
+@@ -435,6 +436,9 @@ export const _ZodString: core.$constructor<_ZodString> = /*@__PURE__*/ core.$con
+     slugify() {
+       return this.check(checks.slugify());
+     },
++    squish() {
++      return this.check(checks.squish());
++    },
+   }
+ );
+ 
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 48c26d4..f808e77 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -1179,6 +1179,11 @@ export function _toUpperCase(): checks.$ZodCheckOverwrite<string> {
+ export function _slugify(): checks.$ZodCheckOverwrite<string> {
+   return _overwrite((input) => util.slugify(input));
+ }
++// squish: trim, then collapse every run of whitespace into one space
++// @__NO_SIDE_EFFECTS__
++export function _squish(): checks.$ZodCheckOverwrite<string> {
++  return _overwrite((input) => input.trim().replace(/\s+/g, " "));
++}
+ 
+ ///////  collections   ///////
+ 
