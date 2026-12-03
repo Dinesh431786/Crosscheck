@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import json
 import statistics
 import sys
 from pathlib import Path
@@ -614,6 +615,9 @@ def slide_requirements(slide, n):
              f"{variation['mean_spec_distance']:.2f}; {len({t['category'] for t in tasks})} categories.",
              size=9.5, color=MUTED, name="Variation note")
     y = 1.25 + tbl_h + 0.45
+    if n.get("reuse"):
+        text(slide, 0.4, y - 0.12, 9.2, 0.25, n["reuse"], size=9.5, color=MUTED, name="Reuse note")
+        y += 0.22
     items = [("Public repository", "source, profiles, tests, factory container"),
              (f"{n['shipped']} Harbor task packages", "tasks/ with a per-task evidence dossier"),
              ("Validation evidence", "organiser nop/oracle commands, validate output, run manifest"),
@@ -629,6 +633,19 @@ def slide_requirements(slide, n):
 
 
 # ---------------------------------------------------------------------------------------------- main
+def reuse_line(root: Path) -> str | None:
+    """One line on the second repository, from its run record and key-free re-validation (None until both
+    exist), so the deck never claims more than the records show."""
+    summary, validation = root / "runs/zod/summary.json", root / "validation-zod"
+    reports = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(validation.glob("*.json"))]
+    if not summary.exists() or not reports:
+        return None
+    shipped = len(json.loads(summary.read_text(encoding="utf-8")).get("shipped", []))
+    valid = sum(1 for r in reports if r.get("ok"))
+    return (f"Second repository, same pipeline: zod v4.5.4 (TypeScript, vitest): {shipped} tasks shipped, "
+            f"{valid}/{len(reports)} valid on key-free re-validation (nop 0.0, oracle 1.0, 3 runs each), tasks-zod/.")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--template", default=str(ROOT / "deck/template/organiser-template.pptx"))
@@ -652,6 +669,7 @@ def main() -> None:
     if not data["tasks"]:
         sys.exit("no shipped tasks found; run `crosscheck generate` first")
     n = numbers(data)
+    n["reuse"] = reuse_line(ROOT)
     prs = Presentation(args.template)
     s = list(prs.slides)
     slide_title(s[0], args.leader)
