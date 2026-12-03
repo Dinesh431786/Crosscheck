@@ -9,6 +9,7 @@ import tomllib
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from crosscheck.adapters import get_adapter
 from crosscheck.gates.harbor_checks import lint_gate
 from crosscheck.gates.leakage import leakage_gate
 from crosscheck.gates.mutation import mutation_gate, rescore_with_equivalents
@@ -45,8 +46,9 @@ def parse_instruction(markdown: str, slug: str) -> SpecDoc:
                    text.get("examples", ""), text.get("out_of_scope", ""))
 
 
-def bundle_from_task_dir(task_dir: Path, test_dir: str = "tests") -> TaskBundle:
+def bundle_from_task_dir(task_dir: Path, test_dir: str = "tests", adapter=None) -> TaskBundle:
     task_dir = Path(task_dir)
+    is_feature_test = (adapter or get_adapter("pytest")).is_feature_test
     config = tomllib.loads((task_dir / "task.toml").read_text(encoding="utf-8"))
     meta = config.get("metadata", {})
     slug = config["task"]["name"].split("/", 1)[1].split("-", 1)[1]
@@ -57,7 +59,8 @@ def bundle_from_task_dir(task_dir: Path, test_dir: str = "tests") -> TaskBundle:
     return TaskBundle(
         slug=slug, card=card, spec=spec,
         solution_patch=(task_dir / "solution" / "solution.patch").read_text(encoding="utf-8"),
-        test_files={f"{test_dir}/{p.name}": p.read_text(encoding="utf-8") for p in sorted(tests.glob("test_tf_*.py"))},
+        test_files={f"{test_dir}/{p.name}": p.read_text(encoding="utf-8") for p in sorted(tests.iterdir())
+                    if p.is_file() and is_feature_test(f"{test_dir}/{p.name}", test_dir)},
         f2p=json.loads((tests / "fail_to_pass.json").read_text(encoding="utf-8")),
         p2p=json.loads((tests / "pass_to_pass.json").read_text(encoding="utf-8")),
         metadata=meta,
@@ -88,7 +91,7 @@ def validate_task(task_dir: Path, out_dir: Path, profile: RepoProfile, sandbox, 
     jobs = out_dir / "harbor" / task_dir.name
     nop = run_harbor(task_dir, "nop", jobs, k=repeats).rewards
     oracle = run_harbor(task_dir, "oracle", jobs, k=repeats).rewards
-    bundle = bundle_from_task_dir(task_dir, profile.test_dir)
+    bundle = bundle_from_task_dir(task_dir, profile.test_dir, sandbox.adapter)
     mutation = mutation_gate(bundle, sandbox, ensure_checkout(profile, repos_root))
     equivalent = int(bundle.metadata.get("mutation_equivalent", 0) or 0)
     if equivalent and not mutation.passed:

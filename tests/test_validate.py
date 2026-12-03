@@ -52,3 +52,16 @@ def test_validate_golden(tmp_path, click_profile):
     report = validate_task(task_dir, tmp_path / "out", click_profile, sandbox, tmp_path / "repos", repeats=2)
     assert report.nop == [0.0, 0.0] and report.oracle == [1.0, 1.0]
     assert report.ok, report
+
+
+def test_bundle_feature_files_come_from_the_adapter(tmp_path, click_profile):
+    task_dir = write_task(make_golden_bundle(p2p=[]), click_profile, tmp_path)
+    (task_dir / "tests" / "tf-x.test.ts").write_text("test('x', () => {});\n", encoding="utf-8")
+
+    class Vitest:
+        def is_feature_test(self, path, test_dir):
+            return path.startswith(f"{test_dir}/tf-") and path.endswith(".test.ts")
+
+    bundle = bundle_from_task_dir(task_dir, "src/tests", adapter=Vitest())
+    assert bundle.test_files == {"src/tests/tf-x.test.ts": "test('x', () => {});\n"}
+    assert list(bundle_from_task_dir(task_dir, "tests").test_files) == ["tests/test_tf_intrange_step.py"]

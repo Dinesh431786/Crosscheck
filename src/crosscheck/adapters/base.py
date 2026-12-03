@@ -28,6 +28,10 @@ class Adapter(Protocol):
         """Fail-to-pass ids that may be graded (e.g. drops ids a runner cannot report reliably)."""
         ...
 
+    def agent_test_command(self, target: str) -> str:
+        """The command an authoring agent runs (from the repository root) to test a file or directory."""
+        ...
+
     def test_command(self, test_dir: str, config: str | None = None) -> str:
         """Shell command (run from /app) that executes the whole suite and writes outcomes.jsonl.
         `config` is the repository's test-runner config file, read from a pristine copy in the verifier."""

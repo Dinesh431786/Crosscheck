@@ -88,3 +88,59 @@ def test_feedback_is_appended_to_instruction(tmp_path, spec, click_profile):
     instruction = (draft / "instruction.md").read_text(encoding="utf-8")
     assert "Feedback on your previous attempt" in instruction
     assert "R2 message must be exact" in instruction
+
+
+def test_split_patch_vitest_feature_file():
+    from crosscheck.stages.authoring import split_patch
+
+    test_dir = "packages/zod/src/v4/classic/tests"
+
+    def is_feature(path, d):
+        return path.startswith(f"{d}/tf-") and path.endswith(".test.ts")
+
+    def chunk(path, new=False):
+        mode = "new file mode 100644\n--- /dev/null\n" if new else f"--- a/{path}\n"
+        return f"diff --git a/{path} b/{path}\n{mode}+++ b/{path}\n@@ -0,0 +1 @@\n+x\n"
+
+    diff = (chunk(f"{test_dir}/tf-x.test.ts", new=True) + chunk(f"{test_dir}/string.test.ts")
+            + chunk("packages/zod/src/v4/mini/tests/other.test.ts", new=True)
+            + chunk("packages/zod/src/v4/core/schemas.ts") + chunk("node_modules/.pnpm/x/index.js", new=True))
+    source, tests = split_patch(diff, test_dir, is_feature)
+    assert list(tests) == [f"{test_dir}/tf-x.test.ts"]
+    assert "core/schemas.ts" in source and "string.test.ts" not in source and "other.test.ts" not in source
+    assert "node_modules" not in source
+
+
+def test_prompts_name_language_and_runner(click_profile):
+    from pathlib import Path
+
+    from crosscheck.adapters import get_adapter
+    from crosscheck.stages.authoring import role_prompt
+
+    spec = make_golden_bundle(p2p=[]).spec
+    pytest_adapter = get_adapter("pytest")
+    snapshots = Path(__file__).parent / "fixtures" / "snapshots" / "prompts"
+    for role in ("implementer", "test_author"):
+        text = role_prompt(role, spec, click_profile, "pallets/click", pytest_adapter)
+        # click's rendering is byte-identical to the prompts before the adapter hooks (rendered at a9fa1a9)
+        assert text == (snapshots / f"click-{role}.md").read_bytes().decode("utf-8")
+        assert "pytest" in text
+
+    class Vitest:
+        runner = "vitest"
+
+        def feature_test_path(self, test_dir, slug):
+            return f"{test_dir}/tf-{slug}.test.ts"
+
+        def agent_test_command(self, target):
+            return f"pnpm vitest run {target}"
+
+    from dataclasses import replace
+
+    zod = replace(click_profile, test_dir="packages/zod/src/v4/classic/tests", api_hint="")
+    for role in ("implementer", "test_author"):
+        text = role_prompt(role, spec, zod, "colinhacks/zod", Vitest())
+        rules = text.split("\n---\n")[0]  # the instructions before the specification
+        assert "vitest" in rules and "pytest" not in rules and "click" not in rules
+    assert "packages/zod/src/v4/classic/tests/tf-intrange-step.test.ts" in role_prompt(
+        "test_author", spec, zod, "colinhacks/zod", Vitest())

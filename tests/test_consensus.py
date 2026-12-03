@@ -140,3 +140,18 @@ def test_no_feature_tests_reruns_test_author_once_then_drops():
     result = run_consensus(SPEC, impl_v("1"), authored_tests("1"), _ctx(FakeSandbox(outcomes), Arbiter([]), roles))
     assert result.status == "dropped"
     assert [r for r, _ in roles.calls] == ["test_author"]
+
+
+def test_consensus_applies_f2p_filter():
+    """Type-check entries of the hidden test file are not scored (zod design Z3): a failing one must neither
+    become fail-to-pass nor block agreement."""
+    typecheck = f"{TF}::zod:typecheck::r1 types"
+
+    def outcomes(patch, tests):
+        runtime = "passed" if patch else "failed"
+        return {f"{TF}::zod::r1": runtime, typecheck: "failed", "tests/test_basic.py::p": "passed"}
+
+    ctx = _ctx(FakeSandbox(outcomes), Arbiter([]), Roles({}))
+    ctx.f2p_filter = lambda ids: [i for i in ids if ":typecheck::" not in i]
+    result = run_consensus(SPEC, impl_v("1"), authored_tests("1"), ctx)
+    assert result.status == "agreed" and result.f2p == [f"{TF}::zod::r1"]

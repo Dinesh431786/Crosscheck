@@ -33,6 +33,8 @@ class Ctx:
     repo: str = "pallets/click"
     tag: str = "8.5.1"
     model: str = "claude-opus-5-5"
+    # which feature-test ids may be fail-to-pass (the adapter's rule; e.g. vitest type-check entries are not)
+    f2p_filter: Callable[[list[str]], list[str]] = list
 
 
 @dataclass
@@ -84,7 +86,7 @@ def run_consensus(spec: SpecDoc, impl: RoleOutput, tests: RoleOutput, ctx: Ctx, 
     while True:
         base = ctx.sandbox.run_tests(patch=None, test_files=tests.test_files)[0]
         ref = ctx.sandbox.run_tests(patch=impl.patch or None, test_files=tests.test_files)[0]
-        feature = _feature_ids(ref, tests.test_files)
+        feature = ctx.f2p_filter(_feature_ids(ref, tests.test_files))
         removed = [k for k in feature if base.get(k) == "passed"]
         f2p = [k for k in feature if k not in removed]
 

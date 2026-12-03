@@ -13,6 +13,8 @@ test_config: pyproject.toml
 src_roots:
   - src/click
 adapter: pytest
+# named in the test author's prompt as examples of public APIs tests may use
+api_hint: " (for click: `click.testing.CliRunner`, decorators, types)"
 env:
   COLUMNS: "80"
   TERM: dumb

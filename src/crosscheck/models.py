@@ -43,6 +43,7 @@ class RepoProfile:
     baseline_runs: int = 3
     exclude_unstable: bool = False  # True: tests with mixed baseline results are excluded, not fatal
     install_user: str | None = None  # user that runs the install commands in the environment image
+    api_hint: str = ""  # appended after "existing public APIs of the library" in the test author's prompt
 
 
 @dataclass(frozen=True)

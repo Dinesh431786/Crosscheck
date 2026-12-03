@@ -44,7 +44,7 @@ class PytestAdapter:
 
     def is_feature_test(self, path: str, test_dir: str) -> bool:
         p = PurePosixPath(path)
-        return str(p.parent) == test_dir.rstrip("/") and p.name.startswith("test_tf_") and p.suffix == ".py"
+        return path.startswith(f"{test_dir.rstrip('/')}/") and p.name.startswith("test_tf_") and p.suffix == ".py"
 
     def select_script(self, profile, paths: list[str]) -> str:
         exports = " ".join(f"{k}={v}" for k, v in profile.env.items())
@@ -56,6 +56,9 @@ class PytestAdapter:
 
     def f2p_filter(self, ids: list[str]) -> list[str]:
         return list(ids)
+
+    def agent_test_command(self, target: str) -> str:
+        return f"python -m pytest -q -p no:cacheprovider {target}"
 
     def test_command(self, test_dir: str, config: str | None = None) -> str:
         return _pytest(f'"/app/{test_dir}"', test_dir, config)

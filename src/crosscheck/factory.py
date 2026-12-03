@@ -125,6 +125,7 @@ class LiveFactory:
 
     def consensus(self, spec, impl, tests):
         ctx = Ctx(sandbox=self.sandbox, llm=self.llm, p2p=self.p2p, test_dir=self.profile.test_dir,
+                  f2p_filter=self.sandbox.adapter.f2p_filter,
                   run_role=lambda role, s, feedback="": self.author(role, s, feedback),
                   revise=lambda s, ruling: revise_spec(s, ruling, self.llm, src_text=self.src_text, **self._common()),
                   **self._common())

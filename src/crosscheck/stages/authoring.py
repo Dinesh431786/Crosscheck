@@ -12,7 +12,9 @@ from typing import Literal
 
 import tomli_w
 
+from crosscheck.adapters import get_adapter
 from crosscheck.harbor_runner import run_harbor
+from crosscheck.languages import is_test_path
 from crosscheck.models import RepoProfile, SpecDoc
 from crosscheck.package import image_context, render_template, write_text_lf
 from crosscheck.prompts import load_prompt
@@ -29,7 +31,7 @@ git diff --cached base > /logs/verifier/agent.patch
 echo 1 > /logs/verifier/reward.txt
 """
 
-_JUNK = re.compile(r"(__pycache__|\.pytest_cache|\.egg-info|\.pyc$)")
+_JUNK = re.compile(r"(__pycache__|\.pytest_cache|\.egg-info|\.pyc$|(^|/)node_modules/)")
 
 
 @dataclass
@@ -40,8 +42,18 @@ class RoleOutput:
     raw_patch: str = ""
 
 
-def feature_test_path(spec: SpecDoc, test_dir: str = "tests") -> str:
-    return f"{test_dir}/test_tf_{spec.slug.replace('-', '_')}.py"
+def feature_test_path(spec: SpecDoc, test_dir: str = "tests", adapter=None) -> str:
+    return (adapter or get_adapter("pytest")).feature_test_path(test_dir, spec.slug)
+
+
+def role_prompt(role: Role, spec: SpecDoc, profile: RepoProfile, repo: str, adapter) -> str:
+    """The blind author's instruction, naming the repository's test runner and the hidden test file."""
+    test_path = adapter.feature_test_path(profile.test_dir, spec.slug)
+    return load_prompt(role).format(
+        repo=repo, tag=profile.tag, spec=spec.render(), test_dir=profile.test_dir, test_path=test_path,
+        runner=adapter.runner, run_suite=adapter.agent_test_command(profile.test_dir),
+        run_tests=adapter.agent_test_command(test_path), api_hint=profile.api_hint,
+    )
 
 
 def _chunks(diff: str) -> list[str]:
@@ -65,16 +77,20 @@ def _new_file_content(chunk: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def split_patch(diff: str, test_dir: str) -> tuple[str, dict[str, str]]:
-    """Split an agent diff into (source patch, new test_tf_* files). Edits to existing tests are dropped."""
+def split_patch(diff: str, test_dir: str, is_feature_test=None) -> tuple[str, dict[str, str]]:
+    """Split an agent diff into (source patch, new feature-test files). Edits to existing tests, and test
+    files anywhere else, are dropped."""
+    is_feature_test = is_feature_test or get_adapter("pytest").is_feature_test
     source, tests = [], {}
     for chunk in _chunks(diff):
         path = _path(chunk)
         if not path or _JUNK.search(path):
             continue
-        if path.startswith(f"{test_dir}/"):
-            if "\nnew file mode" in chunk and Path(path).name.startswith("test_tf_") and path.endswith(".py"):
+        if is_feature_test(path, test_dir):
+            if "\nnew file mode" in chunk:
                 tests[path] = _new_file_content(chunk)
+            continue
+        if path.startswith(f"{test_dir}/") or is_test_path(path):
             continue
         source.append(chunk)
     return "".join(source), tests
@@ -88,10 +104,7 @@ def write_draft_task(role: Role, spec: SpecDoc, profile: RepoProfile, out_root: 
 
         shutil.rmtree(draft)
     ctx = image_context(profile, task_name=draft.name)
-    prompt = load_prompt(role).format(
-        repo=repo, tag=profile.tag, spec=spec.render(), test_dir=profile.test_dir,
-        test_path=feature_test_path(spec, profile.test_dir),
-    )
+    prompt = role_prompt(role, spec, profile, repo, get_adapter(profile.adapter))
     if feedback:
         prompt += f"\n\n## Feedback on your previous attempt\n\n{feedback.strip()}\n"
     dockerfile = render_template("environment/Dockerfile.j2", ctx)
@@ -103,7 +116,7 @@ def write_draft_task(role: Role, spec: SpecDoc, profile: RepoProfile, out_root: 
         "metadata": {"draft": True, "role": role},
         "verifier": {"timeout_sec": 300.0},
         "agent": {"user": "agent", "timeout_sec": 2400.0},
-        "environment": {"build_timeout_sec": 900.0, "cpus": 2, "memory_mb": 4096},
+        "environment": {"build_timeout_sec": 900.0, "cpus": profile.task_cpus, "memory_mb": profile.task_memory_mb},
     }
     write_text_lf(draft / "instruction.md", prompt)
     write_text_lf(draft / "task.toml", tomli_w.dumps(config))
@@ -129,5 +142,5 @@ def run_role(role: Role, spec: SpecDoc, profile: RepoProfile, model: str, work: 
     trial = run.trial_dirs[0] if run.trial_dirs else None
     patch_file = trial / "verifier" / "agent.patch" if trial else None
     raw = patch_file.read_text(encoding="utf-8") if patch_file and patch_file.exists() else ""
-    source, tests = split_patch(raw, profile.test_dir)
+    source, tests = split_patch(raw, profile.test_dir, get_adapter(profile.adapter).is_feature_test)
     return RoleOutput(patch=source, test_files=tests, trial_dir=trial, raw_patch=raw)
