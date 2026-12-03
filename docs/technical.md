@@ -134,12 +134,45 @@ A self-review after the run found five more problems, each fixed with a test tha
   record, judged under the current rules.
 - **Concurrent cost-ledger writes lost lines** (34 of 1,600 in a test); ledger access is now locked.
 
-## 9. Name
+## 9. A second repository: zod (TypeScript, vitest)
+
+The submission's tasks are click's; zod v4.5.4 (`profiles/zod.yaml`) shows that the factory is not tied to
+one repository or language. Everything repository-specific is in the profile, and everything
+runner-specific is behind the test-runner adapter (`src/crosscheck/adapters/`): `PytestAdapter` for click and
+`VitestAdapter` for zod. The pipeline code is shared; click's task packages and role prompts are pinned byte
+for byte by snapshot tests, so the generalisation changed nothing for click.
+
+- **Outcomes.** A small vitest reporter (`templates/tests/tf-vitest-reporter.mjs`) writes the same outcome
+  lines as the pytest plugin, so one reward script scores both. A test id is
+  `<file>::<vitest project>::<full name>` (type-check entries use `<project>:typecheck`; a name repeated in
+  one file gets ` #2`, ` #3`).
+- **Tamper-proof grading without trusting `/app`.** JavaScript has more places to plant code than Python
+  (configs, setup files, `node_modules`). The verifier therefore never runs the agent's checkout: its image
+  holds a complete pristine checkout with its own `node_modules`, into which only the agent's non-test files
+  under the profile's `graded_paths` (`packages/zod/src`) are synced, deletions included; the hidden tests
+  are added and vitest runs there. Harbor's artifact upload excludes `node_modules`. Every task instruction
+  states which paths are graded.
+- **Scoring type-check entries.** Each test file is reported by the runtime, compile-mode and type-check
+  projects. Fail-to-pass is the hidden file's runtime and compile-mode entries; its type-check entries are
+  not scored (exact types are not part of a specification), while type-check entries of existing tests stay
+  in pass-to-pass, so types of existing behaviour must not break.
+- **Timing-sensitive tests.** zod has wall-clock assertions. Its baseline runs five times under the task's
+  own limits (2 CPUs, 6 GB), and any test that is not stable there is excluded from pass-to-pass by that
+  recorded rule (`exclude_unstable` in the profile; the excluded ids are listed in the run's
+  `baseline.json`). Gates run under the same limits as the task.
+- **Language hooks.** The stages that read source code dispatch on file suffix: a small JS/TS lexer
+  separates code from strings, template literals, regex literals and comments; on top of it are an
+  `export`/class-member surface scan (novelty checks), literal-free added code (leakage), token-swap mutants
+  that never touch literals or delete lines, and changed functions from git hunk headers (variation).
+- **Images.** pnpm is installed globally as root, and the workspace install and build run as the agent user,
+  so no recursive `chown` copies `node_modules` into another layer.
+
+## 10. Name
 
 The project was renamed from TriadForge to CrossCheck on 2026-12-01, during the main run. Logs in
 `evidence/` that predate the rename keep the old name; they are records and are not rewritten.
 
-## 10. Limitations
+## 11. Limitations
 
 - Agent runs are not replayable call-by-call; `--replay` re-uses recorded stage outputs and LLM responses.
 - The solver panel uses one attempt per model, so difficulty labels are coarse.
@@ -152,4 +185,5 @@ The project was renamed from TriadForge to CrossCheck on 2026-12-01, during the 
   agent is Claude Code, which this pipeline does not use. The solver panel and its unfair-test judge cover
   the "is this task fair" question instead. Early packages of the main run had the errored result in their
   metadata; shipping drops that key.
-- Only the pytest adapter is implemented; zod (vitest) and jsoncpp (ctest) need their own adapters.
+- Two adapters exist (pytest, vitest). Another runner (ctest for jsoncpp, say) needs its own adapter; the
+  feature-card categories come from the profile, and click's list is the default.

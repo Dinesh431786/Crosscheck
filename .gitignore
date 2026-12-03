@@ -41,3 +41,11 @@ runs/e2e/tasks/
 evidence/e2e-organiser-commands/**/artifacts/
 !runs/clean/
 runs/clean/tasks/
+validation-main/harbor/**/artifacts/
+evidence/main-organiser-commands/**/artifacts/
+# zod (second repository)
+.work-zod/
+!runs/zod/
+runs/zod/tasks/
+validation-zod/harbor/**/artifacts/
+evidence/zod-organiser-commands/**/artifacts/
