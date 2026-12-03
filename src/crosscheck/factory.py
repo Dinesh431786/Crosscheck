@@ -88,7 +88,8 @@ class LiveFactory:
         self.p2p = list(p2p)
 
     def baseline_p2p(self) -> list[str]:
-        report = run_baseline(self.sandbox, runs=3)
+        report = run_baseline(self.sandbox, runs=self.profile.baseline_runs,
+                              exclude_unstable=self.profile.exclude_unstable)
         report.save(self.run_dir / "baseline.json")
         if not report.all_passed:
             raise RuntimeError(f"baseline not green: {len(report.failures)} failing, {len(report.flaky)} flaky")

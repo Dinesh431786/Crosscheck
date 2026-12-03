@@ -54,3 +54,12 @@ def test_click_baseline_all_pass(tmp_path, click_profile):
     assert report.all_passed is True
     assert len(report.p2p) >= 575
     assert report.flaky == []
+
+
+def test_unstable_excluded_when_allowed():
+    runs = [{"a": "passed", "f": "passed"}, {"a": "passed", "f": "failed"}, {"a": "passed", "f": "passed"}]
+    report = classify_runs(runs, exclude_unstable=True)
+    assert report.p2p == ["a"] and report.excluded == ["f"] and report.flaky == []
+    assert report.all_passed is True
+    strict = classify_runs(runs)
+    assert strict.flaky == ["f"] and strict.excluded == [] and strict.all_passed is False

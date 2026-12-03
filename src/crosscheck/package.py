@@ -85,7 +85,8 @@ def task_config(bundle: TaskBundle, profile: RepoProfile) -> dict:
     }
     return {
         "schema_version": "1.4",
-        "artifacts": ["/app"],
+        "artifacts": ([{"source": "/app", "exclude": list(profile.artifact_exclude)}]
+                      if profile.artifact_exclude else ["/app"]),
         "task": {
             "name": f"crosscheck/{profile.name}-{bundle.slug}",
             "description": bundle.spec.title,
@@ -94,7 +95,8 @@ def task_config(bundle: TaskBundle, profile: RepoProfile) -> dict:
         "metadata": metadata,
         "verifier": {"environment_mode": "separate", "network_mode": "no-network", "timeout_sec": 600.0},
         "agent": {"user": "agent", "timeout_sec": 1800.0},
-        "environment": {"build_timeout_sec": 900.0, "cpus": 2, "memory_mb": 4096},
+        "environment": {"build_timeout_sec": 900.0, "cpus": profile.task_cpus,
+                        "memory_mb": profile.task_memory_mb},
     }
 
 

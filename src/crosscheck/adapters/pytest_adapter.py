@@ -12,7 +12,7 @@ The command is hardened against an agent that leaves files in /app to forge a pe
 from __future__ import annotations
 
 from importlib.resources import files
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 _TEMPLATES = Path(str(files("crosscheck") / "templates" / "tests"))
 PRISTINE = "/opt/pristine"
@@ -34,6 +34,28 @@ _SHADOW_SITE_HOOKS = ('RUN python -c "import pathlib, site; d = pathlib.Path(sit
 
 class PytestAdapter:
     name = "pytest"
+    language = "python"
+    runner = "pytest"
+    source_suffixes = (".py",)
+    verifier_template = "tests/test.sh.j2"
+
+    def feature_test_path(self, test_dir: str, slug: str) -> str:
+        return f"{test_dir}/test_tf_{slug.replace('-', '_')}.py"
+
+    def is_feature_test(self, path: str, test_dir: str) -> bool:
+        p = PurePosixPath(path)
+        return str(p.parent) == test_dir.rstrip("/") and p.name.startswith("test_tf_") and p.suffix == ".py"
+
+    def select_script(self, profile, paths: list[str]) -> str:
+        exports = " ".join(f"{k}={v}" for k, v in profile.env.items())
+        return ("mkdir -p /logs/verifier && "
+                f'cp /tests/test_tf_*.py "/app/{profile.test_dir}/" 2>/dev/null; '
+                f"export PYTHONPATH=/tests TF_REPORT={self.outcomes_path()} {exports}; "
+                f"{self.select_command(paths, profile.test_dir, profile.test_config)}"
+                " > /logs/verifier/pytest.log 2>&1")
+
+    def f2p_filter(self, ids: list[str]) -> list[str]:
+        return list(ids)
 
     def test_command(self, test_dir: str, config: str | None = None) -> str:
         return _pytest(f'"/app/{test_dir}"', test_dir, config)

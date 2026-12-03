@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import fields
+from dataclasses import MISSING, fields
 from pathlib import Path
 
 import yaml
@@ -19,8 +19,8 @@ class ProfileError(ValueError):
 
 def load_profile(path: Path) -> RepoProfile:
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
-    optional = {"adapter", "test_deps", "system_packages", "test_config"}
-    required = [f.name for f in fields(RepoProfile) if f.name not in optional]
+    required = [f.name for f in fields(RepoProfile)
+                if f.default is MISSING and f.default_factory is MISSING]
     missing = [k for k in required if k not in data]
     if missing:
         raise ProfileError(f"profile {path} is missing: {', '.join(missing)}")

@@ -156,3 +156,23 @@ def test_hanging_test_is_cut_off(tmp_path, click_profile):
     outcomes = Sandbox(click_profile, tmp_path, run_timeout=45).run_tests(
         patch=None, test_files=hang, select=list(hang))[0]
     assert outcomes.get("tests/test_tf_hang.py::test_hang") != "passed"
+
+
+def test_sandbox_runs_under_task_limits(tmp_path, monkeypatch, click_profile):
+    """Gates must see the same CPU and memory limits as the task (timing-sensitive suites)."""
+    import subprocess
+
+    import crosscheck.sandbox as sandbox_mod
+
+    sb = sandbox_mod.Sandbox(click_profile, tmp_path)
+    monkeypatch.setattr(sb, "ensure_images", lambda: ("env", "verifier"))
+    calls = []
+
+    def fake_run(cmd, **kwargs):
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+
+    monkeypatch.setattr(sandbox_mod.subprocess, "run", fake_run)
+    sb.run_tests(patch=None, test_files={})
+    cmd = calls[0]
+    assert cmd[cmd.index("--cpus") + 1] == "2" and cmd[cmd.index("--memory") + 1] == "4096m"

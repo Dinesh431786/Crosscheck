@@ -146,3 +146,17 @@ def test_metadata_with_nested_none_values_serializes(tmp_path, bundle, profile):
     cfg = tomllib.loads((task_dir / "task.toml").read_text(encoding="utf-8"))
     assert cfg["metadata"]["gates"]["mutation"] == {"passed": True}
     assert cfg["metadata"]["gates"]["leakage"]["score"] == 2.0
+
+
+def test_artifact_excludes_and_limits_come_from_the_profile(click_profile):
+    from dataclasses import replace
+
+    from crosscheck.package import task_config
+    from tests.conftest import make_golden_bundle
+
+    bundle = make_golden_bundle(p2p=[])
+    assert task_config(bundle, click_profile)["artifacts"] == ["/app"]
+    other = replace(click_profile, artifact_exclude=["node_modules"], task_cpus=4, task_memory_mb=6144)
+    cfg = task_config(bundle, other)
+    assert cfg["artifacts"] == [{"source": "/app", "exclude": ["node_modules"]}]
+    assert (cfg["environment"]["cpus"], cfg["environment"]["memory_mb"]) == (4, 6144)

@@ -72,3 +72,26 @@ def test_render_keeps_already_fenced_sections():
     fenced = "Usage:\n\n```python\nx = 1\n```"
     text = _spec(fenced, fenced).render()
     assert text.count("```") == 4  # two fenced blocks, not re-wrapped
+
+
+def test_profile_optional_fields_default(click_profile):
+    """Fields added for other repositories default to click's current behaviour."""
+    p = click_profile
+    assert (p.graded_paths, p.src_exclude, p.artifact_exclude) == ([], [], [])
+    assert (p.task_cpus, p.task_memory_mb, p.baseline_runs) == (2, 4096, 3)
+    assert p.exclude_unstable is False and p.install_user is None
+
+
+def test_pytest_adapter_hooks(click_profile):
+    from crosscheck.adapters import get_adapter
+
+    a = get_adapter("pytest")
+    assert (a.language, a.runner, a.source_suffixes) == ("python", "pytest", (".py",))
+    assert a.feature_test_path("tests", "a-b") == "tests/test_tf_a_b.py"
+    assert a.is_feature_test("tests/test_tf_a_b.py", "tests") is True
+    assert a.is_feature_test("tests/test_basic.py", "tests") is False
+    assert a.is_feature_test("src/test_tf_x.py", "tests") is False
+    assert a.f2p_filter(["b", "a"]) == ["b", "a"]
+    assert a.verifier_template == "tests/test.sh.j2"
+    script = a.select_script(click_profile, ["tests/test_tf_x.py"])
+    assert 'cp /tests/test_tf_*.py "/app/tests/"' in script and '"/app/tests/test_tf_x.py"' in script

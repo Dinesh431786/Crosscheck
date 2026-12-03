@@ -93,14 +93,7 @@ class Sandbox:
         """Apply patch + overlay, add feature tests, run the suite `runs` times; return outcomes per run.
         With `select`, only those repo-relative test files run (fast path for mutation testing)."""
         if select:
-            exports = " ".join(f"{k}={v}" for k, v in self.profile.env.items())
-            run_cmd = (
-                "mkdir -p /logs/verifier && "
-                f'cp /tests/test_tf_*.py "/app/{self.profile.test_dir}/" 2>/dev/null; '
-                f"export PYTHONPATH=/tests TF_REPORT={self.adapter.outcomes_path()} {exports}; "
-                f"{self.adapter.select_command(select, self.profile.test_dir, self.profile.test_config)}"
-                " > /logs/verifier/pytest.log 2>&1"
-            )
+            run_cmd = self.adapter.select_script(self.profile, select)
         else:
             run_cmd = "bash /tests/runner.sh > /out/runner.log 2>&1"
         self.ensure_images()
@@ -133,6 +126,7 @@ class Sandbox:
             try:
                 proc = subprocess.run(
                     [self.docker, "run", "--rm", "--name", name, "--network", "none",
+                     "--cpus", str(self.profile.task_cpus), "--memory", f"{self.profile.task_memory_mb}m",
                      "-v", f"{in_dir}:/in:ro", "-v", f"{out_dir}:/out", self.verifier_tag, "bash", "/in/prepare.sh"],
                     capture_output=True, text=True, timeout=self.run_timeout + 120,  # backs up the inner limit
                 )

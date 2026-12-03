@@ -7,6 +7,26 @@ from typing import Protocol
 
 class Adapter(Protocol):
     name: str
+    language: str  # source language of the repository ("python", "typescript")
+    runner: str  # test runner named in prompts ("pytest", "vitest")
+    source_suffixes: tuple[str, ...]  # product source files the mutation and API-surface stages read
+    verifier_template: str  # template (under templates/) rendered as the verifier's runner.sh
+
+    def feature_test_path(self, test_dir: str, slug: str) -> str:
+        """Repo-relative path of the hidden feature-test file for a task."""
+        ...
+
+    def is_feature_test(self, path: str, test_dir: str) -> bool:
+        """True for a hidden feature-test file written by the factory (not a repository test)."""
+        ...
+
+    def select_script(self, profile, paths: list[str]) -> str:
+        """Body of the sandbox run script that executes only the given repo-relative test files."""
+        ...
+
+    def f2p_filter(self, ids: list[str]) -> list[str]:
+        """Fail-to-pass ids that may be graded (e.g. drops ids a runner cannot report reliably)."""
+        ...
 
     def test_command(self, test_dir: str, config: str | None = None) -> str:
         """Shell command (run from /app) that executes the whole suite and writes outcomes.jsonl.

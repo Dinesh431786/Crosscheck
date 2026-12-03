@@ -35,6 +35,14 @@ class RepoProfile:
     test_deps: list[str] = field(default_factory=list)  # pinned, baked into the verifier image only
     system_packages: list[str] = field(default_factory=list)  # apt packages the repo's own test suite needs
     test_config: str | None = None  # repo-relative test-runner config; the verifier uses a pristine copy
+    graded_paths: list[str] = field(default_factory=list)  # repo dirs whose non-test files are graded (synced)
+    src_exclude: list[str] = field(default_factory=list)  # globs under src_roots that are not product source
+    artifact_exclude: list[str] = field(default_factory=list)  # Harbor artifact excludes (e.g. node_modules)
+    task_cpus: int = 2  # task container limits; the sandbox runs gates under the same limits
+    task_memory_mb: int = 4096
+    baseline_runs: int = 3
+    exclude_unstable: bool = False  # True: tests with mixed baseline results are excluded, not fatal
+    install_user: str | None = None  # user that runs the install commands in the environment image
 
 
 @dataclass(frozen=True)
