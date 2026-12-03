@@ -103,7 +103,8 @@ class LiveFactory:
 
     def seeds(self):
         issues = load_seeds(self.seeds_path)
-        proposed = propose_seeds(self.llm, self.surface, self.llm_seeds, **self._common()) if self.llm_seeds else []
+        proposed = (propose_seeds(self.llm, self.surface, self.llm_seeds, categories=self.profile.categories,
+                                  **self._common()) if self.llm_seeds else [])
         return issues + proposed
 
     def novelty(self, seed):

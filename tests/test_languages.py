@@ -213,3 +213,27 @@ def test_factory_states_the_graded_paths_in_every_spec(tmp_path, monkeypatch, cl
     note = zod.spec(None, None).grading
     assert "`packages/zod/src`" in note and "not graded" in note
     assert zod.revise(spec, {"verdict": "spec_ambiguous"}).grading == note  # a rewritten spec keeps the note
+
+
+def test_seed_proposals_spread_over_the_profile_categories():
+    from pathlib import Path
+
+    from crosscheck.llm.client import LLMResponse
+    from crosscheck.stages.seeds import propose_seeds
+
+    calls = []
+
+    class LLM:
+        def complete(self, **kwargs):
+            calls.append(kwargs)
+            return LLMResponse("{}", {"ideas": [{"title": "t", "body": "b"}]}, 1, 1, 0.0, False)
+
+    class Surface:
+        def to_prompt(self):
+            return "class IntRange(_NumberRangeBase)"
+
+    propose_seeds(LLM(), Surface(), 6, repo="pallets/click", tag="8.5.1")
+    snapshot = Path(__file__).parent / "fixtures" / "snapshots" / "prompts" / "click-seed_propose.md"
+    assert calls[0]["system"] == snapshot.read_bytes().decode("utf-8")  # click's prompt is unchanged
+    propose_seeds(LLM(), Surface(), 6, repo="colinhacks/zod", tag="v4.5.4", categories=["schema_type", "transform"])
+    assert "schema type, transform" in calls[1]["system"] and "help/usage output" not in calls[1]["system"]

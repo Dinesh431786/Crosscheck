@@ -83,12 +83,22 @@ _IDEAS_SCHEMA = {
 }
 
 
-def propose_seeds(llm, surface, n: int, *, repo: str, tag: str, model: str = "claude-opus-5-5") -> list[Seed]:
+# click's spread of feature kinds (its prompt must stay byte-identical so recorded responses replay)
+_CLICK_KINDS = ("new parameter types, new options on existing\n  parameters, parsing rules, help/usage output, "
+                "environment-variable configuration, error reporting,\n  introspection APIs, and interactions between "
+                "existing features")
+
+
+def propose_seeds(llm, surface, n: int, *, repo: str, tag: str, model: str = "claude-opus-5-5",
+                  categories: list[str] | tuple[str, ...] = ()) -> list[Seed]:
+    """Model-proposed feature requests, spread over the profile's feature-card categories (click's by default)."""
+    kinds = (f"these categories: {', '.join(c.replace('_', ' ') for c in categories)}" if categories
+             else _CLICK_KINDS)
     response = llm.complete(
         role="seed_proposer",
         provider="anthropic",
         model=model,
-        system=load_prompt("seed_propose").format(repo=repo, tag=tag, n=n, surface=surface.to_prompt()),
+        system=load_prompt("seed_propose").format(repo=repo, tag=tag, n=n, surface=surface.to_prompt(), kinds=kinds),
         user=f"Propose {n} feature requests.",
         schema=_IDEAS_SCHEMA,
         effort="high",
