@@ -13,7 +13,9 @@ when the three agree and survive attacks on its tests.
 > instruction alone. If two different model families independently agree, the instruction is
 > unambiguous and the tests are fair. Then it tries to break the tests.
 
-Target repository: **pallets/click 8.5.1** (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, BSD-3-Clause).
+Target repository: **pallets/click 8.5.1** (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, BSD-3-Clause). The
+same pipeline also runs on **colinhacks/zod v4.5.4** (TypeScript, vitest) through a second profile and a
+vitest adapter (`profiles/zod.yaml`, `docs/technical.md` §9).
 
 ## Results
 
@@ -81,6 +83,12 @@ cp .env.example .env                    # ANTHROPIC_API_KEY, AZURE_OPENAI_* for 
 uv run crosscheck generate --n 8 --ship 5 --run-id mine --cache .work/cache-mine --ship-dir tasks-mine
                                         # empty cache: every model call is live; resumable
 uv run crosscheck baseline              # S0 only: click's suite must pass 100%, 3 runs
+
+# another repository: a profile, an issue snapshot, the same commands
+uv run crosscheck seeds --repo colinhacks/zod --out seeds/zod-issues.json
+uv run crosscheck generate --profile profiles/zod.yaml --seeds seeds/zod-issues.json --run-id zod \
+  --n 4 --ship 2 --workdir .work-zod --cache .work-zod/cache-llm --ship-dir tasks-zod
+uv run crosscheck validate tasks-zod/ --profile profiles/zod.yaml
 ```
 
 Or in a container (the project is mounted at the same path inside and outside, because Harbor starts
