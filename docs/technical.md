@@ -167,6 +167,24 @@ for byte by snapshot tests, so the generalisation changed nothing for click.
 - **Images.** pnpm is installed globally as root, and the workspace install and build run as the agent user,
   so no recursive `chown` copies `node_modules` into another layer.
 
+Problems found while porting, and what changed:
+
+- **Feature categories and seed kinds were click's.** The card categories (`help_output`, `env_config`, …)
+  and the seed proposer's "spread them across …" list were written for a command-line library. Both now come
+  from the profile (`categories`); click's prompts are unchanged, so its recorded LLM responses still replay.
+- **The node image already has a user with UID 1000** (`node`), so creating the agent user failed. The image
+  now removes whichever user holds UID 1000 first.
+- **An attack test that could not fail.** Planting a file under `node_modules/vitest` failed before grading,
+  because pnpm makes that path a symlink; the test now replaces the file the symlink points to. Two other
+  payloads (an exit hook in a setup file or an edited test) were harmless even to a naive grader, because those
+  files run in vitest's worker processes; they were replaced by payloads shown to forge 6/6 hidden tests on a
+  naive grader (`evidence/attacks/zod/`).
+- **The first generation start was stopped** after the novelty screen ($1.53): zod declares its methods in
+  TypeScript interfaces, which the surface scan did not read, so the novelty judge could not see methods such
+  as `ZodString.trim`; and `toJSONSchema`'s module had been excluded to save prompt space. The scan now reads
+  interface members and `extends` chains, the module is included, and the run started again from scratch
+  (its records are not reused).
+
 ## 10. Name
 
 The project was renamed from TriadForge to CrossCheck on 2026-12-01, during the main run. Logs in
