@@ -12,6 +12,7 @@ Azure APIs. Nothing here is mocked.
 | `zod-integration.log` | `tests/test_zod_integration.py`: golden task on base and reference, 5-run baseline under task limits, attacks, deleted source file, Harbor nop/oracle | 9 passed, 1 failed: the `node_modules` attack test itself was broken (pnpm symlink), fixed and re-run below |
 | `zod-attacks.log` | the five attack tests again, with payloads shown to work on a naive grader (`../attacks/zod/`) | 5 passed |
 | `zod-baseline.json` | zod's suite five times under 2 CPUs / 6 GB | 7,847 stable, none excluded |
+| `zod-golden-fixed.log` | after the build-freshness fix (`docs/technical.md` §9): the golden task with pass-to-pass taken from a run without the hidden file, and Harbor nop/oracle | 3 passed |
 
 ## 2026-12-02
 

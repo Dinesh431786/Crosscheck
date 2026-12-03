@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/ubuntu/tf-zod/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ubuntu/tf-zod
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 10 items / 7 deselected / 3 selected
+
+tests/test_zod_integration.py::test_zod_golden_fails_on_base_and_passes_on_reference PASSED [ 33%]
+tests/test_zod_integration.py::test_zod_golden_nop_zero PASSED           [ 66%]
+tests/test_zod_integration.py::test_zod_golden_oracle_one PASSED         [100%]
+
+================= 3 passed, 7 deselected in 945.90s (0:15:45) ==================
