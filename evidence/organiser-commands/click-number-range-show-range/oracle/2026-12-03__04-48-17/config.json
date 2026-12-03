@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/organiser-commands/click-number-range-show-range/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-number-range-show-range"
+        }
+    ]
+}

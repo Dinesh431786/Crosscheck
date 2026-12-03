@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "evidence/organiser-commands/click-wrap-preserved-newline-blocks/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-wrap-preserved-newline-blocks"
+        }
+    ]
+}

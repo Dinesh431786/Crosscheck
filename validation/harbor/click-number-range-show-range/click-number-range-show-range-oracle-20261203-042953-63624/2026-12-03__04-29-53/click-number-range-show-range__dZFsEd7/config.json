@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-number-range-show-range"
+    },
+    "trial_name": "click-number-range-show-range__dZFsEd7",
+    "trials_dir": "validation/harbor/click-number-range-show-range/click-number-range-show-range-oracle-20261203-042953-63624/2026-12-03__04-29-53",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "765d3c02-bf3c-4761-be4d-b2dd0bc4cccf"
+}

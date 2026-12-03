@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-03__04-28-03",
+    "jobs_dir": "validation/harbor/click-dynamic-choice-callable/click-dynamic-choice-callable-oracle-20261203-042803-63624",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-dynamic-choice-callable"
+        }
+    ]
+}

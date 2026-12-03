@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-context-to-normalized-args"
+    },
+    "trial_name": "click-context-to-normalized-args__HH66WaE",
+    "trials_dir": "validation/harbor/click-context-to-normalized-args/click-context-to-normalized-args-oracle-20261203-042258-63624/2026-12-03__04-22-59",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "40652867-d27d-4524-9cad-3d77263cf609"
+}

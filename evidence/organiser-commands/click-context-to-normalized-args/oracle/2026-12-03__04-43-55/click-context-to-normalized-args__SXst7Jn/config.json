@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-context-to-normalized-args"
+    },
+    "trial_name": "click-context-to-normalized-args__SXst7Jn",
+    "trials_dir": "evidence/organiser-commands/click-context-to-normalized-args/oracle/2026-12-03__04-43-55",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ba2ee337-d3a7-458c-bbb1-a8d72b996a75"
+}

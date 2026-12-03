@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "evidence/organiser-commands/click-dynamic-choice-callable/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-dynamic-choice-callable"
+        }
+    ]
+}

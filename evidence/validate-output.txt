@@ -1,7 +1,7 @@
-$ crosscheck validate tasks-clean --repeats 3 --out validation-clean --workdir .work-clean
+$ crosscheck validate tasks/ --repeats 3
 OK   click-context-to-normalized-args: nop=[0.0, 0.0, 0.0] oracle=[1.0, 1.0, 1.0] mutation=ok(0.975) leakage=ok(2.0) harbor_lint=ok(None)
 OK   click-duration-param-type: nop=[0.0, 0.0, 0.0] oracle=[1.0, 1.0, 1.0] mutation=ok(0.947) leakage=ok(2.0) harbor_lint=ok(None)
 OK   click-dynamic-choice-callable: nop=[0.0, 0.0, 0.0] oracle=[1.0, 1.0, 1.0] mutation=ok(1.0) leakage=ok(2.0) harbor_lint=ok(None)
 OK   click-number-range-show-range: nop=[0.0, 0.0, 0.0] oracle=[1.0, 1.0, 1.0] mutation=ok(1.0) leakage=ok(2.0) harbor_lint=ok(None)
 OK   click-wrap-preserved-newline-blocks: nop=[0.0, 0.0, 0.0] oracle=[1.0, 1.0, 1.0] mutation=ok(0.955) leakage=ok(2.0) harbor_lint=ok(None)
-5/5 tasks valid; reports in validation-clean/
+5/5 tasks valid; reports in validation/

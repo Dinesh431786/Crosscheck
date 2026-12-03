@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "validation/harbor/click-number-range-show-range/click-number-range-show-range-oracle-20261203-042953-63624",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-number-range-show-range"
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click-dynamic-choice-callable"
+    },
+    "trial_name": "click-dynamic-choice-callable__XtPGvfA",
+    "trials_dir": "evidence/organiser-commands/click-dynamic-choice-callable/nop/2026-12-03__04-46-07",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8b9ad23a-b1db-4cf6-acf7-0d67e4b8d4cb"
+}

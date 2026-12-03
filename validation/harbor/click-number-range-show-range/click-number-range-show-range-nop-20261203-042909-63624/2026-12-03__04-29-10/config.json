@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "validation/harbor/click-number-range-show-range/click-number-range-show-range-nop-20261203-042909-63624",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-number-range-show-range"
+        }
+    ]
+}

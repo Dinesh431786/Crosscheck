@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/organiser-commands/click-context-to-normalized-args/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-context-to-normalized-args"
+        }
+    ]
+}

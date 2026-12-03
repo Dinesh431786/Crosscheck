@@ -1,5 +1,5 @@
-$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks-clean/click-dynamic-choice-callable -a nop -k 1 -o evidence/clean-organiser-commands/click-dynamic-choice-callable/nop --no-delete -y
-  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:37 0:00:00
+$ /home/ubuntu/tf-solve/.venv/bin/harbor run -p tasks/click-dynamic-choice-callable -a nop -k 1 -o evidence/organiser-commands/click-dynamic-choice-callable/nop --no-delete -y
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:39 0:00:00
 adhoc • nop
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -14,13 +14,13 @@ adhoc • nop
 └────────┴───────┘
 
 Job Info
-Total runtime: 37s
+Total runtime: 39s
 Results written to 
-evidence/clean-organiser-commands/click-dynamic-choice-callable/nop/2026-12-02__
-21-14-57/result.json
+evidence/organiser-commands/click-dynamic-choice-callable/nop/2026-12-03__04-46-
+07/result.json
 Inspect results by running `harbor view 
-evidence/clean-organiser-commands/click-dynamic-choice-callable/nop`
+evidence/organiser-commands/click-dynamic-choice-callable/nop`
 Share results by running `harbor upload 
-evidence/clean-organiser-commands/click-dynamic-choice-callable/nop/2026-12-02__
-21-14-57`
+evidence/organiser-commands/click-dynamic-choice-callable/nop/2026-12-03__04-46-
+07`
 

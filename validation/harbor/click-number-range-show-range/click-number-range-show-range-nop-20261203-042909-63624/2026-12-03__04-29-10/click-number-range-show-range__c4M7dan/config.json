@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click-number-range-show-range"
+    },
+    "trial_name": "click-number-range-show-range__c4M7dan",
+    "trials_dir": "validation/harbor/click-number-range-show-range/click-number-range-show-range-nop-20261203-042909-63624/2026-12-03__04-29-10",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b874d169-4918-4573-849b-b4e732eae98c"
+}

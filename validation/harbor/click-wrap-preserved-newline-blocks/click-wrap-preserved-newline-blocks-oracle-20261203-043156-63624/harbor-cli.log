@@ -1,0 +1,29 @@
+$ /home/ubuntu/tf-solve/.venv/bin/harbor run -p tasks/click-wrap-preserved-newline-blocks -a oracle -k 3 -o validation/harbor/click-wrap-preserved-newline-blocks/click-wrap-preserved-newline-blocks-oracle-20261203-043156-63624 --no-delete -y
+
+  3/3 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:43 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      3 │          0 │ 1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     3 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 43s
+Results written to 
+validation/harbor/click-wrap-preserved-newline-blocks/click-wrap-preserved-newli
+ne-blocks-oracle-20261203-043156-63624/2026-12-03__04-31-56/result.json
+Inspect results by running `harbor view 
+validation/harbor/click-wrap-preserved-newline-blocks/click-wrap-preserved-newli
+ne-blocks-oracle-20261203-043156-63624`
+Share results by running `harbor upload 
+validation/harbor/click-wrap-preserved-newline-blocks/click-wrap-preserved-newli
+ne-blocks-oracle-20261203-043156-63624/2026-12-03__04-31-56`
+
+

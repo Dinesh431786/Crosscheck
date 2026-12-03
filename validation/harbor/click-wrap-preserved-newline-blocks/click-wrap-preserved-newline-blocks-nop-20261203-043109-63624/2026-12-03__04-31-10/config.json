@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "validation/harbor/click-wrap-preserved-newline-blocks/click-wrap-preserved-newline-blocks-nop-20261203-043109-63624",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-wrap-preserved-newline-blocks"
+        }
+    ]
+}

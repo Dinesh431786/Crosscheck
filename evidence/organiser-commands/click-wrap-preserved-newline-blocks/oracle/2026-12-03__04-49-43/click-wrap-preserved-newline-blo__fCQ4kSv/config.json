@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-wrap-preserved-newline-blocks"
+    },
+    "trial_name": "click-wrap-preserved-newline-blo__fCQ4kSv",
+    "trials_dir": "evidence/organiser-commands/click-wrap-preserved-newline-blocks/oracle/2026-12-03__04-49-43",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "dd766a16-d424-49b5-a400-465b088e861a"
+}

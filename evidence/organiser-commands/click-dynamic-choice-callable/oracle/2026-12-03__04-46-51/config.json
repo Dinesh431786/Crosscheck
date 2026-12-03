@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/organiser-commands/click-dynamic-choice-callable/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-dynamic-choice-callable"
+        }
+    ]
+}

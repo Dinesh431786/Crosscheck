@@ -1,5 +1,5 @@
-$ /home/ubuntu/tf-run/.venv/bin/harbor run -p tasks-clean/click-duration-param-type -a nop -k 1 -o evidence/clean-organiser-commands/click-duration-param-type/nop --no-delete -y
-  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:37 0:00:00
+$ /home/ubuntu/tf-solve/.venv/bin/harbor run -p tasks/click-duration-param-type -a nop -k 1 -o evidence/organiser-commands/click-duration-param-type/nop --no-delete -y
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:39 0:00:00
 adhoc • nop
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -14,13 +14,12 @@ adhoc • nop
 └────────┴───────┘
 
 Job Info
-Total runtime: 37s
+Total runtime: 39s
 Results written to 
-evidence/clean-organiser-commands/click-duration-param-type/nop/2026-12-02__21-1
-3-34/result.json
+evidence/organiser-commands/click-duration-param-type/nop/2026-12-03__04-44-39/r
+esult.json
 Inspect results by running `harbor view 
-evidence/clean-organiser-commands/click-duration-param-type/nop`
+evidence/organiser-commands/click-duration-param-type/nop`
 Share results by running `harbor upload 
-evidence/clean-organiser-commands/click-duration-param-type/nop/2026-12-02__21-1
-3-34`
+evidence/organiser-commands/click-duration-param-type/nop/2026-12-03__04-44-39`
 

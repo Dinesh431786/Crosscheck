@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-03__04-31-56",
+    "jobs_dir": "validation/harbor/click-wrap-preserved-newline-blocks/click-wrap-preserved-newline-blocks-oracle-20261203-043156-63624",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-wrap-preserved-newline-blocks"
+        }
+    ]
+}

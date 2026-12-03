@@ -1,0 +1,29 @@
+$ /home/ubuntu/tf-solve/.venv/bin/harbor run -p tasks/click-number-range-show-range -a nop -k 3 -o validation/harbor/click-number-range-show-range/click-number-range-show-range-nop-20261203-042909-63624 --no-delete -y
+
+  3/3 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:39 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      3 │          0 │ 0.000 │  0.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     3 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 39s
+Results written to 
+validation/harbor/click-number-range-show-range/click-number-range-show-range-no
+p-20261203-042909-63624/2026-12-03__04-29-10/result.json
+Inspect results by running `harbor view 
+validation/harbor/click-number-range-show-range/click-number-range-show-range-no
+p-20261203-042909-63624`
+Share results by running `harbor upload 
+validation/harbor/click-number-range-show-range/click-number-range-show-range-no
+p-20261203-042909-63624/2026-12-03__04-29-10`
+
+
