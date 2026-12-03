@@ -22,10 +22,10 @@ src_roots:
 src_exclude:
   - "*/tests/*"
   - "*.test.ts"
-  # large, specialised modules (AOT compiler, JSON-schema import, memoizer): ~160 KB the spec author does not
-  # need, keeping its source prompt near click's size (~550 KB instead of ~710 KB)
+  # large, specialised modules (AOT compiler, JSON-schema import, memoizer): ~130 KB the spec author does not
+  # need, keeping its source prompt near click's size (~580 KB instead of ~710 KB). toJSONSchema
+  # (core/json-schema-processors.ts) stays: it is public API that many issues are about.
   - packages/zod/src/v4/core/compile.ts
-  - packages/zod/src/v4/core/json-schema-processors.ts
   - packages/zod/src/v4/core/memoizer.ts
   - packages/zod/src/v4/classic/from-json-schema.ts
 adapter: vitest
