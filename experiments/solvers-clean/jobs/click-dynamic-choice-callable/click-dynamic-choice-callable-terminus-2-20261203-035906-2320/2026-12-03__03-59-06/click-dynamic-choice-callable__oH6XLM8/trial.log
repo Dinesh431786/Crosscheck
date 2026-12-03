@@ -1,0 +1,22 @@
+max_turns (f.k.a. max_episodes) artificially limited to 80. Consider removing this limit for better task completion.
+Skipping image OS validation for hb__6d5e98d142bd8e36f0d57d697202d9a2: docker inspect returned 1
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06/click-dynamic-choice-callable__oH6XLM8/agent/trajectory.json
+Trajectory dumped to experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06/click-dynamic-choice-callable__oH6XLM8/agent/trajectory.json
+Trajectory dumped to experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06/click-dynamic-choice-callable__oH6XLM8/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06/click-dynamic-choice-callable__oH6XLM8/agent/trajectory.json
+Trajectory dumped to experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06/click-dynamic-choice-callable__oH6XLM8/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06/click-dynamic-choice-callable__oH6XLM8/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06/click-dynamic-choice-callable__oH6XLM8/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06/click-dynamic-choice-callable__oH6XLM8/agent/trajectory.json
+Trajectory dumped to experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06/click-dynamic-choice-callable__oH6XLM8/agent/trajectory.json
+Trajectory dumped to experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06/click-dynamic-choice-callable__oH6XLM8/agent/trajectory.json
+Trajectory dumped to experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06/click-dynamic-choice-callable__oH6XLM8/agent/trajectory.json
+Trajectory dumped to experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06/click-dynamic-choice-callable__oH6XLM8/agent/trajectory.json
+Trajectory dumped to experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06/click-dynamic-choice-callable__oH6XLM8/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__49d44d5fb17e0c1af3fdbfae14753514: docker inspect returned 1

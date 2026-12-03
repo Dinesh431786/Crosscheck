@@ -1,0 +1,417 @@
+[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ clear
+[?2004l[H[J[3J[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ cd /app && ls -la && git status 2>/dev/null | head -5; find . -name types.py -path '*click*' | head; python3 --version
+[?2004ltotal 396
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [0m[01;34m.[0m
+drwxr-xr-x 1 root  root    4096 Dec  3 03:55 [01;34m..[0m
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34m.devcontainer[0m
+-rw-r--r-- 1 agent agent    233 Dec  2 18:16 .editorconfig
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34m.git[0m
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34m.github[0m
+-rw-r--r-- 1 agent agent     81 Dec  2 18:16 .gitignore
+-rw-r--r-- 1 agent agent    925 Dec  2 18:16 .pre-commit-config.yaml
+-rw-r--r-- 1 agent agent    504 Dec  2 18:16 .readthedocs.yaml
+-rw-r--r-- 1 agent agent  72227 Dec  2 18:16 CHANGES.md
+-rw-r--r-- 1 agent agent   1475 Dec  2 18:16 LICENSE.txt
+-rw-r--r-- 1 agent agent   1778 Dec  2 18:16 README.md
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34mdocs[0m
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34mexamples[0m
+-rw-r--r-- 1 agent agent   5320 Dec  2 18:16 pyproject.toml
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34msrc[0m
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34mtests[0m
+-rw-r--r-- 1 agent agent 258435 Dec  2 18:16 uv.lock
+On branch main
+nothing to commit, working tree clean
+./src/click/types.py
+Python 3.12.16
+[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ grep -n '^class \|^__all__\|^import\|^from' src/click/types.py | head -60; grep -n 'Float\|IntRange\|import\|types' src/click/__init__.py | head -60
+[?2004l1:from __future__ import annotations
+3:import abc
+4:import collections.abc as cabc
+5:import enum
+6:import os
+7:import stat
+8:import sys
+9:import typing as t
+10:import uuid
+11:from datetime import datetime
+12:from gettext import gettext as _
+13:from gettext import ngettext
+15:from ._compat import _get_argv_encoding
+16:from ._compat import open_stream
+17:from .exceptions import BadParameter
+18:from .utils import _LazyFile
+19:from .utils import _safecall
+20:from .utils import format_filename
+60:class ParamTypeInfoDict(t.TypedDict):
+65:class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):
+242:class CompositeParamType(ParamType[_ValueT_co]):
+264:class FuncParamType(ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]):
+292:class UnprocessedParamType(ParamType[t.Any]):
+304:class StringParamType(ParamType[str]):
+342:class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+518:class DateTimeInfoDict(ParamTypeInfoDict):
+522:class DateTime(ParamType[datetime]):
+593:class _NumberParamTypeBase(
+632:class _NumberRangeBase(
+736:class IntParamType(_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, int]):
+744:class IntRange(_NumberRangeBase[int, int], IntParamType):
+768:class FloatParamType(_NumberParamTypeBase[t.SupportsFloat | t.SupportsIndex, float]):
+776:class FloatRange(_NumberRangeBase[float, float], FloatParamType):
+819:class BoolParamType(ParamType[bool]):
+888:class UUIDParameterType(ParamType[uuid.UUID]):
+910:class FileInfoDict(ParamTypeInfoDict):
+915:class File(ParamType[t.IO[t.Any]]):
+1050:class PathInfoDict(ParamTypeInfoDict):
+1059:class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+1254:class TupleInfoDict(ParamTypeInfoDict):
+1258:class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+1433:class OptionHelpExtra(t.TypedDict, total=False):
+8:from __future__ import annotations
+10:from .core import Argument as Argument
+11:from .core import Command as Command
+12:from .core import CommandCollection as CommandCollection
+13:from .core import Context as Context
+14:from .core import Group as Group
+15:from .core import Option as Option
+16:from .core import Parameter as Parameter
+17:from .core import ParameterSource as ParameterSource
+18:from .decorators import argument as argument
+19:from .decorators import command as command
+20:from .decorators import confirmation_option as confirmation_option
+21:from .decorators import custom_version_option as custom_version_option
+22:from .decorators import group as group
+23:from .decorators import help_option as help_option
+24:from .decorators import make_pass_decorator as make_pass_decorator
+25:from .decorators import option as option
+26:from .decorators import pass_context as pass_context
+27:from .decorators import pass_obj as pass_obj
+28:from .decorators import password_option as password_option
+29:from .decorators import version_option as version_option
+30:from .exceptions import Abort as Abort
+31:from .exceptions import BadArgumentUsage as BadArgumentUsage
+32:from .exceptions import BadOptionUsage as BadOptionUsage
+33:from .exceptions import BadParameter as BadParameter
+34:from .exceptions import ClickException as ClickException
+35:from .exceptions import FileError as FileError
+36:from .exceptions import MissingParameter as MissingParameter
+37:from .exceptions import NoSuchCommand as NoSuchCommand
+38:from .exceptions import NoSuchOption as NoSuchOption
+39:from .exceptions import UsageError as UsageError
+40:from .formatting import HelpFormatter as HelpFormatter
+41:from .formatting import wrap_text as wrap_text
+42:from .globals import get_current_context as get_current_context
+43:from .termui import clear as clear
+44:from .termui import confirm as confirm
+45:from .termui import echo_via_pager as echo_via_pager
+46:from .termui import edit as edit
+47:from .termui import get_pager_file as get_pager_file
+48:from .termui import getchar as getchar
+49:from .termui import launch as launch
+50:from .termui import pause as pause
+51:from .termui import progressbar as progressbar
+52:from .termui import prompt as prompt
+53:from .termui import secho as secho
+54:from .termui import style as style
+55:from .termui import unstyle as unstyle
+56:from .types import BOOL as BOOL
+57:from .types import Choice as Choice
+58:from .types import DateTime as DateTime
+59:from .types import File as File
+60:from .types import FLOAT as FLOAT
+61:from .types import FloatRange as FloatRange
+62:from .types import INT as INT
+63:from .types import IntRange as IntRange
+64:from .types import ParamType as ParamType
+65:from .types import Path as Path
+66:from .types import STRING as STRING
+67:from .types import Tuple as Tuple
+68:from .types import UNPROCESSED as UNPROCESSED
+[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ sed -n '1,30p' src/click/types.py; grep -n 'def fail\|def to_info_dict\|def get_metavar\|class FloatRange' src/click/types.py
+[?2004lfrom __future__ import annotations
+
+import abc
+import collections.abc as cabc
+import enum
+import os
+import stat
+import sys
+import typing as t
+import uuid
+from datetime import datetime
+from gettext import gettext as _
+from gettext import ngettext
+
+from ._compat import _get_argv_encoding
+from ._compat import open_stream
+from .exceptions import BadParameter
+from .utils import _LazyFile
+from .utils import _safecall
+from .utils import format_filename
+
+if t.TYPE_CHECKING:
+    import typing_extensions as te
+
+    from .core import Context
+    from .core import Parameter
+    from .shell_completion import CompletionItem
+
+_ValueT = t.TypeVar("_ValueT")
+_ValueT_contra = t.TypeVar("_ValueT_contra", contravariant=True)
+122:    def to_info_dict(self) -> ParamTypeInfoDict:
+169:    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
+215:    def fail(
+272:    def to_info_dict(self) -> FuncParamTypeInfoDict[_ValueT_contra, _ValueT_co]:
+381:    def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+426:    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
+554:    def to_info_dict(self) -> DateTimeInfoDict:
+557:    def get_metavar(self, param: Parameter, ctx: Context) -> str:
+656:    def to_info_dict(self) -> NumberRangeInfoDict[_FloatValueT_co]:
+776:class FloatRange(_NumberRangeBase[float, float], FloatParamType):
+968:    def to_info_dict(self) -> FileInfoDict:
+1136:    def to_info_dict(self) -> PathInfoDict:
+1275:    def to_info_dict(self) -> TupleInfoDict:
+[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ sed -n '518,560p' src/click/types.py; sed -n '60,80p;118,130p;213,240p' src/click/types.py
+[?2004lclass DateTimeInfoDict(ParamTypeInfoDict):
+    formats: cabc.Sequence[str]
+
+
+class DateTime(ParamType[datetime]):
+    """The DateTime type converts date strings into `datetime` objects.
+
+    The format strings which are checked are configurable, but default to some
+    common (non-timezone aware) ISO 8601 formats.
+
+    When specifying *DateTime* formats, you should only pass a list or a tuple.
+    Other iterables, like generators, may lead to surprising results.
+
+    The format strings are processed using ``datetime.strptime``, and this
+    consequently defines the format strings which are allowed.
+
+    Parsing is tried using each format, in order, and the first format which
+    parses successfully is used.
+
+    :param formats: A list or tuple of date format strings, in the order in
+                    which they should be tried. Defaults to
+                    ``'%Y-%m-%d'``, ``'%Y-%m-%dT%H:%M:%S'``,
+                    ``'%Y-%m-%d %H:%M:%S'``.
+    """
+
+    name = "datetime"
+
+    formats: cabc.Sequence[str]
+
+    def __init__(self, formats: cabc.Sequence[str] | None = None):
+        self.formats = formats or [
+            "%Y-%m-%d",
+            "%Y-%m-%dT%H:%M:%S",
+            "%Y-%m-%d %H:%M:%S",
+        ]
+
+    def to_info_dict(self) -> DateTimeInfoDict:
+        return {"formats": self.formats, **super().to_info_dict()}
+
+    def get_metavar(self, param: Parameter, ctx: Context) -> str:
+        return f"[{'|'.join(self.formats)}]"
+
+    def _try_to_convert_date(self, value: t.Any, format: str) -> datetime | None:
+class ParamTypeInfoDict(t.TypedDict):
+    param_type: str
+    name: str
+
+
+class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):
+    """Represents the type of a parameter. Validates and converts values
+    from the command line or Python into the correct type.
+
+    To implement a custom type, subclass and implement at least the
+    following:
+
+    -   The :attr:`name` class attribute must be set.
+    -   Calling an instance of the type with ``None`` must return
+        ``None``. This is already implemented by default.
+    -   :meth:`convert` must convert string values to the correct type.
+    -   :meth:`convert` must accept values that are already the correct
+        type.
+    -   It must be able to convert a value if the ``ctx`` and ``param``
+        arguments are ``None``. This can occur when converting prompt
+        input.
+                    params = (*params, t.Any)
+            # Checkers cannot see Generic.__class_getitem__ through super().
+            return super().__class_getitem__(params)  # type: ignore[misc]
+
+    def to_info_dict(self) -> ParamTypeInfoDict:
+        """Gather information that could be useful for a tool generating
+        user-facing documentation.
+
+        Use :meth:`click.Context.to_info_dict` to traverse the entire
+        CLI structure.
+
+        .. versionadded:: 8.0
+        """
+        return (rv or "").split(self.envvar_list_splitter)
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+        raise BadParameter(message, ctx=ctx, param=param)
+
+    def shell_complete(
+        self, ctx: Context, param: Parameter, incomplete: str
+    ) -> list[CompletionItem]:
+        """Return a list of
+        :class:`~click.shell_completion.CompletionItem` objects for the
+        incomplete value. Most types do not provide completions, but
+        some do, and this allows custom types to provide custom
+        completions as well.
+
+        :param ctx: Invocation context for this command.
+        :param param: The parameter that is requesting completion.
+        :param incomplete: Value being completed. May be empty.
+
+        .. versionadded:: 8.0
+        """
+        return []
+
+[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ sed -n '68,80p' src/click/__init__.py
+[?2004lfrom .types import UNPROCESSED as UNPROCESSED
+from .types import UUID as UUID
+from .utils import echo as echo
+from .utils import format_filename as format_filename
+from .utils import get_app_dir as get_app_dir
+from .utils import open_file as open_file
+
+
+def __getattr__(name: str) -> object:
+    import warnings
+
+    if name == "BaseCommand":
+        from .core import _BaseCommand
+[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ cat > /tmp/duration.txt <<'EOF'
+[?2004l[?2004h> _DURATION_NUMBER = r'[0-9]+(?:\.[0-9]+)?'
+[?2004l[?2004h> _DURATION_NUMBER_RE = re.compile(_DURATION_NUMBER)
+[?2004l[?2004h> _DURATION_SPAN_RE = re.compile(rf'(?:{_DURATION_NUMBER}(?:ms|[dhms]))+', re.IGNORECASE)
+[?2004l[?2004h> _DURATION_COMPONENT_RE = re.compile(rf'({_DURATION_NUMBER})(ms|[dhms])', re.IGNORECASE)
+[?2004l[?2004h> _DURATION_UNITS = {'d': 'days', 'h': 'hours', 'm': 'minutes', 's': 'seconds', 'ms': 'milliseconds'}
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> class Duration(ParamType[timedelta]):
+[?2004l[?2004h>     """Converts a time span such as ``1h30m``, ``45s`` or ``250ms`` into a
+[?2004l[?2004h>     :class:`datetime.timedelta`.
+[?2004l[?2004h> 
+[?2004l[?2004h>     A bare number is interpreted as seconds. Otherwise the value must be one
+[?2004l[?2004h>     or more ``<number><unit>`` components with no separators, where units are
+[?2004l[?2004h>     ``d``, ``h``, ``m``, ``s`` and ``ms``, matched case-insensitively. The
+[?2004l[?2004h>     result is the sum of all components.
+[?2004l[?2004h> 
+[?2004l[?2004h>     .. versionadded:: 8.2
+[?2004l[?2004h>     """
+[?2004l[?2004h> 
+[?2004l[?2004h>     name = 'duration'
+[?2004l[?2004h> 
+[?2004l[?2004h>     def convert(
+[?2004l[?2004h>         self, value: t.Any, param: Parameter | None, ctx: Context | None
+[?2004l[?2004h>     ) -> timedelta:
+[?2004l[?2004h>         if isinstance(value, timedelta):
+[?2004l[?2004h>             return value
+[?2004l[?2004h> 
+[?2004l[?2004h>         if isinstance(value, (int, float)) and not isinstance(value, bool):
+[?2004l[?2004h>             return timedelta(seconds=value)
+[?2004l[?2004h> 
+[?2004l[?2004h>         if isinstance(value, str):
+[?2004l[?2004h>             text = value.strip()
+[?2004l[?2004h> 
+[?2004l[?2004h>             if _DURATION_NUMBER_RE.fullmatch(text):
+[?2004l[?2004h>                 return timedelta(seconds=float(text))
+[?2004l[?2004h> 
+[?2004l[?2004h>             if _DURATION_SPAN_RE.fullmatch(text):
+[?2004l[?2004h>                 total = timedelta()
+[?2004l[?2004h> 
+[?2004l[?2004h>                 for amount, unit in _DURATION_COMPONENT_RE.findall(text):
+[?2004l[?2004h>                     total += timedelta(**{_DURATION_UNITS[unit.lower()]: float(amount)})
+[?2004l[?2004h> 
+[?2004l[?2004h>                 return total
+[?2004l[?2004h> 
+[?2004l[?2004h>         self.fail(f'{value!r} is not a valid duration.', param, ctx)
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ cat > /tmp/patch.py <<'EOF'
+[?2004l[?2004h> p = 'src/click/types.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> s = s.replace('import os\nimport stat\n', 'import os\nimport re\nimport stat\n', 1)
+[?2004l[?2004h> s = s.replace('from datetime import datetime\n', 'from datetime import datetime\nfrom datetime import timedelta\n', 1)
+[?2004l[?2004h> marker = 'class _NumberParamTypeBase('
+[?2004l[?2004h> assert s.count(marker) == 1
+[?2004l[?2004h> s = s.replace(marker, open('/tmp/duration.txt').read() + '\n\n' + marker, 1)
+[?2004l[?2004h> open(p, 'w').write(s)
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ python3 /tmp/patch.py && sed -i 's/^from .types import File as File$/from .types import Duration as Duration\nfrom .types import File as File/' src/click/__init__.py && git diff --stat && grep -n 'Duration' src/click/__init__.py
+[?2004l[?1h= src/click/__init__.py |  1 [32m+[m[m
+ src/click/types.py    | 49 [32m+++++++++++++++++++++++++++++++++++++++++++++++++[m[m
+ 2 files changed, 50 insertions(+)[m
+[K[?1l>59:from .types import Duration as Duration
+[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ python3 -c "from datetime import timedelta as T; import click; D=click.Duration(); from click.types import Duration; assert D.convert('1d2h3m4s',None,None)==T(days=1,hours=2,minutes=3,seconds=4); assert D.convert('1.5h',None,None)==T(minutes=90); assert D.convert('2.5',None,None)==T(seconds=2.5); assert D.convert('  1H30M ',None,None)==T(hours=1,minutes=30); assert D.convert('250MS',None,None)==T(milliseconds=250); assert D.convert('30m1h',None,None)==T(hours=1,minutes=30); assert D.convert(45,None,None)==T(seconds=45); td=T(minutes=5); assert D.convert(td,None,None) is td; assert D.to_info_dict()=={'param_type':'Duration','name':'duration'}; assert D.get_metavar is not None; print('basic ok')
+[?2004l[?2004h> " && for v in abc '1h 30m' '' '  ' 5x h 1h30 -5s; do python3 -c "import sys,click; from click.types import Duration
+[?2004l[?2004h> try:
+[?2004l[?2004h>     Duration().convert(sys.argv[1],None,None); print('NO ERROR', repr(sys.argv[1]))
+[?2004l[?2004h> except click.BadParameter as e: print(str(e))" "$v"; done
+[?2004lbasic ok
+'abc' is not a valid duration.
+'1h 30m' is not a valid duration.
+'' is not a valid duration.
+'  ' is not a valid duration.
+'5x' is not a valid duration.
+'h' is not a valid duration.
+'1h30' is not a valid duration.
+'-5s' is not a valid duration.
+[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ cat > /tmp/cli_check.py <<'EOF'
+[?2004l[?2004h> from datetime import timedelta
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--timeout', type=click.Duration(), default='1m')
+[?2004l[?2004h> def cli(timeout):
+[?2004l[?2004h>     click.echo(repr(timeout))
+[?2004l[?2004h> 
+[?2004l[?2004h> r = CliRunner()
+[?2004l[?2004h> assert r.invoke(cli, ['--timeout', '1h30m']).output == 'datetime.timedelta(seconds=5400)\n'
+[?2004l[?2004h> assert r.invoke(cli, []).output == 'datetime.timedelta(seconds=60)\n'
+[?2004l[?2004h> x = r.invoke(cli, ['--timeout', 'abc'])
+[?2004l[?2004h> assert x.exit_code == 2, x.exit_code
+[?2004l[?2004h> assert "Error: Invalid value for '--timeout': 'abc' is not a valid duration." in x.output, x.output
+[?2004l[?2004h> assert '--timeout DURATION' in r.invoke(cli, ['--help']).output
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.argument('span', type=click.Duration(), nargs=-1)
+[?2004l[?2004h> def multi(span):
+[?2004l[?2004h>     click.echo(repr(span))
+[?2004l[?2004h> 
+[?2004l[?2004h> print(r.invoke(multi, ['1s', '2m']).output)
+[?2004l[?2004h> print('cli ok')
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ python3 /tmp/cli_check.py && python3 -m pytest -q tests 2>&1 | tail -5
+[?2004l(datetime.timedelta(seconds=1), datetime.timedelta(seconds=120))
+
+cli ok
+/usr/local/bin/python3: No module named pytest
+[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ which uv; ls -d .venv 2>/dev/null; python3 -m pip --version 2>/dev/null | head -1
+[?2004lpip 25.0.1 from /usr/local/lib/python3.12/site-packages/pip (python 3.12)
+[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ python3 -m pip install -q --user pytest 2>&1 | tail -3; python3 -m pytest -q tests 2>&1 | tail -8
+[?2004l  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The scripts py.test and pytest are installed in '/home/agent/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+............................sssssssssssssssssssss..................ss................................................................................... [ 67%]
+.......................................................................................................................................s................ [ 74%]
+........................................................................................................................................................ [ 80%]
+........................................................................................................................................................ [ 86%]
+........................................................................................................................................................ [ 92%]
+........................................................................................................................................................ [ 98%]
+...........................                                                                                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.06s
+[?2004h[01;32magent@699a8afe2f16[00m:[01;34m/app[00m$ 

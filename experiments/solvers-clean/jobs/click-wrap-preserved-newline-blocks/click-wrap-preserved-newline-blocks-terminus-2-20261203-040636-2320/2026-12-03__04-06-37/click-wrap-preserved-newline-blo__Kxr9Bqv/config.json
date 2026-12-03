@@ -1,0 +1,19 @@
+{
+    "task": {
+        "path": "/home/ubuntu/tf-run/tasks-clean/click-wrap-preserved-newline-blocks"
+    },
+    "trial_name": "click-wrap-preserved-newline-blo__Kxr9Bqv",
+    "trials_dir": "experiments/solvers-clean/jobs/click-wrap-preserved-newline-blocks/click-wrap-preserved-newline-blocks-terminus-2-20261203-040636-2320/2026-12-03__04-06-37",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 80
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "66b2c00f-1a7b-45bc-9149-741bb6c1a09b"
+}

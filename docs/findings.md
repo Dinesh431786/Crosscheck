@@ -105,11 +105,19 @@ Microsoft's published Global Standard rates; see `src/crosscheck/llm/pricing.py`
 
 ## Smaller solver: the tasks do not separate models yet
 
-`crosscheck solve` ran Claude Haiku 5.5, Anthropic's smallest model, once on each of the main run's five
-tasks (instruction only, same Harbor `terminus-2` agent; `experiments/solvers/solver-experiment.json`).
-**It solved all five**, reward 1.0 each. Sonnet 5.5 was also requested but every trial was refused by the API
-(the key has no access to that model), so it has no result.
+`crosscheck solve` runs extra solver models once on each shipped task (instruction only, same Harbor
+`terminus-2` agent, failures judged for fairness) and keeps its own cost ledger.
+
+- **Submitted tasks** (`experiments/solvers-clean/`, $0.10): Claude Haiku 5.5, Anthropic's smallest model,
+  scored 1.0 on four tasks and **0.96 on `context-to-normalized-args`** (24 of 25 feature tests). The judge
+  ruled the failure `solver_wrong`: the instruction defines the canonical name as the first option whose
+  prefix is two characters long, and Haiku hard-coded a literal `--` instead, so `++zulu` was missed. Both
+  frontier solvers applied the general rule.
+- **Main-run tasks** (`experiments/solvers/`): Haiku solved all five, reward 1.0 each. Sonnet 5.5 was also
+  requested but every trial was refused by the API (the key has no access to that model), so it has no
+  result.
 
 This is the clearest weakness of the current tasks: with ~700-930-word instructions that state every rule,
-each normative example and the exact interface, the features are well within reach of small models. The
-tasks are valid and fair, but as a benchmark they do not discriminate between today's models.
+each normative example and the exact interface, the features are well within reach of small models. The one
+miss shows where separation can come from (a general rule that a small model narrows to its example), but
+as a benchmark the tasks barely discriminate between today's models.

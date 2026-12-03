@@ -1,0 +1,19 @@
+{
+    "task": {
+        "path": "/home/ubuntu/tf-run/tasks-clean/click-number-range-show-range"
+    },
+    "trial_name": "click-number-range-show-range__iX3u8Xu",
+    "trials_dir": "experiments/solvers-clean/jobs/click-number-range-show-range/click-number-range-show-range-terminus-2-20261203-040251-2320/2026-12-03__04-02-52",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 80
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ea18945c-b515-4e92-b656-53a213403bca"
+}

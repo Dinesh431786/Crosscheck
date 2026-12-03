@@ -1,0 +1,473 @@
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ clear
+[?2004l[H[J[3J[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ ls -la /app
+[?2004ltotal 396
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [0m[01;34m.[0m
+drwxr-xr-x 1 root  root    4096 Dec  3 04:06 [01;34m..[0m
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34m.devcontainer[0m
+-rw-r--r-- 1 agent agent    233 Dec  2 18:16 .editorconfig
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34m.git[0m
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34m.github[0m
+-rw-r--r-- 1 agent agent     81 Dec  2 18:16 .gitignore
+-rw-r--r-- 1 agent agent    925 Dec  2 18:16 .pre-commit-config.yaml
+-rw-r--r-- 1 agent agent    504 Dec  2 18:16 .readthedocs.yaml
+-rw-r--r-- 1 agent agent  72227 Dec  2 18:16 CHANGES.md
+-rw-r--r-- 1 agent agent   1475 Dec  2 18:16 LICENSE.txt
+-rw-r--r-- 1 agent agent   1778 Dec  2 18:16 README.md
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34mdocs[0m
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34mexamples[0m
+-rw-r--r-- 1 agent agent   5320 Dec  2 18:16 pyproject.toml
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34msrc[0m
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34mtests[0m
+-rw-r--r-- 1 agent agent 258435 Dec  2 18:16 uv.lock
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ find / -name formatting.py -path '*click*' 2>/dev/null | head -20
+[?2004l/app/src/click/formatting.py
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ cat -n /app/src/click/formatting.py | head -150
+[?2004l     1	from __future__ import annotations
+     2	
+     3	import collections.abc as cabc
+     4	from contextlib import contextmanager
+     5	from gettext import gettext as _
+     6	
+     7	from ._compat import term_len
+     8	from .parser import _split_opt
+     9	
+    10	# Can force a width.  This is used by the test system
+    11	FORCED_WIDTH: int | None = None
+    12	
+    13	
+    14	def measure_table(rows: cabc.Iterable[tuple[str, str]]) -> tuple[int, ...]:
+    15	    widths: dict[int, int] = {}
+    16	
+    17	    for row in rows:
+    18	        for idx, col in enumerate(row):
+    19	            widths[idx] = max(widths.get(idx, 0), term_len(col))
+    20	
+    21	    return tuple(y for x, y in sorted(widths.items()))
+    22	
+    23	
+    24	def iter_rows(
+    25	    rows: cabc.Iterable[tuple[str, str]], col_count: int
+    26	) -> cabc.Iterator[tuple[str, ...]]:
+    27	    for row in rows:
+    28	        yield row + ("",) * (col_count - len(row))
+    29	
+    30	
+    31	def wrap_text(
+    32	    text: str,
+    33	    width: int = 78,
+    34	    initial_indent: str = "",
+    35	    subsequent_indent: str = "",
+    36	    preserve_paragraphs: bool = False,
+    37	) -> str:
+    38	    """A helper function that intelligently wraps text.  By default, it
+    39	    assumes that it operates on a single paragraph of text but if the
+    40	    `preserve_paragraphs` parameter is provided it will intelligently
+    41	    handle paragraphs (defined by two empty lines).
+    42	
+    43	    If paragraphs are handled, a paragraph can be prefixed with an empty
+    44	    line containing the ``\\b`` character (``\\x08``) to indicate that
+    45	    no rewrapping should happen in that block.
+    46	
+    47	    :param text: the text that should be rewrapped.
+    48	    :param width: the maximum width for the text.
+    49	    :param initial_indent: the initial indent that should be placed on the
+    50	                           first line as a string.
+    51	    :param subsequent_indent: the indent string that should be placed on
+    52	                              each consecutive line.
+    53	    :param preserve_paragraphs: if this flag is set then the wrapping will
+    54	                                intelligently handle paragraphs.
+    55	
+    56	    .. versionchanged:: 8.4.0
+    57	        Width is measured in visible characters. ANSI escape sequences in
+    58	        ``text``, ``initial_indent``, or ``subsequent_indent`` no longer
+    59	        count toward the width budget, so styled input wraps based on what
+    60	        the user sees instead of raw byte length.
+    61	    """
+    62	    from ._textwrap import TextWrapper
+    63	
+    64	    text = text.expandtabs()
+    65	    wrapper = TextWrapper(
+    66	        width,
+    67	        initial_indent=initial_indent,
+    68	        subsequent_indent=subsequent_indent,
+    69	        replace_whitespace=False,
+    70	    )
+    71	    if not preserve_paragraphs:
+    72	        return wrapper.fill(text)
+    73	
+    74	    p: list[tuple[int, bool, str]] = []
+    75	    buf: list[str] = []
+    76	    indent = None
+    77	
+    78	    def _flush_par() -> None:
+    79	        if not buf:
+    80	            return
+    81	        if buf[0].strip() == "\b":
+    82	            p.append((indent or 0, True, "\n".join(buf[1:])))
+    83	        else:
+    84	            p.append((indent or 0, False, " ".join(buf)))
+    85	        del buf[:]
+    86	
+    87	    for line in text.splitlines():
+    88	        if not line:
+    89	            _flush_par()
+    90	            indent = None
+    91	        else:
+    92	            if indent is None:
+    93	                orig_len = term_len(line)
+    94	                line = line.lstrip()
+    95	                indent = orig_len - term_len(line)
+    96	            buf.append(line)
+    97	    _flush_par()
+    98	
+    99	    rv = []
+   100	    for indent, raw, text in p:
+   101	        with wrapper.extra_indent(" " * indent):
+   102	            if raw:
+   103	                rv.append(wrapper.indent_only(text))
+   104	            else:
+   105	                rv.append(wrapper.fill(text))
+   106	
+   107	    return "\n\n".join(rv)
+   108	
+   109	
+   110	class HelpFormatter:
+   111	    """This class helps with formatting text-based help pages.  It's
+   112	    usually just needed for very special internal cases, but it's also
+   113	    exposed so that developers can write their own fancy outputs.
+   114	
+   115	    At present, it always writes into memory.
+   116	
+   117	    :param indent_increment: the additional increment for each level.
+   118	    :param width: the width for the text.  This defaults to the terminal
+   119	                  width clamped to a maximum of 78.
+   120	    """
+   121	
+   122	    indent_increment: int
+   123	    width: int
+   124	    current_indent: int
+   125	    buffer: list[str]
+   126	
+   127	    def __init__(
+   128	        self,
+   129	        indent_increment: int = 2,
+   130	        width: int | None = None,
+   131	        max_width: int | None = None,
+   132	    ) -> None:
+   133	        self.indent_increment = indent_increment
+   134	        if max_width is None:
+   135	            max_width = 80
+   136	        if width is None:
+   137	            import shutil
+   138	
+   139	            width = FORCED_WIDTH
+   140	            if width is None:
+   141	                width = max(min(shutil.get_terminal_size().columns, max_width) - 2, 50)
+   142	        self.width = width
+   143	        self.current_indent = 0
+   144	        self.buffer = []
+   145	
+   146	    def write(self, string: str) -> None:
+   147	        """Writes a unicode string into the internal buffer."""
+   148	        self.buffer.append(string)
+   149	
+   150	    def indent(self) -> None:
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ cat -n /app/src/click/_textwrap.py
+[?2004l     1	from __future__ import annotations
+     2	
+     3	import collections.abc as cabc
+     4	import textwrap
+     5	from contextlib import contextmanager
+     6	
+     7	from ._compat import _ansi_re
+     8	from ._compat import term_len
+     9	
+    10	
+    11	def _truncate_visible(text: str, n: int) -> str:
+    12	    """Return the longest prefix of ``text`` containing at most ``n`` visible
+    13	    characters.
+    14	
+    15	    ANSI escape sequences inside the prefix are kept intact and do not count
+    16	    toward the visible width. A cut is never placed inside an escape sequence.
+    17	    """
+    18	    if n <= 0:
+    19	        return ""
+    20	
+    21	    visible = 0
+    22	    i = 0
+    23	    cut = 0
+    24	    end = len(text)
+    25	    while i < end:
+    26	        m = _ansi_re.match(text, i)
+    27	        if m is not None:
+    28	            i = m.end()
+    29	            continue
+    30	        visible += 1
+    31	        i += 1
+    32	        cut = i
+    33	        if visible >= n:
+    34	            break
+    35	    return text[:cut]
+    36	
+    37	
+    38	class TextWrapper(textwrap.TextWrapper):
+    39	    """``textwrap.TextWrapper`` variant that measures widths by visible
+    40	    character count.
+    41	
+    42	    ANSI escape sequences embedded in chunks, indents, or the placeholder are
+    43	    excluded from the width budget. Without this, styled help text (a styled
+    44	    ``Usage:`` prefix, a colorized option name, ...) would be wrapped earlier
+    45	    than its visible length warrants and tokens would split mid-word.
+    46	    """
+    47	
+    48	    def _handle_long_word(
+    49	        self,
+    50	        reversed_chunks: list[str],
+    51	        cur_line: list[str],
+    52	        cur_len: int,
+    53	        width: int,
+    54	    ) -> None:
+    55	        space_left = max(width - cur_len, 1)
+    56	
+    57	        if self.break_long_words:
+    58	            last = reversed_chunks[-1]
+    59	            cut = _truncate_visible(last, space_left)
+    60	            res = last[len(cut) :]
+    61	            cur_line.append(cut)
+    62	            reversed_chunks[-1] = res
+    63	        elif not cur_line:
+    64	            cur_line.append(reversed_chunks.pop())
+    65	
+    66	    def _wrap_chunks(self, chunks: list[str]) -> list[str]:
+    67	        """Wrap chunks counting widths in visible characters.
+    68	
+    69	        Mirrors the algorithm of :meth:`textwrap.TextWrapper._wrap_chunks`
+    70	        with every width measurement routed through
+    71	        :func:`click._compat.term_len` instead of :func:`len`, so ANSI escape
+    72	        bytes in chunks, indents, or the placeholder do not inflate the count.
+    73	
+    74	        .. seealso::
+    75	            :class:`textwrap.TextWrapper` in the Python standard library documentation:
+    76	            https://docs.python.org/3/library/textwrap.html#textwrap.TextWrapper
+    77	
+    78	            Reference implementation in CPython:
+    79	            https://github.com/python/cpython/blob/main/Lib/textwrap.py
+    80	        """
+    81	        lines: list[str] = []
+    82	        if self.width <= 0:
+    83	            raise ValueError(f"invalid width {self.width!r} (must be > 0)")
+    84	        if self.max_lines is not None:
+    85	            if self.max_lines > 1:
+    86	                indent = self.subsequent_indent
+    87	            else:
+    88	                indent = self.initial_indent
+    89	            if term_len(indent) + term_len(self.placeholder.lstrip()) > self.width:
+    90	                raise ValueError("placeholder too large for max width")
+    91	
+    92	        chunks.reverse()
+    93	
+    94	        while chunks:
+    95	            cur_line: list[str] = []
+    96	            cur_len = 0
+    97	
+    98	            if lines:
+    99	                indent = self.subsequent_indent
+   100	            else:
+   101	                indent = self.initial_indent
+   102	
+   103	            width = self.width - term_len(indent)
+   104	
+   105	            if self.drop_whitespace and chunks[-1].strip() == "" and lines:
+   106	                del chunks[-1]
+   107	
+   108	            while chunks:
+   109	                n = term_len(chunks[-1])
+   110	
+   111	                if cur_len + n <= width:
+   112	                    cur_line.append(chunks.pop())
+   113	                    cur_len += n
+   114	
+   115	                else:
+   116	                    break
+   117	
+   118	            if chunks and term_len(chunks[-1]) > width:
+   119	                self._handle_long_word(chunks, cur_line, cur_len, width)
+   120	                cur_len = sum(map(term_len, cur_line))
+   121	
+   122	            if self.drop_whitespace and cur_line and cur_line[-1].strip() == "":
+   123	                cur_len -= term_len(cur_line[-1])
+   124	                del cur_line[-1]
+   125	
+   126	            if cur_line:
+   127	                if (
+   128	                    self.max_lines is None
+   129	                    or len(lines) + 1 < self.max_lines
+   130	                    or (
+   131	                        not chunks
+   132	                        or self.drop_whitespace
+   133	                        and len(chunks) == 1
+   134	                        and not chunks[0].strip()
+   135	                    )
+   136	                    and cur_len <= width
+   137	                ):
+   138	                    lines.append(indent + "".join(cur_line))
+   139	                else:
+   140	                    while cur_line:
+   141	                        if (
+   142	                            cur_line[-1].strip()
+   143	                            and cur_len + term_len(self.placeholder) <= width
+   144	                        ):
+   145	                            cur_line.append(self.placeholder)
+   146	                            lines.append(indent + "".join(cur_line))
+   147	                            break
+   148	                        cur_len -= term_len(cur_line[-1])
+   149	                        del cur_line[-1]
+   150	                    else:
+   151	                        if lines:
+   152	                            prev_line = lines[-1].rstrip()
+   153	                            if (
+   154	                                term_len(prev_line) + term_len(self.placeholder)
+   155	                                <= self.width
+   156	                            ):
+   157	                                lines[-1] = prev_line + self.placeholder
+   158	                                break
+   159	                        lines.append(indent + self.placeholder.lstrip())
+   160	                    break
+   161	
+   162	        return lines
+   163	
+   164	    @contextmanager
+   165	    def extra_indent(self, indent: str) -> cabc.Iterator[None]:
+   166	        old_initial_indent = self.initial_indent
+   167	        old_subsequent_indent = self.subsequent_indent
+   168	        self.initial_indent += indent
+   169	        self.subsequent_indent += indent
+   170	
+   171	        try:
+   172	            yield
+   173	        finally:
+   174	            self.initial_indent = old_initial_indent
+   175	            self.subsequent_indent = old_subsequent_indent
+   176	
+   177	    def indent_only(self, text: str) -> str:
+   178	        rv = []
+   179	
+   180	        for idx, line in enumerate(text.splitlines()):
+   181	            indent = self.initial_indent
+   182	
+   183	            if idx > 0:
+   184	                indent = self.subsequent_indent
+   185	
+   186	            rv.append(f"{indent}{line}")
+   187	
+   188	        return "\n".join(rv)
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ python3 - <<'EOF'
+[?2004l[?2004h> p='/app/src/click/_textwrap.py'
+[?2004l[?2004h> s=open(p).read()
+[?2004l[?2004h> new='''    def _wrap_with_indents(self, text: str, initial: str, subsequent: str) -> list[str]:
+[?2004l[?2004h>         old_initial = self.initial_indent
+[?2004l[?2004h>         old_subsequent = self.subsequent_indent
+[?2004l[?2004h>         self.initial_indent = initial
+[?2004l[?2004h>         self.subsequent_indent = subsequent
+[?2004l[?2004h>         try:
+[?2004l[?2004h>             return self.wrap(text)
+[?2004l[?2004h>         finally:
+[?2004l[?2004h>             self.initial_indent = old_initial
+[?2004l[?2004h>             self.subsequent_indent = old_subsequent
+[?2004l[?2004h> 
+[?2004l[?2004h>     def wrap_preserving_lines(self, text: str) -> str:
+[?2004l[?2004h>         rv = []
+[?2004l[?2004h>         for idx, line in enumerate(text.splitlines()):
+[?2004l[?2004h>             base = self.initial_indent if idx == 0 else self.subsequent_indent
+[?2004l[?2004h>             stripped = line.lstrip()
+[?2004l[?2004h>             if not stripped or term_len(base + line) <= self.width:
+[?2004l[?2004h>                 rv.append(f'{base}{line}')
+[?2004l[?2004h>                 continue
+[?2004l[?2004h>             lead = line[: len(line) - len(stripped)]
+[?2004l[?2004h>             rv.extend(self._wrap_with_indents(stripped, base + lead, self.subsequent_indent + lead))
+[?2004l[?2004h>         return '\\n'.join(rv)
+[?2004l[?2004h> 
+[?2004l[?2004h>     def indent_only(self, text: str) -> str:'''
+[?2004l[?2004h> assert s.count('    def indent_only(self, text: str) -> str:')==1
+[?2004l[?2004h> s=s.replace('    def indent_only(self, text: str) -> str:', new, 1)
+[?2004l[?2004h> open(p,'w').write(s)
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ sed -i 's/rv.append(wrapper.indent_only(text))/rv.append(wrapper.wrap_preserving_lines(text))/' /app/src/click/formatting.py && grep -n 'wrap_preserving_lines' /app/src/click/formatting.py /app/src/click/_textwrap.py
+[?2004l/app/src/click/formatting.py:103:                rv.append(wrapper.wrap_preserving_lines(text))
+/app/src/click/_textwrap.py:188:    def wrap_preserving_lines(self, text: str) -> str:
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ cd /app && PYTHONPATH=src python3 - <<'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.formatting import wrap_text
+[?2004l[?2004h> print(repr(wrap_text('\b\nfoo bar baz qux\nshort', width=10, preserve_paragraphs=True)))
+[?2004l[?2004h> print(repr(wrap_text('\b\nfoo bar baz qux\nshort', width=12, initial_indent='> ', subsequent_indent='  ', preserve_paragraphs=True)))
+[?2004l[?2004h> print(repr(wrap_text('\b\nitems:\n  - alpha beta gamma delta', width=14, preserve_paragraphs=True)))
+[?2004l[?2004h> print(repr(wrap_text('\b\n' + click.style('aaaa', fg='red') + ' bbbb cccc', width=9, preserve_paragraphs=True)))
+[?2004l[?2004h> print(repr(wrap_text('\b\nfoo\nbar', width=78, preserve_paragraphs=True)))
+[?2004l[?2004h> EOF
+[?2004l'foo bar\nbaz qux\nshort'
+'> foo bar\n  baz qux\n  short'
+'items:\n  - alpha beta\n  gamma delta'
+'\x1b[31maaaa\x1b[0m bbbb\ncccc'
+'foo\nbar'
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ python3 -m pytest tests/test_formatting.py tests/test_help_option.py tests/test_commands.py -q 2>&1 | tail -15
+[?2004l/usr/local/bin/python3: No module named pytest
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ ls -d /app/.venv 2>/dev/null; which uv; ls /app/.venv/bin 2>/dev/null | head -5
+[?2004l[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ cd /app && (uv run --offline pytest tests/test_formatting.py tests/test_help_option.py tests/test_commands.py -q 2>&1 | tail -15 || /app/.venv/bin/python -m pytest tests/test_formatting.py tests/test_help_option.py tests/test_commands.py -q 2>&1 | tail -15)
+[?2004lbash: uv: command not found
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ python3 -m pip install -q pytest 2>&1 | tail -3
+[?2004l  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The scripts py.test and pytest are installed in '/home/agent/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ PYTHONPATH=src python3 -m pytest tests/test_formatting.py tests/test_help_option.py tests/test_commands.py -q 2>&1 | tail -15
+[?2004lERROR: file or directory not found: tests/test_help_option.py
+
+
+no tests ran in 0.00s
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ ls tests/
+[?2004l[0m[01;34m__pycache__[0m              test_basic.py               test_compat.py          test_deprecations.py  test_info_dict.py      test_shell_completion.py  [01;34mtest_types[0m
+conftest.py              test_chain.py               test_context.py         [01;34mtest_exceptions[0m       test_normalization.py  test_stream_lifecycle.py  [01;34mtest_utils[0m
+test_abort_interrupt.py  test_command_decorators.py  test_custom_classes.py  test_formatting.py    test_options.py        test_termui.py            [01;34mtyping[0m
+test_arguments.py        test_commands.py            test_defaults.py        test_imports.py       test_parser.py         test_testing.py
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ PYTHONPATH=src python3 -m pytest tests -q -p no:cacheprovider 2>&1 | tail -25
+[?2004l........................................................................................................................................................ [  6%]
+................................................................................................x....................................................... [ 12%]
+........................................................................................................................................................ [ 18%]
+........................................................................................................................................................ [ 24%]
+........................................................................................................................................................ [ 30%]
+........................................................................................................................................................ [ 37%]
+........................................................................................................................................................ [ 43%]
+........................................................................................................................................................ [ 49%]
+........................................................................................................................................................ [ 55%]
+........................................................................................................................................................ [ 61%]
+............................sssssssssssssssssssss..................ss................................................................................... [ 67%]
+.......................................................................................................................................s................ [ 74%]
+........................................................................................................................................................ [ 80%]
+........................................................................................................................................................ [ 86%]
+........................................................................................................................................................ [ 92%]
+........................................................................................................................................................ [ 98%]
+...........................                                                                                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.15s
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ PYTHONPATH=src python3 - <<'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> @click.command(context_settings={'terminal_width': 60})
+[?2004l[?2004h> @click.option('--test', type=click.Choice(['value1', 'value2']), help="\b\nExample text to show word wrapping.\n'Value1' - short comment.\n'Value2' - A longer comment that should wrap to the next line.")
+[?2004l[?2004h> def cli(test): pass
+[?2004l[?2004h> print(CliRunner().invoke(cli, ['--help']).output)
+[?2004l[?2004h> print(repr(click.formatting.wrap_text('\b\n  - well-known-hyphenated-word-that-is-long xyzabcdefghijklmnop', width=20, initial_indent='', subsequent_indent='    ', preserve_paragraphs=True)))
+[?2004l[?2004h> EOF
+[?2004lUsage: cli [OPTIONS]
+
+Options:
+  --test [value1|value2]  Example text to show word
+                          wrapping.
+                          'Value1' - short comment.
+                          'Value2' - A longer comment that
+                          should wrap to the next line.
+  --help                  Show this message and exit.
+
+'  - well-known-\n      hyphenated-\n      word-that-is-\n      long xyzabcdef\n      ghijklmnop'
+[?2004h[01;32magent@7fada0c4a4f3[00m:[01;34m/app[00m$ 

@@ -1,0 +1,22 @@
+{
+    "job_name": "2026-12-03__04-02-52",
+    "jobs_dir": "experiments/solvers-clean/jobs/click-number-range-show-range/click-number-range-show-range-terminus-2-20261203-040251-2320",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "terminus-2",
+            "model_name": "anthropic/claude-haiku-5-5",
+            "kwargs": {
+                "max_turns": 80
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/home/ubuntu/tf-run/tasks-clean/click-number-range-show-range"
+        }
+    ]
+}

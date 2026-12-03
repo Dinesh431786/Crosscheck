@@ -160,9 +160,10 @@ functions.
 
 Coding-agent builders need fresh, uncontaminated, *verified* tasks — for evaluation and for RL training.
 Real feature work (not bug fixes) on a widely used library, validated against its whole existing suite,
-is exactly what is hard to produce by hand. The solver panel labels each task's difficulty: so far all
-five are easy for both frontier models and for Claude Haiku 5.5 (`docs/findings.md`), so the tasks are
-valid and fair but do not yet separate stronger from weaker models.
+is exactly what is hard to produce by hand. The solver panel labels each task's difficulty: all five are
+easy for both frontier models, and Claude Haiku 5.5 scored 1.0 on four and 0.96 on one (a general rule it
+narrowed to the instruction's example; `docs/findings.md`). The tasks are valid and fair but barely separate
+stronger from weaker models yet.
 
 ## Repository layout
 
@@ -175,7 +176,7 @@ runs/clean/          stage manifest, state, summaries and cost ledger of the sub
 validation/          key-free re-validation of every shipped task (Harbor trial logs included)
 runs/main/, tasks-main/, validation-main/  an earlier full run, its five tasks and their re-validation
 runs/e2e/, tasks-e2e/  a one-task end-to-end run with an empty LLM cache
-experiments/         solver experiment (crosscheck solve)
+experiments/         solver experiments (crosscheck solve): solvers-clean/ on tasks/, solvers/ on tasks-main/
 evidence/            organisers' commands, grader attacks, test runs, golden task, blind-role smoke
 reports/             factory-report.html (runs/clean) and main-report.html (runs/main)
 docs/                design spec, implementation plan, technical explanation, model findings

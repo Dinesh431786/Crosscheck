@@ -1,0 +1,30 @@
+$ /home/ubuntu/tf-solve/.venv/bin/harbor run -p /home/ubuntu/tf-run/tasks-clean/click-number-range-show-range -a terminus-2 -k 1 -o experiments/solvers-clean/jobs/click-number-range-show-range/click-number-range-show-range-terminus-2-20261203-040251-2320 --no-delete -y -m anthropic/claude-haiku-5-5 --ak max_turns=80
+
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:03:40 0:00:00
+adhoc • terminus-2 • claude-haiku-5-5
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 3m 40s
+Results written to 
+experiments/solvers-clean/jobs/click-number-range-show-range/click-number-range-
+show-range-terminus-2-20261203-040251-2320/2026-12-03__04-02-52/result.json
+Inspect results by running `harbor view 
+experiments/solvers-clean/jobs/click-number-range-show-range/click-number-range-
+show-range-terminus-2-20261203-040251-2320`
+Share results by running `harbor upload 
+experiments/solvers-clean/jobs/click-number-range-show-range/click-number-range-
+show-range-terminus-2-20261203-040251-2320/2026-12-03__04-02-52`
+
+
+max_turns (f.k.a. max_episodes) artificially limited to 80. Consider removing this limit for better task completion.

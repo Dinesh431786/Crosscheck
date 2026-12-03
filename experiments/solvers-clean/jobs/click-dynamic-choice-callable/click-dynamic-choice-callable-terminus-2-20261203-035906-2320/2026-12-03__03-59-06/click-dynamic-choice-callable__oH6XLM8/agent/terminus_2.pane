@@ -1,0 +1,425 @@
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ clear
+[?2004l[H[J[3J[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ ls -la /app
+[?2004ltotal 396
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [0m[01;34m.[0m
+drwxr-xr-x 1 root  root    4096 Dec  3 03:59 [01;34m..[0m
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34m.devcontainer[0m
+-rw-r--r-- 1 agent agent    233 Dec  2 18:16 .editorconfig
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34m.git[0m
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34m.github[0m
+-rw-r--r-- 1 agent agent     81 Dec  2 18:16 .gitignore
+-rw-r--r-- 1 agent agent    925 Dec  2 18:16 .pre-commit-config.yaml
+-rw-r--r-- 1 agent agent    504 Dec  2 18:16 .readthedocs.yaml
+-rw-r--r-- 1 agent agent  72227 Dec  2 18:16 CHANGES.md
+-rw-r--r-- 1 agent agent   1475 Dec  2 18:16 LICENSE.txt
+-rw-r--r-- 1 agent agent   1778 Dec  2 18:16 README.md
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34mdocs[0m
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34mexamples[0m
+-rw-r--r-- 1 agent agent   5320 Dec  2 18:16 pyproject.toml
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34msrc[0m
+drwxr-xr-x 1 agent agent   4096 Dec  2 18:16 [01;34mtests[0m
+-rw-r--r-- 1 agent agent 258435 Dec  2 18:16 uv.lock
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ find / -name types.py -path '*click*' 2>/dev/null | head -20
+[?2004l/app/src/click/types.py
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ grep -n 'class Choice' -A 130 src/click/types.py
+[?2004l332:    class ChoiceInfoDict(ParamTypeInfoDict, t.Generic[_ValueT_co]):
+333-        choices: tuple[_ValueT_co, ...]
+334-        case_sensitive: bool
+335-else:
+336-
+337:    class ChoiceInfoDict(ParamTypeInfoDict):
+338-        choices: tuple[t.Any, ...]
+339-        case_sensitive: bool
+340-
+341-
+342:class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+343-    """The choice type allows a value to be checked against a fixed set
+344-    of supported values.
+345-
+346-    You may pass any iterable value which will be converted to a tuple
+347-    and thus will only be iterated once.
+348-
+349-    The resulting value will always be one of the originally passed choices.
+350-    See :meth:`normalize_choice` for more info on the mapping of strings
+351-    to choices. See :ref:`choice-opts` for an example.
+352-
+353-    :param case_sensitive: Set to false to make choices case
+354-        insensitive. Defaults to true.
+355-
+356-    .. versionchanged:: 8.4.0
+357-        Now generic in the choice value type. Parameterize with the type of
+358-        the choice values (``Choice[HashType]`` for an enum, ``Choice[str]``
+359-        for plain strings) to enable type-checked consumers.
+360-
+361-    .. versionchanged:: 8.2.0
+362-        Non-``str`` ``choices`` are now supported. It can additionally be any
+363-        iterable. Before you were not recommended to pass anything but a list or
+364-        tuple.
+365-
+366-    .. versionadded:: 8.2.0
+367-        Choice normalization can be overridden via :meth:`normalize_choice`.
+368-    """
+369-
+370-    name: str = "choice"
+371-
+372-    choices: tuple[_ValueT_co, ...]
+373-    case_sensitive: bool
+374-
+375-    def __init__(
+376-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+377-    ) -> None:
+378-        self.choices = tuple(choices)
+379-        self.case_sensitive = case_sensitive
+380-
+381-    def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+382-        return {
+383-            "choices": self.choices,
+384-            "case_sensitive": self.case_sensitive,
+385-            **super().to_info_dict(),
+386-        }
+387-
+388-    def _normalized_mapping(
+389-        self, ctx: Context | None = None
+390-    ) -> cabc.Mapping[_ValueT_co, str]:
+391-        """
+392-        Returns mapping where keys are the original choices and the values are
+393-        the normalized values that are accepted via the command line.
+394-
+395-        This is a simple wrapper around :meth:`normalize_choice`, use that
+396-        instead which is supported.
+397-        """
+398-        return {
+399-            choice: self.normalize_choice(
+400-                choice=choice,
+401-                ctx=ctx,
+402-            )
+403-            for choice in self.choices
+404-        }
+405-
+406-    def normalize_choice(self, choice: object, ctx: Context | None) -> str:
+407-        """
+408-        Normalize a choice value, used to map a passed string to a choice.
+409-        Each choice must have a unique normalized value.
+410-
+411-        By default uses :meth:`Context.token_normalize_func` and if not case
+412-        sensitive, convert it to a casefolded value.
+413-
+414-        .. versionadded:: 8.2.0
+415-        """
+416-        normed_value = choice.name if isinstance(choice, enum.Enum) else str(choice)
+417-
+418-        if ctx is not None and ctx.token_normalize_func is not None:
+419-            normed_value = ctx.token_normalize_func(normed_value)
+420-
+421-        if not self.case_sensitive:
+422-            normed_value = normed_value.casefold()
+423-
+424-        return normed_value
+425-
+426-    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
+427-        if param.param_type_name == "option" and not param.show_choices:  # type: ignore[attr-defined]
+428-            choice_metavars = [
+429-                convert_type(type(choice)).name.upper() for choice in self.choices
+430-            ]
+431-            choices_str = "|".join([*dict.fromkeys(choice_metavars)])
+432-        else:
+433-            choices_str = "|".join(
+434-                [str(i) for i in self._normalized_mapping(ctx=ctx).values()]
+435-            )
+436-
+437-        # Use curly braces to indicate a required argument.
+438-        if param.required and param.param_type_name == "argument":
+439-            return f"{{{choices_str}}}"
+440-
+441-        # Use square braces to indicate an option or optional argument.
+442-        return f"[{choices_str}]"
+443-
+444-    def get_missing_message(self, param: Parameter, ctx: Context | None) -> str:
+445-        """
+446-        Message shown when no choice is passed.
+447-
+448-        .. versionchanged:: 8.2.0 Added ``ctx`` argument.
+449-        """
+450-        return _("Choose from:\n\t{choices}").format(
+451-            choices=",\n\t".join(self._normalized_mapping(ctx=ctx).values())
+452-        )
+453-
+454-    def convert(
+455-        self, value: t.Any, param: Parameter | None, ctx: Context | None
+456-    ) -> _ValueT_co:
+457-        """
+458-        For a given value from the parser, normalize it and find its
+459-        matching normalized value in the list of choices. Then return the
+460-        matched "original" choice.
+461-        """
+462-        normed_value = self.normalize_choice(choice=value, ctx=ctx)
+463-        normalized_mapping = self._normalized_mapping(ctx=ctx)
+464-
+465-        try:
+466-            return next(
+467-                original
+468-                for original, normalized in normalized_mapping.items()
+469-                if normalized == normed_value
+470-            )
+471-        except StopIteration:
+472-            self.fail(
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ sed -n '470,520p' src/click/types.py
+[?2004l            )
+        except StopIteration:
+            self.fail(
+                self.get_invalid_choice_message(value=value, ctx=ctx),
+                param=param,
+                ctx=ctx,
+            )
+
+    def get_invalid_choice_message(self, value: t.Any, ctx: Context | None) -> str:
+        """Get the error message when the given choice is invalid.
+
+        :param value: The invalid value.
+
+        .. versionadded:: 8.2
+        """
+        choices_str = ", ".join(map(repr, self._normalized_mapping(ctx=ctx).values()))
+        return ngettext(
+            "{value!r} is not {choice}.",
+            "{value!r} is not one of {choices}.",
+            len(self.choices),
+        ).format(value=value, choice=choices_str, choices=choices_str)
+
+    def __repr__(self) -> str:
+        return _("Choice({choices})").format(choices=list(self.choices))
+
+    def shell_complete(
+        self, ctx: Context, param: Parameter, incomplete: str
+    ) -> list[CompletionItem]:
+        """Complete choices that start with the incomplete value.
+
+        :param ctx: Invocation context for this command.
+        :param param: The parameter that is requesting completion.
+        :param incomplete: Value being completed. May be empty.
+
+        .. versionadded:: 8.0
+        """
+        from click.shell_completion import CompletionItem
+
+        str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]
+        if self.case_sensitive:
+            matched = (c for c in str_choices if c.startswith(incomplete))
+        else:
+            incomplete = incomplete.lower()
+            matched = (c for c in str_choices if c.lower().startswith(incomplete))
+
+        return [CompletionItem(c) for c in matched]
+
+
+class DateTimeInfoDict(ParamTypeInfoDict):
+    formats: cabc.Sequence[str]
+
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ grep -rn 'choices' src/click/*.py | grep -v 'types.py'
+[?2004lsrc/click/core.py:271:                                 normalize tokens (options, choices,
+src/click/core.py:470:        #: options, choices, commands etc.
+src/click/core.py:2980:    show_choices: bool
+src/click/core.py:2999:        show_choices: bool = True,
+src/click/core.py:3054:        self.show_choices = show_choices
+src/click/core.py:3549:            show_choices=self.show_choices,
+src/click/termui.py:113:    show_choices: bool = True,
+src/click/termui.py:117:    if type is not None and show_choices and isinstance(type, Choice):
+src/click/termui.py:118:        prompt += f" ({', '.join(map(str, type.choices))})"
+src/click/termui.py:149:    show_choices: bool = True,
+src/click/termui.py:164:    show_choices: bool = True,
+src/click/termui.py:178:    show_choices: bool = True,
+src/click/termui.py:204:    :param show_choices: Show or hide choices if the passed type is a Choice.
+src/click/termui.py:206:                         show_choices is true and text is "Group by" then the
+src/click/termui.py:225:        Added the ``show_choices`` parameter.
+src/click/termui.py:251:        text, prompt_suffix, show_default, default, show_choices, type
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ python3 - <<'PY'
+[?2004l[?2004h> p = 'src/click/types.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> 
+[?2004l[?2004h> def rep(old, new):
+[?2004l[?2004h>     global s
+[?2004l[?2004h>     assert s.count(old) == 1, old[:70]
+[?2004l[?2004h>     s = s.replace(old, new)
+[?2004l[?2004h> 
+[?2004l[?2004h> rep('''    def __init__(
+[?2004l[?2004h>         self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+[?2004l[?2004h>     ) -> None:
+[?2004l[?2004h>         self.choices = tuple(choices)
+[?2004l[?2004h>         self.case_sensitive = case_sensitive
+[?2004l[?2004h> ''', '''    def __init__(
+[?2004l[?2004h>         self,
+[?2004l[?2004h>         choices: cabc.Iterable[_ValueT_co]
+[?2004l[?2004h>         | cabc.Callable[[Context | None], cabc.Iterable[_ValueT_co]],
+[?2004l[?2004h>         case_sensitive: bool = True,
+[?2004l[?2004h>     ) -> None:
+[?2004l[?2004h>         if not isinstance(choices, cabc.Iterable) and callable(choices):
+[?2004l[?2004h>             self.choices = choices  # type: ignore[assignment]
+[?2004l[?2004h>             self._dynamic = True
+[?2004l[?2004h>         else:
+[?2004l[?2004h>             self.choices = tuple(choices)  # type: ignore[arg-type]
+[?2004l[?2004h>             self._dynamic = False
+[?2004l[?2004h>         self.case_sensitive = case_sensitive
+[?2004l[?2004h> 
+[?2004l[?2004h>     def get_choices(self, ctx: Context | None) -> tuple[_ValueT_co, ...]:
+[?2004l[?2004h>         """Return the effective choices. Dynamic choices are resolved by calling
+[?2004l[?2004h>         the callable with ``ctx`` (or the current context if ``ctx`` is None).
+[?2004l[?2004h>         Results are never cached.
+[?2004l[?2004h>         """
+[?2004l[?2004h>         if not self._dynamic:
+[?2004l[?2004h>             return self.choices
+[?2004l[?2004h>         if ctx is None:
+[?2004l[?2004h>             from .globals import get_current_context
+[?2004l[?2004h> 
+[?2004l[?2004h>             ctx = get_current_context(silent=True)
+[?2004l[?2004h>         return tuple(self.choices(ctx))  # type: ignore[operator]
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep('''            for choice in self.choices
+[?2004l[?2004h>         }''', '''            for choice in self.get_choices(ctx)
+[?2004l[?2004h>         }''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep('''                convert_type(type(choice)).name.upper() for choice in self.choices''', '''                convert_type(type(choice)).name.upper() for choice in self.get_choices(ctx)''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep('''            len(self.choices),''', '''            len(self.get_choices(ctx)),''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep('''        return _("Choice({choices})").format(choices=list(self.choices))''', '''        if self._dynamic:
+[?2004l[?2004h>             return _("Choice({choices})").format(choices=self.choices)
+[?2004l[?2004h>         return _("Choice({choices})").format(choices=list(self.choices))''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep('''        str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]''', '''        str_choices = [
+[?2004l[?2004h>             self.normalize_choice(choice, ctx) for choice in self.get_choices(ctx)
+[?2004l[?2004h>         ]''')
+[?2004l[?2004h> 
+[?2004l[?2004h> open(p, 'w').write(s)
+[?2004l[?2004h> 
+[?2004l[?2004h> p = 'src/click/termui.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> rep('''        prompt += f" ({', '.join(map(str, type.choices))})"''', '''        prompt += f" ({', '.join(map(str, type.get_choices(None)))})"''')
+[?2004l[?2004h> open(p, 'w').write(s)
+[?2004l[?2004h> print('patched')
+[?2004l[?2004h> PY
+[?2004lpatched
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ python3 -m pytest -q tests/test_choice.py tests/test_termui.py 2>&1 | tail -5
+[?2004l/usr/local/bin/python3: No module named pytest
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ python3 -m pip install -q pytest 2>&1 | tail -2 || pip install -q pytest 2>&1 | tail -2
+[?2004l  WARNING: The scripts py.test and pytest are installed in '/home/agent/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ PYTHONPATH=src python3 -m pytest -q tests/test_choice.py tests/test_termui.py 2>&1 | tail -5
+[?2004lERROR: file or directory not found: tests/test_choice.py
+
+
+no tests ran in 0.00s
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ PYTHONPATH=src python3 -c "import click; from click.testing import CliRunner; calls=[]
+[?2004l[?2004h> Z={'eu':['paris','berlin'],'us':['ohio','oregon']}
+[?2004l[?2004h> @click.group()
+[?2004l[?2004h> @click.option('--region', default='eu')
+[?2004l[?2004h> def cli(region): pass
+[?2004l[?2004h> @cli.command()
+[?2004l[?2004h> @click.option('--zone', type=click.Choice(lambda ctx: Z[ctx.parent.params['region']]))
+[?2004l[?2004h> def deploy(zone): click.echo(zone)
+[?2004l[?2004h> r=CliRunner()
+[?2004l[?2004h> print(r.invoke(cli,['--region','us','deploy','--zone','ohio']).output)
+[?2004l[?2004h> x=r.invoke(cli,['deploy','--zone','ohio']); print(x.exit_code, x.output)
+[?2004l[?2004h> print(r.invoke(cli,['--region','us','deploy','--help']).output)"
+[?2004lohio
+
+2 Usage: cli deploy [OPTIONS]
+Try 'cli deploy --help' for help.
+
+Error: Invalid value for '--zone': 'ohio' is not one of 'paris', 'berlin'.
+
+Usage: cli deploy [OPTIONS]
+
+Options:
+  --zone [ohio|oregon]
+  --help                Show this message and exit.
+
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ PYTHONPATH=src python3 -m pytest -q tests 2>&1 | tail -8
+[?2004l............................sssssssssssssssssssss..................ss................................................................................... [ 67%]
+.......................................................................................................................................s................ [ 74%]
+........................................................................................................................................................ [ 80%]
+........................................................................................................................................................ [ 86%]
+........................................................................................................................................................ [ 92%]
+........................................................................................................................................................ [ 98%]
+...........................                                                                                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.09s
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ PYTHONPATH=src python3 -c "import enum, click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> def f(ctx): raise RuntimeError('called')
+[?2004l[?2004h> c=click.Choice(f)
+[?2004l[?2004h> assert c.choices is f and c.to_info_dict()['choices'] is f
+[?2004l[?2004h> print(repr(c))
+[?2004l[?2004h> class Color(enum.Enum):
+[?2004l[?2004h>     RED=1
+[?2004l[?2004h>     BLUE=2
+[?2004l[?2004h> print(click.Choice(Color).choices)
+[?2004l[?2004h> Z={'eu':['paris','berlin'],'us':['ohio','oregon']}
+[?2004l[?2004h> print(click.Choice(lambda ctx: ['only']).convert('x', None, None) if False else 'skip')
+[?2004l[?2004h> try:
+[?2004l[?2004h>     click.Choice(lambda ctx: ['only']).convert('x', None, None)
+[?2004l[?2004h> except click.BadParameter as e: print(e.message)
+[?2004l[?2004h> print(click.Choice(lambda ctx: ['a','b']).get_choices(None))"
+[?2004lChoice(<function f at 0x77fe858da200>)
+(<Color.RED: 1>, <Color.BLUE: 2>)
+skip
+'x' is not 'only'.
+('a', 'b')
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ PYTHONPATH=src python3 -c "import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> ITEMS={'fruit':['apple','pear'],'veg':['leek']}
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--kind', type=click.Choice(['fruit','veg']), default='fruit', is_eager=True)
+[?2004l[?2004h> @click.option('--item', type=click.Choice(lambda ctx: ITEMS[ctx.params.get('kind','fruit')], case_sensitive=False))
+[?2004l[?2004h> def pick(kind,item): click.echo(item)
+[?2004l[?2004h> r=CliRunner()
+[?2004l[?2004h> print(r.invoke(pick,['--item','LEEK','--kind','veg']).output.strip())
+[?2004l[?2004h> print(r.invoke(pick,['--item','apple']).output.strip())
+[?2004l[?2004h> x=r.invoke(pick,['--item','leek']); print(x.exit_code, x.output.strip().splitlines()[-1])
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--k', type=click.Choice(lambda ctx: ['a','b']), show_choices=False)
+[?2004l[?2004h> def m(k): pass
+[?2004l[?2004h> print(r.invoke(m,['--help']).output)
+[?2004l[?2004h> c=click.Choice(lambda ctx: ['zeta','zulu','alpha'])
+[?2004l[?2004h> print([i.value for i in c.shell_complete(click.Context(m), None, 'z')])"
+[?2004lleek
+apple
+2 Error: Invalid value for '--item': 'leek' is not one of 'apple', 'pear'.
+Usage: m [OPTIONS]
+
+Options:
+  --k [TEXT]
+  --help      Show this message and exit.
+
+['zeta', 'zulu']
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ PYTHONPATH=src python3 -c "import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> def bad(ctx): raise RuntimeError('boom')
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.argument('a', type=click.Choice(lambda ctx: ['x','y']))
+[?2004l[?2004h> def ca(a): pass
+[?2004l[?2004h> r=CliRunner()
+[?2004l[?2004h> print(r.invoke(ca,['--help']).output.splitlines()[0])
+[?2004l[?2004h> print(r.invoke(ca,[]).output.strip().splitlines()[-1])
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--z', type=click.Choice(bad))
+[?2004l[?2004h> def cz(z): pass
+[?2004l[?2004h> ctx=click.Context(cz)
+[?2004l[?2004h> print(sorted(ctx.to_info_dict().keys())[:3])
+[?2004l[?2004h> print(repr(click.Choice(bad)))"
+[?2004lUsage: ca [OPTIONS] {x|y}
+	y
+['allow_extra_args', 'allow_interspersed_args', 'auto_envvar_prefix']
+Choice(<function bad at 0x798f6957e340>)
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ PYTHONPATH=src python3 -c "import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--n', type=click.Choice(lambda ctx: ['p','q']), prompt=True)
+[?2004l[?2004h> def pc(n): click.echo(n)
+[?2004l[?2004h> print(CliRunner().invoke(pc,[],input='p\n').output)"
+[?2004lN (p, q): p
+p
+
+[?2004h[01;32magent@30b78e46497e[00m:[01;34m/app[00m$ 

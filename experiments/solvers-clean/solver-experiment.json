@@ -1,0 +1,79 @@
+{
+  "models": [
+    "anthropic/claude-haiku-5-5"
+  ],
+  "tasks": {
+    "click-context-to-normalized-args": {
+      "rewards": {
+        "anthropic/claude-haiku-5-5": 0.96
+      },
+      "difficulty": "hard",
+      "rulings": [
+        {
+          "model": "anthropic/claude-haiku-5-5",
+          "verdict": "solver_wrong",
+          "explanation": "R2 defines the canonical name as the first entry of `opts`, in declaration order, whose prefix is two characters long. It gives `--name` only as an example. Click already has a prefix concept (`split_opt` splits `++zulu` into prefix `++` and `zulu`), so `++zulu` has a two-character prefix and comes before `--alpha` in `[\"+x\", \"++zulu\", \"--alpha\"]`. The failing assertion in `test_r2_first_two_character_prefix_else_first_alias` expects `\"++zulu\"` at index 4, but the agent emitted `\"--alpha\"`. That output shows the agent hard-coded a check for a literal `--` prefix instead of the general two-character prefix rule the instruction states. The test checks exactly the behaviour R2 specifies, so the agent's implementation is at fault."
+        }
+      ],
+      "trial_dirs": {
+        "anthropic/claude-haiku-5-5": [
+          "experiments/solvers-clean/jobs/click-context-to-normalized-args/click-context-to-normalized-args-terminus-2-20261203-035023-2320/2026-12-03__03-50-24/click-context-to-normalized-args__FcwrDhH"
+        ]
+      }
+    },
+    "click-duration-param-type": {
+      "rewards": {
+        "anthropic/claude-haiku-5-5": 1.0
+      },
+      "difficulty": "easy",
+      "rulings": [],
+      "trial_dirs": {
+        "anthropic/claude-haiku-5-5": [
+          "experiments/solvers-clean/jobs/click-duration-param-type/click-duration-param-type-terminus-2-20261203-035539-2320/2026-12-03__03-55-40/click-duration-param-type__qr63srH"
+        ]
+      }
+    },
+    "click-dynamic-choice-callable": {
+      "rewards": {
+        "anthropic/claude-haiku-5-5": 1.0
+      },
+      "difficulty": "easy",
+      "rulings": [],
+      "trial_dirs": {
+        "anthropic/claude-haiku-5-5": [
+          "experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06/click-dynamic-choice-callable__oH6XLM8"
+        ]
+      }
+    },
+    "click-number-range-show-range": {
+      "rewards": {
+        "anthropic/claude-haiku-5-5": 1.0
+      },
+      "difficulty": "easy",
+      "rulings": [],
+      "trial_dirs": {
+        "anthropic/claude-haiku-5-5": [
+          "experiments/solvers-clean/jobs/click-number-range-show-range/click-number-range-show-range-terminus-2-20261203-040251-2320/2026-12-03__04-02-52/click-number-range-show-range__iX3u8Xu"
+        ]
+      }
+    },
+    "click-wrap-preserved-newline-blocks": {
+      "rewards": {
+        "anthropic/claude-haiku-5-5": 1.0
+      },
+      "difficulty": "easy",
+      "rulings": [],
+      "trial_dirs": {
+        "anthropic/claude-haiku-5-5": [
+          "experiments/solvers-clean/jobs/click-wrap-preserved-newline-blocks/click-wrap-preserved-newline-blocks-terminus-2-20261203-040636-2320/2026-12-03__04-06-37/click-wrap-preserved-newline-blo__Kxr9Bqv"
+        ]
+      }
+    }
+  },
+  "solve_rate": {
+    "anthropic/claude-haiku-5-5": 0.8
+  },
+  "mean_reward": {
+    "anthropic/claude-haiku-5-5": 0.992
+  }
+}

@@ -1,0 +1,19 @@
+{
+    "task": {
+        "path": "/home/ubuntu/tf-run/tasks-clean/click-dynamic-choice-callable"
+    },
+    "trial_name": "click-dynamic-choice-callable__oH6XLM8",
+    "trials_dir": "experiments/solvers-clean/jobs/click-dynamic-choice-callable/click-dynamic-choice-callable-terminus-2-20261203-035906-2320/2026-12-03__03-59-06",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 80
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "68bef0f5-a173-4a44-97cf-ae1d56123155"
+}

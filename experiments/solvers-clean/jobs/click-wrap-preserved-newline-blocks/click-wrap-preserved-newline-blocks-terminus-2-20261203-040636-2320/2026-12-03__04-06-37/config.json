@@ -1,0 +1,22 @@
+{
+    "job_name": "2026-12-03__04-06-37",
+    "jobs_dir": "experiments/solvers-clean/jobs/click-wrap-preserved-newline-blocks/click-wrap-preserved-newline-blocks-terminus-2-20261203-040636-2320",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "terminus-2",
+            "model_name": "anthropic/claude-haiku-5-5",
+            "kwargs": {
+                "max_turns": 80
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/home/ubuntu/tf-run/tasks-clean/click-wrap-preserved-newline-blocks"
+        }
+    ]
+}
