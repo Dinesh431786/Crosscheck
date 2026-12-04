@@ -642,7 +642,8 @@ def reuse_line(root: Path) -> str | None:
         return None
     shipped = len(json.loads(summary.read_text(encoding="utf-8")).get("shipped", []))
     valid = sum(1 for r in reports if r.get("ok"))
-    return (f"Second repository, same pipeline: zod v4.5.4 (TypeScript, vitest): {shipped} tasks shipped, "
+    return (f"Second repository, same pipeline: zod v4.5.4 (TypeScript, vitest): {shipped} "
+            f"task{'' if shipped == 1 else 's'} shipped, "
             f"{valid}/{len(reports)} valid on key-free re-validation (nop 0.0, oracle 1.0, 3 runs each), tasks-zod/.")
 
 

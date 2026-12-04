@@ -204,6 +204,20 @@ Problems found while porting, and what changed:
   interface members and `extends` chains, the module is included, and the run started again from scratch
   (its records are not reused).
 
+What the zod run produced (`runs/zod`, `tasks-zod/`, `validation-zod/`, README "Second repository"):
+
+- **One task that passed every check:** `zod-object-nullable-fields`, from issue #2893 (category schema
+  method, 38 feature tests). Mutant kill 100%, 3/3 wrong variants caught, both solvers 1.0; Harbor nop 0.0 and
+  oracle 1.0 on three runs; key-free re-validation `1/1 tasks valid` (`evidence/zod-validate-output.txt`) and
+  the organisers' commands (`evidence/zod-organiser-commands/`). API cost $14.30 (Anthropic $12.58, Azure
+  $1.72).
+- **Most candidates were stopped by the provider, not by a gate.** During the run the Claude model was
+  temporarily suspended for the API account (HTTP 403 `model_access_suspended`, until 18:18 UTC on
+  2026-12-03). Every candidate in flight then failed with that error, and the run kept replacing them from the
+  spare seeds, which failed the same way: 27 candidates in all. The summary keeps each error; the README
+  groups them into one line that says they are not quality drops. The run is resumable from its state, so
+  those candidates can be built again without redoing the ones that finished.
+
 ## 10. Name
 
 The project was renamed from TriadForge to CrossCheck on 2026-12-01, during the main run. Logs in

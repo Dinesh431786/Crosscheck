@@ -3,7 +3,7 @@
 ## Challenge
 Coding Task Factory
 
-## Prototype brief (≤ 1024 characters; this one is 967)
+## Prototype brief (≤ 1024 characters; this one is 1007)
 
 CrossCheck is a factory that turns pallets/click 8.5.1 into validated Harbor feature-development tasks. It
 harvests real open feature requests (no linked PR), checks they are new (at 8.5.1 and on main), and picks a
@@ -13,7 +13,8 @@ conflicts), its tests catch mechanical and GPT-written wrong variants, an exampl
 half the reward, all 2,434 click tests stay green, Harbor gives nop=0.0 / oracle=1.0 on 3 runs, and two
 solver agents find the tests fair. Weak tests are repaired, drops replaced; the grader resists planted-file
 forgeries. Submitted run, unattended, empty cache: 40 seeds -> 7 valid -> 5 shipped (4 from real issues),
-$15.54. Not tied to click: the same pipeline grades zod (TypeScript, vitest). Re-validates without API keys.
+$15.54. Not tied to click: through one profile the same pipeline built and validated a zod task (TypeScript,
+vitest). Re-validates without API keys.
 
 ## Technology stack (≤ 1024 characters; this one is 584)
 
@@ -27,29 +28,22 @@ development assistant (not part of the pipeline).
 ## GitHub repository
 https://github.com/Dinesh431786/Crosscheck
 
-## Demo video script (≈ 4–5 minutes)
+## Demo video (2:16; captions burned in, `.srt` alongside)
 
-Everything shown is a real command on the VM with real output. Start step 0 first, because generation takes
-over half an hour; on Windows, if the `crosscheck` launcher is blocked, `uv run python -m crosscheck ...`
-does the same.
+Link: (added after upload)
 
-0. **Live run, started on camera (15 s).** `uv run crosscheck generate --n 1 --ship 1 --run-id demo --cache
-   .work/cache-demo --ship-dir tasks-demo` (empty cache, so every model call is live). Come back to
-   `runs/demo/manifest.jsonl` at step 6 to show the stages it has completed by then.
-1. **The problem (30 s).** Benchmarks need fresh, realistic, *verified* coding tasks. Hand-made tasks are
-   slow; generated ones are vague, weakly tested, or all the same. Show the organisers' rubric.
-2. **The idea (40 s).** Deck slide 2: the triad (instruction, hidden tests, reference code) written by
-   independent authors from two model families; ship only on agreement, then attack the tests.
-3. **The factory (90 s).** Deck slide 5, then the submitted run's record: `runs/clean/manifest.jsonl` (every
-   stage, in order) and `runs/clean/summary.json` (40 seeds → 7 valid → 5 shipped, every drop reason). Show
-   one arbiter ruling (`wrap-preserved-newline-blocks`: test_wrong) and one repair (`duration-param-type`: an
-   example-only cheat passed 57 of 67 tests; after repair 65 of 142).
-4. **Proof (60 s).** `crosscheck validate tasks/` (no API keys): nop 0.0 ×3, oracle 1.0 ×3, mutation, leakage,
-   lint, 5/5 valid. Then the organisers' exact `harbor run -p tasks/click-duration-param-type -a oracle -k 1
-   -o out --no-delete -y` → 1.0.
-5. **Tamper-proof grading (30 s).** `pytest -m docker -k agent_files tests/test_sandbox.py`: six ways an agent
-   could forge a perfect score, all blocked (`evidence/attacks/` shows them working on the old grader).
-6. **Evidence (30 s).** `reports/factory-report.html`: funnel, gates, diversity, solver panel, cost ($15.54).
-   Then the live run's manifest from step 0.
-7. **Close (15 s).** `profiles/zod.yaml`: the same factory grading a TypeScript repository (vitest adapter,
-   `evidence/attacks/README.md` zod section); resumable and recorded.
+A walkthrough of the product in use, narrated in plain words so a non-technical viewer can follow it, while the
+screen shows the real commands and their real output (terminal recordings on the VM, the generated report, the
+repository page; each window's title bar says whether it is real time or sped up):
+
+1. Hook: a planted settings file makes a naive grader pass 6/6 hidden tests; CrossCheck's grader fails all six.
+   Why it matters: AI coding agents are scored on tasks like these.
+2. A live `crosscheck generate` on pallets/click from an empty LLM cache; every stage streams from the manifest.
+3. A shipped task (issue #2679): its instruction, the two blind authors from the run's ledger (Claude writes
+   the reference code, GPT the hidden tests), and their agreement.
+4. Its evidence dossier: mutants, wrong variants and the example-only cheat all fail.
+5. The organisers' `harbor run`: nop 0.0, oracle 1.0.
+6. `crosscheck validate tasks/` with no API key in the environment: 5/5 valid.
+7. The submitted run's summary (40 seeds, 5 shipped, $15.54) and the report's variation section.
+8. zod: the profile, the task it built, and its key-free validation.
+9. The repository on GitHub.
