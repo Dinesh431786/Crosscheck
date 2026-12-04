@@ -187,6 +187,24 @@ def test_valid_tasks_beyond_the_target_are_listed(run):
             "`spare-task`") in results_markdown(data)
 
 
+def test_repeated_api_errors_collapse_into_one_line(run):
+    """A provider outage drops many candidates with the same error; the README names it once, says it was not a
+    quality gate, and lists the candidates, instead of repeating the raw error for each one."""
+    from crosscheck.report import results_markdown
+
+    data = collect(run["run_dir"], run["tasks"])
+    err = ("error: PermissionDeniedError: Error code: 403 - {'type': 'error', 'error': {'type': 'permission_error', "
+           "'message': 'model: \"m\" is suspended for this organization until 2026-12-03T18:18:04Z. The suspension "
+           "is temporary.', 'details': {'error_code': 'model_access_suspended'}}}")
+    data["dropped"] = [("a", err), ("b", err), ("c", "consensus: no agreement after 3 rounds")]
+    md = results_markdown(data)
+    assert md.count("PermissionDeniedError") == 1
+    assert ("- 2 stopped by an API error, not by a quality gate (PermissionDeniedError: Error code: 403: model: "
+            "\"m\" is suspended for this organization until 2026-12-03T18:18:04Z. The suspension is temporary.): "
+            "`a`, `b`") in md
+    assert "- `c`: consensus: no agreement after 3 rounds" in md
+
+
 def test_readme_marker_parameter(run, tmp_path):
     from crosscheck.report import results_markdown
 

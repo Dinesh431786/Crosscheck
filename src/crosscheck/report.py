@@ -233,7 +233,16 @@ def results_markdown(data: dict) -> str:
         if screened:
             lines.append(f"- {len(screened)} seeds rejected by the novelty and scope judge (already in "
                          f"{data.get('repo_label', 'click 8.5.1')}, not a feature request, or out of scope)")
-        lines += [f"- `{cid}`: {reason}" for cid, reason in later]
+        errors: dict[str, list[str]] = {}  # the same API error dropping several candidates is one event
+        for cid, reason in later:
+            if reason.startswith("error:"):
+                message = re.search(r"'message': '([^']+)'", reason)
+                errors.setdefault(reason.split(" - {")[0].removeprefix("error: ") +
+                                  (f": {message.group(1)}" if message else ""), []).append(cid)
+            else:
+                lines.append(f"- `{cid}`: {reason}")
+        lines += [f"- {len(ids)} stopped by an API error, not by a quality gate ({what}): "
+                  + ", ".join(f"`{cid}`" for cid in ids) for what, ids in errors.items()]
     if data.get("spare"):
         lines += ["", f"Passed every check but not shipped (the run's target of {len(tasks)} tasks was reached; "
                       f"ranked by score): " + ", ".join(f"`{slug}`" for slug in data["spare"]) + "."]
