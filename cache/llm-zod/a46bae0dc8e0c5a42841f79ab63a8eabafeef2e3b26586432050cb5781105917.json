@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "883b2f67849eedaa7344c6e376a66a2f45fc7134dbfb8f89f568c216c1709519",
+  "user_chars": 1631
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The report describes Rollup warnings caused by code comments in core/util.js and core/regexes.js that mention `@__PURE__`. Rollup treats these mentions as misplaced bundler annotations. The fix is to reword or remove those comments, which is a cosmetic or bug fix rather than a new capability, option or behaviour change. It adds no public API, so it fails the feature criterion.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The report describes Rollup warnings caused by code comments in core/util.js and core/regexes.js that mention `@__PURE__`. Rollup treats these mentions as misplaced bundler annotations. The fix is to reword or remove those comments, which is a cosmetic or bug fix rather than a new capability, option or behaviour change. It adds no public API, so it fails the feature criterion.",
+  "proposed_names": []
+ },
+ "input_tokens": 599,
+ "output_tokens": 169,
+ "cost_usd": 0.012648,
+ "from_cache": false
+}

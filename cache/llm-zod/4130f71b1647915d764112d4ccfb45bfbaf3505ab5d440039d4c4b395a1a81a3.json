@@ -1,0 +1,38 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "ac45755f36bf161de0947cdc1e41952ec566aa38d29ca90aada4a40e4996a95b",
+  "user_chars": 1213
+ },
+ "text": "{\"title\":\"Add requiredKeys()/optionalKeys() introspection methods to ZodObject\",\"summary\":\"Add `requiredKeys(io?)` and `optionalKeys(io?)` methods to `ZodObject` that return shape keys in declaration order, classified as optional or required based on each property's `_zod.optin` (input) or `_zod.optout` (output), defaulting to output. Together the two lists partition `Object.keys(shape)` and exclude catchall/passthrough keys.\",\"category\":\"introspection\",\"modules\":[\"classic.schemas\",\"core.util\"],\"interacts_with\":[\"ZodObject.shape\",\"$ZodTypeInternals.optin\",\"$ZodTypeInternals.optout\",\"ZodDefault\",\"ZodOptional\",\"ZodExactOptional\",\"ZodPrefault\",\"ZodObject.catchall\",\"ZodObject.extend\"],\"size\":\"S\"}",
+ "data": {
+  "title": "Add requiredKeys()/optionalKeys() introspection methods to ZodObject",
+  "summary": "Add `requiredKeys(io?)` and `optionalKeys(io?)` methods to `ZodObject` that return shape keys in declaration order, classified as optional or required based on each property's `_zod.optin` (input) or `_zod.optout` (output), defaulting to output. Together the two lists partition `Object.keys(shape)` and exclude catchall/passthrough keys.",
+  "category": "introspection",
+  "modules": [
+   "classic.schemas",
+   "core.util"
+  ],
+  "interacts_with": [
+   "ZodObject.shape",
+   "$ZodTypeInternals.optin",
+   "$ZodTypeInternals.optout",
+   "ZodDefault",
+   "ZodOptional",
+   "ZodExactOptional",
+   "ZodPrefault",
+   "ZodObject.catchall",
+   "ZodObject.extend"
+  ],
+  "size": "S"
+ },
+ "input_tokens": 471,
+ "output_tokens": 292,
+ "cost_usd": 0.0146066,
+ "from_cache": false
+}

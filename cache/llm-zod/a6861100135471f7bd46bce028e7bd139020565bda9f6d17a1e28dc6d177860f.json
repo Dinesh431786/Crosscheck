@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "0760d655e42b5d7c4167a535798f86115e39230f2bb6b51a585a145ba562893a",
+  "user_chars": 870
+ },
+ "text": "{\"kind\":\"docs\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This asks to add an entry to the ecosystem list in packages/docs/components/ecosystem.tsx (poweredByZodProjects). That is a documentation and website content change. It adds no library capability, option or behaviour change, and the API surface lists nothing relevant. So it is a docs task, not a feature.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "docs",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This asks to add an entry to the ecosystem list in packages/docs/components/ecosystem.tsx (poweredByZodProjects). That is a documentation and website content change. It adds no library capability, option or behaviour change, and the API surface lists nothing relevant. So it is a docs task, not a feature.",
+  "proposed_names": []
+ },
+ "input_tokens": 366,
+ "output_tokens": 142,
+ "cost_usd": 0.011176,
+ "from_cache": false
+}

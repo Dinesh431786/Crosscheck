@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "035b0c185a83da9cd62d2d5a12fb6bb0da2eb3dec23187fc71689c1e3eb2b2a6",
+  "user_chars": 580
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report, not a feature request. The existing `multipleOf` check (`$ZodCheckMultipleOf`, using `util.floatSafeRemainder`) gives incorrect results: it accepts odd integers above about 1e15 when the step is 2. That happens because the tolerance scales with val/step. The proposed fix (use exact `%` for integer steps) corrects existing behaviour and adds no new capability, option or API. It is in scope and testable offline, but it fails criterion 1 because it is a bug fix.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report, not a feature request. The existing `multipleOf` check (`$ZodCheckMultipleOf`, using `util.floatSafeRemainder`) gives incorrect results: it accepts odd integers above about 1e15 when the step is 2. That happens because the tolerance scales with val/step. The proposed fix (use exact `%` for integer steps) corrects existing behaviour and adds no new capability, option or API. It is in scope and testable offline, but it fails criterion 1 because it is a bug fix.",
+  "proposed_names": []
+ },
+ "input_tokens": 243,
+ "output_tokens": 215,
+ "cost_usd": 0.012144,
+ "from_cache": false
+}

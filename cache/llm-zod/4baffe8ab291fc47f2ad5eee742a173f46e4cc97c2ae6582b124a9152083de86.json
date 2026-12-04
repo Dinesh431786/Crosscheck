@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "f4c66b803bcbef99d89d7ea2ac46f8e29defdb6caf347e63e33c96f0a362bb51",
+  "user_chars": 1683
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report, not a feature request. Async parsing of tuple rest elements writes every result to one shared closure index, which leaves holes and overwrites the last position. The requested outcome is correct per-index results ([\\\"a\\\",\\\"B\\\",\\\"C\\\"]), which is a correctness fix inside $ZodTuple's parse logic. It adds no new capability, option or API. The fix is in scope and testable offline, but it fails the 'feature or behaviour change' criterion because it is a bug fix.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report, not a feature request. Async parsing of tuple rest elements writes every result to one shared closure index, which leaves holes and overwrites the last position. The requested outcome is correct per-index results ([\"a\",\"B\",\"C\"]), which is a correctness fix inside $ZodTuple's parse logic. It adds no new capability, option or API. The fix is in scope and testable offline, but it fails the 'feature or behaviour change' criterion because it is a bug fix.",
+  "proposed_names": []
+ },
+ "input_tokens": 614,
+ "output_tokens": 204,
+ "cost_usd": 0.013408,
+ "from_cache": false
+}

@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "7883f82e2bfe47062bacb288f48df91e8c662f9f08731172cab2c02d9f35f1bf",
+  "user_chars": 889
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At v4.5.4, `$ZodIssueInvalidStringFormat` declares only `code`, `format`, `input` and `pattern` (plus the base fields), with no `origin`. Other issue types such as `$ZodIssueTooBig`, `$ZodIssueTooSmall`, `$ZodIssueInvalidElement` and `$ZodIssueInvalidKey` do declare `origin`. The runtime already emits `origin: \\\"string\\\"` for string-format failures, so the request is to make the type match existing runtime output. That is a type-correctness fix, not a new capability or behaviour change, so it fails the feature criterion. It is otherwise in scope (type tests run offline) and not already present.\",\"proposed_names\":[\"$ZodIssueInvalidStringFormat.origin\"]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At v4.5.4, `$ZodIssueInvalidStringFormat` declares only `code`, `format`, `input` and `pattern` (plus the base fields), with no `origin`. Other issue types such as `$ZodIssueTooBig`, `$ZodIssueTooSmall`, `$ZodIssueInvalidElement` and `$ZodIssueInvalidKey` do declare `origin`. The runtime already emits `origin: \"string\"` for string-format failures, so the request is to make the type match existing runtime output. That is a type-correctness fix, not a new capability or behaviour change, so it fails the feature criterion. It is otherwise in scope (type tests run offline) and not already present.",
+  "proposed_names": [
+   "$ZodIssueInvalidStringFormat.origin"
+  ]
+ },
+ "input_tokens": 414,
+ "output_tokens": 454,
+ "cost_usd": 0.017608,
+ "from_cache": false
+}

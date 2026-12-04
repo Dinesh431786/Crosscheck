@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "5d611cd5f7f00267bc52957590e434a7359a90eed28e7f76daef6c4cd904327c",
+  "user_chars": 1545
+ },
+ "text": "{\"title\":\"Add z.abaRoutingNumber() string format with ABA check-digit validation\",\"summary\":\"Adds a new `z.abaRoutingNumber()` string format (classic and mini) that accepts exactly nine digits whose 3-7-1 weighted sum is divisible by 10, modeled on the existing credit-card/IBAN string formats. Includes a new $ZodABARoutingNumber core type, a validation helper, and locale labels so failures surface as invalid_format issues with an \\\"ABA routing number\\\" label.\",\"category\":\"schema_type\",\"modules\":[\"core.schemas\",\"core.api\",\"core.regexes\",\"classic.schemas\",\"core.errors\"],\"interacts_with\":[\"$ZodStringFormat\",\"ZodStringFormat\",\"$ZodCreditCard\",\"isValidCreditCard\",\"$ZodIssueInvalidStringFormat\",\"ZodString\",\"toJSONSchema\"],\"size\":\"L\"}",
+ "data": {
+  "title": "Add z.abaRoutingNumber() string format with ABA check-digit validation",
+  "summary": "Adds a new `z.abaRoutingNumber()` string format (classic and mini) that accepts exactly nine digits whose 3-7-1 weighted sum is divisible by 10, modeled on the existing credit-card/IBAN string formats. Includes a new $ZodABARoutingNumber core type, a validation helper, and locale labels so failures surface as invalid_format issues with an \"ABA routing number\" label.",
+  "category": "schema_type",
+  "modules": [
+   "core.schemas",
+   "core.api",
+   "core.regexes",
+   "classic.schemas",
+   "core.errors"
+  ],
+  "interacts_with": [
+   "$ZodStringFormat",
+   "ZodStringFormat",
+   "$ZodCreditCard",
+   "isValidCreditCard",
+   "$ZodIssueInvalidStringFormat",
+   "ZodString",
+   "toJSONSchema"
+  ],
+  "size": "L"
+ },
+ "input_tokens": 599,
+ "output_tokens": 303,
+ "cost_usd": 0.0153386,
+ "from_cache": false
+}

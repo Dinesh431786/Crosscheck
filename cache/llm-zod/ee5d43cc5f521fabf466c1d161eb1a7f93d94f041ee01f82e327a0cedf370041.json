@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "df304247d0643952a19d9533a406c99f6e43dc35ba49442b23e42b3b5b9fcf95",
+  "user_chars": 935
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The candidate presents itself as a fix for incorrect Turkish translations in the `tr` locale, so it is a bug/translation correction rather than a new capability. Specifically: '\u015fifrelenmi\u015f' should be 'kodlanm\u0131\u015f' for base64/base64url, and 'E.164 say\u0131s\u0131' should be 'E.164 telefon numaras\u0131'. Adding a TypeDictionary only copies the existing `es` locale pattern into `tr`; it adds no new API, option or rule. It is in scope, since it only touches locale message strings and can be tested offline in core/tests/locales/tr.test.ts. It does not already exist: the reported messages ('beklenen string, al\u0131nan number') show the current behaviour. No new public API names would be added, because locale internals are not part of the exported surface.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The candidate presents itself as a fix for incorrect Turkish translations in the `tr` locale, so it is a bug/translation correction rather than a new capability. Specifically: '\u015fifrelenmi\u015f' should be 'kodlanm\u0131\u015f' for base64/base64url, and 'E.164 say\u0131s\u0131' should be 'E.164 telefon numaras\u0131'. Adding a TypeDictionary only copies the existing `es` locale pattern into `tr`; it adds no new API, option or rule. It is in scope, since it only touches locale message strings and can be tested offline in core/tests/locales/tr.test.ts. It does not already exist: the reported messages ('beklenen string, al\u0131nan number') show the current behaviour. No new public API names would be added, because locale internals are not part of the exported surface.",
+  "proposed_names": []
+ },
+ "input_tokens": 370,
+ "output_tokens": 456,
+ "cost_usd": 0.017472,
+ "from_cache": false
+}

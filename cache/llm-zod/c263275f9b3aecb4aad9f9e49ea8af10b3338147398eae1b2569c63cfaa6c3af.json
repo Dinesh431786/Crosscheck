@@ -1,0 +1,35 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "c4ff2a462f08ce6bb84a6eab2d604f97588092b20ee9f2ddcee0068b98882385",
+  "user_chars": 1199
+ },
+ "text": "{\"title\":\"Add z.pathifyError() and ZodError.pathify() for dot-path keyed issues\",\"summary\":\"Adds a `pathifyError(error, mapper?)` function and a `ZodError.prototype.pathify(mapper?)` method that return a flat `Record<string, T[]>` keyed by each issue's full path, rendered like `toDotPath` (root issues go under `\\\"\\\"`). Messages, or mapper results, are collected per path in issue order, and issues nested inside `invalid_union` are not expanded.\",\"category\":\"error_reporting\",\"modules\":[\"core.errors\",\"classic.errors\",\"classic.compat\"],\"interacts_with\":[\"toDotPath\",\"flattenError\",\"prettifyError\",\"ZodError.flatten\",\"$ZodIssueInvalidUnion\"],\"size\":\"S\"}",
+ "data": {
+  "title": "Add z.pathifyError() and ZodError.pathify() for dot-path keyed issues",
+  "summary": "Adds a `pathifyError(error, mapper?)` function and a `ZodError.prototype.pathify(mapper?)` method that return a flat `Record<string, T[]>` keyed by each issue's full path, rendered like `toDotPath` (root issues go under `\"\"`). Messages, or mapper results, are collected per path in issue order, and issues nested inside `invalid_union` are not expanded.",
+  "category": "error_reporting",
+  "modules": [
+   "core.errors",
+   "classic.errors",
+   "classic.compat"
+  ],
+  "interacts_with": [
+   "toDotPath",
+   "flattenError",
+   "prettifyError",
+   "ZodError.flatten",
+   "$ZodIssueInvalidUnion"
+  ],
+  "size": "S"
+ },
+ "input_tokens": 481,
+ "output_tokens": 265,
+ "cost_usd": 0.0141066,
+ "from_cache": false
+}

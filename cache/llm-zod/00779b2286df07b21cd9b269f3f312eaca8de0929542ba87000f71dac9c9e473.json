@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "b4c8f70c6925f1371fdff71419d7b634467e0ecd824dc9847ce7571ec3ba8181",
+  "user_chars": 197354
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"Violates R2: keeps the last recorded issue rather than the first when a single callback adds multiple issues.\",\n      \"file\": \"packages/zod/src/v4/core/parse.ts\",\n      \"search\": \"  if (ctx.abortEarly) result.issues.length = 1;\\n  return result.issues.map((iss) => util.finalizeIssue(iss, ctx, core.config()));\",\n      \"replace\": \"  const issues = ctx.abortEarly ? result.issues.slice(-1) : result.issues;\\n  return issues.map((iss) => util.finalizeIssue(iss, ctx, core.config()));\"\n    },\n    {\n      \"description\": \"Violates R3 and R6: resuming after a successful async refinement skips the immediately following check, which can let invalid input pass.\",\n      \"file\": \"packages/zod/src/v4/core/schemas.ts\",\n      \"search\": \"                return runChecks(payload, checks.slice(checks.indexOf(ch) + 1), ctx);\",\n      \"replace\": \"                return runChecks(payload, checks.slice(checks.indexOf(ch) + 2), ctx);\"\n    },\n    {\n      \"description\": \"Violates R4: a non-aborting issue from an array element does not stop validation of later elements.\",\n      \"file\": \"packages/zod/src/v4/core/schemas.ts\",\n      \"search\": \"        handleArrayResult(result, payload, i);\\n        if (ctx.abortEarly && payload.issues.length) break;\",\n      \"replace\": \"        handleArrayResult(result, payload, i);\\n        if (ctx.abortEarly && util.aborted(result)) break;\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "Violates R2: keeps the last recorded issue rather than the first when a single callback adds multiple issues.",
+    "file": "packages/zod/src/v4/core/parse.ts",
+    "search": "  if (ctx.abortEarly) result.issues.length = 1;\n  return result.issues.map((iss) => util.finalizeIssue(iss, ctx, core.config()));",
+    "replace": "  const issues = ctx.abortEarly ? result.issues.slice(-1) : result.issues;\n  return issues.map((iss) => util.finalizeIssue(iss, ctx, core.config()));"
+   },
+   {
+    "description": "Violates R3 and R6: resuming after a successful async refinement skips the immediately following check, which can let invalid input pass.",
+    "file": "packages/zod/src/v4/core/schemas.ts",
+    "search": "                return runChecks(payload, checks.slice(checks.indexOf(ch) + 1), ctx);",
+    "replace": "                return runChecks(payload, checks.slice(checks.indexOf(ch) + 2), ctx);"
+   },
+   {
+    "description": "Violates R4: a non-aborting issue from an array element does not stop validation of later elements.",
+    "file": "packages/zod/src/v4/core/schemas.ts",
+    "search": "        handleArrayResult(result, payload, i);\n        if (ctx.abortEarly && payload.issues.length) break;",
+    "replace": "        handleArrayResult(result, payload, i);\n        if (ctx.abortEarly && util.aborted(result)) break;"
+   }
+  ]
+ },
+ "input_tokens": 50956,
+ "output_tokens": 548,
+ "cost_usd": 0.107392,
+ "from_cache": false
+}

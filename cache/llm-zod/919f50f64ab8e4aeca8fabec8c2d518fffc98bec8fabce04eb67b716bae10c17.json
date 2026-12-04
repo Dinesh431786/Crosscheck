@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "e24640539272e7bee274d7ee37175b472f79df6cf061bb697b0c115d134e01bb",
+  "user_chars": 1404
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug fix, not a new feature. `z.stringFormat()` already declares its predicate type as `(input: string) => MaybeAsync<unknown>`, so async predicates are part of its existing contract. `$ZodCustomStringFormat` tests the predicate's return value for truthiness without awaiting it, and a pending Promise is always truthy, so validation passes when it should not. The requested behaviour (await the Promise and report `invalid_format`, or throw `$ZodAsyncError` on sync parse) only aligns it with how `z.custom()` and `.refine()` already behave. It adds no new capability, option or API surface. It is in scope and testable offline, but it fails the 'feature or behaviour change' criterion. One unverified point: the issue's mention of `z.compile` / `ZodCompileAsyncError` does not match anything in the v4.5.4 API surface, which further suggests it was filed against `main` as a defect report.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug fix, not a new feature. `z.stringFormat()` already declares its predicate type as `(input: string) => MaybeAsync<unknown>`, so async predicates are part of its existing contract. `$ZodCustomStringFormat` tests the predicate's return value for truthiness without awaiting it, and a pending Promise is always truthy, so validation passes when it should not. The requested behaviour (await the Promise and report `invalid_format`, or throw `$ZodAsyncError` on sync parse) only aligns it with how `z.custom()` and `.refine()` already behave. It adds no new capability, option or API surface. It is in scope and testable offline, but it fails the 'feature or behaviour change' criterion. One unverified point: the issue's mention of `z.compile` / `ZodCompileAsyncError` does not match anything in the v4.5.4 API surface, which further suggests it was filed against `main` as a defect report.",
+  "proposed_names": []
+ },
+ "input_tokens": 590,
+ "output_tokens": 445,
+ "cost_usd": 0.018132,
+ "from_cache": false
+}

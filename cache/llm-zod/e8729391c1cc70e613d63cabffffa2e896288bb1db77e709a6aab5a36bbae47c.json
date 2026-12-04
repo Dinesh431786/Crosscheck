@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "00baebe782341630ba303cfeec5d14d7df981c028122471e557173538b9cfa5c",
+  "user_chars": 634
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At v4.5.4 there is no `nonNullable` or `nonnullable` method or function. The closest existing APIs are `ZodNullable.unwrap()` and `ZodOptional.unwrap()`, which only work on wrapper schemas, and `ZodType.nonoptional()` / `nonoptional()`, which reject only `undefined`. Nothing available on any schema rejects both `null` and `undefined` the way TypeScript's `NonNullable` does. Adding this would be a new public method, implementable and testable offline in the repo.\",\"proposed_names\":[\"ZodType.nonNullable\",\"nonNullable\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At v4.5.4 there is no `nonNullable` or `nonnullable` method or function. The closest existing APIs are `ZodNullable.unwrap()` and `ZodOptional.unwrap()`, which only work on wrapper schemas, and `ZodType.nonoptional()` / `nonoptional()`, which reject only `undefined`. Nothing available on any schema rejects both `null` and `undefined` the way TypeScript's `NonNullable` does. Adding this would be a new public method, implementable and testable offline in the repo.",
+  "proposed_names": [
+   "ZodType.nonNullable",
+   "nonNullable"
+  ]
+ },
+ "input_tokens": 231,
+ "output_tokens": 406,
+ "cost_usd": 0.180844,
+ "from_cache": false
+}

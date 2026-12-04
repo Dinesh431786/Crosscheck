@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/zod-organiser-commands/zod-object-nullable-fields/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks-zod/zod-object-nullable-fields"
+        }
+    ]
+}

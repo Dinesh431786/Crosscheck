@@ -1,0 +1,42 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "bb318485f52e16c410c5f6c432f46366aabd0fcd5c159adb080236f23be70cb6",
+  "user_chars": 3722
+ },
+ "text": "{\"title\":\"Add permissive codecs with asymmetric canonical/permissive input and output schemas\",\"summary\":\"Introduce `z.permissive({ in, inPermissive?, out, outPermissive? }, { decode, encode })`, a codec variant whose decode direction accepts the union of canonical and permissive input schemas but encodes only to the canonical input type, and symmetrically for the output side. Type inference for `decode`/`encode` and their safe/async variants must reflect these asymmetric types, and the new schema could be used to give `z.stringbool()` a canonical encode type.\",\"category\":\"schema_type\",\"modules\":[\"core.schemas\",\"classic.schemas\",\"core.api\",\"core.json-schema-processors\",\"core.parse\"],\"interacts_with\":[\"ZodCodec\",\"$ZodCodec\",\"ZodPipe\",\"codec\",\"invertCodec\",\"stringbool\",\"ZodType.encode\",\"ZodType.decode\",\"ZodUnion\",\"toJSONSchema\"],\"size\":\"L\"}",
+ "data": {
+  "title": "Add permissive codecs with asymmetric canonical/permissive input and output schemas",
+  "summary": "Introduce `z.permissive({ in, inPermissive?, out, outPermissive? }, { decode, encode })`, a codec variant whose decode direction accepts the union of canonical and permissive input schemas but encodes only to the canonical input type, and symmetrically for the output side. Type inference for `decode`/`encode` and their safe/async variants must reflect these asymmetric types, and the new schema could be used to give `z.stringbool()` a canonical encode type.",
+  "category": "schema_type",
+  "modules": [
+   "core.schemas",
+   "classic.schemas",
+   "core.api",
+   "core.json-schema-processors",
+   "core.parse"
+  ],
+  "interacts_with": [
+   "ZodCodec",
+   "$ZodCodec",
+   "ZodPipe",
+   "codec",
+   "invertCodec",
+   "stringbool",
+   "ZodType.encode",
+   "ZodType.decode",
+   "ZodUnion",
+   "toJSONSchema"
+  ],
+  "size": "L"
+ },
+ "input_tokens": 1437,
+ "output_tokens": 321,
+ "cost_usd": 0.019050599999999997,
+ "from_cache": false
+}

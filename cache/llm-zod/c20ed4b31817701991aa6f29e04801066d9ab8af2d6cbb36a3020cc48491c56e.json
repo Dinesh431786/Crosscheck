@@ -1,0 +1,42 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "0e4206b59980947e17a7c2679310b5dc90b8cfb93b55408c98db47ab5b8ee113",
+  "user_chars": 947
+ },
+ "text": "{\"title\":\"Add Sinhala (si) error message locale\",\"summary\":\"Add a new `si` locale module that provides Sinhala translations for every Zod issue code, including exact sizes, non-finite numbers, discriminator and xor union messages, modeled on the English locale. Export it from the locales index so users can enable it via `z.config(z.locales.si())`, and register it in jsr.json and the docs locale list.\",\"category\":\"error_reporting\",\"modules\":[\"locales.si\",\"locales.index\",\"core.core\",\"core.errors\"],\"interacts_with\":[\"core.config\",\"$ZodConfig.localeError\",\"$ZodIssueTooBig.exact\",\"$ZodIssueTooSmall.exact\",\"$ZodIssueInvalidType\",\"$ZodIssueInvalidStringFormat\",\"$ZodIssueInvalidUnion\",\"ZodXor\",\"ZodDiscriminatedUnion\",\"util.parsedType\",\"util.stringifyPrimitive\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add Sinhala (si) error message locale",
+  "summary": "Add a new `si` locale module that provides Sinhala translations for every Zod issue code, including exact sizes, non-finite numbers, discriminator and xor union messages, modeled on the English locale. Export it from the locales index so users can enable it via `z.config(z.locales.si())`, and register it in jsr.json and the docs locale list.",
+  "category": "error_reporting",
+  "modules": [
+   "locales.si",
+   "locales.index",
+   "core.core",
+   "core.errors"
+  ],
+  "interacts_with": [
+   "core.config",
+   "$ZodConfig.localeError",
+   "$ZodIssueTooBig.exact",
+   "$ZodIssueTooSmall.exact",
+   "$ZodIssueInvalidType",
+   "$ZodIssueInvalidStringFormat",
+   "$ZodIssueInvalidUnion",
+   "ZodXor",
+   "ZodDiscriminatedUnion",
+   "util.parsedType",
+   "util.stringifyPrimitive"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 409,
+ "output_tokens": 317,
+ "cost_usd": 0.180041,
+ "from_cache": false
+}

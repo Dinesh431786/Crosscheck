@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks-zod/zod-object-nullable-fields"
+    },
+    "trial_name": "zod-object-nullable-fields__XuSWr7Y",
+    "trials_dir": "validation-zod/harbor/zod-object-nullable-fields/zod-object-nullable-fields-nop-20261203-180247-418208/2026-12-03__18-02-48",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e9bc10f1-e877-4e78-951d-15923f3dc655"
+}

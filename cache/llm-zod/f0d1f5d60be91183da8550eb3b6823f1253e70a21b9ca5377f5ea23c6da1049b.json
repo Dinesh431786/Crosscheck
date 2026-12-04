@@ -1,0 +1,37 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "0d2dc3276111acdc6b6ab3eb6377f6592e1217ae2ad5d6b95f7317e27e9e688c",
+  "user_chars": 587
+ },
+ "text": "{\"title\":\"Add ZodObject.nullable-all-fields method (e.g. .nullableFields())\",\"summary\":\"Add an object schema method that returns a new ZodObject whose every shape property (or a masked subset, like partial/required) is wrapped in ZodNullable, so fields accept null without manually calling .nullable() on each. Type inference must reflect `T | null` for each affected key, and the result should compose with .partial(), .required(), pick/omit and the object's catchall/strict config.\",\"category\":\"schema_method\",\"modules\":[\"classic.schemas\",\"core.util\",\"core.api\"],\"interacts_with\":[\"ZodObject.partial\",\"ZodObject.required\",\"ZodObject.mask\",\"ZodNullable\",\"ZodObject.extend\",\"ZodObject.catchall\",\"ZodType.nullable\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add ZodObject.nullable-all-fields method (e.g. .nullableFields())",
+  "summary": "Add an object schema method that returns a new ZodObject whose every shape property (or a masked subset, like partial/required) is wrapped in ZodNullable, so fields accept null without manually calling .nullable() on each. Type inference must reflect `T | null` for each affected key, and the result should compose with .partial(), .required(), pick/omit and the object's catchall/strict config.",
+  "category": "schema_method",
+  "modules": [
+   "classic.schemas",
+   "core.util",
+   "core.api"
+  ],
+  "interacts_with": [
+   "ZodObject.partial",
+   "ZodObject.required",
+   "ZodObject.mask",
+   "ZodNullable",
+   "ZodObject.extend",
+   "ZodObject.catchall",
+   "ZodType.nullable"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 216,
+ "output_tokens": 268,
+ "cost_usd": 0.0131066,
+ "from_cache": false
+}

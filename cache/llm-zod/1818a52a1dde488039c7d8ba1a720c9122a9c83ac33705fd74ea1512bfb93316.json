@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "5a72a725ca54c6a5c8757ccae461ddd58dac5e1d1965124b4bb96a9efef6d04b",
+  "user_chars": 941
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"Adding a Sinhala locale is a new capability: a new `si()` locale factory that callers can pass to `z.config()` so error messages render in Sinhala. It needs no network, credentials or external services, and can be tested offline with the repo's own runner (a `locales_si.test.ts` asserting the message for each issue code). The API surface given for v4.5.4 has no locales module at all, so I could not check it directly. From my recollection of the Zod v4 locale set (ta, hi, ur, bn, etc.), there is no `si` locale, so I am treating this as not yet existing.\",\"proposed_names\":[\"si\",\"locales.si\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "Adding a Sinhala locale is a new capability: a new `si()` locale factory that callers can pass to `z.config()` so error messages render in Sinhala. It needs no network, credentials or external services, and can be tested offline with the repo's own runner (a `locales_si.test.ts` asserting the message for each issue code). The API surface given for v4.5.4 has no locales module at all, so I could not check it directly. From my recollection of the Zod v4 locale set (ta, hi, ur, bn, etc.), there is no `si` locale, so I am treating this as not yet existing.",
+  "proposed_names": [
+   "si",
+   "locales.si"
+  ]
+ },
+ "input_tokens": 409,
+ "output_tokens": 495,
+ "cost_usd": 0.183336,
+ "from_cache": false
+}

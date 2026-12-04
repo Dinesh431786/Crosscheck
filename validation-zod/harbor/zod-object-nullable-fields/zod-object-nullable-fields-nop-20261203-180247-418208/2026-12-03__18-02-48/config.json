@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "validation-zod/harbor/zod-object-nullable-fields/zod-object-nullable-fields-nop-20261203-180247-418208",
+    "n_attempts": 3,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks-zod/zod-object-nullable-fields"
+        }
+    ]
+}

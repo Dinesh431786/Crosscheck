@@ -1,0 +1,29 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "b6dacd2bccebb737b8e7922ae76810de1c6b71556fe1ac2218d7aaefa4907849",
+  "user_chars": 4090
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At v4.5.4, error maps (`$ZodErrorMap`, the `error` param, and `$ZodConfig.customError`/`localeError`) can only influence the issue's message. `util.unwrapMessage` and `util.finalizeIssue` pull out only `message` from a map's return value and drop any other fields. `params` exists only on `$ZodIssueCustom` (custom/refine issues). `$ZodIssueBase` has just `code`, `input`, `message` and `path`. There is no mergeable `ZodIssueParams` interface. Copying a structured payload from the error map onto every issue type, with the same precedence as `message`, is therefore new behaviour. It can be implemented in core error finalization and typings, and tested offline with the repo's tests.\",\"proposed_names\":[\"$ZodIssueBase.params\",\"ZodIssueParams\",\"finalizeIssue\",\"unwrapMessage\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At v4.5.4, error maps (`$ZodErrorMap`, the `error` param, and `$ZodConfig.customError`/`localeError`) can only influence the issue's message. `util.unwrapMessage` and `util.finalizeIssue` pull out only `message` from a map's return value and drop any other fields. `params` exists only on `$ZodIssueCustom` (custom/refine issues). `$ZodIssueBase` has just `code`, `input`, `message` and `path`. There is no mergeable `ZodIssueParams` interface. Copying a structured payload from the error map onto every issue type, with the same precedence as `message`, is therefore new behaviour. It can be implemented in core error finalization and typings, and tested offline with the repo's tests.",
+  "proposed_names": [
+   "$ZodIssueBase.params",
+   "ZodIssueParams",
+   "finalizeIssue",
+   "unwrapMessage"
+  ]
+ },
+ "input_tokens": 1469,
+ "output_tokens": 504,
+ "cost_usd": 0.022828,
+ "from_cache": false
+}

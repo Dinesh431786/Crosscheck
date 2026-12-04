@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "evidence/zod-organiser-commands/zod-object-nullable-fields/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks-zod/zod-object-nullable-fields"
+        }
+    ]
+}

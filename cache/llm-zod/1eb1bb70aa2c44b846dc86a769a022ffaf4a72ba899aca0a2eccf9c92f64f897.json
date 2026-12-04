@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "173f8091aa7ab61ed1a8a294020a85760158a721dd7def948d4182a417d6e345",
+  "user_chars": 2366
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At v4.5.4, `ParseContext` (the params object for `parse`/`safeParse` and their async variants) exposes only `error`, `jitless` and `reportInput`; there is no global stop-at-first-issue option. The internal `ParseContextInternal` adds only `async`, `direction` and `skipChecks`. Early abort exists only per check via `$ZodCheckDef.abort` (the `abort` param on individual checks/refinements), which is not a parse-level mode. The new option could be added to `ParseContext` and threaded through the core parse loop. It can be tested offline with the existing test runner.\",\"proposed_names\":[\"ParseContext.abortEarly\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At v4.5.4, `ParseContext` (the params object for `parse`/`safeParse` and their async variants) exposes only `error`, `jitless` and `reportInput`; there is no global stop-at-first-issue option. The internal `ParseContextInternal` adds only `async`, `direction` and `skipChecks`. Early abort exists only per check via `$ZodCheckDef.abort` (the `abort` param on individual checks/refinements), which is not a parse-level mode. The new option could be added to `ParseContext` and threaded through the core parse loop. It can be tested offline with the existing test runner.",
+  "proposed_names": [
+   "ParseContext.abortEarly"
+  ]
+ },
+ "input_tokens": 789,
+ "output_tokens": 346,
+ "cost_usd": 0.016948,
+ "from_cache": false
+}

@@ -1,0 +1,33 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "58ed6ed5e1843e7f05ae2438e8d1d3460bf6e7d3f79fa01f7638ec19a79e36af",
+  "user_chars": 571
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The v4.5.4 API surface has no `imo`, `ZodIMO` or `_imo` anywhere. The checksum-based string formats that do exist (`creditCard`/`ZodCreditCard`, `isValidCreditCard`) cover a different identifier. The validator needs only pure string and checksum logic, so it can be implemented in-repo and tested offline.\",\"proposed_names\":[\"imo\",\"ZodIMO\",\"$ZodIMO\",\"_imo\",\"ZodString.imo\",\"isValidIMO\",\"$ZodIMOParams\",\"$ZodCheckIMOParams\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The v4.5.4 API surface has no `imo`, `ZodIMO` or `_imo` anywhere. The checksum-based string formats that do exist (`creditCard`/`ZodCreditCard`, `isValidCreditCard`) cover a different identifier. The validator needs only pure string and checksum logic, so it can be implemented in-repo and tested offline.",
+  "proposed_names": [
+   "imo",
+   "ZodIMO",
+   "$ZodIMO",
+   "_imo",
+   "ZodString.imo",
+   "isValidIMO",
+   "$ZodIMOParams",
+   "$ZodCheckIMOParams"
+  ]
+ },
+ "input_tokens": 219,
+ "output_tokens": 224,
+ "cost_usd": 0.012228,
+ "from_cache": false
+}

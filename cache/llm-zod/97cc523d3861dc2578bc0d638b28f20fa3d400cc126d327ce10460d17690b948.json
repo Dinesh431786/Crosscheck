@@ -1,0 +1,40 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "bdfe2a30cddc6677d20e48523e95eba653d28698d187d865eb3a521cd3e23573",
+  "user_chars": 1292
+ },
+ "text": "{\"title\":\"Add z.deepStrict() to make every nested object schema strict\",\"summary\":\"Add a `z.deepStrict(schema)` helper, modeled on `z.deepPartial()`, that walks the schema tree with `visit` and rebuilds every object as strict. It recurses through arrays, tuples, unions, intersections, records, wrappers and `z.lazy`, and leaves objects alone if they already set their own unknown-key handling (loose or catchall).\",\"category\":\"transform\",\"modules\":[\"classic.deep-partial\",\"classic.schemas\",\"core.visit\",\"core.util\"],\"interacts_with\":[\"deepPartial\",\"visit\",\"ZodObject.strict\",\"ZodObject.catchall\",\"looseObject\",\"strictObject\",\"ZodLazy\",\"ZodIntersection\",\"ZodRecord\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add z.deepStrict() to make every nested object schema strict",
+  "summary": "Add a `z.deepStrict(schema)` helper, modeled on `z.deepPartial()`, that walks the schema tree with `visit` and rebuilds every object as strict. It recurses through arrays, tuples, unions, intersections, records, wrappers and `z.lazy`, and leaves objects alone if they already set their own unknown-key handling (loose or catchall).",
+  "category": "transform",
+  "modules": [
+   "classic.deep-partial",
+   "classic.schemas",
+   "core.visit",
+   "core.util"
+  ],
+  "interacts_with": [
+   "deepPartial",
+   "visit",
+   "ZodObject.strict",
+   "ZodObject.catchall",
+   "looseObject",
+   "strictObject",
+   "ZodLazy",
+   "ZodIntersection",
+   "ZodRecord"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 503,
+ "output_tokens": 268,
+ "cost_usd": 0.014254600000000001,
+ "from_cache": false
+}

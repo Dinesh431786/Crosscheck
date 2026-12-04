@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "ec49c53b088feeb94e80b209e2088f2c2133cee8e460d25d6d5fff6ecfb5b756",
+  "user_chars": 2444
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The candidate reports an inconsistency in existing validation logic rather than asking for a new capability. parseURLObject() only applies the authority-format guard when def.protocol?.source matches regexes.httpProtocol.source, so z.url({ protocol: /^https$/, normalize: false }) accepts inputs like 'https:example.com' that z.httpUrl({ normalize: false }) rejects. The requested change is to make the guard apply consistently, which is a fix to existing behaviour, not a feature. It is implementable and testable offline, and no current API addresses it. The optional idea of an HTTPS-only variant of z.httpUrl() is secondary to the bug framing.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The candidate reports an inconsistency in existing validation logic rather than asking for a new capability. parseURLObject() only applies the authority-format guard when def.protocol?.source matches regexes.httpProtocol.source, so z.url({ protocol: /^https$/, normalize: false }) accepts inputs like 'https:example.com' that z.httpUrl({ normalize: false }) rejects. The requested change is to make the guard apply consistently, which is a fix to existing behaviour, not a feature. It is implementable and testable offline, and no current API addresses it. The optional idea of an HTTPS-only variant of z.httpUrl() is secondary to the bug framing.",
+  "proposed_names": []
+ },
+ "input_tokens": 891,
+ "output_tokens": 443,
+ "cost_usd": 0.019296,
+ "from_cache": false
+}

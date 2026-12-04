@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "29ef94b24760efaeb5f9238c1c7e6da6fc8b26a375d011134bc9992102b35077",
+  "user_chars": 739
+ },
+ "text": "{\"kind\":\"docs\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The candidate asks to fix a broken image reference in packages/zod/README.md, either by switching to an absolute URL or by copying logo.svg into the package. That is a documentation/packaging fix, not a feature or behaviour change to the library API. Nothing in the API surface relates to it, and it adds no public names. This fails criterion 1 (it must be a feature or behaviour change), so it is not usable for the benchmark.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "docs",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The candidate asks to fix a broken image reference in packages/zod/README.md, either by switching to an absolute URL or by copying logo.svg into the package. That is a documentation/packaging fix, not a feature or behaviour change to the library API. Nothing in the API surface relates to it, and it adds no public names. This fails criterion 1 (it must be a feature or behaviour change), so it is not usable for the benchmark.",
+  "proposed_names": []
+ },
+ "input_tokens": 277,
+ "output_tokens": 179,
+ "cost_usd": 0.01156,
+ "from_cache": false
+}

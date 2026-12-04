@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "dc3eb1fcfc24863f372a74917fea0cdcc0f210d5382d7bd9298d250c61085b4c",
+  "user_chars": 2895
+ },
+ "text": "{\"kind\":\"refactor\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a memory/performance refactor, not a feature or behaviour change. The request is to move the per-instance `_zod.processJSONSchema` closure onto a shared prototype hook, and it explicitly says \\\"Output does not change\\\". The related ideas (prototype members, weaker `_zod.parent` retention) are also behaviour-preserving internal optimizations. It is in scope (repo-internal, testable offline) and not already done, since `_$ZodTypeInternals.processJSONSchema` is still per-instance at v4.5.4. It fails criterion 1 because no new capability, option or output change is added.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "refactor",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a memory/performance refactor, not a feature or behaviour change. The request is to move the per-instance `_zod.processJSONSchema` closure onto a shared prototype hook, and it explicitly says \"Output does not change\". The related ideas (prototype members, weaker `_zod.parent` retention) are also behaviour-preserving internal optimizations. It is in scope (repo-internal, testable offline) and not already done, since `_$ZodTypeInternals.processJSONSchema` is still per-instance at v4.5.4. It fails criterion 1 because no new capability, option or output change is added.",
+  "proposed_names": []
+ },
+ "input_tokens": 1106,
+ "output_tokens": 241,
+ "cost_usd": 0.016116,
+ "from_cache": false
+}

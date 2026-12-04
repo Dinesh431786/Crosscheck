@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "c0295747ab8c06bab5af89bb2349beedfc00d1d3fa3edb925cac52c7154630e0",
+  "user_chars": 2183
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The report describes a regression: a type-level `error` passed to `z.string({ error })` is now also applied to issues raised by chained checks such as `.min(1)` (code `too_small`), and the callback receives issue codes that its types say are impossible. The user asks whether this is intended and wants the 4.4.3 behaviour back. Restoring prior behaviour is a bug fix, not a new feature, option or rule, so it fails criterion 1. It is reproducible offline within the repo, but it is not a feature request.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The report describes a regression: a type-level `error` passed to `z.string({ error })` is now also applied to issues raised by chained checks such as `.min(1)` (code `too_small`), and the callback receives issue codes that its types say are impossible. The user asks whether this is intended and wants the 4.4.3 behaviour back. Restoring prior behaviour is a bug fix, not a new feature, option or rule, so it fails criterion 1. It is reproducible offline within the repo, but it is not a feature request.",
+  "proposed_names": []
+ },
+ "input_tokens": 753,
+ "output_tokens": 208,
+ "cost_usd": 0.014044,
+ "from_cache": false
+}

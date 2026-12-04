@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "318d727172d7cffd185a47e269b66820347ea8ebf9e1ff9cfe0c91abb3e94cdc",
+  "user_chars": 382
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"JIT code generation goes through Doc.compile, which builds a Function from generated source. The global config ($ZodConfig) only exposes customError, jitless, localeError, memoizer and postProcessor. There is no option to supply a Trusted Types policy, or to create a default one, for wrapping generated code before evaluation. The feature can be implemented inside the repo by adding a config option and using policy.createScript in Doc.compile. It can be tested offline in Node with a mock policy object, so no browser or network is needed.\",\"proposed_names\":[\"$ZodConfig.trustedTypesPolicy\",\"Doc.compile\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "JIT code generation goes through Doc.compile, which builds a Function from generated source. The global config ($ZodConfig) only exposes customError, jitless, localeError, memoizer and postProcessor. There is no option to supply a Trusted Types policy, or to create a default one, for wrapping generated code before evaluation. The feature can be implemented inside the repo by adding a config option and using policy.createScript in Doc.compile. It can be tested offline in Node with a mock policy object, so no browser or network is needed.",
+  "proposed_names": [
+   "$ZodConfig.trustedTypesPolicy",
+   "Doc.compile"
+  ]
+ },
+ "input_tokens": 136,
+ "output_tokens": 534,
+ "cost_usd": 0.018096,
+ "from_cache": false
+}

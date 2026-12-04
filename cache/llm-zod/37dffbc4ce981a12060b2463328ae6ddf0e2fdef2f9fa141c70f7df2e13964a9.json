@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "b44249fe204c466049852032e06afcc100b87e2505f47fffbc037a58647d596a",
+  "user_chars": 1527
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At v4.5.4 the array definition ($ZodArrayDef) has only `element` and `type`, and ZodArray offers only element, length, max, min, nonempty and unwrap. No option or method drops invalid elements. The only related tools are ZodCatch, which replaces the whole value, and transform/preprocess. The request adds new parse behaviour behind an opt-in array flag: invalid elements are filtered out, the rest keep their order, size checks run on the survivors, and a non-array still fails. It can be built in Classic's ZodArray (and optionally in core) and tested offline with vitest.\",\"proposed_names\":[\"$ZodArrayDef.dropInvalid\",\"$ZodArrayParams.dropInvalid\",\"ZodArray.dropInvalid\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At v4.5.4 the array definition ($ZodArrayDef) has only `element` and `type`, and ZodArray offers only element, length, max, min, nonempty and unwrap. No option or method drops invalid elements. The only related tools are ZodCatch, which replaces the whole value, and transform/preprocess. The request adds new parse behaviour behind an opt-in array flag: invalid elements are filtered out, the rest keep their order, size checks run on the survivors, and a non-array still fails. It can be built in Classic's ZodArray (and optionally in core) and tested offline with vitest.",
+  "proposed_names": [
+   "$ZodArrayDef.dropInvalid",
+   "$ZodArrayParams.dropInvalid",
+   "ZodArray.dropInvalid"
+  ]
+ },
+ "input_tokens": 593,
+ "output_tokens": 420,
+ "cost_usd": 0.017644,
+ "from_cache": false
+}

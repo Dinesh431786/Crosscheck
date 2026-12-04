@@ -1,0 +1,64 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df..6d6e73a 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1603,6 +1603,22 @@ export interface ZodObject<
+     Config
+   >;
+ 
++  /** Wraps every property (or only the properties selected by `mask`) in `ZodNullable`. */
++  nullableFields(): ZodObject<
++    {
++      -readonly [k in keyof Shape]: ZodNullable<Shape[k]>;
++    },
++    Config
++  >;
++  nullableFields<M extends util.Mask<keyof Shape>>(
++    mask: M & Record<Exclude<keyof M, keyof Shape>, never>
++  ): ZodObject<
++    {
++      -readonly [k in keyof Shape]: k extends keyof M ? ZodNullable<Shape[k]> : Shape[k];
++    },
++    Config
++  >;
++
+   // required
+   required(): ZodObject<
+     {
+@@ -1673,6 +1689,36 @@ export const ZodObject: core.$constructor<ZodObject> = /*@__PURE__*/ core.$const
+     required(...args) {
+       return util.required(ZodNonOptional, this, args[0]);
+     },
++    nullableFields(...args: any[]) {
++      const schema = this as any;
++      const mask = args[0] as Record<PropertyKey, unknown> | undefined;
++      const currDef = schema._zod.def;
++      if (currDef.checks && currDef.checks.length > 0) {
++        throw new Error(".nullableFields() cannot be used on object schemas containing refinements");
++      }
++      if (mask) {
++        for (const key of Reflect.ownKeys(mask)) {
++          if (!Object.prototype.hasOwnProperty.call(currDef.shape, key)) {
++            throw new Error(`Unrecognized key: "${String(key)}"`);
++          }
++        }
++      }
++      const def = util.mergeDefs(currDef, {
++        get shape() {
++          const oldShape = currDef.shape as any;
++          const shape: any = { ...oldShape };
++          const keys = mask ? Reflect.ownKeys(mask) : Reflect.ownKeys(oldShape);
++          for (const key of keys) {
++            if (mask && !(mask as any)[key]) continue;
++            shape[key] = new ZodNullable({ type: "nullable", innerType: oldShape[key] });
++          }
++          util.assignProp(this, "shape", shape); // self-caching
++          return shape;
++        },
++        checks: [],
++      });
++      return util.clone(schema, def) as any;
++    },
+   }
+ );
+ 

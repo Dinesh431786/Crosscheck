@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "7f16f1f8117836fc795abbf4d8b31288db548d7f8db3e9431ebf1cd075eed0be",
+  "user_chars": 1701
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The candidate describes `z.fromJSONSchema()` silently accepting `$dynamicRef`, so an invalid recursive child passes validation. The proposed fix is to throw `$dynamicRef is not supported` inside the existing unsupported-feature check in classic/from-json-schema.ts. This corrects wrong behaviour (an unsupported keyword is silently treated as metadata, unlike other unsupported import features); it adds no new capability or option, so it is a bug fix rather than a feature. It is in scope: implementable and testable offline. The rejection does not exist at v4.5.4. No new public API name would be added; only the existing fromJSONSchema function changes.\",\"proposed_names\":[\"fromJSONSchema\"]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The candidate describes `z.fromJSONSchema()` silently accepting `$dynamicRef`, so an invalid recursive child passes validation. The proposed fix is to throw `$dynamicRef is not supported` inside the existing unsupported-feature check in classic/from-json-schema.ts. This corrects wrong behaviour (an unsupported keyword is silently treated as metadata, unlike other unsupported import features); it adds no new capability or option, so it is a bug fix rather than a feature. It is in scope: implementable and testable offline. The rejection does not exist at v4.5.4. No new public API name would be added; only the existing fromJSONSchema function changes.",
+  "proposed_names": [
+   "fromJSONSchema"
+  ]
+ },
+ "input_tokens": 672,
+ "output_tokens": 478,
+ "cost_usd": 0.01912,
+ "from_cache": false
+}

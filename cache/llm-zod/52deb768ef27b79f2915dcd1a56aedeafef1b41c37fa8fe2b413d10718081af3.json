@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "9526938c037359f63b225a25e798dcc8e9705437e5fd10a97671bb43b28ecef8",
+  "user_chars": 1207
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At v4.5.4, ZodObject exposes catchall, exactPartial, extend, keyof, loose, merge, omit, partial, passthrough, pick, required, safeExtend, shape, strict and strip. It has no requiredKeys or optionalKeys method. The only related helper is the internal core.util optionalKeys(shape). It is a util function rather than a ZodObject method, and it does not take an input/output direction. The per-key information is available internally through _zod.optin and _zod.optout, so the feature can be built and tested offline inside the repository.\",\"proposed_names\":[\"ZodObject.requiredKeys\",\"ZodObject.optionalKeys\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At v4.5.4, ZodObject exposes catchall, exactPartial, extend, keyof, loose, merge, omit, partial, passthrough, pick, required, safeExtend, shape, strict and strip. It has no requiredKeys or optionalKeys method. The only related helper is the internal core.util optionalKeys(shape). It is a util function rather than a ZodObject method, and it does not take an input/output direction. The per-key information is available internally through _zod.optin and _zod.optout, so the feature can be built and tested offline inside the repository.",
+  "proposed_names": [
+   "ZodObject.requiredKeys",
+   "ZodObject.optionalKeys"
+  ]
+ },
+ "input_tokens": 471,
+ "output_tokens": 393,
+ "cost_usd": 0.016616,
+ "from_cache": false
+}

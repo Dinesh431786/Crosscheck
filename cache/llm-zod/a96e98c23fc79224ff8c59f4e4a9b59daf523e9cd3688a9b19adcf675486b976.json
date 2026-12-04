@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "60c6fee0b24ac66d5740c01c1b63fa662fcb54dce455326a98302b5459bb5b4e",
+  "user_chars": 3665
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The issue reports that `~standard.jsonSchema.input()`/`.output()` do not follow the Standard JSON Schema spec, which says libraries should throw for unsupported targets. Zod's own copy of the interface says the same, so this is a spec-compliance defect rather than a new capability. In the v4.5.4 code, `createStandardJSONSchemaMethod` (core.to-json-schema) passes `target` straight to `initializeContext`. `initializeContext` only normalises the `draft-4`/`draft-7` aliases, and `finalize` accepts any other string, so no validation exists and the throwing behaviour is absent. The fix is a check inside the existing `createStandardJSONSchemaMethod`. It can be implemented and tested offline with the repo's test runner, so it is in scope. It adds no new public API names, and it fails criterion 1 because it is a bug fix.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The issue reports that `~standard.jsonSchema.input()`/`.output()` do not follow the Standard JSON Schema spec, which says libraries should throw for unsupported targets. Zod's own copy of the interface says the same, so this is a spec-compliance defect rather than a new capability. In the v4.5.4 code, `createStandardJSONSchemaMethod` (core.to-json-schema) passes `target` straight to `initializeContext`. `initializeContext` only normalises the `draft-4`/`draft-7` aliases, and `finalize` accepts any other string, so no validation exists and the throwing behaviour is absent. The fix is a check inside the existing `createStandardJSONSchemaMethod`. It can be implemented and tested offline with the repo's test runner, so it is in scope. It adds no new public API names, and it fails criterion 1 because it is a bug fix.",
+  "proposed_names": []
+ },
+ "input_tokens": 1584,
+ "output_tokens": 695,
+ "cost_usd": 0.027108,
+ "from_cache": false
+}

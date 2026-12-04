@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "3112ec0861f985f01b625cdbaded799cb5422aa10a274960d21b27d97971c25a",
+  "user_chars": 1073
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report, not a feature request. The compiled (`zod/compile`) parser accepts `{}` for objects whose key is wrapped in `z.success()` or `z.intersection()` around an optional, but the runtime parser rejects it with a `nonoptional` issue. The proposed change fixes `fastPathAcceptsAbsence` in compile.ts so the compiled output matches the existing runtime behaviour; it adds no new capability or option. It is in scope and testable offline, but fails criterion 1 because it is a bug fix.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report, not a feature request. The compiled (`zod/compile`) parser accepts `{}` for objects whose key is wrapped in `z.success()` or `z.intersection()` around an optional, but the runtime parser rejects it with a `nonoptional` issue. The proposed change fixes `fastPathAcceptsAbsence` in compile.ts so the compiled output matches the existing runtime behaviour; it adds no new capability or option. It is in scope and testable offline, but fails criterion 1 because it is a bug fix.",
+  "proposed_names": []
+ },
+ "input_tokens": 402,
+ "output_tokens": 220,
+ "cost_usd": 0.01288,
+ "from_cache": false
+}

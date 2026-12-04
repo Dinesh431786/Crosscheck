@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "778759715a8697adf91d00532ad07aabc3fda6fd29820800b66a91bd8b19dcef",
+  "user_chars": 531
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This asks for a new output behaviour: emitting custom check and type error messages (for example an `errorMessage` keyword in the style of ajv-errors) in the JSON Schema produced by `toJSONSchema`. At v4.5.4, `JSONSchemaGeneratorParams` / `ToJSONSchemaParams` only offer `cycles`, `external`, `io`, `metadata`, `override`, `processors`, `reused`, `target` and `unrepresentable`. None of these controls error-message emission. The processors (for example `stringProcessor`) emit constraints like `minLength` but ignore `def.error` on checks. The change fits inside the core JSON Schema generator and processors, which already have access to check defs and `normalizeParams`. It can be tested offline with the repository's vitest suite by comparing the generated schema output. No network, credentials or external services are needed.\",\"proposed_names\":[\"JSONSchemaGeneratorParams.errorMessages\",\"ToJSONSchemaContext.errorMessages\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This asks for a new output behaviour: emitting custom check and type error messages (for example an `errorMessage` keyword in the style of ajv-errors) in the JSON Schema produced by `toJSONSchema`. At v4.5.4, `JSONSchemaGeneratorParams` / `ToJSONSchemaParams` only offer `cycles`, `external`, `io`, `metadata`, `override`, `processors`, `reused`, `target` and `unrepresentable`. None of these controls error-message emission. The processors (for example `stringProcessor`) emit constraints like `minLength` but ignore `def.error` on checks. The change fits inside the core JSON Schema generator and processors, which already have access to check defs and `normalizeParams`. It can be tested offline with the repository's vitest suite by comparing the generated schema output. No network, credentials or external services are needed.",
+  "proposed_names": [
+   "JSONSchemaGeneratorParams.errorMessages",
+   "ToJSONSchemaContext.errorMessages"
+  ]
+ },
+ "input_tokens": 193,
+ "output_tokens": 606,
+ "cost_usd": 0.019764,
+ "from_cache": false
+}

@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "71db0d152e7e7c90a66097ba07474ebe750edc5c34332c32586a88c303601203",
+  "user_chars": 1582
+ },
+ "text": "{\"title\":\"Add direction-aware .decodeDefault() for codec-friendly defaults\",\"summary\":\"Add a `.decodeDefault(value)` method (and core `_decodeDefault`/schema wrapper) that applies a default only when parsing/decoding forward, while in the encode direction it behaves like `.optional()` and passes undefined through unchanged. This lets a single object schema be used on both sides of a `z.codec`, so omitted fields get defaults on decode and stay omittable on encode.\",\"category\":\"schema_method\",\"modules\":[\"classic.schemas\",\"core.schemas\",\"core.api\",\"core.json-schema-processors\"],\"interacts_with\":[\"ZodType.default\",\"ZodDefault\",\"ZodCodec\",\"ZodType.encode\",\"ZodType.decode\",\"ParseContextInternal.direction\",\"ZodObject\",\"ZodType.optional\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add direction-aware .decodeDefault() for codec-friendly defaults",
+  "summary": "Add a `.decodeDefault(value)` method (and core `_decodeDefault`/schema wrapper) that applies a default only when parsing/decoding forward, while in the encode direction it behaves like `.optional()` and passes undefined through unchanged. This lets a single object schema be used on both sides of a `z.codec`, so omitted fields get defaults on decode and stay omittable on encode.",
+  "category": "schema_method",
+  "modules": [
+   "classic.schemas",
+   "core.schemas",
+   "core.api",
+   "core.json-schema-processors"
+  ],
+  "interacts_with": [
+   "ZodType.default",
+   "ZodDefault",
+   "ZodCodec",
+   "ZodType.encode",
+   "ZodType.decode",
+   "ParseContextInternal.direction",
+   "ZodObject",
+   "ZodType.optional"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 669,
+ "output_tokens": 286,
+ "cost_usd": 0.0152786,
+ "from_cache": false
+}

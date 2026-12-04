@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "eded9d418572f315ebf9353b9f4d1049d4f7bfabac6d5a114d6582a55bbf919e",
+  "user_chars": 2259
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report, not a feature request. With unrepresentable: \\\"any\\\", `literalProcessor` in core/json-schema-processors.ts still runs `vals.push(Number(val))` for bigint literals after `handleUnrepresentable` returns false. Values outside the safe-integer range are silently rounded instead of producing `{}`, which contradicts the JSDoc on `JSONSchemaGeneratorParams.unrepresentable`. The proposed change is a correctness fix to existing behaviour (drop the bigint members that are not round-trip safe), plus a JSDoc wording update. It adds no new API, option or capability. It is in scope and testable offline, but it fails the 'feature or behaviour change' criterion because it is a bug fix.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report, not a feature request. With unrepresentable: \"any\", `literalProcessor` in core/json-schema-processors.ts still runs `vals.push(Number(val))` for bigint literals after `handleUnrepresentable` returns false. Values outside the safe-integer range are silently rounded instead of producing `{}`, which contradicts the JSDoc on `JSONSchemaGeneratorParams.unrepresentable`. The proposed change is a correctness fix to existing behaviour (drop the bigint members that are not round-trip safe), plus a JSDoc wording update. It adds no new API, option or capability. It is in scope and testable offline, but it fails the 'feature or behaviour change' criterion because it is a bug fix.",
+  "proposed_names": []
+ },
+ "input_tokens": 909,
+ "output_tokens": 290,
+ "cost_usd": 0.016308,
+ "from_cache": false
+}

@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "87510bc9b0a3d20f9654b6a9b998f7d24fc0e294425d9c25f8cbce532e32d7a2",
+  "user_chars": 216
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":true,\"evidence\":\"The API surface for v4.5.4 already lists `type DeepPartial` next to `def deepPartial(schema)` in module classic.deep-partial, so the type exists as a public export of that module. The request therefore adds no new capability. At most it re-exports an existing name from the package entry point, a minor packaging change. It is uncertain whether the main index re-exports the type; the surface lists module exports, not index re-exports, so this conclusion rests on what the surface shows.\",\"proposed_names\":[\"DeepPartial\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": true,
+  "evidence": "The API surface for v4.5.4 already lists `type DeepPartial` next to `def deepPartial(schema)` in module classic.deep-partial, so the type exists as a public export of that module. The request therefore adds no new capability. At most it re-exports an existing name from the package entry point, a minor packaging change. It is uncertain whether the main index re-exports the type; the surface lists module exports, not index re-exports, so this conclusion rests on what the surface shows.",
+  "proposed_names": [
+   "DeepPartial"
+  ]
+ },
+ "input_tokens": 91,
+ "output_tokens": 703,
+ "cost_usd": 0.021296,
+ "from_cache": false
+}

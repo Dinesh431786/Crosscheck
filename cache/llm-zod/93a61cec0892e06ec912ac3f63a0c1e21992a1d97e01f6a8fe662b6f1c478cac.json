@@ -1,0 +1,38 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "4d99c91ba05cff579b9e413a0fc8450396ae01386d8f84bcc8616fe1e013c546",
+  "user_chars": 1241
+ },
+ "text": "{\"title\":\"Infer typed input in .refine() error callback\",\"summary\":\"Make the `error` function passed in `.refine()` params receive an issue whose `input` field is typed as the schema's output type instead of `unknown`. This requires threading the schema output generic through the refine params/CheckParams and custom issue types so the error map callback is contextually typed.\",\"category\":\"error_reporting\",\"modules\":[\"classic.schemas\",\"core.api\",\"core.errors\",\"core.checks\"],\"interacts_with\":[\"ZodType.refine\",\"ZodType.check\",\"$ZodCustomParams\",\"$ZodIssueCustom\",\"$ZodErrorMap\",\"CheckParams\",\"_refine\"],\"size\":\"S\"}",
+ "data": {
+  "title": "Infer typed input in .refine() error callback",
+  "summary": "Make the `error` function passed in `.refine()` params receive an issue whose `input` field is typed as the schema's output type instead of `unknown`. This requires threading the schema output generic through the refine params/CheckParams and custom issue types so the error map callback is contextually typed.",
+  "category": "error_reporting",
+  "modules": [
+   "classic.schemas",
+   "core.api",
+   "core.errors",
+   "core.checks"
+  ],
+  "interacts_with": [
+   "ZodType.refine",
+   "ZodType.check",
+   "$ZodCustomParams",
+   "$ZodIssueCustom",
+   "$ZodErrorMap",
+   "CheckParams",
+   "_refine"
+  ],
+  "size": "S"
+ },
+ "input_tokens": 502,
+ "output_tokens": 222,
+ "cost_usd": 0.0133306,
+ "from_cache": false
+}

@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "0ac340a66569230e76307d2877ee1aeb60a7c56d98fcd0044673d415078a66bb",
+  "user_chars": 1325
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report. `mergeValues` in core.schemas uses `a === b`, so two NaN outputs from the same input are treated as unmergable, and an intersection like `z.nan().and(z.nan())` throws instead of returning a parse result. The proposed fix is a one-line correction to existing equality logic with no new option or capability, so it fails the 'feature or behaviour change' criterion. It is implementable and testable offline, and the bug is not fixed at v4.5.4, but it is still not a feature.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report. `mergeValues` in core.schemas uses `a === b`, so two NaN outputs from the same input are treated as unmergable, and an intersection like `z.nan().and(z.nan())` throws instead of returning a parse result. The proposed fix is a one-line correction to existing equality logic with no new option or capability, so it fails the 'feature or behaviour change' criterion. It is implementable and testable offline, and the bug is not fixed at v4.5.4, but it is still not a feature.",
+  "proposed_names": []
+ },
+ "input_tokens": 538,
+ "output_tokens": 209,
+ "cost_usd": 0.013204,
+ "from_cache": false
+}

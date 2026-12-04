@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "4e0bb0277771137669195abd33be62ef22f4097bbbb2841358137297305128eb",
+  "user_chars": 791
+ },
+ "text": "{\"kind\":\"other\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a usage question ('Is there a way to get the Zod 3 behaviour in Zod 4?'), not a concrete feature request, so it fails the feature/behaviour-change criterion. It describes an intentional v4 semantic: .partial() wraps fields in ZodOptional, and the inner ZodDefault still fills in a missing key. Existing APIs already offer workarounds, for example rebuilding the shape with ZodDefault.removeDefault() or ZodDefault.unwrap() before calling ZodObject.partial(). ZodObject.exactPartial() also exists, though it is unconfirmed whether it skips defaults. No ZodObject.partial option that strips defaults exists in the v4.5.4 API surface. Such an option would be in scope, but the candidate does not request it as a feature.\",\"proposed_names\":[\"ZodObject.partial\",\"ZodObject.removeDefaults\"]}",
+ "data": {
+  "kind": "other",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a usage question ('Is there a way to get the Zod 3 behaviour in Zod 4?'), not a concrete feature request, so it fails the feature/behaviour-change criterion. It describes an intentional v4 semantic: .partial() wraps fields in ZodOptional, and the inner ZodDefault still fills in a missing key. Existing APIs already offer workarounds, for example rebuilding the shape with ZodDefault.removeDefault() or ZodDefault.unwrap() before calling ZodObject.partial(). ZodObject.exactPartial() also exists, though it is unconfirmed whether it skips defaults. No ZodObject.partial option that strips defaults exists in the v4.5.4 API surface. Such an option would be in scope, but the candidate does not request it as a feature.",
+  "proposed_names": [
+   "ZodObject.partial",
+   "ZodObject.removeDefaults"
+  ]
+ },
+ "input_tokens": 336,
+ "output_tokens": 815,
+ "cost_usd": 0.024516,
+ "from_cache": false
+}

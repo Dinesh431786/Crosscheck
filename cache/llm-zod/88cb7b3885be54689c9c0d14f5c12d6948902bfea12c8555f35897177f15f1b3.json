@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "42ab100367e196cf2540e0c22acb63137da7530508477d3ed7e7a891a3d8ec52",
+  "user_chars": 1693
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report. When the sync parse path (`ctx.async === false`) throws `$ZodAsyncError`, the promise returned by the async refinement is dropped without a rejection handler, and Node then reports an unhandled rejection. The suggested fix attaches a no-op `.catch` in `runChecks` and at the transform/pipe throw sites. That corrects faulty behaviour without adding a capability, option or new public API, so it is not a feature request. It would be implementable and testable offline, but it fails the feature/behaviour-change criterion.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report. When the sync parse path (`ctx.async === false`) throws `$ZodAsyncError`, the promise returned by the async refinement is dropped without a rejection handler, and Node then reports an unhandled rejection. The suggested fix attaches a no-op `.catch` in `runChecks` and at the transform/pipe throw sites. That corrects faulty behaviour without adding a capability, option or new public API, so it is not a feature request. It would be implementable and testable offline, but it fails the feature/behaviour-change criterion.",
+  "proposed_names": []
+ },
+ "input_tokens": 657,
+ "output_tokens": 222,
+ "cost_usd": 0.01394,
+ "from_cache": false
+}

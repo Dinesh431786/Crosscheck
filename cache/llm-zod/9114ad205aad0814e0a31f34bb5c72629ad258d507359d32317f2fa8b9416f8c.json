@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "c4ae127d3eae96a040b1052bcd0633aae3e102a9ab37170958ab1a228c21c782",
+  "user_chars": 1053
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report, not a feature request. The candidate says `$ZodRegistry.remove()` wrongly deletes `_idmap[id]` when a later schema has taken over that id via `add()`. As a result, `z.toJSONSchema(registry)` drops the surviving schema. The proposed fix is a one-line ownership guard in the existing `$ZodRegistry.remove()`. It corrects incorrect behaviour of an existing method and adds no new capability, option or public name. It is in scope and testable offline, and the buggy behaviour is reported as present at v4.5.4, so `already_exists` is false. It still fails criterion 1 because it is a bug fix rather than a feature.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report, not a feature request. The candidate says `$ZodRegistry.remove()` wrongly deletes `_idmap[id]` when a later schema has taken over that id via `add()`. As a result, `z.toJSONSchema(registry)` drops the surviving schema. The proposed fix is a one-line ownership guard in the existing `$ZodRegistry.remove()`. It corrects incorrect behaviour of an existing method and adds no new capability, option or public name. It is in scope and testable offline, and the buggy behaviour is reported as present at v4.5.4, so `already_exists` is false. It still fails criterion 1 because it is a bug fix rather than a feature.",
+  "proposed_names": []
+ },
+ "input_tokens": 418,
+ "output_tokens": 269,
+ "cost_usd": 0.013924,
+ "from_cache": false
+}

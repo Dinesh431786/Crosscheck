@@ -1,0 +1,40 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "bbc87e3a6a71a26bfddffc750045c4bbb3ccb0ffb006cc4d2e51d43bbbfd08e3",
+  "user_chars": 577
+ },
+ "text": "{\"title\":\"Add z.imo() string format for IMO ship numbers\",\"summary\":\"Add a new `z.imo()` top-level factory (and `z.string().imo()` method) that validates a 7-digit IMO vessel identification number, optionally with an \\\"IMO \\\" prefix, including the weighted checksum where digits 1\u20136 are multiplied by 7..2 and the last digit of the sum must equal the seventh digit. Invalid inputs produce an `invalid_format` issue with format \\\"imo\\\", and the format should be represented in JSON Schema output and locale messages like other string formats.\",\"category\":\"schema_type\",\"modules\":[\"classic.schemas\",\"core.schemas\",\"core.api\",\"core.regexes\",\"core.checks\",\"core.errors\"],\"interacts_with\":[\"ZodStringFormat\",\"$ZodStringFormat\",\"$ZodCustomStringFormat\",\"isValidCreditCard\",\"$ZodIssueInvalidStringFormat\",\"stringProcessor\",\"_ZodString\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add z.imo() string format for IMO ship numbers",
+  "summary": "Add a new `z.imo()` top-level factory (and `z.string().imo()` method) that validates a 7-digit IMO vessel identification number, optionally with an \"IMO \" prefix, including the weighted checksum where digits 1\u20136 are multiplied by 7..2 and the last digit of the sum must equal the seventh digit. Invalid inputs produce an `invalid_format` issue with format \"imo\", and the format should be represented in JSON Schema output and locale messages like other string formats.",
+  "category": "schema_type",
+  "modules": [
+   "classic.schemas",
+   "core.schemas",
+   "core.api",
+   "core.regexes",
+   "core.checks",
+   "core.errors"
+  ],
+  "interacts_with": [
+   "ZodStringFormat",
+   "$ZodStringFormat",
+   "$ZodCustomStringFormat",
+   "isValidCreditCard",
+   "$ZodIssueInvalidStringFormat",
+   "stringProcessor",
+   "_ZodString"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 219,
+ "output_tokens": 327,
+ "cost_usd": 0.0142986,
+ "from_cache": false
+}

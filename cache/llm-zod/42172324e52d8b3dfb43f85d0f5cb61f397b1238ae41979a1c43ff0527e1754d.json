@@ -1,0 +1,43 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "9a6bcd22f84691e89a48fa0f70b30291ff4b06ac4f440db95d1a6523787498cb",
+  "user_chars": 4136
+ },
+ "text": "{\"title\":\"Add evaluatePath/safeEvaluatePath to resolve nested union branches by payload\",\"summary\":\"Add `z.evaluatePath(schema, payload)` that recursively walks a schema (objects, arrays, wrappers) and replaces discriminated unions, unions and xors with the single branch selected by the payload's discriminator values, returning a new narrowed schema without requiring full validation. Add `z.safeEvaluatePath` returning a success/error result describing missing, invalid or ambiguous discriminators, with type-level inference narrowing when discriminator values are statically known.\",\"category\":\"introspection\",\"modules\":[\"core.schemas\",\"core.api\",\"core.util\",\"classic.schemas\",\"classic.compat\"],\"interacts_with\":[\"getDiscriminatedOption\",\"ZodDiscriminatedUnion\",\"ZodUnion\",\"ZodXor\",\"ZodObject.extend\",\"ZodObject.strict\",\"$ZodTypeDiscriminableInternals.propValues\",\"core.visit.visit\",\"ZodOptional\",\"ZodNullable\",\"ZodLazy\"],\"size\":\"L\"}",
+ "data": {
+  "title": "Add evaluatePath/safeEvaluatePath to resolve nested union branches by payload",
+  "summary": "Add `z.evaluatePath(schema, payload)` that recursively walks a schema (objects, arrays, wrappers) and replaces discriminated unions, unions and xors with the single branch selected by the payload's discriminator values, returning a new narrowed schema without requiring full validation. Add `z.safeEvaluatePath` returning a success/error result describing missing, invalid or ambiguous discriminators, with type-level inference narrowing when discriminator values are statically known.",
+  "category": "introspection",
+  "modules": [
+   "core.schemas",
+   "core.api",
+   "core.util",
+   "classic.schemas",
+   "classic.compat"
+  ],
+  "interacts_with": [
+   "getDiscriminatedOption",
+   "ZodDiscriminatedUnion",
+   "ZodUnion",
+   "ZodXor",
+   "ZodObject.extend",
+   "ZodObject.strict",
+   "$ZodTypeDiscriminableInternals.propValues",
+   "core.visit.visit",
+   "ZodOptional",
+   "ZodNullable",
+   "ZodLazy"
+  ],
+  "size": "L"
+ },
+ "input_tokens": 1408,
+ "output_tokens": 359,
+ "cost_usd": 0.0196946,
+ "from_cache": false
+}

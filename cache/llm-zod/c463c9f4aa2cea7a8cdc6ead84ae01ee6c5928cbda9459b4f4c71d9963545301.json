@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "4ece504510d9d727783299b42fbf569637f2edcd66245d9957e54afb12f4a99e",
+  "user_chars": 838
+ },
+ "text": "{\"kind\":\"refactor\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This proposes removing a redundant `Number.isNaN` check from the `$ZodNumber` parse conditional in core/schemas.ts. `Number.isFinite` already returns false for NaN, so parsing behaves the same either way. That makes it a code-cleanup refactor rather than a feature or behaviour change. No new public API is involved.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "refactor",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This proposes removing a redundant `Number.isNaN` check from the `$ZodNumber` parse conditional in core/schemas.ts. `Number.isFinite` already returns false for NaN, so parsing behaves the same either way. That makes it a code-cleanup refactor rather than a feature or behaviour change. No new public API is involved.",
+  "proposed_names": []
+ },
+ "input_tokens": 377,
+ "output_tokens": 155,
+ "cost_usd": 0.01148,
+ "from_cache": false
+}

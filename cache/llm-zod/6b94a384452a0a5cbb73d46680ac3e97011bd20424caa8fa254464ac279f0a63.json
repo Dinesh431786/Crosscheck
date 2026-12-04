@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "1845a9a93a2f0afef4b1c4870af7c8760b1b033f0d7e6c6bbdc58fc44b8a49c1",
+  "user_chars": 1064
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report, not a feature request. A compiled schema with an async callback under z.lazy() throws a TypeError instead of the $ZodAsyncError the interpreter raises. The fix would align error behaviour; it adds no new capability. The report also relies on `z.compile`, which does not appear in the v4.5.4 API surface (no `compile` export in classic.schemas or the core modules). It was reproduced on current `main`, so it targets code that is newer than this release. It fails criterion 1 (it must be a feature or behaviour change, not a bug fix).\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report, not a feature request. A compiled schema with an async callback under z.lazy() throws a TypeError instead of the $ZodAsyncError the interpreter raises. The fix would align error behaviour; it adds no new capability. The report also relies on `z.compile`, which does not appear in the v4.5.4 API surface (no `compile` export in classic.schemas or the core modules). It was reproduced on current `main`, so it targets code that is newer than this release. It fails criterion 1 (it must be a feature or behaviour change, not a bug fix).",
+  "proposed_names": []
+ },
+ "input_tokens": 414,
+ "output_tokens": 355,
+ "cost_usd": 0.015628,
+ "from_cache": false
+}

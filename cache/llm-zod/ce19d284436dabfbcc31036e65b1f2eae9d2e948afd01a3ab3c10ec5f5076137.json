@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "cfafe9f5fc4bb2adcdb513e66ce2747cf5ee04d6196a165e07100e9d270f2443",
+  "user_chars": 1286
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The API surface has `classic.deep-partial` with `deepPartial(schema)` and `core.visit.visit`, but nothing named deepStrict or anything that recursively applies strict unknown-key handling. `ZodObject.strict()` and `strictObject()` only affect a single object level. The request adds a new function built from existing pieces (`visit`, `ZodObject.strict`) and can be tested offline with the repo's test runner.\",\"proposed_names\":[\"deepStrict\",\"DeepStrict\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The API surface has `classic.deep-partial` with `deepPartial(schema)` and `core.visit.visit`, but nothing named deepStrict or anything that recursively applies strict unknown-key handling. `ZodObject.strict()` and `strictObject()` only affect a single object level. The request adds a new function built from existing pieces (`visit`, `ZodObject.strict`) and can be tested offline with the repo's test runner.",
+  "proposed_names": [
+   "deepStrict",
+   "DeepStrict"
+  ]
+ },
+ "input_tokens": 503,
+ "output_tokens": 197,
+ "cost_usd": 0.012824,
+ "from_cache": false
+}

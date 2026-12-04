@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "6f13208f8314e9999927083682166d52ca754a5ff9cfc7dd3572f9cad95eeb3d",
+  "user_chars": 1745
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report about inconsistent behaviour, not a feature request. Tests use `.toBeNull` without `()` and so never assert anything. The v4 getters `_ZodNumber.minValue` and `_ZodNumber.maxValue` already exist and are typed `number | null`, but they return \u00b1Infinity (or the safe-integer bounds) and never `null`, unlike `_ZodBigInt`, which uses `?? null`. The candidate asks which behaviour is intended and offers to fix the test matchers and align the type or the implementation. That is a bug fix, test cleanup and question, so it fails the feature criterion, even though it would be in scope and testable offline. No new public names are needed; the existing getters would only be corrected.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report about inconsistent behaviour, not a feature request. Tests use `.toBeNull` without `()` and so never assert anything. The v4 getters `_ZodNumber.minValue` and `_ZodNumber.maxValue` already exist and are typed `number | null`, but they return \u00b1Infinity (or the safe-integer bounds) and never `null`, unlike `_ZodBigInt`, which uses `?? null`. The candidate asks which behaviour is intended and offers to fix the test matchers and align the type or the implementation. That is a bug fix, test cleanup and question, so it fails the feature criterion, even though it would be in scope and testable offline. No new public names are needed; the existing getters would only be corrected.",
+  "proposed_names": []
+ },
+ "input_tokens": 709,
+ "output_tokens": 428,
+ "cost_usd": 0.018268,
+ "from_cache": false
+}

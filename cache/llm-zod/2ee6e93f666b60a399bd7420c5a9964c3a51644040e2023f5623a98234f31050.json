@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "6aba0c8c47e6a3cf4ee0ac4804543a705bb46fb32218d90b56fafd959a218585",
+  "user_chars": 909
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report, not a feature request. The `~standard.validate()` entry point parses async schemas twice, so every transform and refinement runs twice. The underlying cause is that the `z.object()` JIT fastpass assumes all members are synchronous, which produces a TypeError and an unhandled rejection. The fix corrects existing behaviour in core.schemas (`$ZodObjectJIT`, `standardProps`) rather than adding a capability, option or API. It is in scope and testable offline, but it fails the 'feature or behaviour change' criterion. No public names would be added.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report, not a feature request. The `~standard.validate()` entry point parses async schemas twice, so every transform and refinement runs twice. The underlying cause is that the `z.object()` JIT fastpass assumes all members are synchronous, which produces a TypeError and an unhandled rejection. The fix corrects existing behaviour in core.schemas (`$ZodObjectJIT`, `standardProps`) rather than adding a capability, option or API. It is in scope and testable offline, but it fails the 'feature or behaviour change' criterion. No public names would be added.",
+  "proposed_names": []
+ },
+ "input_tokens": 322,
+ "output_tokens": 232,
+ "cost_usd": 0.0128,
+ "from_cache": false
+}

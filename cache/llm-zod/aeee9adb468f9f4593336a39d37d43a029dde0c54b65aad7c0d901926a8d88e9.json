@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "4a92ec06caded51bc53152d8616e1ba865bd7d348515e01cf484c2be96f54a85",
+  "user_chars": 1101
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At v4.5.4, ZodRecord exposes only `keyType` and `valueType`, so it has no min, max or size methods. ZodArray, ZodSet and ZodMap do have min/max/size (or length), and the existing $ZodCheckMinSize/$ZodCheckMaxSize checks work on `.size` (Set, Map, File), not on the key count of a plain object. The core issue types already support `origin`, `inclusive` and `exact` on too_small/too_big, and recordProcessor can be extended to emit minProperties/maxProperties. This is a new behaviour, implementable in the repo alone and testable offline with vitest.\",\"proposed_names\":[\"ZodRecord.min\",\"ZodRecord.max\",\"ZodRecord.size\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At v4.5.4, ZodRecord exposes only `keyType` and `valueType`, so it has no min, max or size methods. ZodArray, ZodSet and ZodMap do have min/max/size (or length), and the existing $ZodCheckMinSize/$ZodCheckMaxSize checks work on `.size` (Set, Map, File), not on the key count of a plain object. The core issue types already support `origin`, `inclusive` and `exact` on too_small/too_big, and recordProcessor can be extended to emit minProperties/maxProperties. This is a new behaviour, implementable in the repo alone and testable offline with vitest.",
+  "proposed_names": [
+   "ZodRecord.min",
+   "ZodRecord.max",
+   "ZodRecord.size"
+  ]
+ },
+ "input_tokens": 450,
+ "output_tokens": 417,
+ "cost_usd": 0.017012,
+ "from_cache": false
+}

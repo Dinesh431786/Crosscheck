@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "a7307d4c7dfb7366946368be5de4556e69cc15a4720da1ce88fa6ccca9f79996",
+  "user_chars": 1435
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The ZodObject API surface at v4.5.4 has catchall, exactPartial, extend, keyof, loose, merge, omit, partial, passthrough, pick, required, safeExtend, shape, strict and strip, but no `defaults` method. No top-level `defaults` function exists in classic.schemas, and none appears in core.api or core.util either. `ZodDefault.removeDefault()` / `unwrap()` and `$ZodDefaultDef.defaultValue` only work per field, so nothing extracts an object's defaults as a typed value. The request is a new capability (a method plus a mini function) that lives in the repo's schema code, needs no new dependencies and can be tested offline with the existing test runner. The linked fork commit isn't needed to judge any of the three criteria.\",\"proposed_names\":[\"ZodObject.defaults\",\"defaults\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The ZodObject API surface at v4.5.4 has catchall, exactPartial, extend, keyof, loose, merge, omit, partial, passthrough, pick, required, safeExtend, shape, strict and strip, but no `defaults` method. No top-level `defaults` function exists in classic.schemas, and none appears in core.api or core.util either. `ZodDefault.removeDefault()` / `unwrap()` and `$ZodDefaultDef.defaultValue` only work per field, so nothing extracts an object's defaults as a typed value. The request is a new capability (a method plus a mini function) that lives in the repo's schema code, needs no new dependencies and can be tested offline with the existing test runner. The linked fork commit isn't needed to judge any of the three criteria.",
+  "proposed_names": [
+   "ZodObject.defaults",
+   "defaults"
+  ]
+ },
+ "input_tokens": 542,
+ "output_tokens": 313,
+ "cost_usd": 0.0153,
+ "from_cache": false
+}

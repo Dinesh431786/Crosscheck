@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "3feb9eff8322dacc9b3b3b80d5f90ed92b7f3faf086e8aaa896575288d517846",
+  "user_chars": 581
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"ZodObject exposes partial(), exactPartial(), required(), pick(), omit(), extend(), etc., but has no method that wraps every shape property in ZodNullable. The util module has partial() and required() helpers but nothing nullable-related, and there is no top-level helper for this either. The feature is a pure in-repo schema transformation that can be tested offline with the existing test runner.\",\"proposed_names\":[\"ZodObject.nullableFields\",\"nullableFields\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "ZodObject exposes partial(), exactPartial(), required(), pick(), omit(), extend(), etc., but has no method that wraps every shape property in ZodNullable. The util module has partial() and required() helpers but nothing nullable-related, and there is no top-level helper for this either. The feature is a pure in-repo schema transformation that can be tested offline with the existing test runner.",
+  "proposed_names": [
+   "ZodObject.nullableFields",
+   "nullableFields"
+  ]
+ },
+ "input_tokens": 216,
+ "output_tokens": 185,
+ "cost_usd": 0.011436,
+ "from_cache": false
+}

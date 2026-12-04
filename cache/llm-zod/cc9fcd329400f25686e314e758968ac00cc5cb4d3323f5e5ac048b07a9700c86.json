@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "c917742cef054907cdc7a4d9788e455d98cdafde1bea4ab099bb87d32717d13c",
+  "user_chars": 1968
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"`$ZodFunction.implement()` returns a function whose `_zod` points to the schema's internals. Nothing on that function exposes the schema instance that `.meta()` was registered against. `_zod.parent` is the pre-`.meta()` clone, and `globalRegistry.get(fn)` is keyed by the schema rather than the function, so both return undefined. `$ZodFunctionInternals` in the API surface lists only `def` and `isst`; it has no `schema` back-reference. Adding a reference from the implemented function (or its internals) to the originating schema, so its metadata can be read, is new behaviour. It is pure in-repo TypeScript and can be tested offline with vitest.\",\"proposed_names\":[\"$ZodFunctionInternals.schema\",\"$ZodFunction.implement\",\"$ZodFunction.implementAsync\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "`$ZodFunction.implement()` returns a function whose `_zod` points to the schema's internals. Nothing on that function exposes the schema instance that `.meta()` was registered against. `_zod.parent` is the pre-`.meta()` clone, and `globalRegistry.get(fn)` is keyed by the schema rather than the function, so both return undefined. `$ZodFunctionInternals` in the API surface lists only `def` and `isst`; it has no `schema` back-reference. Adding a reference from the implemented function (or its internals) to the originating schema, so its metadata can be read, is new behaviour. It is pure in-repo TypeScript and can be tested offline with vitest.",
+  "proposed_names": [
+   "$ZodFunctionInternals.schema",
+   "$ZodFunction.implement",
+   "$ZodFunction.implementAsync"
+  ]
+ },
+ "input_tokens": 785,
+ "output_tokens": 564,
+ "cost_usd": 0.021292,
+ "from_cache": false
+}

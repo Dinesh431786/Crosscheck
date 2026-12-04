@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "6e9c9dede24b4a504d6fc5d136fce6cf85c98e70dc6b93e8ae983786c0ab1187",
+  "user_chars": 813
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":true,\"evidence\":\"The underlying need, custom messages for a schema you cannot modify, is already covered at v4.5.4. ParseContext.error lets you pass a per-parse error map, e.g. schema.parse(data, { error: iss => ... }), and the global $ZodConfig.customError (via z.config) works the same way. Each issue exposes path, code, origin, minimum and maximum ($ZodIssueTooSmall / $ZodIssueTooBig), so 'firstName' too_small with minimum 3 can be mapped to 'too short' without touching the schema. Only the exact `.update({ 'firstName.min.3': ... })` sugar is missing, which is a cosmetic API over existing functionality. The linked issue was closed for this reason.\",\"proposed_names\":[\"ZodType.withErrors\",\"ZodObject.update\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": true,
+  "evidence": "The underlying need, custom messages for a schema you cannot modify, is already covered at v4.5.4. ParseContext.error lets you pass a per-parse error map, e.g. schema.parse(data, { error: iss => ... }), and the global $ZodConfig.customError (via z.config) works the same way. Each issue exposes path, code, origin, minimum and maximum ($ZodIssueTooSmall / $ZodIssueTooBig), so 'firstName' too_small with minimum 3 can be mapped to 'too short' without touching the schema. Only the exact `.update({ 'firstName.min.3': ... })` sugar is missing, which is a cosmetic API over existing functionality. The linked issue was closed for this reason.",
+  "proposed_names": [
+   "ZodType.withErrors",
+   "ZodObject.update"
+  ]
+ },
+ "input_tokens": 272,
+ "output_tokens": 653,
+ "cost_usd": 0.02102,
+ "from_cache": false
+}

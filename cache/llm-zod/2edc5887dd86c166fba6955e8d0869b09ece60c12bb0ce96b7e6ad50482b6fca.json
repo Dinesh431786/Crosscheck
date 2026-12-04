@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "045cc4816e0e89320779162599702e2ee04f9e75d4ef728b451fa502f8c55dc2",
+  "user_chars": 1831
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The candidate is a bug report, not a feature request. It describes `z.fromJSONSchema` (draft 2020-12 is its default target) failing to apply assertion keywords such as `minLength`, `pattern` and `minimum` that sit next to a `$ref`. That is incorrect behaviour against the spec. Fixing it would be offline-testable within the repo, so scope is fine, but the item fails the 'feature or behaviour change' criterion because it corrects existing behaviour rather than adding a capability. `fromJSONSchema` is not listed in the API surface provided, but the report treats it as existing code. No new public names would be added.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The candidate is a bug report, not a feature request. It describes `z.fromJSONSchema` (draft 2020-12 is its default target) failing to apply assertion keywords such as `minLength`, `pattern` and `minimum` that sit next to a `$ref`. That is incorrect behaviour against the spec. Fixing it would be offline-testable within the repo, so scope is fine, but the item fails the 'feature or behaviour change' criterion because it corrects existing behaviour rather than adding a capability. `fromJSONSchema` is not listed in the API surface provided, but the report treats it as existing code. No new public names would be added.",
+  "proposed_names": []
+ },
+ "input_tokens": 706,
+ "output_tokens": 250,
+ "cost_usd": 0.014696,
+ "from_cache": false
+}

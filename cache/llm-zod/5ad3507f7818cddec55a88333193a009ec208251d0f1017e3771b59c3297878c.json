@@ -1,0 +1,40 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "011616c95e6eaad8405e3610a321f0580ef28252d36223647a161ac88818baa2",
+  "user_chars": 1467
+ },
+ "text": "{\"title\":\"Add RFC 5322-compliant non-regex email parser schema\",\"summary\":\"Introduce a new schema (e.g. `z.strictEmail({ allowUnicode })`) that validates email addresses with a hand-written RFC 5322 parser instead of a regex, with options such as Unicode support and whether a TLD is required. It parses the address into a structured object (local part, domain labels) that can be consumed by refinements or produced as output via a codec, and reports fine-grained issues for specific syntax violations.\",\"category\":\"schema_type\",\"modules\":[\"classic.schemas\",\"core.schemas\",\"core.api\",\"core.regexes\",\"core.errors\",\"core.json-schema-processors\"],\"interacts_with\":[\"ZodString.email\",\"ZodEmail\",\"$ZodStringFormat\",\"ZodType.refine\",\"ZodCodec\",\"$ZodIssueInvalidStringFormat\",\"toJSONSchema\"],\"size\":\"L\"}",
+ "data": {
+  "title": "Add RFC 5322-compliant non-regex email parser schema",
+  "summary": "Introduce a new schema (e.g. `z.strictEmail({ allowUnicode })`) that validates email addresses with a hand-written RFC 5322 parser instead of a regex, with options such as Unicode support and whether a TLD is required. It parses the address into a structured object (local part, domain labels) that can be consumed by refinements or produced as output via a codec, and reports fine-grained issues for specific syntax violations.",
+  "category": "schema_type",
+  "modules": [
+   "classic.schemas",
+   "core.schemas",
+   "core.api",
+   "core.regexes",
+   "core.errors",
+   "core.json-schema-processors"
+  ],
+  "interacts_with": [
+   "ZodString.email",
+   "ZodEmail",
+   "$ZodStringFormat",
+   "ZodType.refine",
+   "ZodCodec",
+   "$ZodIssueInvalidStringFormat",
+   "toJSONSchema"
+  ],
+  "size": "L"
+ },
+ "input_tokens": 588,
+ "output_tokens": 303,
+ "cost_usd": 0.0152946,
+ "from_cache": false
+}

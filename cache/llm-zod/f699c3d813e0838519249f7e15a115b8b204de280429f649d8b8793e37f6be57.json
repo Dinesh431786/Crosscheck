@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "bb611c0562ed1fe64ce3a3b6fe8f114f53af07a8ef56e931ff89fffaa6ae4372",
+  "user_chars": 2864
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report, not a feature request. The `fromJSONSchema` converter in classic/from-json-schema.ts drops the `minItems`/`maxItems` constraints when `items` is omitted, which is incorrect handling of valid JSON Schema input. The fix restores correct behaviour and adds no new capability. It is in scope and offline-testable, and the bug is present at v4.5.4, but it fails the feature/behaviour-change criterion.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report, not a feature request. The `fromJSONSchema` converter in classic/from-json-schema.ts drops the `minItems`/`maxItems` constraints when `items` is omitted, which is incorrect handling of valid JSON Schema input. The fix restores correct behaviour and adds no new capability. It is in scope and offline-testable, and the bug is present at v4.5.4, but it fails the feature/behaviour-change criterion.",
+  "proposed_names": []
+ },
+ "input_tokens": 1129,
+ "output_tokens": 191,
+ "cost_usd": 0.015208,
+ "from_cache": false
+}

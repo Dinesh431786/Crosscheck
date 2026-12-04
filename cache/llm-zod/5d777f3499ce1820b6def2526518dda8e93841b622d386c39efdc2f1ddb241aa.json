@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "1bc2e2c684e927675283c8a9180934d91e87315662dfd978007add0e5c3822fb",
+  "user_chars": 2059
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"ZodType.default(def) takes only the default value; $ZodDefaultDef has only defaultValue, innerType and type, and $ZodDefaultParams has no encoding-related option. There is no mechanism to omit default-equal values during encode/encodeAsync. Adding a skipEncoding option to the default params, which drops the key or returns undefined in the encode direction, is a new behaviour. It is implementable in the core/classic schemas and testable offline with the repo's vitest suite.\",\"proposed_names\":[\"$ZodDefaultParams.skipEncoding\",\"$ZodDefaultDef.skipEncoding\",\"ZodType.default\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "ZodType.default(def) takes only the default value; $ZodDefaultDef has only defaultValue, innerType and type, and $ZodDefaultParams has no encoding-related option. There is no mechanism to omit default-equal values during encode/encodeAsync. Adding a skipEncoding option to the default params, which drops the key or returns undefined in the encode direction, is a new behaviour. It is implementable in the core/classic schemas and testable offline with the repo's vitest suite.",
+  "proposed_names": [
+   "$ZodDefaultParams.skipEncoding",
+   "$ZodDefaultDef.skipEncoding",
+   "ZodType.default"
+  ]
+ },
+ "input_tokens": 869,
+ "output_tokens": 244,
+ "cost_usd": 0.015228,
+ "from_cache": false
+}

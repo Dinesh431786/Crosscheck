@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "a2793db17e3c272b959d6795f6e45793cf2e22a9e3ad5bf07caeffd560898242",
+  "user_chars": 1609
+ },
+ "text": "{\"title\":\"Add z.secret() and z.secretString() wrappers that redact parsed values\",\"summary\":\"Introduce a z.secret(inner) wrapper schema that validates with the inner schema and then wraps the output in a redacting container. Its toString, toJSON and Node inspect hooks print a placeholder instead of the value, and z.secretString() is shorthand for z.secret(z.string()). The wrapper must work inside objects and with nested inner schemas, carry correct input/output type inference, and have sensible JSON Schema and unwrap support.\",\"category\":\"schema_type\",\"modules\":[\"core.schemas\",\"classic.schemas\",\"core.api\",\"core.json-schema-processors\",\"core.to-json-schema\"],\"interacts_with\":[\"ZodObject\",\"ZodString\",\"ParseContext.reportInput\",\"ZodType.transform\",\"ZodType.toJSONSchema\",\"$ZodPipe\",\"ZodType.optional\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add z.secret() and z.secretString() wrappers that redact parsed values",
+  "summary": "Introduce a z.secret(inner) wrapper schema that validates with the inner schema and then wraps the output in a redacting container. Its toString, toJSON and Node inspect hooks print a placeholder instead of the value, and z.secretString() is shorthand for z.secret(z.string()). The wrapper must work inside objects and with nested inner schemas, carry correct input/output type inference, and have sensible JSON Schema and unwrap support.",
+  "category": "schema_type",
+  "modules": [
+   "core.schemas",
+   "classic.schemas",
+   "core.api",
+   "core.json-schema-processors",
+   "core.to-json-schema"
+  ],
+  "interacts_with": [
+   "ZodObject",
+   "ZodString",
+   "ParseContext.reportInput",
+   "ZodType.transform",
+   "ZodType.toJSONSchema",
+   "$ZodPipe",
+   "ZodType.optional"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 607,
+ "output_tokens": 307,
+ "cost_usd": 0.0154506,
+ "from_cache": false
+}

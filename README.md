@@ -43,6 +43,29 @@ Passed every check but not shipped (the run's target of 5 tasks was reached; ran
 Full evidence: `reports/factory-report.html` and `tasks/<task>/dossier/`.
 <!-- RESULTS:END -->
 
+### Second repository: zod
+
+The same pipeline, pointed at colinhacks/zod through `profiles/zod.yaml`, shipped one task that passed every check.
+Most zod candidates were stopped by a temporary suspension of the Claude model on the API account during the run
+(HTTP 403 `model_access_suspended`, 2026-12-03 until 18:18 UTC), not by a quality gate; the run resumes from
+`runs/zod`.
+
+<!-- ZOD:START -->
+**Run `zod`** (`runs/zod`, status `complete`): 107 seeds → 28 novel → 28 selected → 2 agreed → 1 passed the attacks → 1 Harbor-validated → 1 passed the solver panel → 1 shipped. Funnel stages are counted from the run record under the current gate rules.
+API cost $14.30 (Anthropic $12.58, Azure $1.72), $14.30 per shipped task including dropped candidates.
+
+| Task | Source | Category | Feature tests | Mutant kill | Wrong variants caught | nop ×3 | oracle ×3 | Solvers | Difficulty |
+|---|---|---|---|---|---|---|---|---|---|
+| [`zod-object-nullable-fields`](tasks-zod/zod-object-nullable-fields) | [issue #2893](https://github.com/colinhacks/zod/issues/2893) | schema method | 38 | 100% | 3/3 | 0.0 0.0 0.0 | 1.0 1.0 1.0 | Claude 1.0 · GPT 1.0 | easy |
+
+Dropped (every reason is recorded in `runs/zod/summary.json`):
+
+- 79 seeds rejected by the novelty and scope judge (already in zod v4.5.4, not a feature request, or out of scope)
+- 27 stopped by an API error, not by a quality gate (PermissionDeniedError: Error code: 403: model: "claude-opus-5-5" is suspended for this organization until 2026-12-03T18:18:04Z. The suspension is temporary.): `issue-3824`, `issue-3884`, `issue-475`, `issue-6036`, `issue-6219`, `issue-6591`, `issue-6615`, `issue-6616`, `issue-6623`, `issue-6628`, `issue-6635`, `issue-6644`, `issue-6673`, `issue-6681`, `issue-6693`, `issue-6695`, `issue-6718`, `issue-6720`, `issue-6721`, `issue-6722`, `issue-6778`, `llm-1`, `llm-2`, `llm-3`, `llm-4`, `llm-5`, `llm-6`
+
+Full evidence: `reports/zod-report.html` and `tasks-zod/<task>/dossier/`.
+<!-- ZOD:END -->
+
 ## How it works
 
 ```

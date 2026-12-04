@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "69dc9582ecf298b20d614c550ce5aab85cf4b1005c420a1a97f0fcce21b75a70",
+  "user_chars": 1196
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report, not a feature request. `$ZodReadonly` (via `handleReadonlyResult` in core/schemas.ts) freezes the payload even when the inner schema has reported issues. That mutates the caller's rejected input, and for non-empty typed arrays or Buffers it makes `safeParse` throw a TypeError instead of returning `{ success: false }`. The proposed fix is to skip `Object.freeze` when `payload.issues.length > 0`. It corrects existing `.readonly()` behaviour and adds no capability or option, so it fails the 'feature or behaviour change' criterion even though it is in scope and testable offline. The defect is present at v4.5.4: `ZodType.readonly` and `$ZodReadonly` exist and no guard is described.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report, not a feature request. `$ZodReadonly` (via `handleReadonlyResult` in core/schemas.ts) freezes the payload even when the inner schema has reported issues. That mutates the caller's rejected input, and for non-empty typed arrays or Buffers it makes `safeParse` throw a TypeError instead of returning `{ success: false }`. The proposed fix is to skip `Object.freeze` when `payload.issues.length > 0`. It corrects existing `.readonly()` behaviour and adds no capability or option, so it fails the 'feature or behaviour change' criterion even though it is in scope and testable offline. The defect is present at v4.5.4: `ZodType.readonly` and `$ZodReadonly` exist and no guard is described.",
+  "proposed_names": []
+ },
+ "input_tokens": 485,
+ "output_tokens": 300,
+ "cost_usd": 0.014812,
+ "from_cache": false
+}

@@ -49,3 +49,6 @@ evidence/main-organiser-commands/**/artifacts/
 runs/zod/tasks/
 validation-zod/harbor/**/artifacts/
 evidence/zod-organiser-commands/**/artifacts/
+
+# demo video working files (narration, recordings, renders); the video itself is uploaded, not committed
+video/

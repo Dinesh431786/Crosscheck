@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "0241fe8ae5677b0db0e61dc64b4120f502dfa45953b1ed1b5b3f612aa5ea55ca",
+  "user_chars": 123
+ },
+ "text": "{\"kind\":\"docs\",\"scope_ok\":false,\"already_exists\":false,\"evidence\":\"The request asks for JSDoc comments that describe each built-in schema (z.string, z.email, z.object, etc.). That is a documentation task: it adds editor hover text and changes no runtime behaviour, API surface or output. No offline test could verify such a change, so it fails the 'feature or behaviour change' criterion. This is distinct from the existing runtime description support (ZodType.describe, ZodType.description, ZodType.meta, JSONSchemaMeta.description), which sets descriptions on user schemas rather than documenting the library's built-ins.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "docs",
+  "scope_ok": false,
+  "already_exists": false,
+  "evidence": "The request asks for JSDoc comments that describe each built-in schema (z.string, z.email, z.object, etc.). That is a documentation task: it adds editor hover text and changes no runtime behaviour, API surface or output. No offline test could verify such a change, so it fails the 'feature or behaviour change' criterion. This is distinct from the existing runtime description support (ZodType.describe, ZodType.description, ZodType.meta, JSONSchemaMeta.description), which sets descriptions on user schemas rather than documenting the library's built-ins.",
+  "proposed_names": []
+ },
+ "input_tokens": 45,
+ "output_tokens": 223,
+ "cost_usd": 0.011512,
+ "from_cache": false
+}

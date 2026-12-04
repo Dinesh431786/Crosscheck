@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "f285b14395c4a5ea8efcff1927f18d6beb463c7cc04fec15b62ccb2ed625d537",
+  "user_chars": 1374
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At v4.5.4, ZodType.readonly() and ZodReadonly exist, but $InferObjectOutput builds object keys with `-readonly` mapped types. Only optionality is detected, via optin/optout. A `.readonly()` wrapper on a property schema therefore does not make that key readonly in the inferred object type. For primitives, Readonly<string> just collapses to string, so `{ id: z.string().readonly() }` infers `{ id: string }`. The request is to propagate per-property readonly into the inferred object type. This is a type-inference behaviour change inside the repo and can be tested offline with the existing vitest type assertions (expectTypeOf). The intersection-yields-any symptom is from v3 and is not the core of the request.\",\"proposed_names\":[\"$InferObjectOutput\",\"$InferObjectInput\",\"$ZodReadonlyInternals.readonlyKey\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At v4.5.4, ZodType.readonly() and ZodReadonly exist, but $InferObjectOutput builds object keys with `-readonly` mapped types. Only optionality is detected, via optin/optout. A `.readonly()` wrapper on a property schema therefore does not make that key readonly in the inferred object type. For primitives, Readonly<string> just collapses to string, so `{ id: z.string().readonly() }` infers `{ id: string }`. The request is to propagate per-property readonly into the inferred object type. This is a type-inference behaviour change inside the repo and can be tested offline with the existing vitest type assertions (expectTypeOf). The intersection-yields-any symptom is from v3 and is not the core of the request.",
+  "proposed_names": [
+   "$InferObjectOutput",
+   "$InferObjectInput",
+   "$ZodReadonlyInternals.readonlyKey"
+  ]
+ },
+ "input_tokens": 455,
+ "output_tokens": 932,
+ "cost_usd": 0.027332,
+ "from_cache": false
+}

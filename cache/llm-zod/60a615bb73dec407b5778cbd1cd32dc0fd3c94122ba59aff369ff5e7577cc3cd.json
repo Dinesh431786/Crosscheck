@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "59f6b1bfb7ff4de384ab6c9ba8f502e8210487747e5c303f8426c7ebf401de60",
+  "user_chars": 1883
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This reads as a consistency defect, not a feature: non-English locales drop Infinity/-Infinity from invalid_type messages, while en.ts keeps them through its local getTypeName helper. The proposed change would carry the existing English behaviour into the other locale formatters, which is a fix rather than a new capability or option. The report also ends with an open question about direction rather than a concrete feature request. It is in scope, since the work is pure locale/message code testable offline with vitest, and the shared behaviour does not exist yet. It fails the 'feature or behaviour change' criterion because its nature is a bug fix. Note that the report quotes zod 4.6.5 while the benchmark targets v4.5.4, so it is not certain the en.ts helper exists at that release.\",\"proposed_names\":[\"util.getReceivedTypeName\"]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This reads as a consistency defect, not a feature: non-English locales drop Infinity/-Infinity from invalid_type messages, while en.ts keeps them through its local getTypeName helper. The proposed change would carry the existing English behaviour into the other locale formatters, which is a fix rather than a new capability or option. The report also ends with an open question about direction rather than a concrete feature request. It is in scope, since the work is pure locale/message code testable offline with vitest, and the shared behaviour does not exist yet. It fails the 'feature or behaviour change' criterion because its nature is a bug fix. Note that the report quotes zod 4.6.5 while the benchmark targets v4.5.4, so it is not certain the en.ts helper exists at that release.",
+  "proposed_names": [
+   "util.getReceivedTypeName"
+  ]
+ },
+ "input_tokens": 756,
+ "output_tokens": 519,
+ "cost_usd": 0.020276,
+ "from_cache": false
+}

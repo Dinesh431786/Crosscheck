@@ -1,0 +1,26 @@
+$ /home/ubuntu/tf-zod/.venv/bin/harbor run -p tasks-zod/zod-object-nullable-fields -a oracle -k 1 -o evidence/zod-organiser-commands/zod-object-nullable-fields/oracle --no-delete -y
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:03:12 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 3m 12s
+Results written to 
+evidence/zod-organiser-commands/zod-object-nullable-fields/oracle/2026-12-03__18
+-16-48/result.json
+Inspect results by running `harbor view 
+evidence/zod-organiser-commands/zod-object-nullable-fields/oracle`
+Share results by running `harbor upload 
+evidence/zod-organiser-commands/zod-object-nullable-fields/oracle/2026-12-03__18
+-16-48`
+

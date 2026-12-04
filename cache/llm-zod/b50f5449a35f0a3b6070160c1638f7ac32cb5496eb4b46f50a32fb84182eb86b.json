@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "role": "semantic_mutants",
+  "effort": "medium",
+  "system_sha256": "006963723bee68fc49e68688fa8489a9e258c39ea814da9eb370cf110d14f270",
+  "system_chars": 947,
+  "user_sha256": "42dddbed7d07d77c1117b5c1fcdc35d4a663f43f04928b5c88922ef25813800d",
+  "user_chars": 109641
+ },
+ "text": "{\n  \"variants\": [\n    {\n      \"description\": \"R1: Reuses an already-nullable property instead of wrapping it again, so unwrap() does not return the original property schema.\",\n      \"file\": \"packages/zod/src/v4/classic/schemas.ts\",\n      \"search\": \"            shape[key] = new ZodNullable({ type: \\\"nullable\\\", innerType: oldShape[key] });\",\n      \"replace\": \"            const field = oldShape[key];\\n            shape[key] = field instanceof ZodNullable ? field : new ZodNullable({ type: \\\"nullable\\\", innerType: field });\"\n    },\n    {\n      \"description\": \"R2: Validates only selected mask entries, so an unrecognized key with a falsy value does not throw.\",\n      \"file\": \"packages/zod/src/v4/classic/schemas.ts\",\n      \"search\": \"        for (const key of Reflect.ownKeys(mask)) {\\n          if (!Object.prototype.hasOwnProperty.call(currDef.shape, key)) {\",\n      \"replace\": \"        for (const key of Reflect.ownKeys(mask)) {\\n          if (!mask[key]) continue;\\n          if (!Object.prototype.hasOwnProperty.call(currDef.shape, key)) {\"\n    },\n    {\n      \"description\": \"R3: Rejects refinements only for the unmasked call. A masked call silently discards the object's checks.\",\n      \"file\": \"packages/zod/src/v4/classic/schemas.ts\",\n      \"search\": \"      if (currDef.checks && currDef.checks.length > 0) {\\n        throw new Error(\\\".nullableFields() cannot be used on object schemas containing refinements\\\");\\n      }\",\n      \"replace\": \"      if (!mask && currDef.checks && currDef.checks.length > 0) {\\n        throw new Error(\\\".nullableFields() cannot be used on object schemas containing refinements\\\");\\n      }\"\n    }\n  ]\n}",
+ "data": {
+  "variants": [
+   {
+    "description": "R1: Reuses an already-nullable property instead of wrapping it again, so unwrap() does not return the original property schema.",
+    "file": "packages/zod/src/v4/classic/schemas.ts",
+    "search": "            shape[key] = new ZodNullable({ type: \"nullable\", innerType: oldShape[key] });",
+    "replace": "            const field = oldShape[key];\n            shape[key] = field instanceof ZodNullable ? field : new ZodNullable({ type: \"nullable\", innerType: field });"
+   },
+   {
+    "description": "R2: Validates only selected mask entries, so an unrecognized key with a falsy value does not throw.",
+    "file": "packages/zod/src/v4/classic/schemas.ts",
+    "search": "        for (const key of Reflect.ownKeys(mask)) {\n          if (!Object.prototype.hasOwnProperty.call(currDef.shape, key)) {",
+    "replace": "        for (const key of Reflect.ownKeys(mask)) {\n          if (!mask[key]) continue;\n          if (!Object.prototype.hasOwnProperty.call(currDef.shape, key)) {"
+   },
+   {
+    "description": "R3: Rejects refinements only for the unmasked call. A masked call silently discards the object's checks.",
+    "file": "packages/zod/src/v4/classic/schemas.ts",
+    "search": "      if (currDef.checks && currDef.checks.length > 0) {\n        throw new Error(\".nullableFields() cannot be used on object schemas containing refinements\");\n      }",
+    "replace": "      if (!mask && currDef.checks && currDef.checks.length > 0) {\n        throw new Error(\".nullableFields() cannot be used on object schemas containing refinements\");\n      }"
+   }
+  ]
+ },
+ "input_tokens": 30269,
+ "output_tokens": 423,
+ "cost_usd": 0.064768,
+ "from_cache": false
+}

@@ -1,0 +1,37 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "135fe5353d40cb9ea8a2f14a0b5f16f4dafaa6eda8cad9c81f502d94847534d3",
+  "user_chars": 640
+ },
+ "text": "{\"title\":\"Add nonNullable() method to strip null and undefined from a schema\",\"summary\":\"Add a `.nonNullable()` method on ZodType (and a matching top-level helper) that produces a schema rejecting both `null` and `undefined`, mirroring TypeScript's `NonNullable<T>`. It should unwrap nullable/optional/nullish wrappers where present, or otherwise wrap the schema so that null/undefined inputs raise an invalid_type issue, with output types inferred accordingly.\",\"category\":\"schema_method\",\"modules\":[\"classic.schemas\",\"core.schemas\",\"core.api\"],\"interacts_with\":[\"ZodType.nullable\",\"ZodType.optional\",\"ZodType.nullish\",\"ZodNullable.unwrap\",\"ZodOptional.unwrap\",\"ZodType.nonoptional\",\"ZodNonOptional\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add nonNullable() method to strip null and undefined from a schema",
+  "summary": "Add a `.nonNullable()` method on ZodType (and a matching top-level helper) that produces a schema rejecting both `null` and `undefined`, mirroring TypeScript's `NonNullable<T>`. It should unwrap nullable/optional/nullish wrappers where present, or otherwise wrap the schema so that null/undefined inputs raise an invalid_type issue, with output types inferred accordingly.",
+  "category": "schema_method",
+  "modules": [
+   "classic.schemas",
+   "core.schemas",
+   "core.api"
+  ],
+  "interacts_with": [
+   "ZodType.nullable",
+   "ZodType.optional",
+   "ZodType.nullish",
+   "ZodNullable.unwrap",
+   "ZodOptional.unwrap",
+   "ZodType.nonoptional",
+   "ZodNonOptional"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 231,
+ "output_tokens": 287,
+ "cost_usd": 0.178729,
+ "from_cache": false
+}

@@ -1,0 +1,29 @@
+$ /home/ubuntu/tf-zod/.venv/bin/harbor run -p tasks-zod/zod-object-nullable-fields -a oracle -k 3 -o validation-zod/harbor/zod-object-nullable-fields/zod-object-nullable-fields-oracle-20261203-180711-418208 --no-delete -y
+
+  3/3 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:04:24 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      3 │          0 │ 1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     3 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 4m 24s
+Results written to 
+validation-zod/harbor/zod-object-nullable-fields/zod-object-nullable-fields-orac
+le-20261203-180711-418208/2026-12-03__18-07-11/result.json
+Inspect results by running `harbor view 
+validation-zod/harbor/zod-object-nullable-fields/zod-object-nullable-fields-orac
+le-20261203-180711-418208`
+Share results by running `harbor upload 
+validation-zod/harbor/zod-object-nullable-fields/zod-object-nullable-fields-orac
+le-20261203-180711-418208/2026-12-03__18-07-11`
+
+

@@ -1,0 +1,30 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "19a9d6d256b58bf6fa478e61f6d7604765f761c43ea2471d22d89ce01b725eee",
+  "user_chars": 1576
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At v4.5.4, ZodType exposes `.default()`, `.prefault()`, `.optional()` and `.exactOptional()`, but nothing that applies a default only in the decode (parse) direction. `ZodDefault` (`removeDefault`, `unwrap`) and `ZodPrefault` (`unwrap`) have no direction-aware option. There is no `decodeDefault` method or schema class anywhere in the API surface. The request adds a new method: during decode it fills in the default when the value is undefined, and during encode it accepts undefined and passes it through like `.optional()`. This is a behaviour change, and it can be built in core/classic schemas using the existing `ParseContextInternal.direction`. It can be tested offline with the repo's own test runner.\",\"proposed_names\":[\"ZodType.decodeDefault\",\"ZodDecodeDefault\",\"ZodDecodeDefault.unwrap\",\"ZodDecodeDefault.removeDefault\",\"decodeDefault\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At v4.5.4, ZodType exposes `.default()`, `.prefault()`, `.optional()` and `.exactOptional()`, but nothing that applies a default only in the decode (parse) direction. `ZodDefault` (`removeDefault`, `unwrap`) and `ZodPrefault` (`unwrap`) have no direction-aware option. There is no `decodeDefault` method or schema class anywhere in the API surface. The request adds a new method: during decode it fills in the default when the value is undefined, and during encode it accepts undefined and passes it through like `.optional()`. This is a behaviour change, and it can be built in core/classic schemas using the existing `ParseContextInternal.direction`. It can be tested offline with the repo's own test runner.",
+  "proposed_names": [
+   "ZodType.decodeDefault",
+   "ZodDecodeDefault",
+   "ZodDecodeDefault.unwrap",
+   "ZodDecodeDefault.removeDefault",
+   "decodeDefault"
+  ]
+ },
+ "input_tokens": 669,
+ "output_tokens": 448,
+ "cost_usd": 0.018508,
+ "from_cache": false
+}

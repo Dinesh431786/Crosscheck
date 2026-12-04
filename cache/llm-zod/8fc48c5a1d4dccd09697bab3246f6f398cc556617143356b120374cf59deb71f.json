@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "4b351ec6d3fdfdf55b63fc6c95e60c265097e0376a28ec7ba8f2d37fcfa598d9",
+  "user_chars": 188
+ },
+ "text": "{\"title\":\"Add BIC (SWIFT code) string format validator\",\"summary\":\"Add a `z.bic()` top-level schema and `z.string().bic()` method that validate strings as ISO 9362 BIC/SWIFT codes (4-letter bank code, 2-letter country code, 2-char location, optional 3-char branch). Failures report an `invalid_format` issue with format `bic`, and the format is emitted in JSON Schema output and locale messages.\",\"category\":\"schema_type\",\"modules\":[\"classic.schemas\",\"core.schemas\",\"core.api\",\"core.regexes\",\"core.checks\",\"core.json-schema-processors\"],\"interacts_with\":[\"ZodStringFormat\",\"$ZodStringFormat\",\"$ZodCheckStringFormat\",\"ZodString\",\"$ZodIssueStringCommonFormats\",\"stringProcessor\"],\"size\":\"S\"}",
+ "data": {
+  "title": "Add BIC (SWIFT code) string format validator",
+  "summary": "Add a `z.bic()` top-level schema and `z.string().bic()` method that validate strings as ISO 9362 BIC/SWIFT codes (4-letter bank code, 2-letter country code, 2-char location, optional 3-char branch). Failures report an `invalid_format` issue with format `bic`, and the format is emitted in JSON Schema output and locale messages.",
+  "category": "schema_type",
+  "modules": [
+   "classic.schemas",
+   "core.schemas",
+   "core.api",
+   "core.regexes",
+   "core.checks",
+   "core.json-schema-processors"
+  ],
+  "interacts_with": [
+   "ZodStringFormat",
+   "$ZodStringFormat",
+   "$ZodCheckStringFormat",
+   "ZodString",
+   "$ZodIssueStringCommonFormats",
+   "stringProcessor"
+  ],
+  "size": "S"
+ },
+ "input_tokens": 76,
+ "output_tokens": 281,
+ "cost_usd": 0.0128066,
+ "from_cache": false
+}

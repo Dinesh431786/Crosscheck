@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "1dd8ee66ff3fdbf871c9b3c8e425f2e63b3f0632d5210fa3b666b0af75a53186",
+  "user_chars": 1042
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":false,\"already_exists\":false,\"evidence\":\"This is a test-infrastructure bug fix, not a feature or behaviour change. It addresses Windows-only test failures: backslash escaping in esbuild import strings, attw resolving through a workspace symlink, and a test timeout. The candidate itself says no production code changes. It also depends on a Windows environment and the external attw tool, so it cannot serve as an offline feature task within the repository's public API.\",\"proposed_names\":[\"srcPath\"]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": false,
+  "already_exists": false,
+  "evidence": "This is a test-infrastructure bug fix, not a feature or behaviour change. It addresses Windows-only test failures: backslash escaping in esbuild import strings, attw resolving through a workspace symlink, and a test timeout. The candidate itself says no production code changes. It also depends on a Windows environment and the external attw tool, so it cannot serve as an offline feature task within the repository's public API.",
+  "proposed_names": [
+   "srcPath"
+  ]
+ },
+ "input_tokens": 423,
+ "output_tokens": 177,
+ "cost_usd": 0.012104,
+ "from_cache": false
+}

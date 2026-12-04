@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "9518d9235eba97965cba5429daeaec43486fa426f6f5137ff6fc16f20e5ac899",
+  "user_chars": 352
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This reports unexpected behaviour: `._zod.bag.Class`, which `z.instanceof()` sets, is missing after `.properties()` is chained, and it ends by asking whether that is intentional. That makes it a bug report or question, not a request for new capability. The public surface has no `instanceof` or `properties` method listed. Core has `_properties()` and `_$ZodTypeInternals.bag`, so the fix would be preserving existing bag metadata when cloning or adding checks. It can be done in this repo and tested offline, but it is not a feature.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This reports unexpected behaviour: `._zod.bag.Class`, which `z.instanceof()` sets, is missing after `.properties()` is chained, and it ends by asking whether that is intentional. That makes it a bug report or question, not a request for new capability. The public surface has no `instanceof` or `properties` method listed. Core has `_properties()` and `_$ZodTypeInternals.bag`, so the fix would be preserving existing bag metadata when cloning or adding checks. It can be done in this repo and tested offline, but it is not a feature.",
+  "proposed_names": []
+ },
+ "input_tokens": 141,
+ "output_tokens": 374,
+ "cost_usd": 0.014916,
+ "from_cache": false
+}

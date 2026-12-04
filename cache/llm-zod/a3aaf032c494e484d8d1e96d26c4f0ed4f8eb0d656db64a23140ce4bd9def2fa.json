@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "fbb86cb3a48bfdb5b98af784256dc25d0c561d154954222c4b309b0ebaeb7755",
+  "user_chars": 1373
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The request fixes and polishes the existing `bn` locale (in `locales/bn.ts`) rather than adding a capability. Its main points are corrections: `exact` is not handled, so `length()` reports '>=' instead of 'exactly'; the `z.xor()` multiple-match message is missing; `Infinity` is not special-cased; and the wording needs better translation. That makes it a bug fix / localization correction, not a new feature. It is in scope: it touches only `bn.ts` plus a new test and can be tested offline. The corrected behaviour does not exist at v4.5.4. It adds no new public API names.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The request fixes and polishes the existing `bn` locale (in `locales/bn.ts`) rather than adding a capability. Its main points are corrections: `exact` is not handled, so `length()` reports '>=' instead of 'exactly'; the `z.xor()` multiple-match message is missing; `Infinity` is not special-cased; and the wording needs better translation. That makes it a bug fix / localization correction, not a new feature. It is in scope: it touches only `bn.ts` plus a new test and can be tested offline. The corrected behaviour does not exist at v4.5.4. It adds no new public API names.",
+  "proposed_names": []
+ },
+ "input_tokens": 726,
+ "output_tokens": 519,
+ "cost_usd": 0.020156,
+ "from_cache": false
+}

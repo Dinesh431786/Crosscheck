@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "35ee20821a809c793b4b6752f075260145edeb57f1a89c392ce7737c305cdd64",
+  "user_chars": 1477
+ },
+ "text": "{\"kind\":\"other\",\"scope_ok\":true,\"already_exists\":true,\"evidence\":\"This is a usage question ('Can this be currently achieved with the perfect types?'), not a concrete feature request. The 'naive approach' fails because it passes raw shapes ({ one: z.string() }) to z.xor instead of schemas. The intended composition is already supported at v4.5.4. ZodType.and() / intersection() can be combined with xor() and union() over z.object(...) members, e.g. z.object({base}).and(z.xor([z.object({one}), z.object({another})])). Mutual exclusion can also be enforced with ZodType.superRefine() / check(). No specific new API or behaviour is proposed, so the candidate is not usable as a feature task.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "other",
+  "scope_ok": true,
+  "already_exists": true,
+  "evidence": "This is a usage question ('Can this be currently achieved with the perfect types?'), not a concrete feature request. The 'naive approach' fails because it passes raw shapes ({ one: z.string() }) to z.xor instead of schemas. The intended composition is already supported at v4.5.4. ZodType.and() / intersection() can be combined with xor() and union() over z.object(...) members, e.g. z.object({base}).and(z.xor([z.object({one}), z.object({another})])). Mutual exclusion can also be enforced with ZodType.superRefine() / check(). No specific new API or behaviour is proposed, so the candidate is not usable as a feature task.",
+  "proposed_names": []
+ },
+ "input_tokens": 717,
+ "output_tokens": 675,
+ "cost_usd": 0.02324,
+ "from_cache": false
+}

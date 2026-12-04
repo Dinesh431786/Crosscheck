@@ -1,0 +1,42 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "6474034cabf51355a1e7cb6842538dfcd8eb3f31818021ed70116ea8d1447117",
+  "user_chars": 1533
+ },
+ "text": "{\"title\":\"Add dropInvalid option to z.array to discard failing elements\",\"summary\":\"Adds a `dropInvalid` array param that makes `z.array()` silently drop elements failing to parse while preserving order of surviving elements, still failing for non-array inputs and keeping legitimate `undefined` elements. Size checks such as `.min()`/`.max()` apply to the surviving elements, and inference is preserved in getter-based recursive schemas; the parse loop is installed only in Classic's `ZodArray` when the flag is set.\",\"category\":\"schema_type\",\"modules\":[\"classic.schemas\",\"core.api\",\"core.schemas\"],\"interacts_with\":[\"ZodArray.min\",\"ZodArray.max\",\"ZodArray.length\",\"ZodArray.nonempty\",\"$ZodArrayParams\",\"$ZodArrayInternals\",\"ZodType.catch\",\"ZodType.optional\",\"ZodLazy\",\"ZodObject\",\"ParsePayload.issues\",\"parseAsync\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add dropInvalid option to z.array to discard failing elements",
+  "summary": "Adds a `dropInvalid` array param that makes `z.array()` silently drop elements failing to parse while preserving order of surviving elements, still failing for non-array inputs and keeping legitimate `undefined` elements. Size checks such as `.min()`/`.max()` apply to the surviving elements, and inference is preserved in getter-based recursive schemas; the parse loop is installed only in Classic's `ZodArray` when the flag is set.",
+  "category": "schema_type",
+  "modules": [
+   "classic.schemas",
+   "core.api",
+   "core.schemas"
+  ],
+  "interacts_with": [
+   "ZodArray.min",
+   "ZodArray.max",
+   "ZodArray.length",
+   "ZodArray.nonempty",
+   "$ZodArrayParams",
+   "$ZodArrayInternals",
+   "ZodType.catch",
+   "ZodType.optional",
+   "ZodLazy",
+   "ZodObject",
+   "ParsePayload.issues",
+   "parseAsync"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 593,
+ "output_tokens": 326,
+ "cost_usd": 0.0157746,
+ "from_cache": false
+}

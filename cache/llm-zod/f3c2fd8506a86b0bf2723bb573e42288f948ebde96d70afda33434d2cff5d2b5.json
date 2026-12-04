@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "7ef0ee76bb161ff8ea06d058cc9b293a0df9bcf73ad61e7a87c735073d80c374",
+  "user_chars": 1788
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report, not a feature request. It says `isValidJWT` (core.schemas) passes the header straight to `atob` without first converting base64url to base64, so valid tokens whose header contains `-` or `_` fail `z.jwt()`. The proposed change makes the existing `z.jwt()` / `ZodString.jwt` validation correct and adds no new capability, option or public name. It is in scope and testable offline, but it fails the feature-or-behaviour-change criterion because it is a bug fix.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report, not a feature request. It says `isValidJWT` (core.schemas) passes the header straight to `atob` without first converting base64url to base64, so valid tokens whose header contains `-` or `_` fail `z.jwt()`. The proposed change makes the existing `z.jwt()` / `ZodString.jwt` validation correct and adds no new capability, option or public name. It is in scope and testable offline, but it fails the feature-or-behaviour-change criterion because it is a bug fix.",
+  "proposed_names": []
+ },
+ "input_tokens": 716,
+ "output_tokens": 209,
+ "cost_usd": 0.013916,
+ "from_cache": false
+}

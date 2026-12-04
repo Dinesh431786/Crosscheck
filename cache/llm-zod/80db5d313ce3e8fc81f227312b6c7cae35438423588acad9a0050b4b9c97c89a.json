@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "55bb534559f928ee8100d8f0b7c2ac125e0e1ca11bc9b46a193f8481404f6a28",
+  "user_chars": 466
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":false,\"already_exists\":false,\"evidence\":\"Not usable: this is a bug/security fix for v3 behaviour (CVE-2023-54404), not a new feature. It asks to fix the v3 `.max()` check on arrays and sets so it stops before parsing every element. It also targets the v3 code line and cites a security advisory, so it falls outside the v4.5.4 feature scope.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": false,
+  "already_exists": false,
+  "evidence": "Not usable: this is a bug/security fix for v3 behaviour (CVE-2023-54404), not a new feature. It asks to fix the v3 `.max()` check on arrays and sets so it stops before parsing every element. It also targets the v3 code line and cites a security advisory, so it falls outside the v4.5.4 feature scope.",
+  "proposed_names": []
+ },
+ "input_tokens": 212,
+ "output_tokens": 154,
+ "cost_usd": 0.0108,
+ "from_cache": false
+}

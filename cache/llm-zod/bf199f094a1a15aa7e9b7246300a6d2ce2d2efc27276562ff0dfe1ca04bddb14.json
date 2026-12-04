@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "5b4fec2e131cbc1afadceb7d36aad20fc2a210df6e68302a7873e9724dfaf303",
+  "user_chars": 1659
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a regression report, not a feature request. It says that after #6542 (reported against zod 4.6.7), `.options` on `z.enum()` and the Mini enum is built from the parser's internal Set. As a result it drops duplicate string enum alias values and turns -0 into +0, while `parse(-0)` still returns -0. The expected behaviour (`['red','red','blue']`, and -0 preserved) is a restoration of prior, correct behaviour of the existing `ZodEnum.options` property. It adds no new capability, option or rule. The fix would sit inside this repository, in `ZodEnum.options` and the related `$ZodEnumInternals.values` / `util.getEnumValues` code, and could be tested offline. However, it is a bug fix, which fails the feature-only criterion. The regression also comes from a release later than v4.5.4, so the reported behaviour may not even be present at the target tag.\",\"proposed_names\":[\"ZodEnum.options\"]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a regression report, not a feature request. It says that after #6542 (reported against zod 4.6.7), `.options` on `z.enum()` and the Mini enum is built from the parser's internal Set. As a result it drops duplicate string enum alias values and turns -0 into +0, while `parse(-0)` still returns -0. The expected behaviour (`['red','red','blue']`, and -0 preserved) is a restoration of prior, correct behaviour of the existing `ZodEnum.options` property. It adds no new capability, option or rule. The fix would sit inside this repository, in `ZodEnum.options` and the related `$ZodEnumInternals.values` / `util.getEnumValues` code, and could be tested offline. However, it is a bug fix, which fails the feature-only criterion. The regression also comes from a release later than v4.5.4, so the reported behaviour may not even be present at the target tag.",
+  "proposed_names": [
+   "ZodEnum.options"
+  ]
+ },
+ "input_tokens": 670,
+ "output_tokens": 506,
+ "cost_usd": 0.019672,
+ "from_cache": false
+}

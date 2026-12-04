@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "96bc4975480dacd4b70e62410e2834927ae6ab2eab0df7af9523693ab3e9c074",
+  "user_chars": 1329
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report, not a feature request. It says `z.fromJSONSchema` turns object or array `const`/`enum` values into `z.literal`, which compares by reference, so even the exact value is rejected. It asks for JSON Schema's structural equality, which is a correctness fix to existing behaviour rather than a new capability. The fix would live in `convertBaseSchema` in `classic/from-json-schema.ts`. It is testable offline and the fix is not present. The provided v4.5.4 API surface does not list `fromJSONSchema` at all; the reporter tested 4.6.7 and main. The fix would add no new public names. It fails criterion 1 (bug fix rather than feature).\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report, not a feature request. It says `z.fromJSONSchema` turns object or array `const`/`enum` values into `z.literal`, which compares by reference, so even the exact value is rejected. It asks for JSON Schema's structural equality, which is a correctness fix to existing behaviour rather than a new capability. The fix would live in `convertBaseSchema` in `classic/from-json-schema.ts`. It is testable offline and the fix is not present. The provided v4.5.4 API surface does not list `fromJSONSchema` at all; the reporter tested 4.6.7 and main. The fix would add no new public names. It fails criterion 1 (bug fix rather than feature).",
+  "proposed_names": []
+ },
+ "input_tokens": 571,
+ "output_tokens": 506,
+ "cost_usd": 0.019276,
+ "from_cache": false
+}

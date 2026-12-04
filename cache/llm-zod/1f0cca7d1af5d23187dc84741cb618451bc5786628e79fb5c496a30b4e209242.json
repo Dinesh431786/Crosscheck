@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "27a1c7ad74df9012669dae7cfd105589ddf5dc0e8e45a7e849d0338cf5b56b9f",
+  "user_chars": 1320
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":true,\"evidence\":\"The v4.5.4 API surface already lists `ZodObject.exactPartial()` with two overloads, the same pattern as `ZodObject.partial()`, so it presumably takes the same optional mask. It sits next to `ZodType.exactOptional()`, `ZodExactOptional` and `$ZodExactOptional`. That is exactly the sibling method and name the request proposes. One caveat: the listing shows that the method exists, not how it behaves. Confirming that absent keys stay absent and the inner `.default()` is skipped would require reading the implementation, which was not done.\",\"proposed_names\":[\"ZodObject.exactPartial\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": true,
+  "evidence": "The v4.5.4 API surface already lists `ZodObject.exactPartial()` with two overloads, the same pattern as `ZodObject.partial()`, so it presumably takes the same optional mask. It sits next to `ZodType.exactOptional()`, `ZodExactOptional` and `$ZodExactOptional`. That is exactly the sibling method and name the request proposes. One caveat: the listing shows that the method exists, not how it behaves. Confirming that absent keys stay absent and the inner `.default()` is skipped would require reading the implementation, which was not done.",
+  "proposed_names": [
+   "ZodObject.exactPartial"
+  ]
+ },
+ "input_tokens": 507,
+ "output_tokens": 783,
+ "cost_usd": 0.02456,
+ "from_cache": false
+}

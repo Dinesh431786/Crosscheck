@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "bbefdee1b45d21addbce64a40e5593252b3fd502bb3f02c4122b294eeacc89bf",
+  "user_chars": 3074
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The candidate reports incorrect output from z.toJSONSchema. When `.trim()`, `.toLowerCase()`, `.toUpperCase()`, `.normalize()` or `.overwrite()` sits between checks, the emitted schema keeps every check and ignores the overwrite's position. As a result the schema rejects values zod itself accepts or produces. The reporter says this also occurs in 4.5.4. The API surface has no option controlling how overwrite checks affect JSON Schema generation: JSONSchemaGeneratorParams only has cycles, external, io, metadata, override, processors, reused, target and unrepresentable. So the fix does not already exist and could be done and tested offline inside the repo. However, the request is framed as correcting wrong output (a bug fix), not adding a new capability. It therefore fails the feature/behaviour-change criterion. No new public names are naturally needed; the fix would live inside the existing string, number and generic check processors and the check-aggregation logic.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The candidate reports incorrect output from z.toJSONSchema. When `.trim()`, `.toLowerCase()`, `.toUpperCase()`, `.normalize()` or `.overwrite()` sits between checks, the emitted schema keeps every check and ignores the overwrite's position. As a result the schema rejects values zod itself accepts or produces. The reporter says this also occurs in 4.5.4. The API surface has no option controlling how overwrite checks affect JSON Schema generation: JSONSchemaGeneratorParams only has cycles, external, io, metadata, override, processors, reused, target and unrepresentable. So the fix does not already exist and could be done and tested offline inside the repo. However, the request is framed as correcting wrong output (a bug fix), not adding a new capability. It therefore fails the feature/behaviour-change criterion. No new public names are naturally needed; the fix would live inside the existing string, number and generic check processors and the check-aggregation logic.",
+  "proposed_names": []
+ },
+ "input_tokens": 1273,
+ "output_tokens": 520,
+ "cost_usd": 0.022364,
+ "from_cache": false
+}

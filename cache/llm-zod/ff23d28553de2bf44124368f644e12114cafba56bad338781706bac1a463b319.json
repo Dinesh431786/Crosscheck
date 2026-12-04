@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "231dcf663aebdea2880abad62933b0a6edfadd3134dc67f30e3088b8e1748f99",
+  "user_chars": 3365
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The request changes `toJSONSchema` output: an `anyOf` option whose only keyword is `anyOf` would be replaced by its own options, so nullable or nested unions of non-primitive members come out flat. The current output is valid, so this is a change in output shape, not a bug fix. It fits inside core (`compactTypeUnion`/`finalize` in to-json-schema.ts, or `unionProcessor`/`nullableProcessor`) and can be tested offline with snapshot tests. Nothing in the v4.5.4 API surface lists an option or helper that does this kind of anyOf flattening; `JSONSchemaGeneratorParams` has only target/io/cycles/reused/etc. The likely result is a new internal helper plus changed `toJSONSchema` output, possibly with an opt-out flag. One mismatch: the issue says zod 4.6.7 while the benchmark is pinned at v4.5.4, so the cited `compactTypeUnion` may not exist in this version; the nesting behaviour itself would still be present there.\",\"proposed_names\":[\"flattenAnyOf\",\"JSONSchemaGeneratorParams.flattenUnions\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The request changes `toJSONSchema` output: an `anyOf` option whose only keyword is `anyOf` would be replaced by its own options, so nullable or nested unions of non-primitive members come out flat. The current output is valid, so this is a change in output shape, not a bug fix. It fits inside core (`compactTypeUnion`/`finalize` in to-json-schema.ts, or `unionProcessor`/`nullableProcessor`) and can be tested offline with snapshot tests. Nothing in the v4.5.4 API surface lists an option or helper that does this kind of anyOf flattening; `JSONSchemaGeneratorParams` has only target/io/cycles/reused/etc. The likely result is a new internal helper plus changed `toJSONSchema` output, possibly with an opt-out flag. One mismatch: the issue says zod 4.6.7 while the benchmark is pinned at v4.5.4, so the cited `compactTypeUnion` may not exist in this version; the nesting behaviour itself would still be present there.",
+  "proposed_names": [
+   "flattenAnyOf",
+   "JSONSchemaGeneratorParams.flattenUnions"
+  ]
+ },
+ "input_tokens": 1439,
+ "output_tokens": 416,
+ "cost_usd": 0.020948,
+ "from_cache": false
+}

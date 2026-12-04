@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "93c08aabaaeb512b8a475c2c60f59a10e87388d3805c7cd479f24da2eeada2eb",
+  "user_chars": 800
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The reporter calls this a possible bug: a type-level inference oddity where `z.input` of an object built from a conditional spread distributes over the union shape and produces duplicated and impossible union members. Fixing the type inference ($InferObjectInput / optionalKeys distribution) would be a type-level bug fix, not a new feature or option, so the candidate fails criterion 1.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The reporter calls this a possible bug: a type-level inference oddity where `z.input` of an object built from a conditional spread distributes over the union shape and produces duplicated and impossible union members. Fixing the type inference ($InferObjectInput / optionalKeys distribution) would be a type-level bug fix, not a new feature or option, so the candidate fails criterion 1.",
+  "proposed_names": []
+ },
+ "input_tokens": 296,
+ "output_tokens": 164,
+ "cost_usd": 0.011336,
+ "from_cache": false
+}

@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "49a7bfcae59872c1805cc33639ffa8c70fdadf0a7249171d13eb5cacf548c759",
+  "user_chars": 1693
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At v4.5.4, `lazy(getter)` and `ZodLazy` / `$ZodLazyDef.getter` infer their types from the getter's return type. A self-referencing `z.object({ nested: z.lazy(() => X) })` therefore hits TS7022/TS7024 (implicit any) and needs a manual type annotation; the getter-based recursion is the documented workaround. Nothing in the API surface offers annotation-free recursive inference for `z.lazy`. The request changes the type-level signature and inference of `z.lazy`, which is a behaviour change rather than a bug fix or docs task. It can be done purely in TypeScript types inside the repo and checked offline with the repo's own type tests (expectTypeOf / tsc), with no new dependencies. One caveat: the proposed runtime shim `z.lazy(() => type as any)` is itself wrong, because it returns the getter function instead of the schema; a proper implementation would only change the typings of `lazy` and `ZodLazy`.\",\"proposed_names\":[\"lazy\",\"ZodLazy.unwrap\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At v4.5.4, `lazy(getter)` and `ZodLazy` / `$ZodLazyDef.getter` infer their types from the getter's return type. A self-referencing `z.object({ nested: z.lazy(() => X) })` therefore hits TS7022/TS7024 (implicit any) and needs a manual type annotation; the getter-based recursion is the documented workaround. Nothing in the API surface offers annotation-free recursive inference for `z.lazy`. The request changes the type-level signature and inference of `z.lazy`, which is a behaviour change rather than a bug fix or docs task. It can be done purely in TypeScript types inside the repo and checked offline with the repo's own type tests (expectTypeOf / tsc), with no new dependencies. One caveat: the proposed runtime shim `z.lazy(() => type as any)` is itself wrong, because it returns the getter function instead of the schema; a proper implementation would only change the typings of `lazy` and `ZodLazy`.",
+  "proposed_names": [
+   "lazy",
+   "ZodLazy.unwrap"
+  ]
+ },
+ "input_tokens": 664,
+ "output_tokens": 698,
+ "cost_usd": 0.023488,
+ "from_cache": false
+}

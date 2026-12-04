@@ -1,0 +1,28 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "b96e0c57c81927ad9820ed035898a56b308074b3978836c4170e50d44601fe55",
+  "user_chars": 1894
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This asks for a new capability: a union of objects where each option rejects keys declared by sibling options but still strips undeclared keys. It is not a bug fix, since current `z.xor()` stripping behaviour is as designed. It can be built in-repo, either as an xor option or as a new helper that adds sibling keys as `never().optional()`, and tested offline with vitest. At v4.5.4, `z.xor()`/`ZodXor` exposes only `options`, and `$ZodXorParams` has no exclusivity or sibling-key option. `ZodObject` offers `strict()`, `strip()`, `loose()` and `catchall()`, which reject or allow all unknown keys rather than only sibling-declared ones. No existing helper does this, so it is genuinely new.\",\"proposed_names\":[\"exclusive\",\"ZodXor.exclusive\",\"$ZodXorDef.exclusive\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This asks for a new capability: a union of objects where each option rejects keys declared by sibling options but still strips undeclared keys. It is not a bug fix, since current `z.xor()` stripping behaviour is as designed. It can be built in-repo, either as an xor option or as a new helper that adds sibling keys as `never().optional()`, and tested offline with vitest. At v4.5.4, `z.xor()`/`ZodXor` exposes only `options`, and `$ZodXorParams` has no exclusivity or sibling-key option. `ZodObject` offers `strict()`, `strip()`, `loose()` and `catchall()`, which reject or allow all unknown keys rather than only sibling-declared ones. No existing helper does this, so it is genuinely new.",
+  "proposed_names": [
+   "exclusive",
+   "ZodXor.exclusive",
+   "$ZodXorDef.exclusive"
+  ]
+ },
+ "input_tokens": 639,
+ "output_tokens": 495,
+ "cost_usd": 0.019328,
+ "from_cache": false
+}

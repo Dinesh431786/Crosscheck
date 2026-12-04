@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "440356c06a0f9272e0cccc0f849578ed006ed9d269244f64daa79605197442c9",
+  "user_chars": 1753
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This reports a regression, not a feature request. Since 4.4.0, the cleanup step in `toJSONSchema` (`core.to-json-schema` `finalize`/`extractDefs`) deletes an `id` that the caller set via `override` whenever it equals the definition name. Through 4.3.6 that value was preserved. The requested change restores the earlier behaviour by having cleanup remove only Zod-owned data, using `$zod.`-prefixed intermediary keys or separate internal storage. It adds no new capability, option or API, so it fails the feature/behaviour-change criterion even though it can be implemented and tested offline within the repo.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This reports a regression, not a feature request. Since 4.4.0, the cleanup step in `toJSONSchema` (`core.to-json-schema` `finalize`/`extractDefs`) deletes an `id` that the caller set via `override` whenever it equals the definition name. Through 4.3.6 that value was preserved. The requested change restores the earlier behaviour by having cleanup remove only Zod-owned data, using `$zod.`-prefixed intermediary keys or separate internal storage. It adds no new capability, option or API, so it fails the feature/behaviour-change criterion even though it can be implemented and tested offline within the repo.",
+  "proposed_names": []
+ },
+ "input_tokens": 666,
+ "output_tokens": 339,
+ "cost_usd": 0.016316,
+ "from_cache": false
+}

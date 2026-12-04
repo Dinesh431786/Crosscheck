@@ -1,0 +1,35 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "3f22b67b0158f19f1adf33599e7a1b8867d7166ee9835ad92d02b8b7f88a758f",
+  "user_chars": 1085
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The v4.5.4 API surface has no semver support. classic.schemas exposes string formats such as uuid, ulid, xid, ksuid, jwt, hex, hostname, mac, e164, cidrv4/6, base64 and nanoid, but there is no semver() function, no ZodSemVer schema, and no $ZodSemVer or $ZodSemVerDef in core.schemas. core.regexes has no semver constant, and $ZodStringFormats has no semver entry. The request is a new string format that follows the existing $ZodStringFormat and _stringFormat pattern. It can be built from regex, schema and locale pieces already in the repo and tested offline with the repo's own tests, so it is a self-contained new capability.\",\"proposed_names\":[\"semver\",\"ZodSemVer\",\"$ZodSemVer\",\"$ZodSemVerDef\",\"$ZodSemVerInternals\",\"$ZodSemVerParams\",\"$ZodCheckSemVerParams\",\"_semver\",\"regexes.semver\",\"ZodString.semver\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The v4.5.4 API surface has no semver support. classic.schemas exposes string formats such as uuid, ulid, xid, ksuid, jwt, hex, hostname, mac, e164, cidrv4/6, base64 and nanoid, but there is no semver() function, no ZodSemVer schema, and no $ZodSemVer or $ZodSemVerDef in core.schemas. core.regexes has no semver constant, and $ZodStringFormats has no semver entry. The request is a new string format that follows the existing $ZodStringFormat and _stringFormat pattern. It can be built from regex, schema and locale pieces already in the repo and tested offline with the repo's own tests, so it is a self-contained new capability.",
+  "proposed_names": [
+   "semver",
+   "ZodSemVer",
+   "$ZodSemVer",
+   "$ZodSemVerDef",
+   "$ZodSemVerInternals",
+   "$ZodSemVerParams",
+   "$ZodCheckSemVerParams",
+   "_semver",
+   "regexes.semver",
+   "ZodString.semver"
+  ]
+ },
+ "input_tokens": 495,
+ "output_tokens": 433,
+ "cost_usd": 0.017512,
+ "from_cache": false
+}

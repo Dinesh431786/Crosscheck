@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "91f577206f5627c6bd765b2f7fdc991ff0e76a3c1f602a58b2f40568c541994d",
+  "user_chars": 2195
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The candidate reports a regression: object fields typed as bare z.any()/z.unknown() used to accept a missing key in 4.3 and now reject it in 4.6.x with an invalid_type/'nonoptional' issue. It asks for the earlier documented behaviour (#3730) to be restored, which makes it a bug fix rather than a new capability, option or rule. The reported versions (4.6.6/4.6.7) are also later than the v4.5.4 baseline. At v4.5.4, the optin/optout internals on $ZodTypeInternals already exist to drive optional-by-omission handling, so restoring the behaviour would not add any public API surface. It fails criterion 1 (must be a feature or behaviour change, not a bug fix).\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The candidate reports a regression: object fields typed as bare z.any()/z.unknown() used to accept a missing key in 4.3 and now reject it in 4.6.x with an invalid_type/'nonoptional' issue. It asks for the earlier documented behaviour (#3730) to be restored, which makes it a bug fix rather than a new capability, option or rule. The reported versions (4.6.6/4.6.7) are also later than the v4.5.4 baseline. At v4.5.4, the optin/optout internals on $ZodTypeInternals already exist to drive optional-by-omission handling, so restoring the behaviour would not add any public API surface. It fails criterion 1 (must be a feature or behaviour change, not a bug fix).",
+  "proposed_names": []
+ },
+ "input_tokens": 897,
+ "output_tokens": 286,
+ "cost_usd": 0.01618,
+ "from_cache": false
+}

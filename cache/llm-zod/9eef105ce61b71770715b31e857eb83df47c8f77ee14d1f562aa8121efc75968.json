@@ -1,0 +1,26 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "e326ec56f82fd385b281891c3a1d7f8126ce2b96169ca07581fbc9cb78b6f6ba",
+  "user_chars": 546
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":false,\"already_exists\":false,\"evidence\":\"This is a bug report: it asks for stricter validation of malformed input (`required: null` should throw instead of being silently treated as `[]`). It does not ask for a new capability. It also targets `z.fromJSONSchema`, which was reproduced on Zod 4.6.7 but does not exist in the v4.5.4 API surface. The JSON-schema modules at v4.5.4 only cover the Zod-to-JSON direction (`toJSONSchema`, `JSONSchemaGenerator`, the processors, and `ZodType.toJSONSchema`), and there is no `fromJSONSchema` anywhere. The fix therefore has nothing to attach to at this release; it would first require building the whole JSON-Schema-to-Zod converter, which is far beyond this request.\",\"proposed_names\":[\"fromJSONSchema\"]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": false,
+  "already_exists": false,
+  "evidence": "This is a bug report: it asks for stricter validation of malformed input (`required: null` should throw instead of being silently treated as `[]`). It does not ask for a new capability. It also targets `z.fromJSONSchema`, which was reproduced on Zod 4.6.7 but does not exist in the v4.5.4 API surface. The JSON-schema modules at v4.5.4 only cover the Zod-to-JSON direction (`toJSONSchema`, `JSONSchemaGenerator`, the processors, and `ZodType.toJSONSchema`), and there is no `fromJSONSchema` anywhere. The fix therefore has nothing to attach to at this release; it would first require building the whole JSON-Schema-to-Zod converter, which is far beyond this request.",
+  "proposed_names": [
+   "fromJSONSchema"
+  ]
+ },
+ "input_tokens": 204,
+ "output_tokens": 521,
+ "cost_usd": 0.018108,
+ "from_cache": false
+}

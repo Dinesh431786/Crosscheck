@@ -1,0 +1,42 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "b2297865f92db46164c9be6181907baa6bd06454f9d3074c5318647032aa900e",
+  "user_chars": 2372
+ },
+ "text": "{\"title\":\"Add abortEarly parse option to stop validation at first issue\",\"summary\":\"Add an `abortEarly` flag to ParseContext so that parse, safeParse, parseAsync, safeParseAsync (and encode/decode variants) stop running checks and child schemas as soon as the first issue is recorded. The resulting error contains a single issue, and later refinements and expensive async checks are skipped.\",\"category\":\"interaction\",\"modules\":[\"core.schemas\",\"core.parse\",\"core.util\",\"classic.parse\",\"classic.schemas\"],\"interacts_with\":[\"ParseContext\",\"ParsePayload.aborted\",\"$ZodCheckDef.abort\",\"ZodType.safeParseAsync\",\"ZodType.superRefine\",\"$ZodObject\",\"$ZodArray\",\"$ZodUnion\",\"$ZodPipe\",\"util.aborted\"],\"size\":\"L\"}",
+ "data": {
+  "title": "Add abortEarly parse option to stop validation at first issue",
+  "summary": "Add an `abortEarly` flag to ParseContext so that parse, safeParse, parseAsync, safeParseAsync (and encode/decode variants) stop running checks and child schemas as soon as the first issue is recorded. The resulting error contains a single issue, and later refinements and expensive async checks are skipped.",
+  "category": "interaction",
+  "modules": [
+   "core.schemas",
+   "core.parse",
+   "core.util",
+   "classic.parse",
+   "classic.schemas"
+  ],
+  "interacts_with": [
+   "ParseContext",
+   "ParsePayload.aborted",
+   "$ZodCheckDef.abort",
+   "ZodType.safeParseAsync",
+   "ZodType.superRefine",
+   "$ZodObject",
+   "$ZodArray",
+   "$ZodUnion",
+   "$ZodPipe",
+   "util.aborted"
+  ],
+  "size": "L"
+ },
+ "input_tokens": 789,
+ "output_tokens": 280,
+ "cost_usd": 0.0156386,
+ "from_cache": false
+}

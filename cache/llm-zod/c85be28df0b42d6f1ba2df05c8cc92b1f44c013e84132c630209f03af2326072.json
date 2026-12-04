@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "1b5447800e8b075bb4dc8fdc494879c3d9a9b050ba10fce8198081efc827e00b",
+  "user_chars": 1959
+ },
+ "text": "{\"kind\":\"other\",\"scope_ok\":false,\"already_exists\":false,\"evidence\":\"This is a CI/infrastructure failure, not a feature request. The lockstep workflow fails because `.nvmrc` is set to 'latest', which resolves to Node 27.0.0, and downloading that tarball from nodejs.org returns a 404. The suggested fix is to pin `.nvmrc` to a released Node version. That is a build/environment configuration change: it adds no library capability, option or behaviour to the zod API surface. It also depends on network access and external services (the nodejs.org downloads and GitHub Actions), so it cannot be implemented or tested offline with the repository's own test runner.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "other",
+  "scope_ok": false,
+  "already_exists": false,
+  "evidence": "This is a CI/infrastructure failure, not a feature request. The lockstep workflow fails because `.nvmrc` is set to 'latest', which resolves to Node 27.0.0, and downloading that tarball from nodejs.org returns a 404. The suggested fix is to pin `.nvmrc` to a released Node version. That is a build/environment configuration change: it adds no library capability, option or behaviour to the zod API surface. It also depends on network access and external services (the nodejs.org downloads and GitHub Actions), so it cannot be implemented or tested offline with the repository's own test runner.",
+  "proposed_names": []
+ },
+ "input_tokens": 967,
+ "output_tokens": 237,
+ "cost_usd": 0.01548,
+ "from_cache": false
+}

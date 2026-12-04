@@ -1,0 +1,55 @@
+{
+  "task": "zod-object-nullable-fields",
+  "nop": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "oracle": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "gates": [
+    {
+      "gate": "mutation",
+      "passed": true,
+      "score": 1.0,
+      "details": {
+        "total": 7,
+        "killed": 7,
+        "threshold": 0.8,
+        "killed_by_regressions": 0,
+        "by_operator": {
+          "compare": 1,
+          "negate_condition": 0,
+          "delete": 0,
+          "return_none": 2,
+          "boolop": 2,
+          "constant": 2,
+          "binop": 0,
+          "unary": 0
+        },
+        "survivors": []
+      }
+    },
+    {
+      "gate": "leakage",
+      "passed": true,
+      "score": 2.0,
+      "details": {
+        "max_informative_shared_run": 2,
+        "threshold": 8
+      }
+    },
+    {
+      "gate": "harbor_lint",
+      "passed": true,
+      "score": null,
+      "details": {
+        "findings": []
+      }
+    }
+  ],
+  "ok": true
+}

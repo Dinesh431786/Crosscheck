@@ -1,0 +1,29 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "2afae8bdc0d766acfe98762f7c8d3ef54bc0d69c918c03332d2e820bfea5b41b",
+  "user_chars": 4095
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":false,\"already_exists\":false,\"evidence\":\"This is a feature request, but it is not a usable benchmark task. It is an open-ended proposal asking maintainers to consider one of several directions: a formal spec under the Zod org, an official companion package, or just a documented recommendation plus a stability commitment. The scope is broad (full lossless round-tripping of every schema kind, static-type round-tripping, cross-language consumers), it is partly about governance and docs, and it has no concrete, testable acceptance criteria. At v4.5.4 the repo already has a `core.zsf` module defining `$ZSF*` type interfaces (`$ZSFString`, `$ZSFObject`, `$ZSFUnion`, etc.), which look like groundwork for a serialization format. However, the API surface has no serialize or deserialize functions and no `fromJSONSchema`, so the full capability does not exist yet. The existing `toJSONSchema` is one-directional and lossy, as the proposal says.\",\"proposed_names\":[\"toZSF\",\"fromZSF\",\"serialize\",\"deserialize\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": false,
+  "already_exists": false,
+  "evidence": "This is a feature request, but it is not a usable benchmark task. It is an open-ended proposal asking maintainers to consider one of several directions: a formal spec under the Zod org, an official companion package, or just a documented recommendation plus a stability commitment. The scope is broad (full lossless round-tripping of every schema kind, static-type round-tripping, cross-language consumers), it is partly about governance and docs, and it has no concrete, testable acceptance criteria. At v4.5.4 the repo already has a `core.zsf` module defining `$ZSF*` type interfaces (`$ZSFString`, `$ZSFObject`, `$ZSFUnion`, etc.), which look like groundwork for a serialization format. However, the API surface has no serialize or deserialize functions and no `fromJSONSchema`, so the full capability does not exist yet. The existing `toJSONSchema` is one-directional and lossy, as the proposal says.",
+  "proposed_names": [
+   "toZSF",
+   "fromZSF",
+   "serialize",
+   "deserialize"
+  ]
+ },
+ "input_tokens": 1480,
+ "output_tokens": 766,
+ "cost_usd": 0.028112,
+ "from_cache": false
+}

@@ -1,0 +1,37 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "ad549408efc74d2c5d29ac0539f78e751de71d9e94d57cc49d4109961532459b",
+  "user_chars": 1392
+ },
+ "text": "{\"title\":\"Add .unique() duplicate-item check to z.array()\",\"summary\":\"Add a `ZodArray.unique(params?)` method and matching standalone check that reports one custom issue per duplicate element (path `[index]`, `params.reason: \\\"duplicate\\\"`, `firstIndex`), comparing items with SameValueZero/Object.is-style equality or via an optional `by` key extractor. Custom `error`/`message` overrides must be honoured, and `z.toJSONSchema` must emit `uniqueItems: true` when no `by` extractor is used.\",\"category\":\"validation_rule\",\"modules\":[\"core.checks\",\"core.api\",\"classic.schemas\",\"core.json-schema-processors\"],\"interacts_with\":[\"ZodArray.min\",\"ZodType.check\",\"$ZodCheckDef.error\",\"$ZodIssueCustom.params\",\"arrayProcessor\",\"toJSONSchema\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add .unique() duplicate-item check to z.array()",
+  "summary": "Add a `ZodArray.unique(params?)` method and matching standalone check that reports one custom issue per duplicate element (path `[index]`, `params.reason: \"duplicate\"`, `firstIndex`), comparing items with SameValueZero/Object.is-style equality or via an optional `by` key extractor. Custom `error`/`message` overrides must be honoured, and `z.toJSONSchema` must emit `uniqueItems: true` when no `by` extractor is used.",
+  "category": "validation_rule",
+  "modules": [
+   "core.checks",
+   "core.api",
+   "classic.schemas",
+   "core.json-schema-processors"
+  ],
+  "interacts_with": [
+   "ZodArray.min",
+   "ZodType.check",
+   "$ZodCheckDef.error",
+   "$ZodIssueCustom.params",
+   "arrayProcessor",
+   "toJSONSchema"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 529,
+ "output_tokens": 302,
+ "cost_usd": 0.015038600000000001,
+ "from_cache": false
+}

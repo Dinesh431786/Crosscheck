@@ -1,0 +1,35 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "65bf72c77e916308cf8a5455e4f7130ecabee292574cabfe9fce65f14f196bc8",
+  "user_chars": 182
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The v4.5.4 API surface has no BIC/SWIFT code format. String formats cover email, url, uuid, guid, cuid/cuid2, ulid, xid, ksuid, nanoid, ipv4/ipv6, cidr, mac, base64/base64url, jwt, e164, creditCard, emoji, iso date/time and hash. There is no `bic` function, `ZodString.bic` method, `ZodBIC`/`$ZodBIC` class, or `regexes.bic` constant. A BIC check is a pure regex string format (ISO 9362: 4 letters, 2 letters, 2 alphanumerics, optionally 3 more alphanumerics), so it can be added the same way as e164 or creditCard and tested offline.\",\"proposed_names\":[\"bic\",\"ZodString.bic\",\"ZodBIC\",\"$ZodBIC\",\"$ZodBICDef\",\"$ZodBICInternals\",\"$ZodBICParams\",\"$ZodCheckBICParams\",\"_bic\",\"regexes.bic\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The v4.5.4 API surface has no BIC/SWIFT code format. String formats cover email, url, uuid, guid, cuid/cuid2, ulid, xid, ksuid, nanoid, ipv4/ipv6, cidr, mac, base64/base64url, jwt, e164, creditCard, emoji, iso date/time and hash. There is no `bic` function, `ZodString.bic` method, `ZodBIC`/`$ZodBIC` class, or `regexes.bic` constant. A BIC check is a pure regex string format (ISO 9362: 4 letters, 2 letters, 2 alphanumerics, optionally 3 more alphanumerics), so it can be added the same way as e164 or creditCard and tested offline.",
+  "proposed_names": [
+   "bic",
+   "ZodString.bic",
+   "ZodBIC",
+   "$ZodBIC",
+   "$ZodBICDef",
+   "$ZodBICInternals",
+   "$ZodBICParams",
+   "$ZodCheckBICParams",
+   "_bic",
+   "regexes.bic"
+  ]
+ },
+ "input_tokens": 76,
+ "output_tokens": 368,
+ "cost_usd": 0.014536,
+ "from_cache": false
+}

@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "a5003336db330263596896e04c302e288ad2b07bbdc38fbb66f8277958a7bc3c",
+  "user_chars": 4130
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At v4.5.4 the only branch-selection helper is `getDiscriminatedOption()` in core.schemas, which returns one option of a single discriminated union and does not recurse. `core.visit.visit` walks a schema but does not narrow it against a payload. Nothing in the API surface resolves nested discriminated unions, unions or xors from a payload into a new narrowed schema. That makes this a genuinely new capability. It is pure in-repo schema manipulation, so it can be implemented and tested offline with the existing test runner.\",\"proposed_names\":[\"evaluatePath\",\"safeEvaluatePath\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At v4.5.4 the only branch-selection helper is `getDiscriminatedOption()` in core.schemas, which returns one option of a single discriminated union and does not recurse. `core.visit.visit` walks a schema but does not narrow it against a payload. Nothing in the API surface resolves nested discriminated unions, unions or xors from a payload into a new narrowed schema. That makes this a genuinely new capability. It is pure in-repo schema manipulation, so it can be implemented and tested offline with the existing test runner.",
+  "proposed_names": [
+   "evaluatePath",
+   "safeEvaluatePath"
+  ]
+ },
+ "input_tokens": 1408,
+ "output_tokens": 232,
+ "cost_usd": 0.017144,
+ "from_cache": false
+}

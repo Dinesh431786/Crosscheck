@@ -1,0 +1,27 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "36ac9d7419bc2d8fe05a4bfd37726cd90e4c9ed507e6a33b1601ffefad65ea94",
+  "user_chars": 994
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"At v4.5.4 the catch context (`$ZodCatchCtx`) only exposes `error` and `input`, and `$ZodCatchInternals` marks `optin`/`optout` as optional. Nothing lets a `.catch()` handler re-raise or propagate the original issues, so a `ZodCatch` always succeeds and always reports itself as optional. The request asks for a new behaviour: a rethrow or propagate-error path from the catch callback, so the schema can still fail and is not treated as optional. This can be built inside the core and classic schemas and tested offline with the repo's own tests.\",\"proposed_names\":[\"$ZodCatchCtx.rethrow\",\"ZodCatch.rethrow\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "At v4.5.4 the catch context (`$ZodCatchCtx`) only exposes `error` and `input`, and `$ZodCatchInternals` marks `optin`/`optout` as optional. Nothing lets a `.catch()` handler re-raise or propagate the original issues, so a `ZodCatch` always succeeds and always reports itself as optional. The request asks for a new behaviour: a rethrow or propagate-error path from the catch callback, so the schema can still fail and is not treated as optional. This can be built inside the core and classic schemas and tested offline with the repo's own tests.",
+  "proposed_names": [
+   "$ZodCatchCtx.rethrow",
+   "ZodCatch.rethrow"
+  ]
+ },
+ "input_tokens": 347,
+ "output_tokens": 469,
+ "cost_usd": 0.01764,
+ "from_cache": false
+}

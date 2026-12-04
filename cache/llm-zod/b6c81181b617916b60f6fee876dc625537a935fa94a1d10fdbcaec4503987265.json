@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "2b9273cf6c4adcac117f34516007660c0401723cfc6db4a49a6b1d727c3367fd",
+  "user_chars": 1090
+ },
+ "text": "{\"kind\":\"other\",\"scope_ok\":false,\"already_exists\":false,\"evidence\":\"This asks for a change to npm packaging (the package.json `files` field or publish config) so tests and TypeScript sources are left out of the tarball. That is build/release tooling, not a library feature or behaviour change in zod's API. Nothing in the v4.5.4 API surface would change. Checking it means running `npm pack` and measuring tarball contents, which the repository's test runner cannot assert on as behaviour. The report also measures later published versions (4.6.7) and links an external tarball listing.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "other",
+  "scope_ok": false,
+  "already_exists": false,
+  "evidence": "This asks for a change to npm packaging (the package.json `files` field or publish config) so tests and TypeScript sources are left out of the tarball. That is build/release tooling, not a library feature or behaviour change in zod's API. Nothing in the v4.5.4 API surface would change. Checking it means running `npm pack` and measuring tarball contents, which the repository's test runner cannot assert on as behaviour. The report also measures later published versions (4.6.7) and links an external tarball listing.",
+  "proposed_names": []
+ },
+ "input_tokens": 491,
+ "output_tokens": 201,
+ "cost_usd": 0.012856,
+ "from_cache": false
+}

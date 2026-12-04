@@ -1,0 +1,39 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "1f2881a572689c5723624add485f0de2567435c2177d10d45a6e51fa66c8b7f9",
+  "user_chars": 1441
+ },
+ "text": "{\"title\":\"Add .defaults() to object schemas to read default values\",\"summary\":\"Adds a `.defaults()` method on ZodObject (and a standalone `z.defaults()` in mini) that returns the values each defaulted or prefaulted field would fill in for an absent key, typed as only those keys. Fields are selected via the same `optin` mechanism object parsing uses, so it covers `.default()`, `.prefault()`, and wrapped defaults, works on refined objects, and leaves parse paths unchanged.\",\"category\":\"introspection\",\"modules\":[\"classic.schemas\",\"core.schemas\",\"core.api\",\"core.util\"],\"interacts_with\":[\"ZodObject.shape\",\"ZodType.default\",\"ZodType.prefault\",\"ZodDefault\",\"ZodPrefault\",\"$ZodObjectInternals.optin\",\"ZodObject.pick\",\"ZodType.refine\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add .defaults() to object schemas to read default values",
+  "summary": "Adds a `.defaults()` method on ZodObject (and a standalone `z.defaults()` in mini) that returns the values each defaulted or prefaulted field would fill in for an absent key, typed as only those keys. Fields are selected via the same `optin` mechanism object parsing uses, so it covers `.default()`, `.prefault()`, and wrapped defaults, works on refined objects, and leaves parse paths unchanged.",
+  "category": "introspection",
+  "modules": [
+   "classic.schemas",
+   "core.schemas",
+   "core.api",
+   "core.util"
+  ],
+  "interacts_with": [
+   "ZodObject.shape",
+   "ZodType.default",
+   "ZodType.prefault",
+   "ZodDefault",
+   "ZodPrefault",
+   "$ZodObjectInternals.optin",
+   "ZodObject.pick",
+   "ZodType.refine"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 542,
+ "output_tokens": 291,
+ "cost_usd": 0.014870600000000001,
+ "from_cache": false
+}

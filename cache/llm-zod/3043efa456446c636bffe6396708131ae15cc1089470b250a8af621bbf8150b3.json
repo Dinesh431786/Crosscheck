@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "045b832e6dcc5d45d2a179f48ce070543c22d2e7b748ec7ee3b9dea9b6855947",
+  "user_chars": 2779
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This is a bug report, not a feature request. It reports wrong parsing behaviour: an optional, exactOptional or default key named after an Object.prototype member (constructor, toString, valueOf, ...) rejects a plain object that lacks it. The cause given is that `key in input` and `input[key]` in the $ZodObject / $ZodObjectJIT shape handling walk the prototype chain. The proposed fix only changes internal presence detection and adds no new option or API. It is in scope: the change is internal to packages/zod/src/v4/core/schemas.ts and can be tested offline. The API surface has no parameter or config option controlling own-vs-inherited key detection, so a fix does not already exist. It still fails criterion 1 because it is a bug fix rather than a new capability.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This is a bug report, not a feature request. It reports wrong parsing behaviour: an optional, exactOptional or default key named after an Object.prototype member (constructor, toString, valueOf, ...) rejects a plain object that lacks it. The cause given is that `key in input` and `input[key]` in the $ZodObject / $ZodObjectJIT shape handling walk the prototype chain. The proposed fix only changes internal presence detection and adds no new option or API. It is in scope: the change is internal to packages/zod/src/v4/core/schemas.ts and can be tested offline. The API surface has no parameter or config option controlling own-vs-inherited key detection, so a fix does not already exist. It still fails criterion 1 because it is a bug fix rather than a new capability.",
+  "proposed_names": []
+ },
+ "input_tokens": 1081,
+ "output_tokens": 297,
+ "cost_usd": 0.017136,
+ "from_cache": false
+}

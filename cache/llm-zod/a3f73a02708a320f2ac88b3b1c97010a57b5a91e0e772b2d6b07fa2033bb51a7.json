@@ -1,0 +1,24 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "1a4836017b6afce30c7e97763b20b1e651f0f530dcbb84caa1c1adaa5e168edf",
+  "user_chars": 873
+ },
+ "text": "{\"kind\":\"bug\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"This describes a bug fix, not a new feature. It reports that a constant `.catch()` value (handled by `CONSTANT_CATCH` / `util.constantCatch`) and Date defaults/prefaults (handled by `util.shallowClone`) share mutable state across parses. That is incorrect behaviour of existing APIs (`ZodType.catch`, `ZodType.default`, `ZodType.prefault`); the fix adds no new capability, option or public name. It would be in scope and testable offline, and the defect is presumably present at v4.5.4. It still fails criterion 1 because it is a bug fix rather than a feature or behaviour change.\",\"proposed_names\":[]}",
+ "data": {
+  "kind": "bug",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "This describes a bug fix, not a new feature. It reports that a constant `.catch()` value (handled by `CONSTANT_CATCH` / `util.constantCatch`) and Date defaults/prefaults (handled by `util.shallowClone`) share mutable state across parses. That is incorrect behaviour of existing APIs (`ZodType.catch`, `ZodType.default`, `ZodType.prefault`); the fix adds no new capability, option or public name. It would be in scope and testable offline, and the defect is presumably present at v4.5.4. It still fails criterion 1 because it is a bug fix rather than a feature or behaviour change.",
+  "proposed_names": []
+ },
+ "input_tokens": 344,
+ "output_tokens": 256,
+ "cost_usd": 0.013368,
+ "from_cache": false
+}

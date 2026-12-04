@@ -1,0 +1,35 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "novelty_judge",
+  "effort": "medium",
+  "system_sha256": "343604f25ba1dedd4ce296d7948a95ec1fc2c40ff6d3b1fb3f8dec28fe4d67c6",
+  "system_chars": 65950,
+  "user_sha256": "4fbfe8f4aca5377e4d2c2de516733da22865e75ec291b110c730960177c3e875",
+  "user_chars": 1539
+ },
+ "text": "{\"kind\":\"feature\",\"scope_ok\":true,\"already_exists\":false,\"evidence\":\"The v4.5.4 API surface has no ABA routing number format. Neither `abaRoutingNumber` nor any routing-number format appears in classic.schemas, core.api (`_abaRoutingNumber`), core.schemas (`$ZodABARoutingNumber`) or core.regexes. The candidate cites `z.iban()` as a precedent, but `iban` is also absent from this surface. The closest existing format is `z.creditCard()` / `isValidCreditCard`. The change adds a new string format with a checksum: a new capability that is implementable and testable offline with the repo's own test runner.\",\"proposed_names\":[\"abaRoutingNumber\",\"ZodABARoutingNumber\",\"$ZodABARoutingNumber\",\"$ZodABARoutingNumberDef\",\"$ZodABARoutingNumberInternals\",\"$ZodABARoutingNumberParams\",\"$ZodCheckABARoutingNumberParams\",\"_abaRoutingNumber\",\"isValidABARoutingNumber\",\"ZodString.abaRoutingNumber\"]}",
+ "data": {
+  "kind": "feature",
+  "scope_ok": true,
+  "already_exists": false,
+  "evidence": "The v4.5.4 API surface has no ABA routing number format. Neither `abaRoutingNumber` nor any routing-number format appears in classic.schemas, core.api (`_abaRoutingNumber`), core.schemas (`$ZodABARoutingNumber`) or core.regexes. The candidate cites `z.iban()` as a precedent, but `iban` is also absent from this surface. The closest existing format is `z.creditCard()` / `isValidCreditCard`. The change adds a new string format with a checksum: a new capability that is implementable and testable offline with the repo's own test runner.",
+  "proposed_names": [
+   "abaRoutingNumber",
+   "ZodABARoutingNumber",
+   "$ZodABARoutingNumber",
+   "$ZodABARoutingNumberDef",
+   "$ZodABARoutingNumberInternals",
+   "$ZodABARoutingNumberParams",
+   "$ZodCheckABARoutingNumberParams",
+   "_abaRoutingNumber",
+   "isValidABARoutingNumber",
+   "ZodString.abaRoutingNumber"
+  ]
+ },
+ "input_tokens": 599,
+ "output_tokens": 377,
+ "cost_usd": 0.016808,
+ "from_cache": false
+}

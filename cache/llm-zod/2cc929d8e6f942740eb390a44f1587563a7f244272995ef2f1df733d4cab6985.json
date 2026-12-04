@@ -1,0 +1,41 @@
+{
+ "request_meta": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "role": "card_classifier",
+  "effort": "medium",
+  "system_sha256": "1b17bb0c05dc8e7eee7c4aaab640745a4ad5e76636eb342346ba015dac69fd81",
+  "system_chars": 65810,
+  "user_sha256": "86c230289b87a9f854dfbce19b3212f659c9847adece8aedc7415e9fa79855b6",
+  "user_chars": 1747
+ },
+ "text": "{\"title\":\"Add uri-reference string format for relative URLs\",\"summary\":\"Add a built-in `z.uriReference()` string format (regex-based, accepting absolute URIs or relative references like `/media/picture.jpg`) that emits `format: \\\"uri-reference\\\"` in `z.toJSONSchema`. Update `z.fromJSONSchema` to map `format: \\\"uri-reference\\\"` to this validator instead of `z.url()`.\",\"category\":\"schema_type\",\"modules\":[\"core.regexes\",\"core.schemas\",\"core.api\",\"classic.schemas\",\"core.checks\",\"core.json-schema-processors\",\"classic.from-json-schema\"],\"interacts_with\":[\"ZodStringFormat\",\"ZodURL\",\"stringFormat\",\"ZodString.url\",\"toJSONSchema\",\"stringProcessor\",\"$ZodCheckStringFormat\"],\"size\":\"M\"}",
+ "data": {
+  "title": "Add uri-reference string format for relative URLs",
+  "summary": "Add a built-in `z.uriReference()` string format (regex-based, accepting absolute URIs or relative references like `/media/picture.jpg`) that emits `format: \"uri-reference\"` in `z.toJSONSchema`. Update `z.fromJSONSchema` to map `format: \"uri-reference\"` to this validator instead of `z.url()`.",
+  "category": "schema_type",
+  "modules": [
+   "core.regexes",
+   "core.schemas",
+   "core.api",
+   "classic.schemas",
+   "core.checks",
+   "core.json-schema-processors",
+   "classic.from-json-schema"
+  ],
+  "interacts_with": [
+   "ZodStringFormat",
+   "ZodURL",
+   "stringFormat",
+   "ZodString.url",
+   "toJSONSchema",
+   "stringProcessor",
+   "$ZodCheckStringFormat"
+  ],
+  "size": "M"
+ },
+ "input_tokens": 750,
+ "output_tokens": 282,
+ "cost_usd": 0.015522600000000001,
+ "from_cache": false
+}

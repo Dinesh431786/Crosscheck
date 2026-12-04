@@ -1,0 +1,1377 @@
+[33mTesting types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.[39m
+[33mTesting types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.[39m
+[33mTesting types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.[39m
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.5 [39m[90m/opt/pristine/app[39m
+
+ [32m✓[39m [30m[46m @zod/docs [49m[39m content/api.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[46m @zod/resolution [49m[39m attw.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 3722[2mms[22m[39m
+     [33m[2m✓[22m[39m should run attw --pack node_modules/zod and check output [33m 3719[2mms[22m[39m
+ [32m✓[39m [30m[46m @zod/treeshaking [49m[39m bundle-size.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 244[2mms[22m[39m
+ [32m✓[39m [30m[46m @zod/treeshaking [49m[39m locale-treeshake.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2312[2mms[22m[39m
+     [33m[2m✓[22m[39m drops unused locales from a default import of zod [33m 586[2mms[22m[39m
+     [33m[2m✓[22m[39m drops unused locales from a named import of zod [33m 406[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the one locale used via zod, and only that one [33m 369[2mms[22m[39m
+     [33m[2m✓[22m[39m drops unused locales from a default import of zod/v4 [33m 322[2mms[22m[39m
+     [33m[2m✓[22m[39m drops unused locales from a named import of zod/v4 [33m 313[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the one locale used via zod/v4, and only that one [33m 311[2mms[22m[39m
+ [32m✓[39m [30m[46m @zod/treeshaking [49m[39m default-locale.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1173[2mms[22m[39m
+   [33m[2m✓[22m[39m a tree-shaken bundle keeps the default English locale [33m 725[2mms[22m[39m
+   [33m[2m✓[22m[39m an explicitly configured locale still wins in a tree-shaken bundle [33m 439[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/to-json-schema.test.ts [2m([22m[2m155 tests[22m[2m)[22m[33m 1045[2mms[22m[39m
+   [33m[2m✓[22m[39m large registry converts in linear time [33m 316[2mms[22m[39m
+   [33m[2m✓[22m[39m a registry of records with numeric keys converts in linear time [33m 353[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/string.test.ts [2m([22m[2m52 tests[22m[2m)[22m[32m 251[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/string.test.ts [2m([22m[2m76 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/compile.test.ts [2m([22m[2m152 tests[22m[2m)[22m[32m 185[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/from-json-schema.test.ts [2m([22m[2m102 tests[22m[2m)[22m[32m 109[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/compile-differential.test.ts [2m([22m[2m80 tests[22m[2m)[22m[33m 624[2mms[22m[39m
+   [33m[2m✓[22m[39m assert mode agrees with the parser and the runtime across generated schemas [33m 397[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/template-literal.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 69[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/index.test.ts [2m([22m[2m65 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/index.test.ts [2m([22m[2m61 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/object.test.ts [2m([22m[2m85 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/error.test.ts [2m([22m[2m41 tests[22m[2m)[22m[32m 109[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/record.test.ts [2m([22m[2m36 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/discriminated-unions.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/error-utils.test.ts [2m([22m[2m36 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/codec.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/refine.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/codec.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tuple.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/codec-examples.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/cyclic-data.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/error.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/catch.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 67[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/partial.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/deep-partial.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/recursive-types.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/locales/he.test.ts [2m([22m[2m36 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/string.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/optional.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/datetime.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/async-parsing.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/number.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/async-parsing.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 519[2mms[22m[39m
+   [33m[2m✓[22m[39m async validation multiple errors 2 [33m 502[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/primitive.test.ts [2m([22m[2m71 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/default.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/object.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/instance-footprint.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/intersection.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/assignability.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [31m❯[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts [2m([22m[2m19 tests[22m[2m | [22m[31m19 failed[39m[2m)[22m[32m 25[2mms[22m[39m
+[31m   [31m×[31m test_r1_wraps_all_fields_without_mutating_the_original[39m[32m 7[2mms[22m[39m
+[31m   [31m×[31m test_r1_wraps_the_property_without_changing_nested_fields[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r2_selects_truthy_mask_keys_and_preserves_the_rest[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r2_rejects_unknown_mask_key_even_when_its_value_is_true[39m[32m 4[2mms[22m[39m
+[31m   [31m×[31m test_r2_rejects_unknown_mask_key_even_when_its_value_is_false[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r3_rejects_refine_with_and_without_mask[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r3_rejects_superRefine_with_and_without_mask[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r4_preserves_strict_unknown_key_handling[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r4_preserves_loose_unknown_key_handling[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r4_preserves_catchall_validation[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r4_preserves_default_strip_behavior[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r4_preserves_optionality_but_still_requires_required_fields[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r5_composes_with_partial_in_both_orders[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r5_composes_with_required[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r5_composes_with_pick_omit_and_keyof[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r5_composes_with_extend[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r6_infers_nullable_inputs_and_outputs_for_all_fields[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r6_infers_nullable_inputs_and_outputs_for_selected_fields[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r6_preserves_object_config_types[39m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/optin-ladder.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/to-json-schema-methods.test.ts [2m([22m[2m89 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/function.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/object.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/preprocess.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/locales/el.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/readonly.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/enum.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/union.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/transform.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/discriminated-unions.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/language-server.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/refine.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/map.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/continuability.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/coerce.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/primitive.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/registries.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/detached-methods.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/array.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/recursive-types.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/partials.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/locales/es.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/pickomit.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/validations.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/function.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/coerce.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/in-out.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/catch.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/number.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/lazy.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/locales/hr.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/set.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/issue-schema.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/transformer.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/locales/uz.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/deepmasking.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/checks.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/assignability.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/set.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/all-errors.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/record-constructor.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/readonly.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/preprocess.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/instanceof.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/stringbool.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/number.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/recursive.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/validations.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/compile-global.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/locales/be.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/intersection.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/standard-schema.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/locales/ru.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/record.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/string-formats.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/nested-refine.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/pickomit.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/brand.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/literal.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/map.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/default.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/locales/tk.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/json.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/locales/tr.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/redos.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 6605[2mms[22m[39m
+   [33m[2m✓[22m[39m no built-in pattern is ReDoS-vulnerable [33m 6596[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/bigint.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/brand.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/hash.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/firstparty.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/credit-card.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/validate.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/nonoptional.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/enum.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/tuple.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/locales/fr.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/file.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/standard-schema.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/locales/parity.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/apply.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/treeshake.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/complex.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/preprocess-types.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/date.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/promise.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/firstparty.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/nativeEnum.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/pipe.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/promise.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/generics.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/cyclic-data.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/prefault.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/deep-partial.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/bigint.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/apply.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/array.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/jitless-allows-eval.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/async-refinements.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/branded.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/compile-off-by-default.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/global-config.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/locales_ka.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/async-refinements.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/unions.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/generics.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/default-locale.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/recursive-tuples.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/extend.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/standard-schema.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/url-no-canparse.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/compile-stats.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/description.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/description.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/optional.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/custom.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/index.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/nullable.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/computed.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/instanceof.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/parser.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/error.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/literal.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/locales/nl.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/date.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/describe-meta-checks.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/custom.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/locales_ro.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/parseUtil.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/prototypes.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/core/tests/locales/en.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/pipeline.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/firstpartyschematypes.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/base.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/object-in-es5-env.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/fix-json-issue.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/coalesce.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/nan.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/anyunknown.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/nan.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/anyunknown.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/safeparse.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/nullable.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/object-augmentation.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/prototypes.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/url.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/mini/tests/functions.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/mocker.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/void.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/void.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/base.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m compile-mode [49m[39m packages/zod/src/v3/tests/masking.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/to-json-schema.test.ts [2m([22m[2m155 tests[22m[2m)[22m[33m 1027[2mms[22m[39m
+   [33m[2m✓[22m[39m large registry converts in linear time [33m 308[2mms[22m[39m
+   [33m[2m✓[22m[39m a registry of records with numeric keys converts in linear time [33m 367[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/string.test.ts [2m([22m[2m52 tests[22m[2m)[22m[32m 230[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/string.test.ts [2m([22m[2m76 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/compile.test.ts [2m([22m[2m152 tests[22m[2m)[22m[32m 151[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/from-json-schema.test.ts [2m([22m[2m102 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/compile-differential.test.ts [2m([22m[2m80 tests[22m[2m)[22m[33m 560[2mms[22m[39m
+   [33m[2m✓[22m[39m assert mode agrees with the parser and the runtime across generated schemas [33m 351[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/template-literal.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 65[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/index.test.ts [2m([22m[2m65 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/index.test.ts [2m([22m[2m61 tests[22m[2m)[22m[32m 57[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/object.test.ts [2m([22m[2m85 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/error.test.ts [2m([22m[2m41 tests[22m[2m)[22m[32m 93[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/record.test.ts [2m([22m[2m36 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/discriminated-unions.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/error-utils.test.ts [2m([22m[2m36 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/codec.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/refine.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/codec.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/tuple.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/codec-examples.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/cyclic-data.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/error.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/catch.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/partial.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/deep-partial.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/recursive-types.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/locales/he.test.ts [2m([22m[2m36 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/string.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/optional.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/datetime.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/async-parsing.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/number.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/async-parsing.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 517[2mms[22m[39m
+   [33m[2m✓[22m[39m async validation multiple errors 2 [33m 501[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/primitive.test.ts [2m([22m[2m71 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/default.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/object.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/instance-footprint.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/intersection.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/assignability.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [31m❯[39m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts [2m([22m[2m19 tests[22m[2m | [22m[31m19 failed[39m[2m)[22m[32m 24[2mms[22m[39m
+[31m   [31m×[31m test_r1_wraps_all_fields_without_mutating_the_original[39m[32m 7[2mms[22m[39m
+[31m   [31m×[31m test_r1_wraps_the_property_without_changing_nested_fields[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r2_selects_truthy_mask_keys_and_preserves_the_rest[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r2_rejects_unknown_mask_key_even_when_its_value_is_true[39m[32m 4[2mms[22m[39m
+[31m   [31m×[31m test_r2_rejects_unknown_mask_key_even_when_its_value_is_false[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r3_rejects_refine_with_and_without_mask[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r3_rejects_superRefine_with_and_without_mask[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r4_preserves_strict_unknown_key_handling[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r4_preserves_loose_unknown_key_handling[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r4_preserves_catchall_validation[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r4_preserves_default_strip_behavior[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r4_preserves_optionality_but_still_requires_required_fields[39m[32m 1[2mms[22m[39m
+[31m   [31m×[31m test_r5_composes_with_partial_in_both_orders[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r5_composes_with_required[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r5_composes_with_pick_omit_and_keyof[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r5_composes_with_extend[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r6_infers_nullable_inputs_and_outputs_for_all_fields[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r6_infers_nullable_inputs_and_outputs_for_selected_fields[39m[32m 0[2mms[22m[39m
+[31m   [31m×[31m test_r6_preserves_object_config_types[39m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/optin-ladder.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/to-json-schema-methods.test.ts [2m([22m[2m89 tests[22m[2m)[22m[32m 57[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/function.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/object.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/preprocess.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/locales/el.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/readonly.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/enum.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/union.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/transform.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/discriminated-unions.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/language-server.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/refine.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/map.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/continuability.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/coerce.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/primitive.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/registries.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/detached-methods.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/array.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/recursive-types.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/partials.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/locales/es.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/pickomit.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/validations.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/function.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/coerce.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/in-out.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/catch.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/number.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/lazy.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/locales/hr.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/set.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/issue-schema.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/transformer.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/locales/uz.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/deepmasking.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/checks.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/assignability.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/set.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/all-errors.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/record-constructor.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/readonly.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/preprocess.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/instanceof.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/stringbool.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/number.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/recursive.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/validations.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/compile-global.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/locales/be.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/intersection.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/standard-schema.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/locales/ru.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/record.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/string-formats.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/nested-refine.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/pickomit.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/brand.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/literal.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/map.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/default.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/locales/tk.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/json.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/locales/tr.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/redos.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 6456[2mms[22m[39m
+   [33m[2m✓[22m[39m no built-in pattern is ReDoS-vulnerable [33m 6450[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/bigint.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/brand.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/hash.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/firstparty.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/credit-card.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/validate.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/nonoptional.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/enum.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/tuple.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/locales/fr.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/file.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/standard-schema.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/locales/parity.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/apply.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/treeshake.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 101[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/complex.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/preprocess-types.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/date.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/promise.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/firstparty.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/nativeEnum.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/pipe.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/promise.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/generics.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/cyclic-data.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/prefault.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/deep-partial.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/bigint.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/apply.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/array.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/jitless-allows-eval.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/async-refinements.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/branded.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/compile-off-by-default.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/global-config.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/locales_ka.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/async-refinements.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/unions.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/generics.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/default-locale.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/recursive-tuples.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/extend.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/standard-schema.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/url-no-canparse.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 133[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/compile-stats.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/description.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/description.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/optional.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/custom.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/index.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/nullable.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/computed.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/instanceof.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/parser.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/error.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/literal.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/locales/nl.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/date.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/describe-meta-checks.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/custom.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/locales_ro.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/parseUtil.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/prototypes.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/core/tests/locales/en.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/pipeline.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/firstpartyschematypes.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/base.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/object-in-es5-env.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/fix-json-issue.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/coalesce.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/nan.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/anyunknown.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/nan.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/anyunknown.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/safeparse.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/nullable.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/object-augmentation.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/prototypes.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/url.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/mini/tests/functions.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/mocker.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/void.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/void.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v4/classic/tests/base.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m zod [49m[39m src/v3/tests/masking.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m @zod/docs [49m[39m [44m[1m TS [22m[49m content/api.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/to-json-schema.test.ts [2m([22m[2m155 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/string.test.ts [2m([22m[2m52 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/string.test.ts [2m([22m[2m34 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/compile.test.ts [2m([22m[2m152 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/from-json-schema.test.ts [2m([22m[2m102 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/compile-differential.test.ts [2m([22m[2m80 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/template-literal.test.ts [2m([22m[2m8 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/index.test.ts [2m([22m[2m65 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/index.test.ts [2m([22m[2m61 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/object.test.ts [2m([22m[2m83 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/error.test.ts [2m([22m[2m41 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/record.test.ts [2m([22m[2m36 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/discriminated-unions.test.ts [2m([22m[2m31 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/error-utils.test.ts [2m([22m[2m24 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/codec.test.ts [2m([22m[2m22 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/refine.test.ts [2m([22m[2m23 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/codec.test.ts [2m([22m[2m17 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/tuple.test.ts [2m([22m[2m21 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/codec-examples.test.ts [2m([22m[2m19 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/cyclic-data.test.ts [2m([22m[2m29 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/error.test.ts [2m([22m[2m31 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/catch.test.ts [2m([22m[2m31 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/partial.test.ts [2m([22m[2m21 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/deep-partial.test.ts [2m([22m[2m39 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/recursive-types.test.ts [2m([22m[2m15 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/locales/he.test.ts [2m([22m[2m36 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/string.test.ts [2m([22m[2m29 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/optional.test.ts [2m([22m[2m18 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/datetime.test.ts [2m([22m[2m16 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/async-parsing.test.ts [2m([22m[2m24 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/number.test.ts [2m([22m[2m31 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/async-parsing.test.ts [2m([22m[2m23 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/primitive.test.ts [2m([22m[2m71 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/default.test.ts [2m([22m[2m23 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/object.test.ts [2m([22m[2m37 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/instance-footprint.test.ts [2m([22m[2m18 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/intersection.test.ts [2m([22m[2m19 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/assignability.test.ts [2m([22m[2m6 tests[22m[2m)[22m
+ [31m❯[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/tf-object-nullable-fields.test.ts [2m([22m[2m17 tests[22m[2m | [22m[31m17 failed[39m[2m)[22m
+[31m   [31m×[31m test_r1_wraps_all_fields_without_mutating_the_original[39m
+[31m   [31m×[31m test_r1_wraps_the_property_without_changing_nested_fields[39m
+[31m   [31m×[31m test_r2_selects_truthy_mask_keys_and_preserves_the_rest[39m
+[31m   [31m×[31m test_r2_rejects_unknown_mask_key_even_when_its_value_is_%s[39m
+[31m   [31m×[31m test_r3_rejects_%s_with_and_without_mask[39m
+[31m   [31m×[31m test_r4_preserves_strict_unknown_key_handling[39m
+[31m   [31m×[31m test_r4_preserves_loose_unknown_key_handling[39m
+[31m   [31m×[31m test_r4_preserves_catchall_validation[39m
+[31m   [31m×[31m test_r4_preserves_default_strip_behavior[39m
+[31m   [31m×[31m test_r4_preserves_optionality_but_still_requires_required_fields[39m
+[31m   [31m×[31m test_r5_composes_with_partial_in_both_orders[39m
+[31m   [31m×[31m test_r5_composes_with_required[39m
+[31m   [31m×[31m test_r5_composes_with_pick_omit_and_keyof[39m
+[31m   [31m×[31m test_r5_composes_with_extend[39m
+[31m   [31m×[31m test_r6_infers_nullable_inputs_and_outputs_for_all_fields[39m
+[31m   [31m×[31m test_r6_infers_nullable_inputs_and_outputs_for_selected_fields[39m
+[31m   [31m×[31m test_r6_preserves_object_config_types[39m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/optin-ladder.test.ts [2m([22m[2m15 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/to-json-schema-methods.test.ts [2m([22m[2m89 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/function.test.ts [2m([22m[2m21 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/object.test.ts [2m([22m[2m18 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/preprocess.test.ts [2m([22m[2m17 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/locales/el.test.ts [2m([22m[2m5 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/readonly.test.ts [2m([22m[2m7 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/enum.test.ts [2m([22m[2m20 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/union.test.ts [2m([22m[2m20 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/transform.test.ts [2m([22m[2m19 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/discriminated-unions.test.ts [2m([22m[2m14 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/language-server.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/refine.test.ts [2m([22m[2m14 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/map.test.ts [2m([22m[2m13 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/continuability.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/coerce.test.ts [2m([22m[2m6 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/primitive.test.ts [2m([22m[2m14 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/registries.test.ts [2m([22m[2m20 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/detached-methods.test.ts [2m([22m[2m13 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/array.test.ts [2m([22m[2m9 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/recursive-types.test.ts [2m([22m[2m7 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/partials.test.ts [2m([22m[2m15 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/locales/es.test.ts [2m([22m[2m5 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/pickomit.test.ts [2m([22m[2m16 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/validations.test.ts [2m([22m[2m13 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/function.test.ts [2m([22m[2m18 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/coerce.test.ts [2m([22m[2m5 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/in-out.test.ts [2m([22m[2m10 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/catch.test.ts [2m([22m[2m17 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/number.test.ts [2m([22m[2m6 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/lazy.test.ts [2m([22m[2m13 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/locales/hr.test.ts [2m([22m[2m4 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/set.test.ts [2m([22m[2m13 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/issue-schema.test.ts [2m([22m[2m9 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/transformer.test.ts [2m([22m[2m16 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/locales/uz.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/deepmasking.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/checks.test.ts [2m([22m[2m19 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/assignability.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/set.test.ts [2m([22m[2m11 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/all-errors.test.ts [2m([22m[2m6 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/record-constructor.test.ts [2m([22m[2m8 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/readonly.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/preprocess.test.ts [2m([22m[2m10 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/instanceof.test.ts [2m([22m[2m4 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/stringbool.test.ts [2m([22m[2m8 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/number.test.ts [2m([22m[2m10 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/recursive.test.ts [2m([22m[2m4 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/validations.test.ts [2m([22m[2m14 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/compile-global.test.ts [2m([22m[2m7 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/locales/be.test.ts [2m([22m[2m4 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/intersection.test.ts [2m([22m[2m6 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/standard-schema.test.ts [2m([22m[2m7 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/locales/ru.test.ts [2m([22m[2m4 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/record.test.ts [2m([22m[2m10 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/string-formats.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/nested-refine.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/pickomit.test.ts [2m([22m[2m10 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/brand.test.ts [2m([22m[2m7 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/literal.test.ts [2m([22m[2m11 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/map.test.ts [2m([22m[2m7 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/default.test.ts [2m([22m[2m11 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/locales/tk.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/json.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/locales/tr.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/redos.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/bigint.test.ts [2m([22m[2m5 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/brand.test.ts [2m([22m[2m5 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/hash.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/firstparty.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/credit-card.test.ts [2m([22m[2m10 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/validate.test.ts [2m([22m[2m6 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/nonoptional.test.ts [2m([22m[2m4 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/enum.test.ts [2m([22m[2m8 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/tuple.test.ts [2m([22m[2m8 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/locales/fr.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/file.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/standard-schema.test.ts [2m([22m[2m6 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/locales/parity.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/apply.test.ts [2m([22m[2m5 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/treeshake.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/complex.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/preprocess-types.test.ts [2m([22m[2m5 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/date.test.ts [2m([22m[2m5 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/promise.test.ts [2m([22m[2m10 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/firstparty.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/nativeEnum.test.ts [2m([22m[2m5 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/pipe.test.ts [2m([22m[2m7 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/promise.test.ts [2m([22m[2m10 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/generics.test.ts [2m([22m[2m4 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/cyclic-data.test.ts [2m([22m[2m4 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/prefault.test.ts [2m([22m[2m4 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/deep-partial.test.ts [2m([22m[2m5 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/bigint.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/apply.test.ts [2m([22m[2m4 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/array.test.ts [2m([22m[2m6 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/jitless-allows-eval.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/async-refinements.test.ts [2m([22m[2m4 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/branded.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/compile-off-by-default.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/global-config.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/locales_ka.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/async-refinements.test.ts [2m([22m[2m4 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/unions.test.ts [2m([22m[2m6 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/generics.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/default-locale.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/recursive-tuples.test.ts [2m([22m[2m5 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/extend.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/standard-schema.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/url-no-canparse.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/compile-stats.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/description.test.ts [2m([22m[2m4 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/description.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/optional.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/custom.test.ts [2m([22m[2m4 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/index.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/nullable.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/computed.test.ts [2m([22m[2m5 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/instanceof.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/parser.test.ts [2m([22m[2m8 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/error.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/literal.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/locales/nl.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/date.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/describe-meta-checks.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/custom.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/locales_ro.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/parseUtil.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/prototypes.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/core/tests/locales/en.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/pipeline.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/firstpartyschematypes.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/base.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/object-in-es5-env.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/fix-json-issue.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/coalesce.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/nan.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/anyunknown.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/nan.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/anyunknown.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/safeparse.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/nullable.test.ts [2m([22m[2m3 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/object-augmentation.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/prototypes.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/url.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/mini/tests/functions.test.ts [2m([22m[2m2 tests[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/mocker.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/void.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/void.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v4/classic/tests/base.test.ts [2m([22m[2m1 test[22m[2m)[22m
+ [32m✓[39m [30m[43m zod [49m[39m [44m[1m TS [22m[49m src/v3/tests/masking.test.ts [2m([22m[2m1 test[22m[2m)[22m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 55 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r1_wraps_all_fields_without_mutating_the_original
+[31m[1mTypeError[22m: schema.nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m19:25[22m[39m
+    [90m 17|[39m   const original = { a: z.string().min(2), b: z.number(), c: z.boolean…
+    [90m 18|[39m   [35mconst[39m schema [33m=[39m z[33m.[39m[34mobject[39m(original)[33m;[39m
+    [90m 19|[39m   [35mconst[39m result [33m=[39m schema[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m 20|[39m
+    [90m 21|[39m   [34mexpect[39m(result)[33m.[39m[34mtoBeInstanceOf[39m(z[33m.[39m[33mZodObject[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r1_wraps_the_property_without_changing_nested_fields
+[31m[1mTypeError[22m: object(...).nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m43:38[22m[39m
+    [90m 41|[39m test("test_r1_wraps_the_property_without_changing_nested_fields", () =…
+    [90m 42|[39m   [35mconst[39m child [33m=[39m z[33m.[39m[34mobject[39m({ value[33m:[39m z[33m.[39m[34mstring[39m() })[33m;[39m
+    [90m 43|[39m   [35mconst[39m result [33m=[39m z[33m.[39m[34mobject[39m({ child })[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                                      [31m^[39m
+    [90m 44|[39m   [34mexpect[39m(result[33m.[39mshape[33m.[39mchild[33m.[39m[34munwrap[39m())[33m.[39m[34mtoBe[39m(child)[33m;[39m
+    [90m 45|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ child[33m:[39m [35mnull[39m }))[33m.[39m[34mtoEqual[39m({ child[33m:[39m [35mnull[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r2_selects_truthy_mask_keys_and_preserves_the_rest
+[31m[1mTypeError[22m: schema.nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m53:25[22m[39m
+    [90m 51|[39m [34mtest[39m([32m"test_r2_selects_truthy_mask_keys_and_preserves_the_rest"[39m[33m,[39m () [33m=>[39m {
+    [90m 52|[39m   const schema = z.object({ a: z.string(), b: z.number(), c: z.boolean…
+    [90m 53|[39m   [35mconst[39m result [33m=[39m schema[33m.[39m[34mnullableFields[39m({ a[33m:[39m [35mtrue[39m[33m,[39m b[33m:[39m [35mfalse[39m } [35mas[39m any)[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m 54|[39m   [34mexpect[39m(result[33m.[39mshape[33m.[39ma)[33m.[39m[34mtoBeInstanceOf[39m(z[33m.[39m[33mZodNullable[39m)[33m;[39m
+    [90m 55|[39m   [34mexpect[39m(result[33m.[39mshape[33m.[39ma[33m.[39m[34munwrap[39m())[33m.[39m[34mtoBe[39m(schema[33m.[39mshape[33m.[39ma)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r2_rejects_unknown_mask_key_even_when_its_value_is_true
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r2_rejects_unknown_mask_key_even_when_its_value_is_false
+[31m[1mAssertionError[22m: expected TypeError: schema.nullableFields is not a… to have property "message" with value 'Unrecognized key: "foo"'[39m
+
+Expected: [32m"Unrecognized key: "foo""[39m
+Received: [31m"schema.nullableFields is not a function"[39m
+
+[36m [2m❯[22m expectError packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m12:18[22m[39m
+    [90m 10|[39m   }
+    [90m 11|[39m   [34mexpect[39m(thrown)[33m.[39m[34mtoBeInstanceOf[39m([33mError[39m)[33m;[39m
+    [90m 12|[39m   [34mexpect[39m(thrown)[33m.[39m[34mtoHaveProperty[39m([32m"message"[39m[33m,[39m message)[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m 13|[39m }
+    [90m 14|[39m
+[90m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m72:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r3_rejects_refine_with_and_without_mask
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r3_rejects_superRefine_with_and_without_mask
+[31m[1mAssertionError[22m: expected TypeError: schema.nullableFields is not a… to have property "message" with value '.nullableFields() cannot be used on o…'[39m
+
+Expected: [32m".nullableFields[7m() cannot be used on object schemas containing refinements[27m"[39m
+Received: [31m"[7mschema[27m.nullableFields[7m is not a function[27m"[39m
+
+[36m [2m❯[22m expectError packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m12:18[22m[39m
+    [90m 10|[39m   }
+    [90m 11|[39m   [34mexpect[39m(thrown)[33m.[39m[34mtoBeInstanceOf[39m([33mError[39m)[33m;[39m
+    [90m 12|[39m   [34mexpect[39m(thrown)[33m.[39m[34mtoHaveProperty[39m([32m"message"[39m[33m,[39m message)[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m 13|[39m }
+    [90m 14|[39m
+[90m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m80:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_strict_unknown_key_handling
+[31m[1mTypeError[22m: strictObject(...).nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m86:52[22m[39m
+    [90m 84|[39m /** "A strict object still reports `unrecognized_keys` for extra keys.…
+    [90m 85|[39m [34mtest[39m([32m"test_r4_preserves_strict_unknown_key_handling"[39m[33m,[39m () [33m=>[39m {
+    [90m 86|[39m   [35mconst[39m result [33m=[39m z[33m.[39m[34mstrictObject[39m({ a[33m:[39m z[33m.[39m[34mstring[39m() })[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                                                    [31m^[39m
+    [90m 87|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ a[33m:[39m [35mnull[39m }))[33m.[39m[34mtoEqual[39m({ a[33m:[39m [35mnull[39m })[33m;[39m
+    [90m 88|[39m   [35mconst[39m extra [33m=[39m result[33m.[39m[34msafeParse[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_loose_unknown_key_handling
+[31m[1mTypeError[22m: looseObject(...).nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m97:51[22m[39m
+    [90m 95|[39m [90m/** "A loose object still passes extra keys through." */[39m
+    [90m 96|[39m [34mtest[39m([32m"test_r4_preserves_loose_unknown_key_handling"[39m[33m,[39m () [33m=>[39m {
+    [90m 97|[39m   const result = z.looseObject({ a: z.string() }).nullableFields({ a: …
+    [90m   |[39m                                                   [31m^[39m
+    [90m 98|[39m   [35mconst[39m input [33m=[39m { a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m[33m,[39m y[33m:[39m [35mnull[39m }[33m;[39m
+    [90m 99|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m(input))[33m.[39m[34mtoEqual[39m(input)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_catchall_validation
+[31m[1mTypeError[22m: object(...).catchall(...).nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m104:67[22m[39m
+    [90m102|[39m /** "An object with `.catchall(s)` still validates extra keys against …
+    [90m103|[39m [34mtest[39m([32m"test_r4_preserves_catchall_validation"[39m[33m,[39m () [33m=>[39m {
+    [90m104|[39m   const result = z.object({ a: z.string() }).catchall(z.number()).null…
+    [90m   |[39m                                                                   [31m^[39m
+    [90m105|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m }))[33m.[39m[34mtoEqual[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m })[33m;[39m
+    [90m106|[39m   [34mexpect[39m(result[33m.[39m[34msafeParse[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [32m"1"[39m })[33m.[39msuccess)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_default_strip_behavior
+[31m[1mTypeError[22m: object(...).nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m112:46[22m[39m
+    [90m110|[39m [90m/** "A default (strip) object still strips extra keys." */[39m
+    [90m111|[39m [34mtest[39m([32m"test_r4_preserves_default_strip_behavior"[39m[33m,[39m () [33m=>[39m {
+    [90m112|[39m   [35mconst[39m result [33m=[39m z[33m.[39m[34mobject[39m({ a[33m:[39m z[33m.[39m[34mstring[39m() })[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                                              [31m^[39m
+    [90m113|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m }))[33m.[39m[34mtoEqual[39m({ a[33m:[39m [35mnull[39m })[33m;[39m
+    [90m114|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_optionality_but_still_requires_required_fields
+[31m[1mTypeError[22m: object(...).nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m118:72[22m[39m
+    [90m116|[39m /** "a property that was optional [...] stays omittable after wrapping…
+    [90m117|[39m test("test_r4_preserves_optionality_but_still_requires_required_fields…
+    [90m118|[39m   const result = z.object({ a: z.string(), b: z.string().optional() })…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m119|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ a[33m:[39m [35mnull[39m }))[33m.[39m[34mtoEqual[39m({ a[33m:[39m [35mnull[39m })[33m;[39m
+    [90m120|[39m   expect(result.safeParse({ a: null, b: undefined }).success).toBe(tru…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r5_composes_with_partial_in_both_orders
+[31m[1mTypeError[22m: schema.nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m132:34[22m[39m
+    [90m130|[39m [34mtest[39m([32m"test_r5_composes_with_partial_in_both_orders"[39m[33m,[39m () [33m=>[39m {
+    [90m131|[39m   [35mconst[39m schema [33m=[39m z[33m.[39m[34mobject[39m({ a[33m:[39m z[33m.[39m[34mstring[39m()[33m,[39m b[33m:[39m z[33m.[39m[34mnumber[39m()[33m.[39m[34moptional[39m() })[33m;[39m
+    [90m132|[39m   [35mconst[39m nullablePartial [33m=[39m schema[33m.[39m[34mnullableFields[39m()[33m.[39m[34mpartial[39m()[33m;[39m
+    [90m   |[39m                                  [31m^[39m
+    [90m133|[39m   [35mconst[39m partialNullable [33m=[39m schema[33m.[39m[34mpartial[39m()[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m134|[39m   for (const input of [{}, { a: null }, { b: null }, { a: "ok", b: 2 }…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r5_composes_with_required
+[31m[1mTypeError[22m: object(...).nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m146:72[22m[39m
+    [90m144|[39m /** "`.nullableFields().required()` still accepts `null` for each key …
+    [90m145|[39m [34mtest[39m([32m"test_r5_composes_with_required"[39m[33m,[39m () [33m=>[39m {
+    [90m146|[39m   const result = z.object({ a: z.string(), b: z.number().optional() })…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m147|[39m   [35mconst[39m input [33m=[39m { a[33m:[39m [35mnull[39m[33m,[39m b[33m:[39m [35mnull[39m }[33m;[39m
+    [90m148|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m(input))[33m.[39m[34mtoEqual[39m(input)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r5_composes_with_pick_omit_and_keyof
+[31m[1mTypeError[22m: schema.nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m156:25[22m[39m
+    [90m154|[39m [34mtest[39m([32m"test_r5_composes_with_pick_omit_and_keyof"[39m[33m,[39m () [33m=>[39m {
+    [90m155|[39m   const schema = z.object({ a: z.string(), b: z.number(), c: z.boolean…
+    [90m156|[39m   [35mconst[39m result [33m=[39m schema[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m157|[39m   [35mconst[39m picked [33m=[39m result[33m.[39m[34mpick[39m({ a[33m:[39m [35mtrue[39m })[33m;[39m
+    [90m158|[39m   [35mconst[39m omitted [33m=[39m result[33m.[39m[34momit[39m({ b[33m:[39m [35mtrue[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r5_composes_with_extend
+[31m[1mTypeError[22m: object(...).nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m170:46[22m[39m
+    [90m168|[39m /** "`.extend({...})` on the result adds the new keys unwrapped, so th…
+    [90m169|[39m [34mtest[39m([32m"test_r5_composes_with_extend"[39m[33m,[39m () [33m=>[39m {
+    [90m170|[39m   const result = z.object({ a: z.string() }).nullableFields().extend({…
+    [90m   |[39m                                              [31m^[39m
+    [90m171|[39m   expect(result.parse({ a: null, extra: "ok" })).toEqual({ a: null, ex…
+    [90m172|[39m   expect(result.safeParse({ a: null, extra: null }).success).toBe(fals…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r6_infers_nullable_inputs_and_outputs_for_all_fields
+[31m[1mTypeError[22m: object(...).nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m177:72[22m[39m
+    [90m175|[39m /** "`z.infer<typeof S>` is `{ a: string | null; b?: number | null | u…
+    [90m176|[39m test("test_r6_infers_nullable_inputs_and_outputs_for_all_fields", () =…
+    [90m177|[39m   const result = z.object({ a: z.string(), b: z.number().optional() })…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m178|[39m   type [33mExpected[39m [33m=[39m { a[33m:[39m string [33m|[39m [35mnull[39m[33m;[39m b[33m?[39m[33m:[39m number [33m|[39m [35mnull[39m [33m|[39m undefined }[33m;[39m
+    [90m179|[39m   expectTypeOf[33m<[39mz[33m.[39minfer[33m<[39m[35mtypeof[39m result[33m>>[39m()[33m.[39mtoEqualTypeOf[33m<[39m[33mExpected[39m[33m>[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r6_infers_nullable_inputs_and_outputs_for_selected_fields
+[31m[1mTypeError[22m: object(...).nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m185:72[22m[39m
+    [90m183|[39m [90m/** "With a mask such as `{ a: true }`, only `a` gains `| null`." */[39m
+    [90m184|[39m test("test_r6_infers_nullable_inputs_and_outputs_for_selected_fields",…
+    [90m185|[39m   const result = z.object({ a: z.string(), b: z.number().optional() })…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m186|[39m   type [33mExpected[39m [33m=[39m { a[33m:[39m string [33m|[39m [35mnull[39m[33m;[39m b[33m?[39m[33m:[39m number [33m|[39m undefined }[33m;[39m
+    [90m187|[39m   expectTypeOf[33m<[39mz[33m.[39minfer[33m<[39m[35mtypeof[39m result[33m>>[39m()[33m.[39mtoEqualTypeOf[33m<[39m[33mExpected[39m[33m>[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m compile-mode [49m[39m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r6_preserves_object_config_types
+[31m[1mTypeError[22m: strip.nullableFields is not a function[39m
+[36m [2m❯[22m packages/zod/src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m201:29[22m[39m
+    [90m199|[39m   [35mconst[39m catchall [33m=[39m z[33m.[39m[34mobject[39m(shape)[33m.[39m[34mcatchall[39m(z[33m.[39m[34mnumber[39m())[33m;[39m
+    [90m200|[39m   [35mconst[39m mask [33m=[39m { a[33m:[39m [35mtrue[39m } [35mas[39m [35mconst[39m[33m;[39m
+    [90m201|[39m   [35mconst[39m stripResult [33m=[39m strip[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m202|[39m   [35mconst[39m strictResult [33m=[39m strict[33m.[39m[34mnullableFields[39m(mask)[33m;[39m
+    [90m203|[39m   [35mconst[39m looseResult [33m=[39m loose[33m.[39m[34mnullableFields[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r1_wraps_all_fields_without_mutating_the_original
+[31m[1mTypeError[22m: schema.nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m19:25[22m[39m
+    [90m 17|[39m   const original = { a: z.string().min(2), b: z.number(), c: z.boolean…
+    [90m 18|[39m   [35mconst[39m schema [33m=[39m z[33m.[39m[34mobject[39m(original)[33m;[39m
+    [90m 19|[39m   [35mconst[39m result [33m=[39m schema[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m 20|[39m
+    [90m 21|[39m   [34mexpect[39m(result)[33m.[39m[34mtoBeInstanceOf[39m(z[33m.[39m[33mZodObject[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r1_wraps_the_property_without_changing_nested_fields
+[31m[1mTypeError[22m: object(...).nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m43:38[22m[39m
+    [90m 41|[39m test("test_r1_wraps_the_property_without_changing_nested_fields", () =…
+    [90m 42|[39m   [35mconst[39m child [33m=[39m z[33m.[39m[34mobject[39m({ value[33m:[39m z[33m.[39m[34mstring[39m() })[33m;[39m
+    [90m 43|[39m   [35mconst[39m result [33m=[39m z[33m.[39m[34mobject[39m({ child })[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                                      [31m^[39m
+    [90m 44|[39m   [34mexpect[39m(result[33m.[39mshape[33m.[39mchild[33m.[39m[34munwrap[39m())[33m.[39m[34mtoBe[39m(child)[33m;[39m
+    [90m 45|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ child[33m:[39m [35mnull[39m }))[33m.[39m[34mtoEqual[39m({ child[33m:[39m [35mnull[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r2_selects_truthy_mask_keys_and_preserves_the_rest
+[31m[1mTypeError[22m: schema.nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m53:25[22m[39m
+    [90m 51|[39m [34mtest[39m([32m"test_r2_selects_truthy_mask_keys_and_preserves_the_rest"[39m[33m,[39m () [33m=>[39m {
+    [90m 52|[39m   const schema = z.object({ a: z.string(), b: z.number(), c: z.boolean…
+    [90m 53|[39m   [35mconst[39m result [33m=[39m schema[33m.[39m[34mnullableFields[39m({ a[33m:[39m [35mtrue[39m[33m,[39m b[33m:[39m [35mfalse[39m } [35mas[39m any)[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m 54|[39m   [34mexpect[39m(result[33m.[39mshape[33m.[39ma)[33m.[39m[34mtoBeInstanceOf[39m(z[33m.[39m[33mZodNullable[39m)[33m;[39m
+    [90m 55|[39m   [34mexpect[39m(result[33m.[39mshape[33m.[39ma[33m.[39m[34munwrap[39m())[33m.[39m[34mtoBe[39m(schema[33m.[39mshape[33m.[39ma)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r2_rejects_unknown_mask_key_even_when_its_value_is_true
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r2_rejects_unknown_mask_key_even_when_its_value_is_false
+[31m[1mAssertionError[22m: expected TypeError: schema.nullableFields is not a… to have property "message" with value 'Unrecognized key: "foo"'[39m
+
+Expected: [32m"Unrecognized key: "foo""[39m
+Received: [31m"schema.nullableFields is not a function"[39m
+
+[36m [2m❯[22m expectError src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m12:18[22m[39m
+    [90m 10|[39m   }
+    [90m 11|[39m   [34mexpect[39m(thrown)[33m.[39m[34mtoBeInstanceOf[39m([33mError[39m)[33m;[39m
+    [90m 12|[39m   [34mexpect[39m(thrown)[33m.[39m[34mtoHaveProperty[39m([32m"message"[39m[33m,[39m message)[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m 13|[39m }
+    [90m 14|[39m
+[90m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m72:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r3_rejects_refine_with_and_without_mask
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r3_rejects_superRefine_with_and_without_mask
+[31m[1mAssertionError[22m: expected TypeError: schema.nullableFields is not a… to have property "message" with value '.nullableFields() cannot be used on o…'[39m
+
+Expected: [32m".nullableFields[7m() cannot be used on object schemas containing refinements[27m"[39m
+Received: [31m"[7mschema[27m.nullableFields[7m is not a function[27m"[39m
+
+[36m [2m❯[22m expectError src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m12:18[22m[39m
+    [90m 10|[39m   }
+    [90m 11|[39m   [34mexpect[39m(thrown)[33m.[39m[34mtoBeInstanceOf[39m([33mError[39m)[33m;[39m
+    [90m 12|[39m   [34mexpect[39m(thrown)[33m.[39m[34mtoHaveProperty[39m([32m"message"[39m[33m,[39m message)[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m 13|[39m }
+    [90m 14|[39m
+[90m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m80:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_strict_unknown_key_handling
+[31m[1mTypeError[22m: strictObject(...).nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m86:52[22m[39m
+    [90m 84|[39m /** "A strict object still reports `unrecognized_keys` for extra keys.…
+    [90m 85|[39m [34mtest[39m([32m"test_r4_preserves_strict_unknown_key_handling"[39m[33m,[39m () [33m=>[39m {
+    [90m 86|[39m   [35mconst[39m result [33m=[39m z[33m.[39m[34mstrictObject[39m({ a[33m:[39m z[33m.[39m[34mstring[39m() })[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                                                    [31m^[39m
+    [90m 87|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ a[33m:[39m [35mnull[39m }))[33m.[39m[34mtoEqual[39m({ a[33m:[39m [35mnull[39m })[33m;[39m
+    [90m 88|[39m   [35mconst[39m extra [33m=[39m result[33m.[39m[34msafeParse[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_loose_unknown_key_handling
+[31m[1mTypeError[22m: looseObject(...).nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m97:51[22m[39m
+    [90m 95|[39m [90m/** "A loose object still passes extra keys through." */[39m
+    [90m 96|[39m [34mtest[39m([32m"test_r4_preserves_loose_unknown_key_handling"[39m[33m,[39m () [33m=>[39m {
+    [90m 97|[39m   const result = z.looseObject({ a: z.string() }).nullableFields({ a: …
+    [90m   |[39m                                                   [31m^[39m
+    [90m 98|[39m   [35mconst[39m input [33m=[39m { a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m[33m,[39m y[33m:[39m [35mnull[39m }[33m;[39m
+    [90m 99|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m(input))[33m.[39m[34mtoEqual[39m(input)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_catchall_validation
+[31m[1mTypeError[22m: object(...).catchall(...).nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m104:67[22m[39m
+    [90m102|[39m /** "An object with `.catchall(s)` still validates extra keys against …
+    [90m103|[39m [34mtest[39m([32m"test_r4_preserves_catchall_validation"[39m[33m,[39m () [33m=>[39m {
+    [90m104|[39m   const result = z.object({ a: z.string() }).catchall(z.number()).null…
+    [90m   |[39m                                                                   [31m^[39m
+    [90m105|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m }))[33m.[39m[34mtoEqual[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m })[33m;[39m
+    [90m106|[39m   [34mexpect[39m(result[33m.[39m[34msafeParse[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [32m"1"[39m })[33m.[39msuccess)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_default_strip_behavior
+[31m[1mTypeError[22m: object(...).nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m112:46[22m[39m
+    [90m110|[39m [90m/** "A default (strip) object still strips extra keys." */[39m
+    [90m111|[39m [34mtest[39m([32m"test_r4_preserves_default_strip_behavior"[39m[33m,[39m () [33m=>[39m {
+    [90m112|[39m   [35mconst[39m result [33m=[39m z[33m.[39m[34mobject[39m({ a[33m:[39m z[33m.[39m[34mstring[39m() })[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                                              [31m^[39m
+    [90m113|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m }))[33m.[39m[34mtoEqual[39m({ a[33m:[39m [35mnull[39m })[33m;[39m
+    [90m114|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_optionality_but_still_requires_required_fields
+[31m[1mTypeError[22m: object(...).nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m118:72[22m[39m
+    [90m116|[39m /** "a property that was optional [...] stays omittable after wrapping…
+    [90m117|[39m test("test_r4_preserves_optionality_but_still_requires_required_fields…
+    [90m118|[39m   const result = z.object({ a: z.string(), b: z.string().optional() })…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m119|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ a[33m:[39m [35mnull[39m }))[33m.[39m[34mtoEqual[39m({ a[33m:[39m [35mnull[39m })[33m;[39m
+    [90m120|[39m   expect(result.safeParse({ a: null, b: undefined }).success).toBe(tru…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r5_composes_with_partial_in_both_orders
+[31m[1mTypeError[22m: schema.nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m132:34[22m[39m
+    [90m130|[39m [34mtest[39m([32m"test_r5_composes_with_partial_in_both_orders"[39m[33m,[39m () [33m=>[39m {
+    [90m131|[39m   [35mconst[39m schema [33m=[39m z[33m.[39m[34mobject[39m({ a[33m:[39m z[33m.[39m[34mstring[39m()[33m,[39m b[33m:[39m z[33m.[39m[34mnumber[39m()[33m.[39m[34moptional[39m() })[33m;[39m
+    [90m132|[39m   [35mconst[39m nullablePartial [33m=[39m schema[33m.[39m[34mnullableFields[39m()[33m.[39m[34mpartial[39m()[33m;[39m
+    [90m   |[39m                                  [31m^[39m
+    [90m133|[39m   [35mconst[39m partialNullable [33m=[39m schema[33m.[39m[34mpartial[39m()[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m134|[39m   for (const input of [{}, { a: null }, { b: null }, { a: "ok", b: 2 }…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r5_composes_with_required
+[31m[1mTypeError[22m: object(...).nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m146:72[22m[39m
+    [90m144|[39m /** "`.nullableFields().required()` still accepts `null` for each key …
+    [90m145|[39m [34mtest[39m([32m"test_r5_composes_with_required"[39m[33m,[39m () [33m=>[39m {
+    [90m146|[39m   const result = z.object({ a: z.string(), b: z.number().optional() })…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m147|[39m   [35mconst[39m input [33m=[39m { a[33m:[39m [35mnull[39m[33m,[39m b[33m:[39m [35mnull[39m }[33m;[39m
+    [90m148|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m(input))[33m.[39m[34mtoEqual[39m(input)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r5_composes_with_pick_omit_and_keyof
+[31m[1mTypeError[22m: schema.nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m156:25[22m[39m
+    [90m154|[39m [34mtest[39m([32m"test_r5_composes_with_pick_omit_and_keyof"[39m[33m,[39m () [33m=>[39m {
+    [90m155|[39m   const schema = z.object({ a: z.string(), b: z.number(), c: z.boolean…
+    [90m156|[39m   [35mconst[39m result [33m=[39m schema[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m157|[39m   [35mconst[39m picked [33m=[39m result[33m.[39m[34mpick[39m({ a[33m:[39m [35mtrue[39m })[33m;[39m
+    [90m158|[39m   [35mconst[39m omitted [33m=[39m result[33m.[39m[34momit[39m({ b[33m:[39m [35mtrue[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r5_composes_with_extend
+[31m[1mTypeError[22m: object(...).nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m170:46[22m[39m
+    [90m168|[39m /** "`.extend({...})` on the result adds the new keys unwrapped, so th…
+    [90m169|[39m [34mtest[39m([32m"test_r5_composes_with_extend"[39m[33m,[39m () [33m=>[39m {
+    [90m170|[39m   const result = z.object({ a: z.string() }).nullableFields().extend({…
+    [90m   |[39m                                              [31m^[39m
+    [90m171|[39m   expect(result.parse({ a: null, extra: "ok" })).toEqual({ a: null, ex…
+    [90m172|[39m   expect(result.safeParse({ a: null, extra: null }).success).toBe(fals…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r6_infers_nullable_inputs_and_outputs_for_all_fields
+[31m[1mTypeError[22m: object(...).nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m177:72[22m[39m
+    [90m175|[39m /** "`z.infer<typeof S>` is `{ a: string | null; b?: number | null | u…
+    [90m176|[39m test("test_r6_infers_nullable_inputs_and_outputs_for_all_fields", () =…
+    [90m177|[39m   const result = z.object({ a: z.string(), b: z.number().optional() })…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m178|[39m   type [33mExpected[39m [33m=[39m { a[33m:[39m string [33m|[39m [35mnull[39m[33m;[39m b[33m?[39m[33m:[39m number [33m|[39m [35mnull[39m [33m|[39m undefined }[33m;[39m
+    [90m179|[39m   expectTypeOf[33m<[39mz[33m.[39minfer[33m<[39m[35mtypeof[39m result[33m>>[39m()[33m.[39mtoEqualTypeOf[33m<[39m[33mExpected[39m[33m>[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r6_infers_nullable_inputs_and_outputs_for_selected_fields
+[31m[1mTypeError[22m: object(...).nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m185:72[22m[39m
+    [90m183|[39m [90m/** "With a mask such as `{ a: true }`, only `a` gains `| null`." */[39m
+    [90m184|[39m test("test_r6_infers_nullable_inputs_and_outputs_for_selected_fields",…
+    [90m185|[39m   const result = z.object({ a: z.string(), b: z.number().optional() })…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m186|[39m   type [33mExpected[39m [33m=[39m { a[33m:[39m string [33m|[39m [35mnull[39m[33m;[39m b[33m?[39m[33m:[39m number [33m|[39m undefined }[33m;[39m
+    [90m187|[39m   expectTypeOf[33m<[39mz[33m.[39minfer[33m<[39m[35mtypeof[39m result[33m>>[39m()[33m.[39mtoEqualTypeOf[33m<[39m[33mExpected[39m[33m>[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r6_preserves_object_config_types
+[31m[1mTypeError[22m: strip.nullableFields is not a function[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m201:29[22m[39m
+    [90m199|[39m   [35mconst[39m catchall [33m=[39m z[33m.[39m[34mobject[39m(shape)[33m.[39m[34mcatchall[39m(z[33m.[39m[34mnumber[39m())[33m;[39m
+    [90m200|[39m   [35mconst[39m mask [33m=[39m { a[33m:[39m [35mtrue[39m } [35mas[39m [35mconst[39m[33m;[39m
+    [90m201|[39m   [35mconst[39m stripResult [33m=[39m strip[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m202|[39m   [35mconst[39m strictResult [33m=[39m strict[33m.[39m[34mnullableFields[39m(mask)[33m;[39m
+    [90m203|[39m   [35mconst[39m looseResult [33m=[39m loose[33m.[39m[34mnullableFields[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r1_wraps_all_fields_without_mutating_the_original
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; b ZodNumber; c ZodNullable<ZodBoolean>; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m19:25[22m[39m
+    [90m 17|[39m   const original = { a: z.string().min(2), b: z.number(), c: z.boolean…
+    [90m 18|[39m   [35mconst[39m schema [33m=[39m z[33m.[39m[34mobject[39m(original)[33m;[39m
+    [90m 19|[39m   [35mconst[39m result [33m=[39m schema[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m 20|[39m
+    [90m 21|[39m   [34mexpect[39m(result)[33m.[39m[34mtoBeInstanceOf[39m(z[33m.[39m[33mZodObject[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r1_wraps_the_property_without_changing_nested_fields
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ child ZodObject<{ value ZodString; }, $strip>; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m43:38[22m[39m
+    [90m 41|[39m test("test_r1_wraps_the_property_without_changing_nested_fields", () =…
+    [90m 42|[39m   [35mconst[39m child [33m=[39m z[33m.[39m[34mobject[39m({ value[33m:[39m z[33m.[39m[34mstring[39m() })[33m;[39m
+    [90m 43|[39m   [35mconst[39m result [33m=[39m z[33m.[39m[34mobject[39m({ child })[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                                      [31m^[39m
+    [90m 44|[39m   [34mexpect[39m(result[33m.[39mshape[33m.[39mchild[33m.[39m[34munwrap[39m())[33m.[39m[34mtoBe[39m(child)[33m;[39m
+    [90m 45|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ child[33m:[39m [35mnull[39m }))[33m.[39m[34mtoEqual[39m({ child[33m:[39m [35mnull[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r2_selects_truthy_mask_keys_and_preserves_the_rest
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; b ZodNumber; c ZodBoolean; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m53:25[22m[39m
+    [90m 51|[39m [34mtest[39m([32m"test_r2_selects_truthy_mask_keys_and_preserves_the_rest"[39m[33m,[39m () [33m=>[39m {
+    [90m 52|[39m   const schema = z.object({ a: z.string(), b: z.number(), c: z.boolean…
+    [90m 53|[39m   [35mconst[39m result [33m=[39m schema[33m.[39m[34mnullableFields[39m({ a[33m:[39m [35mtrue[39m[33m,[39m b[33m:[39m [35mfalse[39m } [35mas[39m any)[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m 54|[39m   [34mexpect[39m(result[33m.[39mshape[33m.[39ma)[33m.[39m[34mtoBeInstanceOf[39m(z[33m.[39m[33mZodNullable[39m)[33m;[39m
+    [90m 55|[39m   [34mexpect[39m(result[33m.[39mshape[33m.[39ma[33m.[39m[34munwrap[39m())[33m.[39m[34mtoBe[39m(schema[33m.[39mshape[33m.[39ma)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r2_selects_truthy_mask_keys_and_preserves_the_rest
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; b ZodNumber; c ZodBoolean; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m63:28[22m[39m
+    [90m 61|[39m   [34mexpect[39m(result[33m.[39m[34msafeParse[39m({ [33m...[39mvalid[33m,[39m c[33m:[39m [35mnull[39m })[33m.[39msuccess)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m 62|[39m
+    [90m 63|[39m   [35mconst[39m emptyMask [33m=[39m schema[33m.[39m[34mnullableFields[39m({})[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m 64|[39m   [34mexpect[39m(emptyMask[33m.[39mshape[33m.[39ma)[33m.[39m[34mtoBe[39m(schema[33m.[39mshape[33m.[39ma)[33m;[39m
+    [90m 65|[39m   [34mexpect[39m(emptyMask[33m.[39mshape[33m.[39mb)[33m.[39m[34mtoBe[39m(schema[33m.[39mshape[33m.[39mb)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r2_rejects_unknown_mask_key_even_when_its_value_is_%s
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m72:28[22m[39m
+    [90m 70|[39m test.each([true, false])("test_r2_rejects_unknown_mask_key_even_when_i…
+    [90m 71|[39m   [35mconst[39m schema [33m=[39m z[33m.[39m[34mobject[39m({ a[33m:[39m z[33m.[39m[34mstring[39m() })[33m;[39m
+    [90m 72|[39m   expectError(() => schema.nullableFields({ foo: value } as any), 'Unr…
+    [90m   |[39m                            [31m^[39m
+    [90m 73|[39m })[33m;[39m
+    [90m 74|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r3_rejects_%s_with_and_without_mask
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m80:28[22m[39m
+    [90m 78|[39m   const schema = method === "refine" ? base.refine(() => true) : base.…
+    [90m 79|[39m   const message = ".nullableFields() cannot be used on object schemas …
+    [90m 80|[39m   [34mexpectError[39m(() [33m=>[39m schema[33m.[39m[34mnullableFields[39m()[33m,[39m message)[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m 81|[39m   [34mexpectError[39m(() [33m=>[39m schema[33m.[39m[34mnullableFields[39m({ a[33m:[39m [35mtrue[39m })[33m,[39m message)[33m;[39m
+    [90m 82|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r3_rejects_%s_with_and_without_mask
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m81:28[22m[39m
+    [90m 79|[39m   const message = ".nullableFields() cannot be used on object schemas …
+    [90m 80|[39m   [34mexpectError[39m(() [33m=>[39m schema[33m.[39m[34mnullableFields[39m()[33m,[39m message)[33m;[39m
+    [90m 81|[39m   [34mexpectError[39m(() [33m=>[39m schema[33m.[39m[34mnullableFields[39m({ a[33m:[39m [35mtrue[39m })[33m,[39m message)[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m 82|[39m })[33m;[39m
+    [90m 83|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_strict_unknown_key_handling
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; }, $strict>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m86:52[22m[39m
+    [90m 84|[39m /** "A strict object still reports `unrecognized_keys` for extra keys.…
+    [90m 85|[39m [34mtest[39m([32m"test_r4_preserves_strict_unknown_key_handling"[39m[33m,[39m () [33m=>[39m {
+    [90m 86|[39m   [35mconst[39m result [33m=[39m z[33m.[39m[34mstrictObject[39m({ a[33m:[39m z[33m.[39m[34mstring[39m() })[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                                                    [31m^[39m
+    [90m 87|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ a[33m:[39m [35mnull[39m }))[33m.[39m[34mtoEqual[39m({ a[33m:[39m [35mnull[39m })[33m;[39m
+    [90m 88|[39m   [35mconst[39m extra [33m=[39m result[33m.[39m[34msafeParse[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_loose_unknown_key_handling
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; }, $loose>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m97:51[22m[39m
+    [90m 95|[39m [90m/** "A loose object still passes extra keys through." */[39m
+    [90m 96|[39m [34mtest[39m([32m"test_r4_preserves_loose_unknown_key_handling"[39m[33m,[39m () [33m=>[39m {
+    [90m 97|[39m   const result = z.looseObject({ a: z.string() }).nullableFields({ a: …
+    [90m   |[39m                                                   [31m^[39m
+    [90m 98|[39m   [35mconst[39m input [33m=[39m { a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m[33m,[39m y[33m:[39m [35mnull[39m }[33m;[39m
+    [90m 99|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m(input))[33m.[39m[34mtoEqual[39m(input)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_catchall_validation
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; }, $catchall<ZodNumber>>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m104:67[22m[39m
+    [90m102|[39m /** "An object with `.catchall(s)` still validates extra keys against …
+    [90m103|[39m [34mtest[39m([32m"test_r4_preserves_catchall_validation"[39m[33m,[39m () [33m=>[39m {
+    [90m104|[39m   const result = z.object({ a: z.string() }).catchall(z.number()).null…
+    [90m   |[39m                                                                   [31m^[39m
+    [90m105|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m }))[33m.[39m[34mtoEqual[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m })[33m;[39m
+    [90m106|[39m   [34mexpect[39m(result[33m.[39m[34msafeParse[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [32m"1"[39m })[33m.[39msuccess)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_default_strip_behavior
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m112:46[22m[39m
+    [90m110|[39m [90m/** "A default (strip) object still strips extra keys." */[39m
+    [90m111|[39m [34mtest[39m([32m"test_r4_preserves_default_strip_behavior"[39m[33m,[39m () [33m=>[39m {
+    [90m112|[39m   [35mconst[39m result [33m=[39m z[33m.[39m[34mobject[39m({ a[33m:[39m z[33m.[39m[34mstring[39m() })[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                                              [31m^[39m
+    [90m113|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ a[33m:[39m [35mnull[39m[33m,[39m x[33m:[39m [34m1[39m }))[33m.[39m[34mtoEqual[39m({ a[33m:[39m [35mnull[39m })[33m;[39m
+    [90m114|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r4_preserves_optionality_but_still_requires_required_fields
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; b ZodOptional<ZodString>; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m118:72[22m[39m
+    [90m116|[39m /** "a property that was optional [...] stays omittable after wrapping…
+    [90m117|[39m test("test_r4_preserves_optionality_but_still_requires_required_fields…
+    [90m118|[39m   const result = z.object({ a: z.string(), b: z.string().optional() })…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m119|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m({ a[33m:[39m [35mnull[39m }))[33m.[39m[34mtoEqual[39m({ a[33m:[39m [35mnull[39m })[33m;[39m
+    [90m120|[39m   expect(result.safeParse({ a: null, b: undefined }).success).toBe(tru…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r5_composes_with_partial_in_both_orders
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; b ZodOptional<ZodNumber>; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m132:34[22m[39m
+    [90m130|[39m [34mtest[39m([32m"test_r5_composes_with_partial_in_both_orders"[39m[33m,[39m () [33m=>[39m {
+    [90m131|[39m   [35mconst[39m schema [33m=[39m z[33m.[39m[34mobject[39m({ a[33m:[39m z[33m.[39m[34mstring[39m()[33m,[39m b[33m:[39m z[33m.[39m[34mnumber[39m()[33m.[39m[34moptional[39m() })[33m;[39m
+    [90m132|[39m   [35mconst[39m nullablePartial [33m=[39m schema[33m.[39m[34mnullableFields[39m()[33m.[39m[34mpartial[39m()[33m;[39m
+    [90m   |[39m                                  [31m^[39m
+    [90m133|[39m   [35mconst[39m partialNullable [33m=[39m schema[33m.[39m[34mpartial[39m()[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m134|[39m   for (const input of [{}, { a: null }, { b: null }, { a: "ok", b: 2 }…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r5_composes_with_partial_in_both_orders
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodOptional<ZodString>; b ZodOptional<ZodOptional<ZodNumber>>; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m133:44[22m[39m
+    [90m131|[39m   [35mconst[39m schema [33m=[39m z[33m.[39m[34mobject[39m({ a[33m:[39m z[33m.[39m[34mstring[39m()[33m,[39m b[33m:[39m z[33m.[39m[34mnumber[39m()[33m.[39m[34moptional[39m() })[33m;[39m
+    [90m132|[39m   [35mconst[39m nullablePartial [33m=[39m schema[33m.[39m[34mnullableFields[39m()[33m.[39m[34mpartial[39m()[33m;[39m
+    [90m133|[39m   [35mconst[39m partialNullable [33m=[39m schema[33m.[39m[34mpartial[39m()[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                                            [31m^[39m
+    [90m134|[39m   for (const input of [{}, { a: null }, { b: null }, { a: "ok", b: 2 }…
+    [90m135|[39m     [34mexpect[39m(nullablePartial[33m.[39m[34mparse[39m(input))[33m.[39m[34mtoEqual[39m(input)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r5_composes_with_required
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; b ZodOptional<ZodNumber>; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m146:72[22m[39m
+    [90m144|[39m /** "`.nullableFields().required()` still accepts `null` for each key …
+    [90m145|[39m [34mtest[39m([32m"test_r5_composes_with_required"[39m[33m,[39m () [33m=>[39m {
+    [90m146|[39m   const result = z.object({ a: z.string(), b: z.number().optional() })…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m147|[39m   [35mconst[39m input [33m=[39m { a[33m:[39m [35mnull[39m[33m,[39m b[33m:[39m [35mnull[39m }[33m;[39m
+    [90m148|[39m   [34mexpect[39m(result[33m.[39m[34mparse[39m(input))[33m.[39m[34mtoEqual[39m(input)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r5_composes_with_pick_omit_and_keyof
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; b ZodNumber; c ZodBoolean; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m156:25[22m[39m
+    [90m154|[39m [34mtest[39m([32m"test_r5_composes_with_pick_omit_and_keyof"[39m[33m,[39m () [33m=>[39m {
+    [90m155|[39m   const schema = z.object({ a: z.string(), b: z.number(), c: z.boolean…
+    [90m156|[39m   [35mconst[39m result [33m=[39m schema[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m157|[39m   [35mconst[39m picked [33m=[39m result[33m.[39m[34mpick[39m({ a[33m:[39m [35mtrue[39m })[33m;[39m
+    [90m158|[39m   [35mconst[39m omitted [33m=[39m result[33m.[39m[34momit[39m({ b[33m:[39m [35mtrue[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r5_composes_with_extend
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m170:46[22m[39m
+    [90m168|[39m /** "`.extend({...})` on the result adds the new keys unwrapped, so th…
+    [90m169|[39m [34mtest[39m([32m"test_r5_composes_with_extend"[39m[33m,[39m () [33m=>[39m {
+    [90m170|[39m   const result = z.object({ a: z.string() }).nullableFields().extend({…
+    [90m   |[39m                                              [31m^[39m
+    [90m171|[39m   expect(result.parse({ a: null, extra: "ok" })).toEqual({ a: null, ex…
+    [90m172|[39m   expect(result.safeParse({ a: null, extra: null }).success).toBe(fals…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r6_infers_nullable_inputs_and_outputs_for_all_fields
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; b ZodOptional<ZodNumber>; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m177:72[22m[39m
+    [90m175|[39m /** "`z.infer<typeof S>` is `{ a: string | null; b?: number | null | u…
+    [90m176|[39m test("test_r6_infers_nullable_inputs_and_outputs_for_all_fields", () =…
+    [90m177|[39m   const result = z.object({ a: z.string(), b: z.number().optional() })…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m178|[39m   type [33mExpected[39m [33m=[39m { a[33m:[39m string [33m|[39m [35mnull[39m[33m;[39m b[33m?[39m[33m:[39m number [33m|[39m [35mnull[39m [33m|[39m undefined }[33m;[39m
+    [90m179|[39m   expectTypeOf[33m<[39mz[33m.[39minfer[33m<[39m[35mtypeof[39m result[33m>>[39m()[33m.[39mtoEqualTypeOf[33m<[39m[33mExpected[39m[33m>[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r6_infers_nullable_inputs_and_outputs_for_selected_fields
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; b ZodOptional<ZodNumber>; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m185:72[22m[39m
+    [90m183|[39m [90m/** "With a mask such as `{ a: true }`, only `a` gains `| null`." */[39m
+    [90m184|[39m test("test_r6_infers_nullable_inputs_and_outputs_for_selected_fields",…
+    [90m185|[39m   const result = z.object({ a: z.string(), b: z.number().optional() })…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m186|[39m   type [33mExpected[39m [33m=[39m { a[33m:[39m string [33m|[39m [35mnull[39m[33m;[39m b[33m?[39m[33m:[39m number [33m|[39m undefined }[33m;[39m
+    [90m187|[39m   expectTypeOf[33m<[39mz[33m.[39minfer[33m<[39m[35mtypeof[39m result[33m>>[39m()[33m.[39mtoEqualTypeOf[33m<[39m[33mExpected[39m[33m>[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r6_preserves_object_config_types
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; }, $strip>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m201:29[22m[39m
+    [90m199|[39m   [35mconst[39m catchall [33m=[39m z[33m.[39m[34mobject[39m(shape)[33m.[39m[34mcatchall[39m(z[33m.[39m[34mnumber[39m())[33m;[39m
+    [90m200|[39m   [35mconst[39m mask [33m=[39m { a[33m:[39m [35mtrue[39m } [35mas[39m [35mconst[39m[33m;[39m
+    [90m201|[39m   [35mconst[39m stripResult [33m=[39m strip[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m202|[39m   [35mconst[39m strictResult [33m=[39m strict[33m.[39m[34mnullableFields[39m(mask)[33m;[39m
+    [90m203|[39m   [35mconst[39m looseResult [33m=[39m loose[33m.[39m[34mnullableFields[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r6_preserves_object_config_types
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; }, $strict>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m202:31[22m[39m
+    [90m200|[39m   [35mconst[39m mask [33m=[39m { a[33m:[39m [35mtrue[39m } [35mas[39m [35mconst[39m[33m;[39m
+    [90m201|[39m   [35mconst[39m stripResult [33m=[39m strip[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m202|[39m   [35mconst[39m strictResult [33m=[39m strict[33m.[39m[34mnullableFields[39m(mask)[33m;[39m
+    [90m   |[39m                               [31m^[39m
+    [90m203|[39m   [35mconst[39m looseResult [33m=[39m loose[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m204|[39m   [35mconst[39m catchallResult [33m=[39m catchall[33m.[39m[34mnullableFields[39m(mask)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r6_preserves_object_config_types
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; }, $loose>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m203:29[22m[39m
+    [90m201|[39m   [35mconst[39m stripResult [33m=[39m strip[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m202|[39m   [35mconst[39m strictResult [33m=[39m strict[33m.[39m[34mnullableFields[39m(mask)[33m;[39m
+    [90m203|[39m   [35mconst[39m looseResult [33m=[39m loose[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m204|[39m   [35mconst[39m catchallResult [33m=[39m catchall[33m.[39m[34mnullableFields[39m(mask)[33m;[39m
+    [90m205|[39m   expectTypeOf<ObjectConfig<typeof stripResult>>().toEqualTypeOf<Objec…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/61]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/tf-object-nullable-fields.test.ts[2m > [22mtest_r6_preserves_object_config_types
+[31m[1mTypeCheckError[22m: Property 'nullableFields' does not exist on type 'ZodObject<{ a ZodString; }, $catchall<ZodNumber>>'.[39m
+[36m [2m❯[22m src/v4/classic/tests/tf-object-nullable-fields.test.ts:[2m204:35[22m[39m
+    [90m202|[39m   [35mconst[39m strictResult [33m=[39m strict[33m.[39m[34mnullableFields[39m(mask)[33m;[39m
+    [90m203|[39m   [35mconst[39m looseResult [33m=[39m loose[33m.[39m[34mnullableFields[39m()[33m;[39m
+    [90m204|[39m   [35mconst[39m catchallResult [33m=[39m catchall[33m.[39m[34mnullableFields[39m(mask)[33m;[39m
+    [90m   |[39m                                   [31m^[39m
+    [90m205|[39m   expectTypeOf<ObjectConfig<typeof stripResult>>().toEqualTypeOf<Objec…
+    [90m206|[39m   expectTypeOf<ObjectConfig<typeof strictResult>>().toEqualTypeOf<Obje…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/61]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m573 passed[39m[22m[90m (576)[39m
+[2m      Tests [22m [1m[31m55 failed[39m[22m[2m | [22m[1m[32m7847 passed[39m[22m[90m (7902)[39m
+[2mType Errors [22m [1m[31m17 failed[39m[22m
+[2m   Start at [22m 18:04:32
+[2m   Duration [22m 143.55s[2m (transform 5.80s, setup 20.90s, import 22.73s, tests 33.09s, environment 40ms, typecheck 16.90s)[22m
+
