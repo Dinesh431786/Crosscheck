@@ -1,6 +1,7 @@
 # CrossCheck — a consensus coding-task factory
 
-**Innodata AI Hackathon 2026 · Track 1: Coding Task Factory**
+**Innodata AI Hackathon 2026 · Track 1: Coding Task Factory** · **Demo video (2:16):
+https://youtu.be/M1o8_7s-iOg**
 
 CrossCheck turns a real repository at a real release into **validated feature-development tasks for
 evaluating AI coding agents**, packaged for [Harbor](https://www.harborframework.com/) 0.25. It is a

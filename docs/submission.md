@@ -30,7 +30,7 @@ https://github.com/Dinesh431786/Crosscheck
 
 ## Demo video (2:16; captions burned in, `.srt` alongside)
 
-Link: (added after upload)
+Link: https://youtu.be/M1o8_7s-iOg (public)
 
 A walkthrough of the product in use, narrated in plain words so a non-technical viewer can follow it, while the
 screen shows the real commands and their real output (terminal recordings on the VM, the generated report, the
